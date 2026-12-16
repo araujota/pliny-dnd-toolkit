@@ -1,0 +1,255 @@
+{
+  "metadata": {
+    "version": "2.0.0-pliny",
+    "description": "Pliny-adapted weapon and equipment roster. Roman/Greek weapon renames map 1:1 onto 5e base weapons (same stats, same damage) with period-appropriate names. Exotic weapons from Pliny's accounts add new options.",
+    "created": "2026-12-14",
+    "source": "Pliny the Elder, Naturalis Historia; D&D 5e SRD (CC-BY-4.0) mechanics"
+  },
+  "weapons": {
+    "gladius": {
+      "display_name": "Gladius",
+      "base_id": "shortsword",
+      "category": "simple_melee",
+      "damage_dice": "1d6",
+      "damage_type": "piercing",
+      "properties": [
+        "finesse",
+        "light",
+        "thrown"
+      ],
+      "value_cp": 200,
+      "weight": 2.0,
+      "pliny_refs": [
+        "Book 7 (Roman military equipment)",
+        "Book 34 (ironworking, metallurgy)"
+      ],
+      "flavor": "The legionary's short sword; thrusting weapon of the Roman maniples, forged from Noric iron.",
+      "material_notes": "iron (regions.json: hispania, noricum, pannonia — Roman legions' primary blade)"
+    },
+    "spatha": {
+      "display_name": "Spatha",
+      "base_id": "longsword",
+      "category": "martial_melee",
+      "damage_dice": "1d8",
+      "damage_type": "slashing",
+      "properties": [
+        "versatile"
+      ],
+      "value_cp": 1500,
+      "weight": 3.0,
+      "pliny_refs": [
+        "Book 7 (cavalry weapons, later Roman sword)",
+        "Book 34 (steel production)"
+      ],
+      "flavor": "The long sword of Roman cavalry; originally Celtic, adopted by Rome for mounted combat.",
+      "material_notes": "steel (regions.json: noricum, hispania — imported from Celtic tribes, later Romanized)"
+    },
+    "pugio": {
+      "display_name": "Pugio",
+      "base_id": "dagger",
+      "category": "simple_melee",
+      "damage_dice": "1d4",
+      "damage_type": "piercing",
+      "properties": [
+        "finesse",
+        "light",
+        "thrown"
+      ],
+      "value_cp": 200,
+      "weight": 1.0,
+      "pliny_refs": [
+        "Book 7 (Roman sidearm, carried by legionaries)"
+      ],
+      "flavor": "The Roman dagger; backup weapon carried by legionaries, used for close quarters and utility tasks.",
+      "material_notes": "iron (same source as gladius)"
+    },
+    "hasta": {
+      "display_name": "Hasta",
+      "base_id": "spear",
+      "category": "simple_melee",
+      "damage_dice": "1d6",
+      "damage_type": "piercing",
+      "properties": [
+        "thrown",
+        "versatile"
+      ],
+      "value_cp": 100,
+      "weight": 6.0,
+      "pliny_refs": [
+        "Book 8 (Greek hoplite warfare)",
+        "Book 7 (Roman infantry formations)"
+      ],
+      "flavor": "The spear; primary weapon of Greek hoplites and Roman legionaries alike, thrust from behind the shield wall.",
+      "material_notes": "ash wood (regions.json: germania_magna, dacia — forests for spear shafts) + iron tip"
+    },
+    "pilum": {
+      "display_name": "Pilum",
+      "base_id": "javelin",
+      "category": "simple_ranged",
+      "damage_dice": "1d6",
+      "damage_type": "piercing",
+      "properties": [
+        "thrown"
+      ],
+      "range": "30/120",
+      "value_cp": 50,
+      "weight": 4.0,
+      "pliny_refs": [
+        "Book 7 (Roman pilum design, bending after impact)",
+        "Book 34 (ironworking)"
+      ],
+      "flavor": "The heavy javelin of Roman legions; thrown to disrupt enemy formations before close combat.",
+      "material_notes": "iron (heavy javelin, designed to bend and disable enemy shields)"
+    },
+    "xenon_xiphos": {
+      "display_name": "Xenon Xiphos",
+      "base_id": "shortsword",
+      "category": "simple_melee",
+      "damage_dice": "1d6",
+      "damage_type": "slashing",
+      "properties": [
+        "finesse",
+        "light"
+      ],
+      "value_cp": 250,
+      "weight": 2.0,
+      "pliny_refs": [
+        "Book 8 (Greek hoplite sword)",
+        "Book 12 (Greek warfare)"
+      ],
+      "flavor": "The Greek short sword; used by hoplites when spear broke or in close quarters.",
+      "material_notes": "bronze (regions.json: aegyptus, graecia — bronze-age weapon tradition)"
+    },
+    "sica": {
+      "display_name": "Sica",
+      "base_id": "dagger",
+      "category": "martial_melee",
+      "damage_dice": "1d6",
+      "damage_type": "slashing",
+      "properties": [
+        "finesse",
+        "light"
+      ],
+      "value_cp": 300,
+      "weight": 1.5,
+      "pliny_refs": [
+        "Book 7 (Thracian curved sword)",
+        "Book 5 (Thracian tribes)"
+      ],
+      "exotic": true,
+      "special_rule": "Off-hand advantage: when wielded in the off-hand, gain +1 attack roll against targets within 5 feet (curved blade designed for slashing in tight quarters).",
+      "flavor": "The Thracian curved sword; a sickle-shaped blade favored by gladiators (thraexes) and Thracian auxiliary troops.",
+      "material_notes": "steel (regions.json: thrace, macedonia — Thracian smithing tradition)",
+      "is_exotic": true
+    },
+    "falcata": {
+      "display_name": "Falcata",
+      "base_id": "shortsword",
+      "category": "martial_melee",
+      "damage_dice": "1d8",
+      "damage_type": "slashing",
+      "properties": [
+        "versatile"
+      ],
+      "value_cp": 400,
+      "weight": 3.5,
+      "pliny_refs": [
+        "Book 7 (Iberian sword, used against Rome)",
+        "Book 3 (Hispania, Iberian tribes)"
+      ],
+      "exotic": true,
+      "special_rule": "Sunder shield: on a critical hit against a target with a shield, the shield is sundered (destroyed) unless the target succeeds on a DC 15 Dexterity saving throw.",
+      "flavor": "The Iberian falcata; a heavy curved blade that terrified Roman legions, capable of cleaving through shields and limbs.",
+      "material_notes": "iron (regions.json: hispania — Iberian metallurgy, legendary blades)",
+      "is_exotic": true
+    },
+    "plumbata": {
+      "display_name": "Plumbata",
+      "base_id": "dart",
+      "category": "simple_ranged",
+      "damage_dice": "1d4",
+      "damage_type": "piercing",
+      "properties": [
+        "thrown"
+      ],
+      "range": "20/60",
+      "value_cp": 75,
+      "weight": 0.5,
+      "pliny_refs": [
+        "Book 7 (Roman lead-weighted darts, martioboli)",
+        "Book 34 (lead mining, Britannia)"
+      ],
+      "exotic": true,
+      "special_rule": "Verdictum bundle: when thrown as a group (3 or more plumbatae), all attack against the same target gain advantage (darts thrown simultaneously to overwhelm defenses).",
+      "flavor": "The lead-weighted dart; thrown in volleys before close combat, designed to wound and demoralize enemy formations.",
+      "material_notes": "lead (regions.json: britannia — excellent lead mines, critical for plumbing and warfare)",
+      "is_exotic": true
+    }
+  },
+  "equipment": {
+    "scutum": {
+      "display_name": "Scutum",
+      "base_id": "shield",
+      "category": "armor",
+      "ac_bonus": 2,
+      "value_cp": 1000,
+      "weight": 6.0,
+      "pliny_refs": [
+        "Book 7 (Roman rectangular shield)",
+        "Book 34 (leather, wood, iron construction)"
+      ],
+      "material_source": "wood (regions.json: germania_magna — oak for shield bodies) + leather + iron boss",
+      "flavor": "The Roman legionary's shield; large rectangular shield used for the testudo formation."
+    },
+    "lorica_segmentata": {
+      "display_name": "Lorica Segmentata",
+      "base_id": "chain_mail",
+      "category": "heavy_armor",
+      "ac_bonus": 17,
+      "disadvantage_stealth": true,
+      "strength_requirement": 13,
+      "value_cp": 4500,
+      "weight": 30.0,
+      "pliny_refs": [
+        "Book 7 (Roman segmentated armor)",
+        "Book 34 (iron production, metallurgy)"
+      ],
+      "material_source": "iron (regions.json: noricum, hispania — iron for armor plates)",
+      "flavor": "The segmentated armor of Roman legions; iron strips riveted to leather backing, iconic of the Imperial army."
+    },
+    "lorica_hamata": {
+      "display_name": "Lorica Hamata",
+      "base_id": "chain_mail",
+      "category": "medium_armor",
+      "ac_bonus": 16,
+      "disadvantage_stealth": false,
+      "value_cp": 3000,
+      "weight": 20.0,
+      "pliny_refs": [
+        "Book 7 (Roman mail armor)",
+        "Book 34 (ironworking, chainmail production)"
+      ],
+      "material_source": "iron (regions.json: various — mail produced in Roman armories)",
+      "flavor": "The mail armor of Roman troops; flexible iron rings, worn by officers and auxiliary troops."
+    },
+    "pugio_caseus": {
+      "display_name": "Pugio Caseus",
+      "base_id": "dagger",
+      "category": "simple_melee",
+      "damage_dice": "1d4",
+      "damage_type": "piercing",
+      "properties": [
+        "finesse",
+        "light",
+        "thrown"
+      ],
+      "value_cp": 200,
+      "weight": 1.0,
+      "pliny_refs": [
+        "Book 7 (Roman dagger, backup weapon)"
+      ],
+      "material_source": "iron (same source as gladius)",
+      "flavor": "The Roman dagger; carried by legionaries for close quarters and utility tasks."
+    }
+  }
+}

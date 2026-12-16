@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "spells": {
+    "cure_wounds": {
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": ["V", "S"],
+      "duration": "instantaneous",
+      "healing_dice": "1d8 + spellcasting_modifier",
+      "healing_dice_count": 1,
+      "higher_levels": "adds 1d8 per slot level above 1st"
+    },
+    "magic_missile": {
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "components": ["V", "S"],
+      "duration": "instantaneous",
+      "damage_dice": "1d4 + 1",
+      "damage_type": "force",
+      "missiles": 3,
+      "higher_levels": "adds 1 missile per slot level above 1st"
+    },
+    "shield": {
+      "level": 1,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "self",
+      "components": ["V", "S"],
+      "duration": "1 round",
+      "ac_bonus": 5,
+      "damage_immunity": "magic missile"
+    },
+    "fireball": {
+      "level": 3,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "150 feet",
+      "components": ["V", "S", "M"],
+      "duration": "instantaneous",
+      "damage_dice": "8d6",
+      "damage_type": "fire",
+      "saving_throw": "dexterity",
+      "area_of_effect": "20-foot radius sphere",
+      "half_on_save": true,
+      "higher_levels": "adds 1d6 per slot level above 3rd"
+    },
+    "counterspell": {
+      "level": 3,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "60 feet",
+      "components": ["S"],
+      "duration": "instantaneous",
+      "target_level_limit": "6th level or lower",
+      "counterspell_higher": "automatically succeeds if target spell is same level or lower"
+    },
+    "revivify": {
+      "level": 3,
+      "school": "necromancy",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": ["V", "S", "M"],
+      "duration": "instantaneous",
+      "effect": "returns a creature that has died within the last minute to life with 1 hit point"
+    }
+  },
+  "spellcasting_abilities": {
+    "bard": "charisma",
+    "cleric": "wisdom",
+    "druid": "wisdom",
+    "paladin": "charisma",
+    "ranger": "wisdom",
+    "sorcerer": "charisma",
+    "wizard": "intelligence"
+  }
+}

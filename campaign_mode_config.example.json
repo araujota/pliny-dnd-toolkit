@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Campaign mode configuration for Pliny Historical Campaign Setting",
+    "last_updated": "2026-12-14"
+  },
+  "mode": {
+    "id": "pliny_historical_campaign",
+    "name": "Pliny Historical Campaign",
+    "description": "Semi-fantastical/magical historical fiction campaign setting based on Pliny the Elder's Naturalis Historia (c. 77 CE)",
+    "status": "active",
+    "entry_point": "data/world/README.md",
+    "data_files": [
+      "data/world/regions.json",
+      "data/world/peoples.json",
+      "data/world/natural_history.json",
+      "data/world/hybrid_species.json",
+      "data/world/historical_timeline.json",
+      "data/world/naming_conventions.json",
+      "data/world/cosmology.json",
+      "data/world/gameplay_integration.json"
+    ]
+  },
+  "campaign_state": {
+    "current_campaign_id": null,
+    "active_campaign": null,
+    "available_campaigns": [],
+    "campaign_history": []
+  },
+  "character_management": {
+    "active_character_id": null,
+    "active_character": null,
+    "character_roster": [],
+    "character_templates": []
+  },
+  "story_state": {
+    "current_arc": null,
+    "active_plot_hooks": [],
+    "completed_plot_hooks": [],
+    "npc_relationships": [],
+    "faction_reputation": [],
+    "quests": [],
+    "discovered_locations": [],
+    "unlocked_achievements": []
+  },
+  "game_state": {
+    "session_count": 0,
+    "total_playtime_hours": 0,
+    "last_session_date": null,
+    "current_session_start": null,
+    "campaign_start_date": null,
+    "milestones": []
+  },
+  "mode_switching": {
+    "enter_mode": {
+      "description": "Enter Pliny Historical Campaign mode",
+      "actions": [
+        "Load campaign configuration",
+        "Restore campaign state",
+        "Restore character roster",
+        "Restore story state",
+        "Restore game state"
+      ]
+    },
+    "exit_mode": {
+      "description": "Exit Pliny Historical Campaign mode",
+      "actions": [
+        "Save campaign state",
+        "Save character roster",
+        "Save story state",
+        "Save game state",
+        "Clear active mode"
+      ]
+    },
+    "switch_campaign": {
+      "description": "Switch to different campaign",
+      "actions": [
+        "Save current campaign state",
+        "Load target campaign state",
+        "Update active campaign"
+      ]
+    }
+  },
+  "persistence": {
+    "save_location": "campaigns/",
+    "auto_save": true,
+    "save_on_exit": true,
+    "save_on_switch": true,
+    "backup_enabled": true,
+    "backup_location": "campaigns/backups/"
+  }
+}

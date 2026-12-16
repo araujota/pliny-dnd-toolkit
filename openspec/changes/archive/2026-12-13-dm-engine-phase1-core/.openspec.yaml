@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-13
+goal: Implement the deterministic core of the DM Engine (RNG, event store, rules
+  resolvers, campaign state, combat, replay gate) per SPEC.md, verified by
+  pytest at each stage

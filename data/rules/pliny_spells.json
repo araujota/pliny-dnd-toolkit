@@ -1,0 +1,339 @@
+{
+  "metadata": {
+    "version": "2.0.0-pliny",
+    "description": "Pliny-adapted spell roster. Renamed spells map 1:1 onto 5e base spells (same mechanics, same dice) with Roman-world display names. New cosmology spells derive from Pliny's elemental magic, wind rituals, humoral medicine, and astrology.",
+    "created": "2026-12-14",
+    "source": "Pliny the Elder, Naturalis Historia; D&D 5e SRD (CC-BY-4.0) mechanics"
+  },
+  "spells": {
+    "salus_vulnerantis": {
+      "display_name": "Salus Vulnerantis",
+      "base_id": "cure_wounds",
+      "level": 1,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Book 22 (medicinal plants, wound treatment)",
+        "Book 25 (healing herbs)",
+        "Book 26 (root remedies)"
+      ],
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "healing_dice": "1d8 + spellcasting_modifier",
+      "healing_dice_count": 1,
+      "higher_levels": "adds 1d8 per slot level above 1st",
+      "flavor": "The physician's touch; humoral balance restored through natural remedies cataloged by Pliny."
+    },
+    "ictus_invisibilia": {
+      "display_name": "Ictus Invisibilia",
+      "base_id": "magic_missile",
+      "level": 1,
+      "school": "evocation",
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Book 2 (celestial influences, invisible forces)"
+      ],
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "damage_dice": "1d4 + 1",
+      "damage_type": "force",
+      "missiles": 3,
+      "higher_levels": "adds 1 missile per slot level above 1st",
+      "flavor": "Invisible darts of celestial force; the sympathies of the elements wielded against a target."
+    },
+    "scutum_aegis": {
+      "display_name": "Scutum Aegis",
+      "base_id": "shield",
+      "level": 1,
+      "school": "abjuration",
+      "elemental_descriptor": "earth",
+      "pliny_refs": [
+        "Book 7 (Roman shields, military equipment)",
+        "Book 8 (protective sympathies in nature)"
+      ],
+      "casting_time": "1 reaction",
+      "range": "self",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 round",
+      "ac_bonus": 5,
+      "damage_immunity": "ictus_invisibilia",
+      "flavor": "The legionary's scutum; a barrier of earth and sympathy that turns aside magical assault."
+    },
+    "ignis_orbis": {
+      "display_name": "Ignis Orbis",
+      "base_id": "fireball",
+      "level": 3,
+      "school": "evocation",
+      "elemental_descriptor": "fire",
+      "pliny_refs": [
+        "Book 2 (fire as element)",
+        "Book 34 (volcanic activity, Etna)",
+        "Book 36 (fire-use in buildings)"
+      ],
+      "casting_time": "1 action",
+      "range": "150 feet",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "instantaneous",
+      "damage_dice": "8d6",
+      "damage_type": "fire",
+      "saving_throw": "dexterity",
+      "area_of_effect": "20-foot radius sphere",
+      "half_on_save": true,
+      "higher_levels": "adds 1d6 damage per slot level above 3rd",
+      "material_component": "a pinch of sulfur or alum (mineral fire-starters from Book 34)",
+      "flavor": "A sphere of volcanic fire; the destructive power of Etna's slopes channeled by the rerum investigator."
+    },
+    "contra_magiam": {
+      "display_name": "Contra Magiam",
+      "base_id": "counterspell",
+      "level": 3,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Book 28 (anti-magic rituals, averting evils)",
+        "Book 40 (sympathetic countermeasures)"
+      ],
+      "casting_time": "1 reaction",
+      "range": "60 feet",
+      "components": [
+        "S"
+      ],
+      "duration": "instantaneous",
+      "flavor": "The Roman practice of averting magical harm; antipathy neutralizes sympathy."
+    },
+    "redditus_animae": {
+      "display_name": "Redditus Animae",
+      "base_id": "revivify",
+      "level": 3,
+      "school": "necromancy",
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Book 7 (the soul, vital spirits)",
+        "Book 22 (restorative medicines)"
+      ],
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "instantaneous",
+      "material_component": "diamonds worth 300 gp (vital spirits bound in precious stones, Book 37)",
+      "flavor": "The vital spirits recalled to the body; a rare and costly restoration of life."
+    },
+    "ambulare_ventis": {
+      "display_name": "Ambulare Ventis",
+      "base_id": null,
+      "level": 2,
+      "school": "transmutation",
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Book 2 (winds, celestial influences)",
+        "Book 18 (weather signs, wind patterns)"
+      ],
+      "casting_time": "1 action",
+      "range": "self",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "10 minutes, concentration",
+      "material_component": "a vial of Zephyrus wind caught at dawn (or any rare air-element substance)",
+      "effect": "Fly speed 30 feet (hovering allowed). The caster rides the wind currents as the ancients described.",
+      "ritual_dc": 14,
+      "ritual_skill": "Nature or Survival",
+      "flavor": "Wind-walking; the caster steps onto the unseen currents and rides them, as Pliny describes the Zephyrus lifting travelers.",
+      "grounding": "gameplay_integration.json wind_magic_rituals.wind_walking",
+      "is_new": true
+    },
+    "ritus_planetae": {
+      "display_name": "Ritus Planetae",
+      "base_id": null,
+      "level": 4,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Book 2 (astrology, planetary hours, Chaldean order)",
+        "Book 28 (religious rites, planetary worship)"
+      ],
+      "casting_time": "1 hour (ritual)",
+      "range": "self",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "instantaneous",
+      "material_component": "incense and offerings appropriate to the target planet (silver for Luna, iron for Mars, gold for Sol, etc.)",
+      "effect": "Invoke the planetary intelligence's favor for 1 hour. The caster gains a blessing based on the current planetary hour (see cosmology.json planetary_influences for planet-specific effects).",
+      "planets": {
+        "sol": "Courty advantage on Charisma checks; +1 fire damage on spells",
+        "luna": "Advantage on divination checks; dream visions of upcoming events",
+        "mars": "Courty advantage on Strength checks; +1 damage on weapon attacks",
+        "mercury": "Advantage on Intelligence checks; +10 feet speed",
+        "jupiter": "Advantage on Wisdom checks; max damage on one attack per turn",
+        "venus": "Courty advantage on Persuasion checks; healing spells restore +1 HP per spell level",
+        "saturn": "Resistance to fear; time slows (enemy speed halved)"
+      },
+      "ritual_dc": 12,
+      "ritual_skill": "Arcana or History",
+      "flavor": "The planetary ritual; the rerum investigator aligns themselves with the celestial intelligence ruling the hour.",
+      "grounding": "cosmology.json astrology_checks.read_horoscope + gameplay_integration.json astrology_planetary_system",
+      "is_new": true
+    },
+    "sympathetica_sanatio": {
+      "display_name": "Sympathetica Sanatio",
+      "base_id": null,
+      "level": 2,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Book 25 (sympathetic substances, eagle heart for heart trouble)",
+        "Book 37 (sympathetic stones, herbs)"
+      ],
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "instantaneous",
+      "material_component": "a sympathetic substance from the healthy part (eagle heart for heart trouble, lion heart for courage, etc.)",
+      "effect": "Heal 1d8 + Wisdom modifier HP. The caster uses sympathetic substances to heal the injured part through the healthy part's essence.",
+      "ritual_dc": 14,
+      "ritual_skill": "Medicine or Nature",
+      "critical_failure": "Harm target instead of healing (sympathy inverted)",
+      "flavor": "Sympathetic healing; the ancient medical principle that like cures like, as Pliny catalogs in Book 25.",
+      "grounding": "gameplay_integration.json sympathy_antipathy_magic.sympathetic_magic_rituals.healing_ritual",
+      "is_new": true
+    },
+    "antipathia_maledictum": {
+      "display_name": "Antipathia Maledictum",
+      "base_id": null,
+      "level": 3,
+      "school": "necromancy",
+      "elemental_descriptor": "earth",
+      "pliny_refs": [
+        "Book 8 (antipathies in nature, lyncx on diamond)",
+        "Book 28 (curses, evil eye, averting harm)",
+        "Book 40 (antipathetic substances)"
+      ],
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "instantaneous",
+      "material_component": "antipathetic substances (lynx urine on diamond, garlic for vampires, etc.)",
+      "effect": "The target must make a Wisdom saving throw (DC 14). On failure, they take 4d6 psychic damage and have disadvantage on attack rolls until the end of their next turn (the antipathy overwhelms their sympathies).",
+      "ritual_dc": 16,
+      "ritual_skill": "Arcana or Nature",
+      "critical_failure": "Curse rebounds on caster (antipathy misdirected)",
+      "flavor": "The antipathy curse; using nature's aversions to harm. Pliny catalogs these in Book 8 (the lyncx's gaze shattering diamond).",
+      "grounding": "gameplay_integration.json sympathy_antipathy_magic.antipathetic_magic_rituals.curse_ritual",
+      "is_new": true
+    },
+    "tempestas_invocatio": {
+      "display_name": "Tempestas Invocatio",
+      "base_id": null,
+      "level": 5,
+      "school": "evocation",
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Book 2 (storm winds, Boreas, Notus)",
+        "Book 18 (weather signs, storm prediction)"
+      ],
+      "casting_time": "10 minutes (ritual)",
+      "range": "self",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "concentration, up to 1 hour",
+      "material_component": "storm-touched substance (lightning-struck wood, sea water from a tempest)",
+      "effect": "Summon a storm in a 300-foot radius. The caster chooses: rain (difficult terrain, fires extinguished), wind (fly creatures grounded, ranged attacks disadvantage), or lightning (1d10 lightning damage to creatures in the storm each turn).",
+      "ritual_dc": 16,
+      "ritual_skill": "Arcana or Nature",
+      "critical_failure": "Summon an elemental spirit (CR 4+ air elemental) hostile to caster",
+      "flavor": "Storm calling; the ancient ritual to invoke the tempest winds, as Pliny describes in Book 2.",
+      "grounding": "gameplay_integration.json wind_magic_rituals.storm_calling",
+      "is_new": true
+    },
+    "divinare_venting": {
+      "display_name": "Divinare Venting",
+      "base_id": null,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Book 2 (wind divination, augury through wind patterns)",
+        "Book 18 (weather signs)"
+      ],
+      "casting_time": "1 action",
+      "range": "self",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Read the wind patterns to divine information: the caster asks one question about upcoming weather, travel conditions, or hidden enemies. The DM provides a truthful answer based on the current wind and regional conditions.",
+      "ritual_dc": 14,
+      "ritual_skill": "Nature or Survival",
+      "critical_failure": "Summon a wind spirit (air elemental, CR 2) hostile to caster",
+      "flavor": "Wind divination; reading the Zephyrus, Notus, Boreas, or Eurus to foresee what comes.",
+      "grounding": "gameplay_integration.json wind_magic_rituals.wind_divination",
+      "is_new": true
+    },
+    "humorum_restitutio": {
+      "display_name": "Humorum Restitutio",
+      "base_id": null,
+      "level": 3,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Book 22 (humoral medicine, balance restoration)",
+        "Book 27 (diseases, humoral imbalances)",
+        "Book 29 (remedies for humoral diseases)"
+      ],
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "instantaneous",
+      "material_component": "bloodletting tools or purgative herbs (depending on the humor to restore)",
+      "effect": "Restore humoral balance to a creature. Cures one of the following conditions: sanguine excess (mania), choleric excess (rage), melancholic excess (depression), or phlegmatic excess (lethargy). The target's dominant humor returns to equilibrium.",
+      "ritual_dc": 15,
+      "ritual_skill": "Medicine",
+      "critical_failure": "Target's humor imbalance worsens (-2 penalty to all ability checks for 1 hour)",
+      "flavor": "Humoral restoration; the physician balances the four humors through bloodletting, purgation, or diet as Pliny describes in Book 22.",
+      "grounding": "gameplay_integration.json humor_health_system.medicine_skill_checks.treat_humor_imbalance",
+      "is_new": true
+    }
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "source": "Pliny the Elder, Naturalis Historia (c. 77 CE), Roman historical records",
+    "description": "Historical timeline of the Roman world and beyond",
+    "last_updated": "2026-12-14"
+  },
+  "eras": {
+    "roman_kingdom": {
+      "id": "roman_kingdom",
+      "name": "Regnum Romanum",
+      "name_en": "Roman Kingdom",
+      "start_year": -753,
+      "end_year": -510,
+      "description": "Seven kings of Rome, from Romulus to Tarquinius Superbus. Etruscan influence strong. Rome small city-state on Tiber.",
+      "key_events": [
+        {
+          "year": -753,
+          "event": "Foundation of Rome by Romulus",
+          "description": "Traditional date. Romulus kills Remus brother. City founded on Palatine Hill."
+        },
+        {
+          "year": -616,
+          "event": "Tarquinius Priscus becomes king",
+          "description": "Etruscan king, first non-Roman ruler. Built Cloaca Maxima (sewer)."
+        },
+        {
+          "year": -535,
+          "event": "Servius Tullius reforms",
+          "description": "Servian reforms - census, classes, tribes. Military reorganization."
+        },
+        {
+          "year": -510,
+          "event": "Tarquinius Superbus expelled",
+          "description": "Lucretia scandal triggers revolt. Republic established."
+        }
+      ],
+      "mechanical_notes": "Early Rome - limited mechanics. Tribal society, Etruscan influence. Military: phalanx-style infantry.",
+      "campaign_hooks": [
+        "Foundation myths and legends",
+        "Etruscan-Roman cultural tension",
+        "Early Republic political struggles"
+      ]
+    },
+    "roman_republic": {
+      "id": "roman_republic",
+      "name": "Res Publica Romana",
+      "name_en": "Roman Republic",
+      "start_year": -509,
+      "end_year": -28,
+      "description": "Republic era - Senate, Consuls, popular assemblies. Punic Wars conquer Mediterranean. Civil wars end Republic.",
+      "key_events": [
+        {
+          "year": -509,
+          "event": "Republic established",
+          "description": "Consuls replace kings. Senate becomes powerful. Struggle of Orders (patrician-plebeian)."
+        },
+        {
+          "year": -490,
+          "event": "Battle of Marathon",
+          "description": "Athens defeats Persia. Greeks saved from Persian invasion."
+        },
+        {
+          "year": -390,
+          "event": "Gallic sack of Rome",
+          "description": "Senones Gauls burn Rome. Capitoline Hill held. 'Vae victis' (woe to the vanquished) - Gaul Brennus demands gold."
+        },
+        {
+          "year": -264,
+          "event": "First Punic War begins",
+          "description": "Rome vs Carthage for Sicily control. 23 years of war. Rome builds navy from scratch."
+        },
+        {
+          "year": -216,
+          "event": "Battle of Cannae",
+          "description": "Hannibal destroys Roman army - 50,000 dead. Worst Roman defeat. Hannicus crosses Alps, marches on Italy."
+        },
+        {
+          "year": -146,
+          "event": "Carthage destroyed",
+          "description": "Third Punic War ends. Carthage razed, salt sown on ruins (legend). Rome controls Mediterranean."
+        },
+        {
+          "year": -133,
+          "event": "Tiberius Gracchus reforms",
+          "description": "Tribune proposes land reform. Killed by senatorial mob. First political murder of Republic."
+        },
+        {
+          "year": -73,
+          "event": "Spartacus revolt",
+          "description": "Gladiator revolt - 70,000 slaves escape. Crushed by Crassus. Spartacus killed."
+        },
+        {
+          "year": -63,
+          "event": "Catiline conspiracy",
+          "description": "Catiline plots coup. Cicero suppresses it. 'Catilinarians' executed without trial."
+        },
+        {
+          "year": -60,
+          "event": "First Triumvirate",
+          "description": "Caesar, Pompey, Crassus alliance. Controls Rome. Ends Republic effectively."
+        },
+        {
+          "year": -49,
+          "event": "Caesar crosses Rubicon",
+          "description": "'Alea iacta est' - Caesar marches on Rome. Civil war vs Pompey."
+        },
+        {
+          "year": -44,
+          "event": "Caesar assassinated",
+          "description": "Ides of March. Brutus, Cassius stab Caesar. 'Et tu, Brute?' Republic dead, civil war continues."
+        }
+      ],
+      "mechanical_notes": "Peak Roman power. Legions dominate Mediterranean. Political intrigue - Senate vs popular assemblies. Civil wars common.",
+      "campaign_hooks": [
+        "Punic War campaigns (Hannibal in Italy)",
+        "Civil War politics (Marius vs Sulla, Pompey vs Caesar)",
+        "Spartacus gladiator revolt",
+        "Catiline conspiracy investigation",
+        "Provincial governorship (extort or reform?)",
+        "Senate politics and assassination"
+      ]
+    },
+    "julio_claudian": {
+      "id": "julio_claudian",
+      "name": "Dynastia Iulia-Claudia",
+      "name_en": "Julio-Claudian Dynasty",
+      "start_year": -27,
+      "end_year": 68,
+      "description": "First Roman emperors - Augustus, Tiberius, Caligula, Claudius, Nero. Empire established. Pax Romana begins.",
+      "key_events": [
+        {
+          "year": -31,
+          "event": "Battle of Actium",
+          "description": "Octavian defeats Mark Antony, Cleopatra. Ends civil war. Augustus becomes first emperor."
+        },
+        {
+          "year": -27,
+          "event": "Augustus becomes emperor",
+          "description": "Senate grants Augustus title 'Augustus'. Principate established. Pax Romana begins."
+        },
+        {
+          "year": 9,
+          "event": "Teutoburg Forest disaster",
+          "description": "Arminius destroys 3 legions under Varus. Rome abandons Germania conquest. Rhine becomes frontier."
+        },
+        {
+          "year": 14,
+          "event": "Augustus dies, Tiberius becomes emperor",
+          "description": "Tiberius succeeds. Reign marked by paranoia, treason trials. Secludes himself on Capri."
+        },
+        {
+          "year": 37,
+          "event": "Caligula becomes emperor",
+          "description": "Caligula - madness, extravagance, assassination. Claims divinity. Killed by Praetorian Guard."
+        },
+        {
+          "year": 41,
+          "event": "Claudius becomes emperor",
+          "description": "Claudius - unexpectedly emperor (hiding behind curtain). Conquers Britain (43 CE). Poisoned by Agrippina."
+        },
+        {
+          "year": 43,
+          "event": "Rome invades Britain",
+          "description": "Aulus Plautius lands in Britain. Claudius claims divine approval. Boudica's revolt later (60-61 CE)."
+        },
+        {
+          "year": 54,
+          "event": "Nero becomes emperor",
+          "description": "Nero - poisons Claudius, marries Agrippina (then kills her). Fiddling while Rome burns (legend). Persecutes Christians."
+        },
+        {
+          "year": 64,
+          "event": "Great Fire of Rome",
+          "description": "Fire burns 6 of 14 regions. Nero blamed? Builds Golden House. Persecutes Christians as scapegoats."
+        },
+        {
+          "year": 68,
+          "event": "Nero dies, Year of Four Emperors",
+          "description": "Nero forced to suicide. Galba, Otho, Vitellius, Vespasian - civil war. Flavian dynasty begins."
+        }
+      ],
+      "mechanical_notes": "Emperor = absolute power (but Senate exists). Imperial cult required in provinces. Legions loyal to emperor, not state. Succession crises common.",
+      "campaign_hooks": [
+        "Imperial succession intrigue (poison, assassination)",
+        "Praetorian Guard politics",
+        "Provincial governorships (extort or reform?)",
+        "Christian persecution (Nero, Domitian)",
+        "Gladiator games and arena politics",
+        "Imperial cult refusal (early Christians, Jews)"
+      ],
+      "magical_events": [
+        {
+          "year": -27,
+          "event": "Augustus becomes emperor",
+          "magical_note": "Augustus claims divine favor (Venus Genetrix). Some say he was prophesied to rule the world. Astrologers predict his reign."
+        },
+        {
+          "year": 14,
+          "event": "Tiberius becomes emperor",
+          "magical_note": "Tiberius retires to Capri. Some say he was poisoned by Sejanus. Rumor: Tiberius practiced magic on Capri."
+        },
+        {
+          "year": 37,
+          "event": "Caligula becomes emperor",
+          "magical_note": "Caligula claims divine lineage (son of Jupiter or Augustus). Some say he made horse a senator. Magical madness? Political magic?"
+        },
+        {
+          "year": 41,
+          "event": "Claudius becomes emperor",
+          "magical_note": "Claudius survives assassination attempts. Some say he was protected by magic. Claudius' conquest of Britannia - Roman gods favor invasion?"
+        },
+        {
+          "year": 54,
+          "event": "Nero becomes emperor",
+          "magical_note": "Nero poisons his mother Agrippina (legend says). Nero persecutes Christians. Some say Nero played fiddle while Rome burned (false, but legend persists). Magical corruption?"
+        }
+      ]
+    },
+    "flavian_dynasty": {
+      "id": "flavian_dynasty",
+      "name": "Dynastia Flavia",
+      "name_en": "Flavian Dynasty",
+      "start_year": 69,
+      "end_year": 96,
+      "description": "Vespasian, Titus, Domitian. Stability after Year of Four Emperors. Colosseum built. Pliny writes Natural History under Titus/Domitian.",
+      "key_events": [
+        {
+          "year": 69,
+          "event": "Year of Four Emperors",
+          "description": "Galba, Otho, Vitellius, Vespasian. Civil war. Vespasian wins."
+        },
+        {
+          "year": 70,
+          "event": "Titus captures Jerusalem",
+          "description": "Temple destroyed. Arch of Titus built (still standing). Jewish diaspora begins."
+        },
+        {
+          "year": 79,
+          "event": "Vespasian dies, Titus becomes emperor",
+          "description": "Vesuvius eruption (79 CE) kills Pliny the Elder at Stabiae. Titus completes Colosseum."
+        },
+        {
+          "year": 81,
+          "event": "Titus dies, Domitian becomes emperor",
+          "description": "Domitian - tyrant, paranoia, assassination. Flavian dynasty ends. 'Domitianus dominus et deus' (Lord and God)."
+        },
+        {
+          "year": 96,
+          "event": "Domitian assassinated",
+          "description": "Domitian killed by servants. Nerva becomes emperor - 'Good Emperors' era begins."
+        }
+      ],
+      "mechanical_notes": "Pliny writes Natural History during this era. Dedicated to Titus. Colosseum opening (80 CE) - 100 days of games, 9,000 animals killed.",
+      "campaign_hooks": [
+        "Colosseum construction and games",
+        "Vesuvius eruption (79 CE) - Pliny's death",
+        "Jewish War aftermath (Masada, diaspora)",
+        "Domitian's tyranny and assassination",
+        "Natural History compilation (Pliny's research)"
+      ],
+      "magical_events": [
+        {
+          "year": 79,
+          "event": "Eruption of Vesuvius",
+          "magical_note": "Pliny the Elder dies while observing eruption. Some say Vesuvius is angry god. Magical residue from eruption creates ash-covered ruins with strange properties."
+        },
+        {
+          "year": 80,
+          "event": "Colosseum dedication",
+          "magical_note": "100 days of games. Some say Colosseum built on former site of Nero's Golden Palace, which was a lake. Underground tunnels (hypogeum) may have ancient magic."
+        },
+        {
+          "year": 81,
+          "event": "Titus becomes emperor",
+          "magical_note": "Titus' reign short (2 years). Some say he was poisoned by Domitian. Political magic (poison, curses) common in Flavian dynasty."
+        }
+      ]
+    }
+  },
+  "wars": {
+    "punic_wars": {
+      "id": "punic_wars",
+      "name": "Bella Punica",
+      "name_en": "Punic Wars",
+      "start_year": -264,
+      "end_year": -146,
+      "description": "Three wars between Rome and Carthage. Rome wins, becomes Mediterranean power.",
+      "battles": [
+        {
+          "year": -216,
+          "name": "Battle of Cannae",
+          "description": "Hannibal destroys Roman army - 50,000 dead. Worst Roman defeat. Double envelopment tactic."
+        },
+        {
+          "year": -202,
+          "name": "Battle of Zama",
+          "description": "Scipio Africanus defeats Hannibal. Ends Second Punic War. Carthage loses empire."
+        },
+        {
+          "year": -146,
+          "name": "Sack of Carthage",
+          "description": "Third Punic War ends. Carthage razed. Africa Proconsularis province created."
+        }
+      ],
+      "mechanical_notes": "War elephants used (Carthage, India). Naval battles (corvus boarding bridge). Hannibal's Alps crossing (elephants, logistics miracle).",
+      "campaign_hooks": [
+        "Hannibal's Italian campaign",
+        "Naval battles (First Punic War)",
+        "Siege warfare (Carthage destruction)",
+        "War elephant encounters"
+      ]
+    },
+    "gallic_wars": {
+      "id": "gallic_wars",
+      "name": "Bellum Gallicum",
+      "name_en": "Gallic Wars",
+      "start_year": -58,
+      "end_year": -51,
+      "description": "Caesar conquers Gaul. Vercingetorix revolt. Alesia siege. Gaul becomes Roman province.",
+      "battles": [
+        {
+          "year": -52,
+          "name": "Siege of Alesia",
+          "description": "Caesar besieges Vercingetorix at Alesia. Builds double wall (circumvallation). Gaulish relief army attacks. Vercingetorix surrenders."
+        },
+        {
+          "year": -52,
+          "name": "Battle of Gergovia",
+          "description": "Caesar defeated by Gauls at Gergovia. Only Roman defeat in Gallic Wars. Withdraws from siege."
+        }
+      ],
+      "mechanical_notes": "Gallic warriors: fierce, chariots, large swords. Germanic cavalry allies. Roman legions superior discipline, engineering (siege works).",
+      "campaign_hooks": [
+        "Gallic resistance and tribal unity",
+        "Druidic conspiracy",
+        "Alesia siege engineering",
+        "Germanic mercenary encounters"
+      ]
+    },
+    "jewish_revolt": {
+      "id": "jewish_revolt",
+      "name": "Bellum Iudaicum",
+      "name_en": "First Jewish-Roman War",
+      "start_year": 66,
+      "end_year": 73,
+      "description": "Jewish revolt against Rome. Jerusalem destroyed, Temple razed (70 CE). Masada siege (73-74 CE). Josephus chronicles.",
+      "battles": [
+        {
+          "year": 70,
+          "name": "Siege of Jerusalem",
+          "description": "Titus besieges Jerusalem. Temple destroyed. Arch of Titus built. Jewish diaspora begins."
+        },
+        {
+          "year": 73,
+          "name": "Siege of Masada",
+          "description": "Elephantine fortress holds 3 years. Roman siege works (ramp, wall). Mass suicide - 960 Jews die rather than surrender."
+        }
+      ],
+      "mechanical_notes": "Jewish zealots: guerrilla warfare, desert fortresses. Roman legions: siege engineering, numerical superiority. Masada: last stand, mass suicide.",
+      "campaign_hooks": [
+        "Jerusalem siege and Temple destruction",
+        "Masada last stand",
+        "Zealot guerrilla warfare",
+        "Essene sect mysticism (Dead Sea Scrolls)",
+        "Jewish diaspora politics"
+      ]
+    },
+    "social_war": {
+      "id": "social_war",
+      "name": "Bellum Sociale",
+      "name_en": "Social War (Italian War of 91-88 BC)",
+      "start_year": -91,
+      "end_year": -88,
+      "description": "Revolt of Italian allies (socii) against Rome demanding citizenship and rights. Ended with Rome granting citizenship to most Italians. Marked end of Italian independence.",
+      "battles": [
+        {
+          "name": "Battle of Asculum",
+          "year": -91,
+          "result": "Roman defeat - Pyrrhic victory. 20,000 Italian dead, 10,000 Roman.",
+          "tactical_notes": "Italian cavalry superior. Roman discipline broke."
+        },
+        {
+          "name": "Battle of Clusium",
+          "year": -90,
+          "result": "Roman defeat - Consul Pontius defeated and killed.",
+          "tactical_notes": "Italian ambush in ravine. Romans routed."
+        },
+        {
+          "name": "Battle of Sentinelum",
+          "year": -90,
+          "result": "Roman victory - Consul Silenus defeated Italian forces.",
+          "tactical_notes": "Roman legionaries held formation against Italian charge."
+        }
+      ],
+      "mechanical_notes": {
+        "unit_types": [
+          "Italian allied infantry (better than Roman levy)",
+          "Italian cavalry (superior to Roman)",
+          "Roman legionaries (disciplined, experienced)"
+        ],
+        "special_rules": [
+          "Italian morale higher when fighting for independence",
+          "Roman morale drops when losing Italian allies",
+          "Guerrilla warfare in Italia - foraging difficult"
+        ],
+        "magical_elements": [
+          "Italian gods (Feronia, Mars) favor Italian cause",
+          "Roman gods (Jupiter, Mars) withdraw favor when allies revolt"
+        ]
+      },
+      "campaign_hooks": [
+        "Play on side of Italian allies - fight for independence",
+        "Roman officer suppressing revolt - moral dilemmas",
+        "Merkenary fighting for both sides",
+        "Guerrilla campaign in Italia - survive or capture rebel leaders",
+        "Diplomatic mission to negotiate peace"
+      ]
+    },
+    "servile_war": {
+      "id": "servile_war",
+      "name": "Bellum Servile",
+      "name_en": "Third Servile War (73-71 BC)",
+      "start_year": -73,
+      "end_year": -71,
+      "description": "Spartacus' revolt of gladiators and slaves against Rome. Largest slave revolt in Roman history. Ended with Spartacus' defeat and crucifixion of 6,000 captives.",
+      "battles": [
+        {
+          "name": "Battle of Vesuvius",
+          "year": -73,
+          "result": "Gladiator victory - 500 gladiators escape from Capua.",
+          "tactical_notes": "Gladiators use terrain, ambush Roman patrols."
+        },
+        {
+          "name": "Battle of Mount Vesuvius",
+          "year": -72,
+          "result": "Spartacus victory - defeats two Roman consuls.",
+          "tactical_notes": "Spartacus uses mobility, hits supply lines."
+        },
+        {
+          "name": "Battle of Reges Ludi",
+          "year": -71,
+          "result": "Crassus defeats Spartacus - Spartacus killed, 6,000 crucified.",
+          "tactical_notes": "Crassus uses superior numbers, cuts off escape."
+        }
+      ],
+      "mechanical_notes": {
+        "unit_types": [
+          "Gladiators (elite infantry, diverse weapons)",
+          "Slaves (irregular infantry)",
+          "Roman legions (professional, disciplined)",
+          "Roman cavalry (pursuit)"
+        ],
+        "special_rules": [
+          "Slave morale high when fighting for freedom",
+          "Roman morale drops when fighting fellow slaves",
+          "Gladiators gain experience as war progresses"
+        ],
+        "magical_elements": [
+          "Spartacus has dream visions (gods of freedom)",
+          "Roman gods anger at slavery abuse"
+        ]
+      },
+      "campaign_hooks": [
+        "Play as gladiator leading escape - survive or fight for freedom",
+        "Roman officer hunting Spartacus - capture or kill him",
+        "Slave trying to escape to freedom - cross Italy unseen",
+        "Mercenary fighting for Spartacus - find purpose",
+        "Gladiator school - train or overthrow masters"
+      ]
+    },
+    "punic_wars_third": {
+      "id": "punic_wars_third",
+      "name": "Bellum Poenicum Tertium",
+      "name_en": "Third Punic War (149-146 BC)",
+      "start_year": -149,
+      "end_year": -146,
+      "description": "Rome demands Carthage's destruction. Cato the Elder's 'Carthago delenda est'. Rome razes Carthage, sells survivors into slavery. Ends with total destruction of Carthage.",
+      "battles": [
+        {
+          "name": "Siege of Carthage",
+          "year": -149,
+          "result": "Roman siege - Carthaginians trapped.",
+          "tactical_notes": "Roman siege engines breach walls. Urban warfare."
+        },
+        {
+          "name": "Battle of Carthage",
+          "year": -146,
+          "result": "Roman victory - Carthage razed.",
+          "tactical_notes": "Street-by-street fighting. Scipio Aemilianus orders destruction."
+        },
+        {
+          "name": "Destruction of Carthage",
+          "year": -146,
+          "result": "Total destruction - Carthage burned, salt sown on ruins.",
+          "tactical_notes": "Rome ensures Carthage never rises again."
+        }
+      ],
+      "mechanical_notes": {
+        "unit_types": [
+          "Carthaginian veterans (experienced but outdated)",
+          "Numidian cavalry (superior)",
+          "Roman legions (overwhelming numbers)",
+          "Roman navy (blockade)"
+        ],
+        "special_rules": [
+          "Carthage desperate - morale high when defending city",
+          "Roman morale low - expensive war, no glory",
+          "Urban warfare in Carthage - brutal, costly"
+        ],
+        "magical_elements": [
+          "Carthaginian gods (Tanith, Baal) abandon city",
+          "Roman gods (Jupiter, Mars) favor Rome",
+          "Curse of Carthage - future generations fear destruction"
+        ]
+      },
+      "campaign_hooks": [
+        "Carthaginian commander defending city - last stand or escape",
+        "Roman soldier destroying Carthage - moral dilemmas",
+        "Numidian cavalry serving Carthage - fight or flee",
+        "Spy infiltrating Carthage - gather intelligence or negotiate surrender",
+        "Refugee escaping Carthage's fall - survive or find new home"
+      ]
+    }
+  }
+}

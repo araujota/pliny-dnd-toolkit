@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "version": "2.0.0-pliny",
+    "description": "Pliny-adapted class roster. Each class maps 1:1 onto a 5e base class (same mechanics, same dice); display names and flavor reflect Roman-world roles from Pliny's Naturalis Historia. New native classes (alchemist, augur) extend existing scaffolding.",
+    "created": "2026-12-14",
+    "source": "Pliny the Elder, Naturalis Historia; D&D 5e SRD (CC-BY-4.0) mechanics"
+  },
+  "classes": {
+    "miles": {
+      "display_name": "Miles",
+      "base_id": "fighter",
+      "flavor": "Roman soldier; service in the legions or auxiliary cohorts. Discipline of the camp, drills of the maniples.",
+      "pliny_refs": ["Book 3 (geography of provinces and military frontiers)", "Book 7 (human wonders, including soldiers)"],
+      "hooks": {
+        "region_combat_bonus": {
+          "fire": "+1 damage (heat-forged aggression)",
+          "earth": "+1 damage (solid infantry discipline)"
+        }
+      }
+    },
+    "rerum_investigator": {
+      "display_name": "Rerum Investigator",
+      "base_id": "wizard",
+      "flavor": "Natural philosopher; investigator of nature's secrets. Studies the elements, sympathies, and celestial influences as Pliny cataloged them.",
+      "pliny_refs": ["Books 2, 7, 8, 12 (natural philosophy)", "Book 37 (minerals, sympathetic stones)"],
+      "hooks": {
+        "regional_spell_bonus": {
+          "matching_element": "+1 spell damage or DC per spell level when the spell's element matches the region's affinity"
+        }
+      }
+    },
+    "pontifex": {
+      "display_name": "Pontifex",
+      "base_id": "cleric",
+      "flavor": "Priest-magistrate of the state cults or a foreign priesthood. Tends the pax deorum through ritual, sacrifice, and humoral medicine.",
+      "pliny_refs": ["Book 28 (religious rites, remedies)", "Book 22 (medicinal plants)"],
+      "hooks": {
+        "humor_restoration": "Healing spells restore +1 HP per spell level against humor-related conditions (plethora, atrabilis)"
+      }
+    },
+    "sagittarius": {
+      "display_name": "Sagittarius",
+      "base_id": "ranger",
+      "flavor": "Skirmisher, scout, or auxiliary archer. Hunts the frontiers — Britannian forests, Germanic tribes, African desert scouts.",
+      "pliny_refs": ["Book 4 (frontier provinces)", "Book 8 (forests and beasts)"],
+      "hooks": {
+        "terrain_tracking": "+2 Survival when tracking creatures native to the current region (from natural_history.json habitat tables)"
+      }
+    },
+    "custos": {
+      "display_name": "Custos",
+      "base_id": "rogue",
+      "flavor": "Thief, pickpocket, or harbor-agent of the great cities. Rome's alleys, Ostia's docks, Alexandria's warehouses.",
+      "pliny_refs": ["Book 36 (Rome's buildings and thefts recorded)", "Book 12 (Rome's urban wonders)"],
+      "hooks": {
+        "urban_stealth": "+1 Stealth in urban regions (italia, aegyptus, asia_minor)"
+      }
+    },
+    "artifex": {
+      "display_name": "Artifex",
+      "base_id": "artificer",
+      "flavor": "Master craftsman or engineer. Bridges, aqueducts, war machines, water mills — the practical arts Pliny admires.",
+      "pliny_refs": ["Book 36 (architecture)", "Book 7 (inventors and crafts)", "Book 34 (metals)"],
+      "hooks": {
+        "construction_bonus": "When working in a region with known mineral wealth (see regions.json resources), crafted items gain +10% value"
+      }
+    },
+    "augeo": {
+      "display_name": "Augeo",
+      "base_id": "druid",
+      "flavor": "Keeper of natural places — groves, marshes, foreign shores. Venerates the raw elements before Rome tamed them.",
+      "pliny_refs": ["Book 12 (forests of Germania)", "Book 8 (wild beasts)", "Book 16 (woods and groves)"],
+      "hooks": {
+        "wild_shape_flavor": "Wild shape forms are drawn from natural_history.json and hybrid_species.json creatures native to the current region"
+      }
+    },
+    "monachus": {
+      "display_name": "Monachus",
+      "base_id": "monk",
+      "flavor": "Ascetic warrior of the eastern mysteries or a Germanic oath-sworn fighter. Body hardened by fasting and training.",
+      "pliny_refs": ["Book 7 (ascetic practices)", "Book 5 (eastern peoples)"],
+      "hooks": {
+        "humor_balance": "When unarmored, gain +1 AC if the character's dominant humor matches the region's dominant element (blood/fire, phlegm/water, etc.)"
+      }
+    },
+    "auctor": {
+      "display_name": "Auctor",
+      "base_id": "barbarian",
+      "flavor": "Free warrior of Germania, Britain, or the steppe. Rage of the northern tribes; no Roman discipline binds them.",
+      "pliny_refs": ["Book 4 (Germania beyond the Rhine)", "Book 12 (Germanic forests and tribes)"],
+      "hooks": {
+        "cold_terrain_rage": "Rage grants +1 damage in cold regions (germania_magna, sarmatia, Britannian north)"
+      }
+    },
+    "auctor_bardus": {
+      "display_name": "Bardus",
+      "base_id": "bard",
+      "flavor": "Poet, singer, or Gaulic vates. Carries the deeds of Rome and the gods of the tribes in verse.",
+      "pliny_refs": ["Book 7 (poets and songs)", "Book 22 (Gaulish lore)"],
+      "hooks": {
+        "gaulic_inspiration": "Inspiration rolls cost 1 fewer use per day when performed in Gaulish or Greek (Bardus knows both)"
+      }
+    },
+    "mercator": {
+      "display_name": "Mercator",
+      "base_id": "expert",
+      "flavor": "Merchant, traveler, or shipmaster. Knows the trade routes from Gades to Serica, the goods, the tariffs, the hazards.",
+      "pliny_refs": ["Book 6 (trade routes and goods)", "Books 12 (exotic products by region)"],
+      "hooks": {
+        "trade_route_knowledge": "+2 Persuasion or Insight when negotiating along trade routes listed in regions.json (incense route, silk route, amber road)"
+      }
+    },
+    "colonus": {
+      "display_name": "Colonus",
+      "base_id": "expert",
+      "flavor": "Settler, farmer, or colonial veteran. Works the soil of a new province; knows the land's moods and seasons.",
+      "pliny_refs": ["Book 18 (agriculture)", "Book 17 (tree cultivation, viticulture)"],
+      "hooks": {
+        "agricultural_bonus": "+1 to Nature or Survival checks when foraging or farming in the current region (see regions.json terrain)"
+      }
+    }
+  },
+  "new_classes": {
+    "alchemist": {
+      "display_name": "Alchemist",
+      "base_id": "artificer",
+      "flavor": "Worker of the four alchemy stages (nigredo, albedo, citrinitas, rubedo). Transmutes base metals, creates elixirs, manipulates elements through natural processes.",
+      "pliny_refs": ["Book 33 (metals, alchemy attempts)", "Book 34 (minerals)", "Book 37 (gems, sympathetic stones)"],
+      "scaffolding": "Artificer: infusions → alchemical reagents; prepared spell list → alchemical formulas keyed to the four stages",
+      "crafting_stages": {
+        "nigredo": {"dc": 14, "skill": "Arcana or Nature", "result": "Prima materia (first matter)", "failure": "Material destroyed", "critical_failure": "Toxic fumes (CON save or poison)"},
+        "albedo": {"dc": 15, "skill": "Arcana or Nature", "result": "Purified substance", "failure": "Impurities remain", "critical_failure": "Explosion (fire damage to nearby creatures)"},
+        "citrinitas": {"dc": 16, "skill": "Arcana or Nature", "result": "Illuminated substance (solar infusion)", "failure": "Unstable mixture", "critical_failure": "Fire surge (caster takes fire damage)"},
+        "rubedo": {"dc": 17, "skill": "Arcana or Nature", "result": "Perfected work (gold elixir, transmuted metal)", "failure": "Reverts to base material", "critical_failure": "Explosion + toxic fumes"}
+      },
+      "hooks": {
+        "stage_gating": "Higher stages require lower stages completed (nigredo → albedo → citrinitas → rubedo)",
+        "regional_mineral_bonus": "When crafting in a region with known mineral wealth (regions.json), alchemy DCs reduce by 1"
+      }
+    },
+    "augur": {
+      "display_name": "Augur",
+      "base_id": "cleric",
+      "flavor": "Reader of the gods' signs: bird flight, lightning, planetary hours, wind patterns, entrails. Three traditions: Egyptian (decan-based), Greek (Hellenistic), Chaldean (omen-based).",
+      "pliny_refs": ["Book 2 (astrology, decans)", "Book 18 (weather signs)", "Book 28 (omens, divination)"],
+      "scaffolding": "Cleric/Druid: domains → omen traditions; divine domain spells → omen-reading features",
+      "omen_traditions": {
+        "egyptian_decan": {
+          "dc": 14,
+          "skill": "Arcana or History",
+          "success": "Reveals deity influence, personality effect, lucky/unlucky time",
+          "source": "data/world/cosmology.json astrology_checks.read_decan"
+        },
+        "greek_hellenistic": {
+          "dc": 12,
+          "skill": "Arcana",
+          "success": "Reveals dominant planet, personality traits, favorable/unfavorable times",
+          "source": "data/world/cosmology.json astrology_checks.read_horoscope"
+        },
+        "chaldean_omen": {
+          "dc": 16,
+          "skill": "Arcana",
+          "success": "Reveals portent (good/bad), predicted event, timing. Risk: false omen if check fails by 5+.",
+          "source": "data/world/cosmology.json astrology_checks.read_omen"
+        }
+      },
+      "hooks": {
+        "planetary_hour_reading": "Augur can identify the current planetary hour (from game_time) without a check; readings at the correct planetary hour gain +2",
+        "wind_divination": "Augur knows the wind divination ritual (DC 14, Nature or Survival) from 1st level; failure summons a storm on critical failure"
+      }
+    }
+  }
+}

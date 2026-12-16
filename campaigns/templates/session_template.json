@@ -1,0 +1,19 @@
+{
+  "session_id": null,
+  "session_number": 1,
+  "session_date": null,
+  "session_duration_hours": 0,
+  "participants": [],
+  "location": null,
+  "summary": "",
+  "events": [],
+  "combat_encounters": [],
+  "roleplay_encounters": [],
+  "loot_acquired": [],
+  "quests_completed": [],
+  "quests_started": [],
+  "npcs_met": [],
+  "decisions_made": [],
+  "cliffhangers": [],
+  "next_session_preview": ""
+}

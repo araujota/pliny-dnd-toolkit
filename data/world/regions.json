@@ -1,0 +1,2321 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "source": "Pliny the Elder, Naturalis Historia (c. 77 CE)",
+    "description": "Geographic regions of the Roman world and beyond",
+    "last_updated": "2026-12-14"
+  },
+  "regions": {
+    "italia": {
+      "id": "italia",
+      "name": "Italia",
+      "name_en": "Italy",
+      "type": "province",
+      "parent": null,
+      "description": "The heart of the Roman Empire, peninsula stretching from the Alps to the strait of Messina. Fertile plains, volcanic soils from Campania, and the city of Rome itself.",
+      "climate": "Mediterranean - hot dry summers, mild wet winters. Alpine regions cold and mountainous.",
+      "terrain": [
+        "coastal plains",
+        "hills",
+        "mountains (Alps, Apennines)",
+        "volcanic (Campania)",
+        "rivers (Tiber, Po)"
+      ],
+      "capital": "Roma",
+      "major_cities": [
+        "Roma",
+        "Mediolanum (Milan)",
+        "Cumae",
+        "Neapolis (Naples)",
+        "Rhegium",
+        "Brundisium"
+      ],
+      "neighbor_ids": [
+        "gallia_cisalpine",
+        "illlyricum",
+        "sardinia",
+        "sicilia"
+      ],
+      "resources": [
+        "grain (Po Valley)",
+        "wine (Campania)",
+        "olive oil",
+        "marble (Carrara)",
+        "silver (republican mines, now depleted)"
+      ],
+      "peoples": [
+        "romani",
+        "latini",
+        "etrusci (assimilated)",
+        "samnites (highland)"
+      ],
+      "historical_notes": "Peninsula of Rome's founding and expansion. Etruscans ruled before Rome. Samnite Wars (343-290 BCE) unified Italy. Now fully Romanized.",
+      "campaign_hooks": [
+        "Political intrigue in Rome - senatorial families vying for power",
+        "Banditry in the Apennine highlands",
+        "Volcanic activity near Cumae and the Bay of Naples",
+        "Smuggling routes from Sicilia"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Zephyrus (mild west wind)",
+          "Notus (hot south wind)"
+        ],
+        "effects": "Mediterranean climate, both fire and water magic enhanced, agricultural abundance"
+      },
+      "magical_resonance": {
+        "type": "elemental_chaos",
+        "effect": "Spells have 10% chance to wild surge (roll on wild magic table). Fire and earth magic are stronger but unpredictable."
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Metallic magic is enhanced (+1 spell level for transmutation spells affecting metal). Alchemy is more efficient (+2 bonus on alchemy checks)."
+      }
+    },
+    "gallia_narbonensis": {
+      "id": "gallia_narbonensis",
+      "name": "Gallia Narbonensis",
+      "name_en": "Narbonese Gaul",
+      "type": "province",
+      "parent": null,
+      "description": "Southern Gaul along the Mediterranean coast. The oldest Roman province in Gaul, rich from trade with Italy and Iberia. Provençal interior is hilly, Rhône valley fertile.",
+      "climate": "Mediterranean coast, continental interior. Mistral winds cool the region.",
+      "terrain": [
+        "Mediterranean coast",
+        "Rhône valley",
+        "Cevennes mountains",
+        "Alpine foothills",
+        "vine-covered hills"
+      ],
+      "capital": "Nemausus (Nîmes)",
+      "major_cities": [
+        "Nemausus",
+        "Arelate (Arles)",
+        "Narbo (Narbonne)",
+        "Tolosa (Toulouse)",
+        "Vienna (Vienne)"
+      ],
+      "neighbor_ids": [
+        "italia",
+        "gallia_lugdunensis",
+        "aquitania",
+        "gallia_belgica"
+      ],
+      "resources": [
+        "wine (excellent)",
+        "olive oil",
+        "wheat",
+        "salt (from coastal ponds)",
+        "marble"
+      ],
+      "peoples": [
+        "galli (Gauls, fully Romanized)",
+        "volcae_arecomici (provincial Gauls)",
+        "romani (colonists)"
+      ],
+      "historical_notes": "Conquered by Rome 121-118 BCE as 'Transalpine Gaul'. Massive Romanization - cities modelled on Italian patterns. Via Domitia connects Italy to Hispania.",
+      "campaign_hooks": [
+        "Smuggling from Italia - goods taxed heavily",
+        "Pastoral conflicts between Romanized Gauls and herding peoples",
+        "Pirate raids on the coast",
+        "Trade disputes between Narbo and Arelate"
+      ],
+      "elemental_affinity": {
+        "dominant": "earth",
+        "secondary": "air",
+        "effects": "+1 earth damage, resistance to cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Zephyrus (mild west wind)",
+          "Eurus (moist east wind)"
+        ],
+        "effects": "Comfortable climate, air magic enhanced, plants grow well"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "gallia_lugdunensis": {
+      "id": "gallia_lugdunensis",
+      "name": "Gallia Lugdunensis",
+      "name_en": "Lyonese Gaul",
+      "type": "province",
+      "parent": null,
+      "description": "Central Gaul, named for its capital Lugdunum (Lyon) at the confluence of Rhône and Saône rivers. Controls the major north-south trade artery.",
+      "climate": "Oceanic - mild, rainy, moderate summers. Continental in the east.",
+      "terrain": [
+        "central plateau",
+        "Rhône-Saône valley",
+        "Morvan mountains",
+        "Ardennes forest edge",
+        "loamy plains"
+      ],
+      "capital": "Lugdunum (Lyon)",
+      "major_cities": [
+        "Lugdunum",
+        "Rotomagus (Rouen)",
+        "Agedincum (Sens)",
+        "Burdigala (Bordeaux)",
+        "Cenomani (Le Mans)"
+      ],
+      "neighbor_ids": [
+        "gallia_belgica",
+        "gallia_aquitania",
+        "gallia_narbonensis",
+        "britannia"
+      ],
+      "resources": [
+        "wheat",
+        "wine (Burgundy)",
+        "horses",
+        "timber",
+        "iron",
+        "salt"
+      ],
+      "peoples": [
+        "galli (Celtic, Romanized)",
+        "parisi (Seine valley)",
+        "pictones (Poitou)",
+        "santoni (southwest)"
+      ],
+      "historical_notes": "Conquered by Julius Caesar 58-51 BCE. Lugdunum founded 43 BCE as colonial capital. Strategic crossroads for trade and military movements.",
+      "campaign_hooks": [
+        "Druidic resistance in the forests",
+        "River piracy on the Rhône and Loire",
+        "Border conflicts with Germanic tribes across the Rhenus",
+        "Political maneuvering in Lugdunum's colonial senate"
+      ],
+      "elemental_affinity": {
+        "dominant": "earth",
+        "secondary": "air",
+        "effects": "+1 earth damage, resistance to cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Zephyrus (mild west wind)",
+          "Eurus (moist east wind)"
+        ],
+        "effects": "Comfortable climate, air magic enhanced, plants grow well"
+      },
+      "magical_resonance": {
+        "type": "nature",
+        "effect": "Nature magic is enhanced (+1 spell level effect for druid/ranger spells). Animals are friendly. Plants aid travelers."
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "gallia_belgica": {
+      "id": "gallia_belgica",
+      "name": "Gallia Belgica",
+      "name_en": "Belgic Gaul",
+      "type": "province",
+      "parent": null,
+      "description": "Northern Gaul, home to the Belgae tribes whom Caesar described as brave but less civilized than southern Gauls. Dense forests, colder climate.",
+      "climate": "Oceanic to continental - cool, wet, cloudy. Harsh winters.",
+      "terrain": [
+        "Ardennes forest",
+        "Meuse river valley",
+        "coastal Flanders",
+        "rolling hills",
+        "dense woodland"
+      ],
+      "capital": "Reims (Durocortorum)",
+      "major_cities": [
+        "Durocortorum (Reims)",
+        "Trevorum (Trier)",
+        "Camacodunum (Cologne)",
+        "Atuatuca (Tongres)",
+        "Ambianensis (Amiens)"
+      ],
+      "neighbor_ids": [
+        "gallia_lugdunensis",
+        "germania_superior",
+        "germania_inferior",
+        "britannia"
+      ],
+      "resources": [
+        "timber (excellent)",
+        "iron ore",
+        "amber (trade route)",
+        "cattle",
+        "grain",
+        "tin (via Britain)"
+      ],
+      "peoples": [
+        "belgae (mixed Celtic-Germanic)",
+        "erudeli",
+        "treveri",
+        "remi",
+        "suessiones"
+      ],
+      "historical_notes": "Caesar noted Belgae were warlike and had contact with Germanic tribes across the Rhenus. Batavian revolt (69 CE) showed remaining unrest. Strategic frontier zone.",
+      "campaign_hooks": [
+        "Germanic infiltration and raids",
+        "Druidic resistance in the Ardennes",
+        "Amber trade route control",
+        "Tribal confederation tensions with Rome"
+      ],
+      "elemental_affinity": {
+        "dominant": "water",
+        "secondary": "air",
+        "effects": "+1 water damage, advantage on saves vs cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Zephyrus (mild west wind)",
+          "Eurus (moist east wind)"
+        ],
+        "effects": "Comfortable climate, air magic enhanced, plants grow well"
+      },
+      "magical_resonance": {
+        "type": "nature",
+        "effect": "Nature magic is enhanced (+1 spell level effect for druid/ranger spells). Animals are friendly. Plants aid travelers."
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Water magic is enhanced (+1 spell level for conjuration/summoning water elementals). Water is purer (healing potions are more effective)."
+      }
+    },
+    "gallia_aquitania": {
+      "id": "gallia_aquitania",
+      "name": "Gallia Aquitania",
+      "name_en": "Aquitania",
+      "type": "province",
+      "parent": null,
+      "description": "Southwestern Gaul between the Garonne river and the Pyrenees mountains. Separate from other Gaulish provinces, with distinct Basque-influenced culture in the west.",
+      "climate": "Oceanic - mild, wet. Pyrenees alpine in south.",
+      "terrain": [
+        "Garonne valley",
+        "Pyrenees mountains",
+        "landes forest (pine)",
+        "coastal Bay of Biscay",
+        "rolling hills"
+      ],
+      "capital": "Burdigala (Bordeaux)",
+      "major_cities": [
+        "Burdigala",
+        "Aquitania (Augusta)",
+        "Tolosa (Toulouse, shared)",
+        "Lucus (in the Landes)"
+      ],
+      "neighbor_ids": [
+        "gallia_lugdunensis",
+        "gallia_narbonensis",
+        "hispania_tarraconensis"
+      ],
+      "resources": [
+        "wine",
+        "wheat",
+        "livestock",
+        "timber (landes pine)",
+        "sea salt",
+        "pyrite",
+        "gold placer"
+      ],
+      "peoples": [
+        "aquitani (distinct from Gauls)",
+        "pyrenaei (mountain tribes)",
+        "vocii (coastal)"
+      ],
+      "historical_notes": "Hard to conquer fully - mountain tribes resisted for decades. Julius Caesar noted Aquitanians spoke a language different from both Celtic and Germanic. Less Romanized than other Gaul.",
+      "campaign_hooks": [
+        "Mountain banditry in the Pyrenees",
+        "Smuggling routes to Hispania",
+        "Druidic strongholds in deep forests",
+        "Gold mining disputes in the mountains"
+      ],
+      "elemental_affinity": {
+        "dominant": "earth",
+        "secondary": "air",
+        "effects": "+1 earth damage, resistance to cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Zephyrus (mild west wind)",
+          "Eurus (moist east wind)"
+        ],
+        "effects": "Comfortable climate, air magic enhanced, plants grow well"
+      },
+      "magical_resonance": {
+        "type": "nature",
+        "effect": "Nature magic is enhanced (+1 spell level effect for druid/ranger spells). Animals are friendly. Plants aid travelers."
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Metallic magic is enhanced (+1 spell level for transmutation spells affecting metal). Alchemy is more efficient (+2 bonus on alchemy checks)."
+      }
+    },
+    "hispania_tarraconensis": {
+      "id": "hispania_tarraconensis",
+      "name": "Hispania Tarraconensis",
+      "name_en": "Hispania Tarraconensis",
+      "type": "province",
+      "parent": null,
+      "description": "Largest Roman province in Hispania, covering most of the peninsula except the northwest. Rich in metals, especially silver from Spanish mines that funded Roman expansion.",
+      "climate": "Mediterranean coast, continental interior, mountainous north.",
+      "terrain": [
+        "Meseta central plateau",
+        "coastal plains",
+        "Cantabrian mountains north",
+        "Iberian system mountains",
+        "Ebro valley",
+        "semi-arid south"
+      ],
+      "capital": "Tarraco (Tarragona)",
+      "major_cities": [
+        "Tarraco",
+        "Caesaraugusta (Zaragoza)",
+        "Emerita Augusta (Mérida)",
+        "Toletum (Toledo)",
+        "Carthago Nova (Cartagena)",
+        "Caesaraugusta"
+      ],
+      "neighbor_ids": [
+        "gallia_aquitania",
+        "hispania_lusitania",
+        "hispania_galaecia",
+        "mauretania Tingitana"
+      ],
+      "resources": [
+        "silver (excellent mines)",
+        "gold",
+        "copper",
+        "olive oil",
+        "wine",
+        "garum (fish sauce)",
+        "cork",
+        "livestock (sheep)"
+      ],
+      "peoples": [
+        "hispani (Romanized)",
+        "celtiberi (highland)",
+        "cantabri (north)",
+        "lusitani (west, recently conquered)",
+        "vaccaei"
+      ],
+      "historical_notes": "Numantine War (134 BCE) ended resistance. Massive Romanization - cities modelled on Italian patterns. Silver mines made it Rome's wealthiest province. Sertorius resistance (83-72 BCE) lasted years.",
+      "campaign_hooks": [
+        "Silver mine control and labor disputes",
+        "Cantabrian mountain resistance",
+        "Pirate raids on the coast",
+        "Political intrigue among Romanized aristocracy"
+      ],
+      "elemental_affinity": {
+        "dominant": "earth",
+        "secondary": "air",
+        "effects": "+1 earth damage, resistance to cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Zephyrus (mild west wind)",
+          "Eurus (moist east wind)"
+        ],
+        "effects": "Comfortable climate, air magic enhanced, plants grow well"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Metallic magic is enhanced (+1 spell level for transmutation spells affecting metal). Alchemy is more efficient (+2 bonus on alchemy checks)."
+      }
+    },
+    "hispania_lusitania": {
+      "id": "hispania_lusitania",
+      "name": "Hispania Lusitania",
+      "name_en": "Lusitania",
+      "type": "province",
+      "parent": null,
+      "description": "Western Hispania, roughly modern Portugal and western Spain. Conquered late (after 27 BCE) after fierce Lusitanian resistance under Viriathus.",
+      "climate": "Mediterranean - hot dry summers, mild wet winters.",
+      "terrain": [
+        "Tagus valley",
+        "rolling hills",
+        "Coastal plains",
+        "mountains east",
+        "granite outcrops west"
+      ],
+      "capital": "Emerita Augusta (Mérida)",
+      "major_cities": [
+        "Emerita Augusta",
+        "Scabrum (Sabugal)",
+        "Conimbriga",
+        "Olisipo (Lisbon)",
+        "Pax Iulia"
+      ],
+      "neighbor_ids": [
+        "hispania_tarraconensis",
+        "mauretania Tingitana"
+      ],
+      "resources": [
+        "gold ( placer)",
+        "tin (via trade)",
+        "cork",
+        "olive oil",
+        "wine",
+        "livestock",
+        "tungsten (for gold mining)"
+      ],
+      "peoples": [
+        "lusitani (recently subjugated)",
+        "conii",
+        "callaici (northwest)"
+      ],
+      "historical_notes": "Virithantine War (147-139 BCE) - legendary resistance leader Viriathus. Conquest completed under Augustus. Less Romanized than Tarraconensis.",
+      "campaign_hooks": [
+        "Guerrilla resistance in the hills",
+        "Gold mining expeditions",
+        "Roman colonial conflicts with native aristocracy",
+        "Smuggling routes to Mauretania"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Zephyrus (mild west wind)",
+          "Eurus (moist east wind)"
+        ],
+        "effects": "Comfortable climate, air magic enhanced, plants grow well"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Metallic magic is enhanced (+1 spell level for transmutation spells affecting metal). Alchemy is more efficient (+2 bonus on alchemy checks)."
+      }
+    },
+    "africa_proconsularis": {
+      "id": "africa_proconsularis",
+      "name": "Africa Proconsularis",
+      "name_en": "Africa Proconsularis",
+      "type": "province",
+      "parent": null,
+      "description": "North African coast around Carthage. The granary of Rome - wheat from African plains fed the city. Rich soil, though drier than Italy.",
+      "climate": "Mediterranean - hot dry summers, mild winters. Desert climate further south.",
+      "terrain": [
+        "coastal plains",
+        "Tell atlas foothills",
+        "semi-arid steppe",
+        "salt lakes (sabkhas)",
+        "Hamada desert edge"
+      ],
+      "capital": "Carthago (Carthage)",
+      "major_cities": [
+        "Carthago",
+        "Utica",
+        "Hadrumetum (Sousse)",
+        "TParsal (Tripoli region border)",
+        "Thagaste (birthplace of Apuleius)"
+      ],
+      "neighbor_ids": [
+        "roma",
+        "numidia",
+        "africa_byzacium"
+      ],
+      "resources": [
+        "wheat (excellent)",
+        "olive oil",
+        "wild animals (for venationes)",
+        "marble",
+        "phosphate (guano)",
+        "salting fish"
+      ],
+      "peoples": [
+        "punici (Punic, Carthaginian descent)",
+        "romani (colonists)",
+        "libyphoenices (mixed Punic-Libyan)",
+        "numidae (nomads east)"
+      ],
+      "historical_notes": "Site of Roman destruction of Carthage (146 BCE) after Third Punic War. Rebuilt as Roman colony by Julius Caesar. Grain from Africa was vital to Rome's food supply.",
+      "campaign_hooks": [
+        "Grain shipment politics and corruption",
+        "Punic cultural revival and resistance",
+        "Wild beast capture for Rome's games",
+        "Nomad raids from the desert edge"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Auster (hot south wind)",
+          "Notus (hot south wind)"
+        ],
+        "effects": "Heat exhaustion risk (DC 12-15 CON save daily), fire magic enhanced, plants ripen faster"
+      },
+      "magical_resonance": {
+        "type": "void",
+        "effect": "Magic is weaker (-1 spell level effect). Undead and elemental spirits are stronger. Divination is easier (clear skies)."
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "aegyptus": {
+      "id": "aegyptus",
+      "name": "Aegyptus",
+      "name_en": "Egypt",
+      "type": "province",
+      "parent": null,
+      "description": "The Nile valley and delta. Rome's most important grain source and the richest province. Ancient civilization older than Rome itself, now ruled as emperor's personal property.",
+      "climate": "Desert - extremely hot dry summers, mild winters. Nile valley fertile, desert inhospitable.",
+      "terrain": [
+        "Nile river",
+        "Nile delta",
+        "Western Desert",
+        "Eastern Desert",
+        "Mediterranean coast",
+        "Red Sea coast"
+      ],
+      "capital": "Alexandria",
+      "major_cities": [
+        "Alexandria",
+        "Memphis",
+        "Thebes (Waset)",
+        "Ptolemais Tooltip (Acre)",
+        "Syene (Aswan)",
+        "Tarentum (Taranto region, trade post)"
+      ],
+      "neighbor_ids": [
+        "cyrenaica",
+        "iudaea",
+        "aethiopia_kush"
+      ],
+      "resources": [
+        "grain (critical to Rome)",
+        "flax (linen)",
+        "gold (Nubian mines)",
+        "emeralds (Eastern Desert)",
+        "porphyry (red granite)",
+        "papyrus",
+        "incense (via Red Sea)"
+      ],
+      "peoples": [
+        "aegyptii (Egyptians)",
+        "graeci (Greeks, Alexandria)",
+        "romani (garrison)",
+        "iudaei (Jewish community, Alexandria)"
+      ],
+      "historical_notes": "Conquered by Augustus 30 BCE after Actium. Ruled as emperor's personal domain - senator forbidden to enter without permission. Nile floods determine grain harvest. Ancient religious traditions persist despite Roman rule.",
+      "campaign_hooks": [
+        "Nile flood prediction and grain quotas",
+        "Smuggling of forbidden religious texts",
+        "Gold mining expeditions to Nubia",
+        "Alexandrian intellectual politics (Greek vs Egyptian vs Roman)"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Auster (hot south wind)",
+          "Notus (hot south wind)"
+        ],
+        "effects": "Heat exhaustion risk (DC 12-15 CON save daily), fire magic enhanced, plants ripen faster"
+      },
+      "magical_resonance": {
+        "type": "void",
+        "effect": "Magic is weaker (-1 spell level effect). Undead and elemental spirits are stronger. Divination is easier (clear skies)."
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Metallic magic is enhanced (+1 spell level for transmutation spells affecting metal). Alchemy is more efficient (+2 bonus on alchemy checks)."
+      }
+    },
+    "syria": {
+      "id": "syria",
+      "name": "Syria",
+      "type": "province",
+      "parent": null,
+      "description": "Eastern province bordering Parthia. Major military zone with legions stationed to counter Parthian threats. Rich cities of ancient civilization.",
+      "climate": "Mediterranean coast, desert interior. Hot summers, cool winters.",
+      "terrain": [
+        "Mediterranean coast",
+        "Orontes valley",
+        "Syrian Desert",
+        "Euphrates river",
+        "Anti-Lebanon mountains",
+        "coastal range"
+      ],
+      "capital": "Antiochia (Antioch)",
+      "major_cities": [
+        "Antiochia",
+        " Seleucia (on Tigris)",
+        "Berytus (Beirut)",
+        "Sidon",
+        "Tyre",
+        "Damascus",
+        "Palmyra (Tadmor)",
+        "Gundez (Pharmacy center)"
+      ],
+      "neighbor_ids": [
+        "iudaea",
+        "mesopotamia_rome",
+        "arabia_petraea",
+        "asia_minor"
+      ],
+      "resources": [
+        "bitumen (from Mesopotamia trade)",
+        "dates",
+        "wine",
+        "olive oil",
+        "glass (Phoenician tradition)",
+        "textiles",
+        "incense route trade",
+        "silver"
+      ],
+      "peoples": [
+        "syri (Syrians, Semitic)",
+        "graeci (Greek cities)",
+        "romani (garrison)",
+        "iudaei (Jewish communities)",
+        "arabes (desert peoples)"
+      ],
+      "historical_notes": "Conquered by Pompey 64 BCE. Frontline against Parthia - constant military tension. Palmyra became rich trade hub. Antioch was third-largest city in empire.",
+      "campaign_hooks": [
+        "Parthian spy networks and border conflicts",
+        "Palmyra trade route control",
+        "Jewish revolts and tensions",
+        "Earthquake disaster response"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "void",
+        "effect": "Magic is weaker (-1 spell level effect). Undead and elemental spirits are stronger. Divination is easier (clear skies)."
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Metallic magic is enhanced (+1 spell level for transmutation spells affecting metal). Alchemy is more efficient (+2 bonus on alchemy checks)."
+      }
+    },
+    "iudaea": {
+      "id": "iudaea",
+      "name": "Iudaea",
+      "name_en": "Judea",
+      "type": "province",
+      "parent": null,
+      "description": "Small province between Syria and Egypt. Holy land of Judaism, constant tension between Jewish population and Roman authorities. Jerusalem is the center.",
+      "climate": "Mediterranean - mild wet winters, hot dry summers. Desert in south (Negev, Judean desert).",
+      "terrain": [
+        "coastal plain",
+        "Judean mountains",
+        "Jordan rift valley",
+        "Dead Sea",
+        "Judean desert",
+        "Negev desert"
+      ],
+      "capital": "Caesarea Maritima (Roman administrative)",
+      "major_cities": [
+        "Ierusalem (Jerusalem, religious center)",
+        "Caesarea Maritima",
+        "Septimia (Sepphoris)",
+        "Galilee region cities"
+      ],
+      "neighbor_ids": [
+        "syria",
+        "aegyptus",
+        "arabia_petraea"
+      ],
+      "resources": [
+        "dates (balm of Gilead)",
+        "olive oil",
+        "wine",
+        "balsam (rare, valuable)",
+        "Dead Sea bitumen",
+        "fish (Dead Sea tilapia)"
+      ],
+      "peoples": [
+        "iudaei (Jews)",
+        "romani (garrison)",
+        "graeci (Hellenized Jews)",
+        "samari (Samaritans)",
+        "idumaei (Edomites, converted)"
+      ],
+      "historical_notes": "Conquered by Pompey 63 BCE. Herod the Great client king (37-4 BCE). Direct Roman rule after his kingdom divided. First Jewish-Roman War (66-73 CE) - Jerusalem destroyed, Temple razed. Josephus chronicled the wars.",
+      "campaign_hooks": [
+        "Essene sect mysticism in the desert",
+        "Zealot resistance and guerrilla warfare",
+        "Smuggling of religious texts",
+        "Herodian dynasty politics"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "void",
+        "effect": "Magic is weaker (-1 spell level effect). Undead and elemental spirits are stronger. Divination is easier (clear skies)."
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "asia_minor": {
+      "id": "asia_minor",
+      "name": "Asia",
+      "name_en": "Asia Minor (Anatolia)",
+      "type": "province",
+      "parent": null,
+      "description": "Western Anatolia, richest eastern province. Greek cities with deep Hellenic culture, now under Roman rule. Crossroads of trade routes from Rome to Persia.",
+      "climate": "Mediterranean coast, continental interior. Varies by elevation.",
+      "terrain": [
+        "coastal plains",
+        "Anatolian plateau",
+        "Taurus mountains",
+        "Pontic mountains north",
+        "rivers (Maeander, Hermus)",
+        "lakes"
+      ],
+      "capital": "Ephesus (informal)",
+      "major_cities": [
+        "Ephesus",
+        "Pergamum",
+        "Sardis",
+        "Smyrna",
+        "Tlos",
+        "Pessinus",
+        "Ancyra (Angora)",
+        "Cyzicus"
+      ],
+      "neighbor_ids": [
+        "bithynia",
+        "galatia",
+        "syria",
+        "insularum_graeciae"
+      ],
+      "resources": [
+        "marble (excellent)",
+        "gold (Lydia tradition)",
+        "agricultural products",
+        "wine",
+        "olive oil",
+        "textiles",
+        "precious stones"
+      ],
+      "peoples": [
+        "greeks (Ionian, Aeolian, Doric)",
+        "lyci",
+        "lydians (assimilated)",
+        "phrygians",
+        "romani (administrators)"
+      ],
+      "historical_notes": "Former Attalid kingdom bequeathed to Rome 133 BCE. Cities fought for favor as 'first' in province. Temple of Artemis at Ephesus one of Seven Wonders. Trade hub for eastern routes.",
+      "campaign_hooks": [
+        "City rivalry for provincial capital status",
+        "Temple guard duty and religious politics",
+        "Banditry in mountain passes",
+        "Trade route protection from Parthia"
+      ],
+      "elemental_affinity": {
+        "dominant": "earth",
+        "secondary": "air",
+        "effects": "+1 earth damage, resistance to cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Zephyrus (mild west wind)",
+          "Notus (hot south wind)"
+        ],
+        "effects": "Mediterranean climate, both fire and water magic enhanced, agricultural abundance"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Metallic magic is enhanced (+1 spell level for transmutation spells affecting metal). Alchemy is more efficient (+2 bonus on alchemy checks)."
+      }
+    },
+    "achaea": {
+      "id": "achaea",
+      "name": "Achaia",
+      "name_en": "Achaea (Greece)",
+      "type": "province",
+      "parent": null,
+      "description": "Southern Greece, including Athens, Sparta, and the Peloponnese. Cultural heart of the Roman world - Greeks viewed Romans as upstarts but admired their power.",
+      "climate": "Mediterranean - hot dry summers, mild wet winters.",
+      "terrain": [
+        "coastal plains",
+        "Pindus mountains",
+        "Peloponnese peninsula",
+        "islands (Cyclades, Sporades)",
+        "golf of Corinth",
+        "Mount Olympus (north border)"
+      ],
+      "capital": "Corinth (Roman administrative)",
+      "major_cities": [
+        "Athenae (Athens)",
+        "Sparta (Lacedaemon)",
+        "Corinthus",
+        "Thessalonica (north)",
+        "Delphi (religious center)",
+        "Epidaurus (theater)",
+        "Rhodes (island)"
+      ],
+      "neighbor_ids": [
+        "macedonia",
+        "insularum_graeciae",
+        "asia_minor"
+      ],
+      "resources": [
+        "olive oil (excellent)",
+        "wine",
+        "marble (Pentelic)",
+        "philosophy and arts (not material)",
+        "antiquities",
+        "pottery"
+      ],
+      "peoples": [
+        "graeci (Greeks)",
+        "romani (garrison, administrators)",
+        "macedones (north)"
+      ],
+      "historical_notes": "Conquered by Mummius 146 BCE (Corinth destroyed). Rome culturally captivated - Greek tutors for Roman children. Athens intellectual center even under Roman rule. Hadrian later great philhellene emperor.",
+      "campaign_hooks": [
+        "Philosophical schools and mystery cults",
+        "Temple treasure protection",
+        "Ancient ruin exploration",
+        "Political intrigue between city-states"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Zephyrus (mild west wind)",
+          "Notus (hot south wind)"
+        ],
+        "effects": "Mediterranean climate, both fire and water magic enhanced, agricultural abundance"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "britannia": {
+      "id": "britannia",
+      "name": "Britannia",
+      "name_en": "Britain",
+      "type": "province",
+      "parent": null,
+      "description": "Island realm invaded by Rome in 43 CE under Claudius. Initially resisted fiercely under Boudica, now pacified but volatile. Tin and lead mines, pearl fisheries, warlike tribes.",
+      "climate": "Oceanic - cool, wet, cloudy. Milder than expected for latitude due to Gulf Stream. Northern regions cold and misty.",
+      "terrain": [
+        "southern plains (fertile)",
+        "midland hills",
+        "Pennines mountains",
+        "Scottish highlands north",
+        "Welsh mountains west",
+        "coastal cliffs",
+        "fens and marshes (east)"
+      ],
+      "capital": "Camulodunum (Colchester)",
+      "major_cities": [
+        "Camulodunum",
+        "Londinium (London, trade center)",
+        "Verlamium (St. Albans)",
+        "Eboracum (York)",
+        "Luguvallium (Melksham)",
+        "Vindoboga (near Vienna)"
+      ],
+      "neighbor_ids": [
+        "gallia_belgica",
+        "hibernia",
+        "caledonia"
+      ],
+      "resources": [
+        "tin (critical - from Cornwall, essential for bronze)",
+        "lead (excellent mines)",
+        "iron",
+        "pearls (Hibernian strait)",
+        "cattle",
+        "grain (southern plains)",
+        "slaves (war captives)",
+        "hound dogs (for venationes)"
+      ],
+      "peoples": [
+        "britanni (Britons, Celtic)",
+        "iceni (east, friendly to Rome)",
+        "catuvellauni (midlands, hostile)",
+        "brigantes (west)",
+        "silures (Wales)",
+        "caledoni (Scotland, beyond frontier)",
+        "picti (painted tribes, north)"
+      ],
+      "historical_notes": "Invasion 43 CE under Aulus Plautius. Boudica's revolt (60-61 CE) burned Camulodunum, Londinium, Verulamium. Now under governor Marcus Ostorius Scapula. Southern tribes Romanized, north unconquered.",
+      "campaign_hooks": [
+        "Druidic resistance on Anglesea (Mona)",
+        "Tin mining expeditions to Cornwall",
+        "Tribal resistance in the midlands",
+        "Smuggling across the channel from Gaul",
+        "Pictish raids from Caledonia",
+        "Political maneuvering between Romanized British aristocracy and Rome"
+      ],
+      "military_notes": "Two legions garrisoned: II Augusta and IX Hispana (later X Valeria Victrix). Auxiliary units recruited from friendly tribes. Fortified frontier not yet established - Calednia unconquered.",
+      "elemental_affinity": {
+        "dominant": "earth",
+        "secondary": "air",
+        "effects": "+1 earth damage, resistance to cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Zephyrus (mild west wind)",
+          "Eurus (moist east wind)"
+        ],
+        "effects": "Comfortable climate, air magic enhanced, plants grow well"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "germania_magna": {
+      "id": "germania_magna",
+      "name": "Germania Magna",
+      "name_en": "Greater Germania (east of Rhine)",
+      "type": "territory",
+      "parent": null,
+      "description": "Lands east of the Rhine, not fully conquered. Pliny describes the tribes, their customs, and their relationship with Rome. Dense forests, warlike tribes, no cities.",
+      "climate": "Continental - cold winters, moderate summers. Dense forests year-round. Marshlands in the north.",
+      "terrain": [
+        "Rhine river frontier",
+        "dense forests (Hercynia Silva)",
+        "rolling hills",
+        "northern marshes",
+        "tribal territories",
+        "no major cities"
+      ],
+      "capital": null,
+      "major_cities": [],
+      "neighbor_ids": [
+        "gallia_belgica",
+        "rhetia",
+        "sarmatia",
+        "suebia"
+      ],
+      "resources": [
+        "amber (from Baltic, via trade)",
+        "timber (excellent)",
+        "furs",
+        "iron ore",
+        "cattle",
+        "grain (limited)",
+        "honey",
+        "beer (mead)"
+      ],
+      "peoples": [
+        "cherusci (warlike, recently defeated Rome at Teutoburg Forest)",
+        "suebi (confederation of tribes)",
+        "tenchteri",
+        "usipetes",
+        "nervii (near Belgica)",
+        "batavi (mixed Germanic-Celtic, near Rhine)"
+      ],
+      "historical_notes": "Battle of Teutoburg Forest (9 CE) - three legions destroyed under Varus. Rome never fully conquered Germania Magna. Rhine is the frontier. Tribes raid across the river. Caesar described them as brave, free, and never numerous enough to terrify Rome.",
+      "campaign_hooks": [
+        "Raids across the Rhine frontier",
+        "Diplomatic missions to Germanic tribes",
+        "Escape of enslaved Germans seeking freedom",
+        "Amber trade route expeditions",
+        "Battlefield archaeology - Teutoburg Forest site",
+        "Tribal unity efforts against Rome"
+      ],
+      "military_notes": "No Roman legions stationed. Rhine fleet patrols. Fortified Rhine frontier (later Limes Germanicus). Tribes capable of mass mobilization but lack unified command.",
+      "elemental_affinity": {
+        "dominant": "earth",
+        "secondary": "air",
+        "effects": "+1 earth damage, resistance to cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Boreas (cold north wind)",
+          "Septentrimo (cold north wind)"
+        ],
+        "effects": "Cold exposure risk (DC 14 CON save daily), earth magic enhanced, rivers freeze in winter"
+      },
+      "magical_resonance": {
+        "type": "nature",
+        "effect": "Nature magic is enhanced (+1 spell level effect for druid/ranger spells). Animals are friendly. Plants aid travelers."
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Water magic is enhanced (+1 spell level for conjuration/summoning water elementals). Water is purer (healing potions are more effective)."
+      }
+    },
+    "germania_inferior": {
+      "id": "germania_inferior",
+      "name": "Germania Inferior",
+      "name_en": "Lower Germania (west bank of Rhine)",
+      "type": "province",
+      "parent": null,
+      "description": "Western bank of the Rhine, south of Belgica. Roman-controlled but recently conquered. Mix of Gaulish and Germanic populations.",
+      "climate": "Oceanic - mild, wet.",
+      "terrain": [
+        "Rhine river",
+        "lowlands",
+        "rolling hills",
+        "forests",
+        "tribal territories"
+      ],
+      "capital": "Colon Agrippina (Cologne)",
+      "major_cities": [
+        "Colon Agrippina (Colonia)",
+        "Bonna (Bonn)",
+        "Novaesium (Xanten)",
+        "Traiectum (Utrecht)"
+      ],
+      "neighbor_ids": [
+        "gallia_belgica",
+        "germania_magna",
+        "rhenus_fleet_zones"
+      ],
+      "resources": [
+        "timber",
+        "grain",
+        "cattle",
+        "iron",
+        "river trade"
+      ],
+      "peoples": [
+        "batavi (Germanic tribe, friendly to Rome)",
+        "menapii",
+        "ulli (Germanic)",
+        "romani (garrison, colonists)"
+      ],
+      "historical_notes": "Batavian revolt (69 CE) led by Julius Civilis nearly broke Roman control. Cologne founded by Agrippa the Younger as colonial city. Strategic Rhine frontier zone.",
+      "campaign_hooks": [
+        "Germanic infiltration and loyalty testing",
+        "Rhine trade regulation",
+        "Border forts construction",
+        "Batavian legacy tensions"
+      ],
+      "elemental_affinity": {
+        "dominant": "air",
+        "secondary": "earth",
+        "effects": "+1 air damage, advantage on Perception checks, disadvantage on earth spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Boreas (cold north wind)",
+          "Septentrimo (cold north wind)"
+        ],
+        "effects": "Cold exposure risk (DC 14 CON save daily), earth magic enhanced, rivers freeze in winter"
+      },
+      "magical_resonance": {
+        "type": "nature",
+        "effect": "Nature magic is enhanced (+1 spell level effect for druid/ranger spells). Animals are friendly. Plants aid travelers."
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Water magic is enhanced (+1 spell level for conjuration/summoning water elementals). Water is purer (healing potions are more effective)."
+      }
+    },
+    "mauretania_tingitana": {
+      "id": "mauretania_tingitana",
+      "name": "Mauretania Tingitana",
+      "name_en": "Mauretania Tingitana (Atlantic Morocco)",
+      "type": "province",
+      "parent": null,
+      "description": "Northwest African coast - modern Morocco. Conquered late by Rome. Berber tribes (Numidians) beyond control. Strategic for trade with Britain (tin route) and Atlantic fishing.",
+      "climate": "Mediterranean coast, Atlas mountains south, desert edge.",
+      "terrain": [
+        "Mediterranean coast",
+        "Atlas mountains",
+        "semi-arid steppe",
+        "coastal cliffs",
+        "oases south"
+      ],
+      "capital": "Tingis (Tangier)",
+      "major_cities": [
+        "Tingis",
+        "Volubilis",
+        "Lixus (ruins)",
+        "Cerke (Cherchell)"
+      ],
+      "neighbor_ids": [
+        "hispania_lusitania",
+        "numidia",
+        "african_proconsularis",
+        "garamantes (desert)"
+      ],
+      "resources": [
+        "wild animals (for venationes - lions, leopards, elephants)",
+        "purple dye (murex snails)",
+        "olive oil",
+        "grain",
+        "wild boar",
+        "atlantic fish",
+        "tyrian purple shells"
+      ],
+      "peoples": [
+        "mauri (Berbers, Numidians)",
+        "punici (Punic coastal cities)",
+        "romani (garrison, limited)",
+        "garamantes (desert south)"
+      ],
+      "historical_notes": "Juba II client king (25 BCE - 40 CE) - scholar, wrote about Libya. Conquered directly after his death. Berber resistance continues. Strategic for Atlantic trade and Britain tin route.",
+      "campaign_hooks": [
+        "Wild beast capture for Rome's games",
+        "Berber tribal diplomacy",
+        "Atlas mountain banditry",
+        "Purple dye trade control",
+        "Juba II legacy sites"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "numidia": {
+      "id": "numidia",
+      "name": "Numidia",
+      "name_en": "Numidia (Algeria)",
+      "type": "province",
+      "parent": null,
+      "description": "North African interior, former kingdom of Massinissa and Jugurtha. Now Roman province but tribal resistance continues. Excellent cavalry horses, semi-arid steppe.",
+      "climate": "Semi-arid - hot summers, cool winters. Steppe climate, drier than coastal Africa.",
+      "terrain": [
+        "semi-arid steppe",
+        "Atlas mountains",
+        "plateaus",
+        "salt lakes",
+        "desert edge south"
+      ],
+      "capital": "Cirta (Constantine)",
+      "major_cities": [
+        "Cirta",
+        "Caesarea (Cherchell)",
+        "Iol (Caesarea of Mauritania)",
+        "Theveste"
+      ],
+      "neighbor_ids": [
+        "africa_proconsularis",
+        "mauretania_tingitana",
+        "garamantes (desert)"
+      ],
+      "resources": [
+        "horses (excellent Numidian cavalry horses)",
+        "wild animals (lions, leopards)",
+        "grain (steppe agriculture)",
+        "olive oil",
+        "wool",
+        "wild boar",
+        "leather"
+      ],
+      "peoples": [
+        "numidae (Berbers)",
+        "masyles (eastern Berbers)",
+        "massyli (western Berbers)",
+        "romani (garrison)",
+        "punic influence (coastal)"
+      ],
+      "historical_notes": "Jugurthine War (112-105 BCE) - Rome fought for decade to conquer. Now pacified but tribal identity strong. Numidian cavalry famous - light, fast, excellent. Juba II again client king before direct rule.",
+      "campaign_hooks": [
+        "Numidian horse breeding and trade",
+        "Tribal resistance in remote mountains",
+        "Wild beast capture for games",
+        "Steppe nomad raids",
+        "Roman colonial conflicts"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "void",
+        "effect": "Magic is weaker (-1 spell level effect). Undead and elemental spirits are stronger. Divination is easier (clear skies)."
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "africa_byzacium": {
+      "id": "africa_byzacium",
+      "name": "Africa Byzacium",
+      "name_en": "Byzacium (Tunisia)",
+      "type": "province",
+      "parent": null,
+      "description": "Eastern North Africa - modern Tunisia. Warmer than Proconsularis, more desert. Olives, dates, and exotic animals from the deep desert.",
+      "climate": "Semi-arid to desert - very hot summers, mild winters. Drier than coastal Africa.",
+      "terrain": [
+        "coastal plains",
+        "semi-arid steppe",
+        "salt lakes",
+        "desert edge",
+        "oases (limited)"
+      ],
+      "capital": "Hadrumetum (Sousse)",
+      "major_cities": [
+        "Hadrumetum",
+        "Leptis Magna",
+        "Oea (Tripoli)",
+        "Tacape",
+        "Gadara"
+      ],
+      "neighbor_ids": [
+        "africa_proconsularis",
+        "numidia",
+        "garamantes (desert)"
+      ],
+      "resources": [
+        "dates",
+        "olive oil",
+        "wild animals (exotic - rhinos, giraffes from deep desert trade)",
+        "salt",
+        "grain (irrigated)",
+        "lychitis (rare mineral)"
+      ],
+      "peoples": [
+        "libyphoenices (mixed Punic-Libyan)",
+        "romani (limited)",
+        "nomadic libyc tribes",
+        "garamantes (trade contact)"
+      ],
+      "historical_notes": "Less developed than Proconsularis. Frontier zone against desert peoples. Garamantes trade route from Fezzan. Apuleius wrote 'Metamorphoses' (Golden Ass) here - set in hypothetical Africa.",
+      "campaign_hooks": [
+        "Exotic animal trade from deep desert",
+        "Garamantes expedition beyond Sahara",
+        "Oasis control and water rights",
+        "Nomadic raiding parties"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Auster (hot south wind)",
+          "Notus (hot south wind)"
+        ],
+        "effects": "Heat exhaustion risk (DC 12-15 CON save daily), fire magic enhanced, plants ripen faster"
+      },
+      "magical_resonance": {
+        "type": "void",
+        "effect": "Magic is weaker (-1 spell level effect). Undead and elemental spirits are stronger. Divination is easier (clear skies)."
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "cyrenaica": {
+      "id": "cyrenaica",
+      "name": "Cyrenaica",
+      "name_en": "Cyrenaica (Libya)",
+      "type": "province",
+      "parent": null,
+      "description": "Eastern Libya - separate from Egypt. Five cities confederation (Cyrene, Apollonia, Arsinoe, Berenice, Ptolemais). Olive oil, silphium (extinct plant), Greek culture.",
+      "climate": "Mediterranean coast, desert interior. Hot summers, mild winters.",
+      "terrain": [
+        "coastal plain",
+        "Jebel Akhdar (Green Mountain)",
+        "semi-arid steppe",
+        "desert south"
+      ],
+      "capital": "Cyrene",
+      "major_cities": [
+        "Cyrene",
+        "Apollonia",
+        "Arsinoe",
+        "Berenice",
+        "Ptolemais",
+        "Barce"
+      ],
+      "neighbor_ids": [
+        "aegyptus",
+        "africa_proconsularis",
+        "desert (interior)"
+      ],
+      "resources": [
+        "olive oil (excellent)",
+        "silphium (extinct - once valuable, now memory)",
+        "grain",
+        "wild animals (leopards, ostriches)",
+        "limestone",
+        "salt"
+      ],
+      "peoples": [
+        "graeci (Greek cities)",
+        "libyphoenices (mixed)",
+        "romani (limited)",
+        "nomadic libyc tribes"
+      ],
+      "historical_notes": "Hellenistic kingdom bequeathed to Rome 96 BCE. Cyrene was major intellectual center - Aristarchus, Callimachus worked here. Silphium plant extinct by Pliny's time - once so valuable it was eaten with meals.",
+      "campaign_hooks": [
+        "Search for last silphium stands",
+        "Jewish diaspora tensions (Cyrene had large Jewish population)",
+        "Nomadic raiding from desert",
+        "Greek intellectual politics"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "void",
+        "effect": "Magic is weaker (-1 spell level effect). Undead and elemental spirits are stronger. Divination is easier (clear skies)."
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "bithynia": {
+      "id": "bithynia",
+      "name": "Bithynia et Pontus",
+      "name_en": "Bithynia and Pontus (North Anatolia)",
+      "type": "province",
+      "parent": null,
+      "description": "Northern Anatolia - Black Sea coast and Pontic mountains. Conquered by Pompey. Pliny corresponded with Trajan here as governor. Strategic against Armenia and Parthia.",
+      "climate": "Black Sea coast mild and wet, interior continental and cold.",
+      "terrain": [
+        "Black Sea coast",
+        "Pontic mountains",
+        "Anatolian plateau edge",
+        "dense forests",
+        "river valleys"
+      ],
+      "capital": "Nicomedia",
+      "major_cities": [
+        "Nicomedia",
+        "Chalcedon",
+        "Heraclea Pontica",
+        "Amisus (Samsun)",
+        "Amaseia",
+        "Gangra"
+      ],
+      "neighbor_ids": [
+        "asia_minor",
+        "galatia",
+        "cappadocia",
+        "pontus_euxinus"
+      ],
+      "resources": [
+        "timber (excellent - ship-building)",
+        "iron",
+        "grain (Black Sea ports)",
+        "anchovies (Black Sea fish)",
+        "honey",
+        "wax",
+        "cattle"
+      ],
+      "peoples": [
+        "bithyni (Anatolian)",
+        "pontici (Black Sea coast)",
+        "romani (garrison, administrators)",
+        "armenians (trade contact)"
+      ],
+      "historical_notes": "King Nicomedes IV bequeathed kingdom to Rome 74 BCE. Pompey organized after Mithridatic Wars. Pliny was governor here under Trajan - his letters describe Christian persecutions. Strategic frontier against Armenia.",
+      "campaign_hooks": [
+        "Christian communities and Roman persecution",
+        "Armenian border politics",
+        "Timber cutting for Roman fleet",
+        "Pirate remnants from Mithridates' wars"
+      ],
+      "elemental_affinity": {
+        "dominant": "earth",
+        "secondary": "air",
+        "effects": "+1 earth damage, resistance to cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "nature",
+        "effect": "Nature magic is enhanced (+1 spell level effect for druid/ranger spells). Animals are friendly. Plants aid travelers."
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Water magic is enhanced (+1 spell level for conjuration/summoning water elementals). Water is purer (healing potions are more effective)."
+      }
+    },
+    "galatia": {
+      "id": "galatia",
+      "name": "Galatia",
+      "name_en": "Galatia (Central Anatolia)",
+      "type": "province",
+      "parent": null,
+      "description": "Central Anatolia - former Celtic kingdom. Gauls settled here 3rd century BCE. Now Roman province, mixed Gallo-Greek culture. Strategic crossroads.",
+      "climate": "Continental - hot summers, cold winters. Steppe-like plateau.",
+      "terrain": [
+        "Anatolian plateau",
+        "rolling hills",
+        "salt lakes (tuz golü)",
+        "mountains (north)",
+        "rivers (Halys)"
+      ],
+      "capital": "Ancyra (Ankara)",
+      "major_cities": [
+        "Ancyra",
+        "Pessinus (religious center - Cybele cult)",
+        "Amoria",
+        "Gordion (ancient Phrygian capital)"
+      ],
+      "neighbor_ids": [
+        "bithynia",
+        "asia_minor",
+        "cappadocia",
+        "pontus_euxinus"
+      ],
+      "resources": [
+        "grain",
+        "livestock",
+        "wool",
+        "salt",
+        "iron",
+        "cattle"
+      ],
+      "peoples": [
+        "gallograeci (mixed Gallo-Greek)",
+        "phryges (assimilated)",
+        "romani (garrison)"
+      ],
+      "historical_notes": "Celtic Gauls migrated to Anatolia 278 BCE. King Amyntas bequeathed kingdom to Rome 25 BCE. Temple of Cybele at Pessinus - goddess brought to Rome 204 BCE during Hannibal War. Gordion - Alexander the Great cut the knot.",
+      "campaign_hooks": [
+        "Cybele cult mysteries and politics",
+        "Celtic cultural survival",
+        "Gordion excavation and ancient mysteries",
+        "Steppe nomad threats"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Water magic is enhanced (+1 spell level for conjuration/summoning water elementals). Water is purer (healing potions are more effective)."
+      }
+    },
+    "cappadocia": {
+      "id": "cappadocia",
+      "name": "Cappadocia",
+      "name_en": "Cappadocia (East-Central Anatolia)",
+      "type": "province",
+      "parent": null,
+      "description": "Eastern Anatolia - former Persian satrapy. Now Roman province. Underground cities, rock-cut churches, strange geography. Gateway to Armenia and Parthia.",
+      "climate": "Continental - extreme temperatures, cold winters, hot summers. Semi-arid steppe.",
+      "terrain": [
+        "high plateau",
+        "volcanic hills",
+        "rock formations (fairy chimneys)",
+        "salt lakes",
+        "mountains (Argaeus)",
+        "canyons"
+      ],
+      "capital": "Cesarea (Mazaca)",
+      "major_cities": [
+        "Cesarea",
+        " Mazaca",
+        "Tyana",
+        "Comana (religious center - Ma goddess)",
+        "Archelais"
+      ],
+      "neighbor_ids": [
+        "galatia",
+        "cappadocia",
+        "armenia_minor",
+        "syria"
+      ],
+      "resources": [
+        "horses (Nisaean breed - excellent)",
+        "grain",
+        "wine",
+        "saffron",
+        "rock-cut architecture sites",
+        "obsidian"
+      ],
+      "peoples": [
+        "cappadoces (Anatolian, Persian-influenced)",
+        "romani (garrison)",
+        "armenians (border)"
+      ],
+      "historical_notes": "King Archelaus deposed 17 CE - province directly ruled. Strategically critical - route to Armenia and Parthia. Underground cities (Derinkuyu, Kaymakli) could hold thousands. Christian churches carved into rock.",
+      "campaign_hooks": [
+        "Underground city exploration",
+        "Parthian spy networks",
+        "Armenian border conflicts",
+        "Rock-cut church construction",
+        "Nisaean horse breeding"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "elemental_chaos",
+        "effect": "Spells have 10% chance to wild surge (roll on wild magic table). Fire and earth magic are stronger but unpredictable."
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "armenia_minor": {
+      "id": "armenia_minor",
+      "name": "Armenia Minor",
+      "name_en": "Lesser Armenia (Eastern Anatolia)",
+      "type": "kingdom",
+      "parent": null,
+      "description": "Client kingdom in eastern Anatolia. Buffer state against Parthia. Mountainous, cold, strategically critical. Rome and Parthia contest control.",
+      "climate": "Continental - very cold winters, moderate summers. Highland steppe.",
+      "terrain": [
+        "Armenian highlands",
+        "Mount Ararat",
+        "mountain valleys",
+        "salt lakes",
+        "cold steppes"
+      ],
+      "capital": "Artaxata (on Euphrates)",
+      "major_cities": [
+        "Artaxata",
+        "Vagarsapat",
+        "Tigranocerta (ruins)"
+      ],
+      "neighbor_ids": [
+        "cappadocia",
+        "syria",
+        "mesopotamia_rome",
+        "armenia_maior"
+      ],
+      "resources": [
+        "horses (Nisaean)",
+        "grain (valley agriculture)",
+        "cattle",
+        "iron",
+        "obsidian",
+        "bitumen"
+      ],
+      "peoples": [
+        "armenii (Armenians)",
+        "persians (cultural influence)",
+        "parthi (threat)"
+      ],
+      "historical_notes": "Client kingdom - king must be acceptable to Rome AND Parthia. Tigranes the Great (95-69 BCE) conquered much of Near East. Now weakened buffer state. Roman-Parthian tension plays out here.",
+      "campaign_hooks": [
+        "Royal succession politics",
+        "Parthian infiltration and assassination",
+        "Mountain banditry",
+        "Buffer state diplomacy"
+      ],
+      "elemental_affinity": {
+        "dominant": "earth",
+        "secondary": "air",
+        "effects": "+1 earth damage, resistance to cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "mesopotamia_rome": {
+      "id": "mesopotamia_rome",
+      "name": "Mesopotamia (Roman sphere)",
+      "name_en": "Northern Mesopotamia",
+      "type": "contested_zone",
+      "parent": null,
+      "description": "Zone between Roman Syria and Parthian Empire. Roman control limited to western banks. Battle-torn region - Rome wants, Parthia defends.",
+      "climate": "Semi-arid - very hot summers, cool winters. Irrigation-dependent.",
+      "terrain": [
+        "Euphrates river valley",
+        "semi-arid steppe",
+        "desert edge",
+        "irrigation canals",
+        "ruined cities"
+      ],
+      "capital": null,
+      "major_cities": [
+        "Edessa (Roman client)",
+        "Carrhae (battle site - Crassus defeated 53 BCE)",
+        "Rhesena",
+        "Zeugma"
+      ],
+      "neighbor_ids": [
+        "syria",
+        "armenia_minor",
+        "parthia_core"
+      ],
+      "resources": [
+        "bitumen",
+        "dates",
+        "grain (irrigated)",
+        "oil (olive)",
+        "textiles"
+      ],
+      "peoples": [
+        "syri (Aramaic-speaking)",
+        "romani (limited garrison)",
+        "parthi (raiders)",
+        "armenians (north)"
+      ],
+      "historical_notes": "Battle of Carrhae (53 BCE) - Crassus defeated, Roman eagle standards captured by Parthia (returned years later). Roman client kingdoms established but never secure. Constant Parthian pressure.",
+      "campaign_hooks": [
+        "Lost eagle standards recovery",
+        "Client kingdom politics",
+        "Parthian raiding parties",
+        "Trade route control (incense, silk)"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "void",
+        "effect": "Magic is weaker (-1 spell level effect). Undead and elemental spirits are stronger. Divination is easier (clear skies)."
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Water magic is enhanced (+1 spell level for conjuration/summoning water elementals). Water is purer (healing potions are more effective)."
+      }
+    },
+    "parthia_core": {
+      "id": "parthia_core",
+      "name": "Parthia (Arsacid Empire)",
+      "name_en": "Parthian Empire",
+      "type": "foreign_empire",
+      "parent": null,
+      "description": "Rome's eastern rival - Arsacid dynasty. Cavalry-based empire, no infantry. Controls silk road, constantly conflicts with Rome for Armenian and Mesopotamian control.",
+      "climate": "Varies - continental steppe north, semi-arid south, mountainous west.",
+      "terrain": [
+        "Iranian plateau",
+        "Zagros mountains",
+        "Karakum desert",
+        "steppe north",
+        "oases (Merv, Nisa)"
+      ],
+      "capital": "Ctesiphon (on Tigris)",
+      "major_cities": [
+        "Ctesiphon",
+        "Ecbatana (former Median capital)",
+        "Nisa (Parthian heartland)",
+        "Rhaga",
+        "Susas"
+      ],
+      "neighbor_ids": [
+        "armenia_minor",
+        "mesopotamia_rome",
+        "sarmatia_orientalis",
+        "india_trade"
+      ],
+      "resources": [
+        "horses (Nisaean - finest in world)",
+        "silks (via trade control)",
+        "bitumen",
+        "lapis lazuli (Afghanistan trade)",
+        "carpet weaving",
+        "metalwork"
+      ],
+      "peoples": [
+        "parthi (Parthians, Iranian)",
+        "medi (Median descendants)",
+        "persae (Persians)",
+        "subject peoples (Babylonians, Susians)"
+      ],
+      "historical_notes": "Founded by Arsaces I 247 BCE. Defeated Rome at Carrhae (53 BCE) - killed Crassus. Now ruled by Vologases I or Orodes II (depending on campaign date). Cataphract cavalry - armored horse and rider. Rome cannot invade successfully - supply lines too long.",
+      "campaign_hooks": [
+        "Diplomatic missions to Parthian court",
+        "Silk road trade expeditions",
+        "Espionage and counter-espionage",
+        "Parthian cataphract cavalry encounters",
+        "Armenian succession crises",
+        "Lost eagle standards negotiation"
+      ],
+      "elemental_affinity": {
+        "dominant": "earth",
+        "secondary": "air",
+        "effects": "+1 earth damage, resistance to cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "void",
+        "effect": "Magic is weaker (-1 spell level effect). Undead and elemental spirits are stronger. Divination is easier (clear skies)."
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "sarmatia": {
+      "id": "sarmatia",
+      "name": "Sarmatia",
+      "name_en": "Sarmatia (Pontic steppe)",
+      "type": "territory",
+      "parent": null,
+      "description": "Vast steppe north of Black Sea and Caucasus. Nomadic horse peoples - Rohiloi, Alani, Iazyges. Pliny describes their customs, their horses, their beer (from millet).",
+      "climate": "Continental - extreme temperatures, cold winters, hot summers. Steppe grassland.",
+      "terrain": [
+        "Pontic-Caspian steppe",
+        "grasslands",
+        "rivers (Danubius, Tanais/Don)",
+        "forest edge north",
+        "salt lake"
+      ],
+      "capital": null,
+      "major_cities": [],
+      "neighbor_ids": [
+        "germania_magna",
+        "pontus_euxinus",
+        "armenia_minor",
+        "parthia_core"
+      ],
+      "resources": [
+        "horses (excellent steppe ponies)",
+        "amber (via trade)",
+        "furs",
+        "cattle",
+        "millet beer",
+        "slaves (war captives)"
+      ],
+      "peoples": [
+        "sarmatae (confederation)",
+        "rohiloi (noble caste)",
+        "alani (Iranian horse lords)",
+        "iazyges (west, near Danube)",
+        "theraphodae (worship goddess in groves)"
+      ],
+      "historical_notes": "Never conquered - too mobile, too wide. Raid into Roman provinces when weak. Pliny describes them: drink fermented millet, worship deities in groves (no temples, no sacrifices), women share warfare duties. Source of Roman cavalryauxiliary units.",
+      "campaign_hooks": [
+        "Steppe nomad raids",
+        "Horse trading expeditions",
+        "Diplomatic missions to Sarmatian kings",
+        "Amber trade route through steppe",
+        "Sarmatian auxiliary cavalry in Roman army"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Boreas (cold north wind)",
+          "Septentrimo (cold north wind)"
+        ],
+        "effects": "Cold exposure risk (DC 14 CON save daily), earth magic enhanced, rivers freeze in winter"
+      },
+      "magical_resonance": {
+        "type": "nature",
+        "effect": "Nature magic is enhanced (+1 spell level effect for druid/ranger spells). Animals are friendly. Plants aid travelers."
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Water magic is enhanced (+1 spell level for conjuration/summoning water elementals). Water is purer (healing potions are more effective)."
+      }
+    },
+    "india_trade": {
+      "id": "india_trade",
+      "name": "India (Trade Contact)",
+      "name_en": "India via Red Sea and Silk Road",
+      "type": "trade_zone",
+      "parent": null,
+      "description": "Not Roman territory but critical trade partner. Spices, gems, textiles, exotic animals flow through Red Sea ports and overland Silk Road. Pliny complains about Roman gold drain to India.",
+      "climate": "Varies - tropical south, monsoon, Himalayan north.",
+      "terrain": [
+        "Indian subcontinent",
+        "Himalayas north",
+        "Deccan plateau",
+        "coastal ports (Muziris, Barygaza)",
+        "Ganges valley"
+      ],
+      "capital": null,
+      "major_cities": [
+        "Barygaza (Baroach - northwest port)",
+        "Muziris (Kerala port - pepper trade)",
+        "Sophala (Indus valley)",
+        "Taxila (university center)"
+      ],
+      "neighbor_ids": [
+        "arabia_felix",
+        "serica_trade",
+        "parthia_core",
+        "aethiopia_kush"
+      ],
+      "resources": [
+        "pepper (critical - Roman obsession)",
+        "gems (sapphire, spinel, diamond)",
+        "silks (via Serica)",
+        "spices (cinnamon, cardamom, cloves)",
+        "cotton textiles",
+        "ivory",
+        "exotic animals (monoceros=rhinoceros, tiger, elephant)",
+        "myrrh",
+        "frankincense"
+      ],
+      "peoples": [
+        "indians (various castes, kingdoms)",
+        "graeci (Greek remnants - Indo-Greek kingdom)",
+        "parthi (middlemen)",
+        "arabes (Red Sea trade)"
+      ],
+      "historical_notes": "Pliny furious about gold drain - 'They take from us 100 million sesterces annually!' (Natural History 12.84). Roman merchants go to India but senators forbidden (too expensive). Malabar Coast pepper trade massive. Monsoon sailing known - Hippalus discovered route 1st century CE.",
+      "campaign_hooks": [
+        "Expedition to India - spice trade",
+        "Gem mining in Deccan",
+        "Monoceros (rhinoceros) hunting",
+        " Buddhist monastery visit (plausible deniability)",
+        "Indo-Greek kingdom politics",
+        "Anti-Roman sentiment among local rulers"
+      ],
+      "elemental_affinity": {
+        "dominant": "water",
+        "secondary": "air",
+        "effects": "+1 water damage, advantage on saves vs cold, disadvantage on fire spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Monsoon winds (seasonal reversal)"
+        ],
+        "effects": "Seasonal monsoons (rain for 3 months), water magic enhanced, trade by sea possible only in monsoon season"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Crystal magic is enhanced (+1 spell level for divination spells). Gems are more powerful as magic components."
+      }
+    },
+    "serica_trade": {
+      "id": "serica_trade",
+      "name": "Serica (China - Trade Contact)",
+      "name_en": "Serica via Silk Road",
+      "type": "trade_zone",
+      "parent": null,
+      "description": "Distant land of silk - not directly contacted by Rome. Silk arrives via Parthian and Indian middlemen. Rome tries to ban silk (too expensive, moral decay), but citizens wear it anyway.",
+      "climate": "Varies - continental, monsoon south.",
+      "terrain": [
+        "Chinese plain",
+        "Himalayas west",
+        "Gobi desert north",
+        "oases (Silk Road)"
+      ],
+      "capital": null,
+      "major_cities": [],
+      "neighbor_ids": [
+        "india_trade",
+        "sarmatia",
+        "parthia_core"
+      ],
+      "resources": [
+        "silk (critical - Roman luxury)",
+        "jade",
+        "lacquerware",
+        "porcelain (not yet to Rome)",
+        "cinnamon (re-exported)"
+      ],
+      "peoples": [
+        "seres (Chinese - barely known)",
+        "sogdians (Silk Road merchants)",
+        "parthi (middlemen)",
+        "indians (middlemen)"
+      ],
+      "historical_notes": "Pliny condemns silk: 'Should then the Roman women be clothed in silk so that they may show their parts through it?' (Natural History 12.85). Rome tried sumptuary laws - failed. Parthia controls overland route, India controls sea route.",
+      "campaign_hooks": [
+        "Silk smuggling expeditions",
+        "Diplomatic mission to Serica (very rare)",
+        "Anti-silk moral panic",
+        "Silk Road banditry",
+        "Sogdian merchant politics"
+      ],
+      "elemental_affinity": {
+        "dominant": "balanced",
+        "secondary": "balanced",
+        "effects": "No bonus or penalty"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Monsoon winds (seasonal reversal)"
+        ],
+        "effects": "Seasonal monsoons (rain for 3 months), water magic enhanced, trade by sea possible only in monsoon season"
+      },
+      "magical_resonance": {
+        "type": "void",
+        "effect": "Magic is weaker (-1 spell level effect). Undead and elemental spirits are stronger. Divination is easier (clear skies)."
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "aethiopia_kush": {
+      "id": "aethiopia_kush",
+      "name": "Aethiopia (Kush/Nubia)",
+      "name_en": "Aethiopia below Egypt",
+      "type": "territory",
+      "parent": null,
+      "description": "Land of the Ethiopians south of Egypt. Pliny describes them as pious, long-lived, and never defeated. Gold mines in Nubia, but land itself is distant and hot.",
+      "climate": "Tropical - very hot, Nile flooding, desert south.",
+      "terrain": [
+        "Nile valley",
+        "desert east",
+        "desert west",
+        "Nubian mountains",
+        "cataracts (Nile rapids)"
+      ],
+      "capital": "Meroe",
+      "major_cities": [
+        "Meroe",
+        "Napata (former capital)",
+        "Kerma (ruins)"
+      ],
+      "neighbor_ids": [
+        "aegyptus",
+        "india_trade",
+        "garamantes (desert contact)"
+      ],
+      "resources": [
+        "gold (excellent mines - Nubia)",
+        "ebony",
+        "ivory",
+        "exotic animals",
+        "incense (via trade)",
+        "emeralds"
+      ],
+      "peoples": [
+        "aethiopes (Ethiopians - Kushites)",
+        "blemmyes (headless men - legend)",
+        "sciapodes (shadow-foot men - legend)",
+        "gomphiotes (tree-dwellers - legend)"
+      ],
+      "historical_notes": "Pliny: 'Ethiopians are the most pious of all peoples, the first to offer sacrifices.' They never fought back against Cambyses' invasion (legend). Long-lived - Pliny claims 120 years common. Gold mines worked for millennia. Candidus expedition reached them 1st century CE.",
+      "campaign_hooks": [
+        "Gold mining expedition to Meroe",
+        "Diplomatic mission to Ethiopians",
+        "Legendary peoples quest (Blemmyes, Sciapodes)",
+        "Nile cataract navigation",
+        "Exotic animal trading"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "void",
+        "effect": "Magic is weaker (-1 spell level effect). Undead and elemental spirits are stronger. Divination is easier (clear skies)."
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Metallic magic is enhanced (+1 spell level for transmutation spells affecting metal). Alchemy is more efficient (+2 bonus on alchemy checks)."
+      }
+    },
+    "insularum_graeciae": {
+      "id": "insularum_graeciae",
+      "name": "Insularum Graeciae",
+      "name_en": "Greek Islands",
+      "type": "region",
+      "description": "Aegean islands - Crete, Rhodes, Cyclades, Sporades. Maritime culture, trade hub.",
+      "climate": "Mediterranean - hot dry summers, mild wet winters",
+      "terrain": "Island archipelago, mountainous, rocky coastline",
+      "capital": null,
+      "major_cities": [
+        "Knossos (Crete)",
+        "Rhodos (Rhodes)",
+        "Delos (sacred island)",
+        "Athens (mainland gateway)"
+      ],
+      "population": "Moderate - island populations varied",
+      "resources": {
+        "natural": [
+          "olive oil",
+          "wine",
+          "fish",
+          "sponges",
+          "marble"
+        ],
+        "mineral": [
+          "marble (Pentelic, Thasian)",
+          "obsidian (Melos)"
+        ],
+        "agricultural": [
+          "olives",
+          "grapes",
+          "figs",
+          "barley"
+        ]
+      },
+      "peoples": [
+        "graeci"
+      ],
+      "trade": {
+        "routes": [
+          "Aegean sea routes",
+          "Piraeus-Athens connection",
+          "Rhodes-CNidian trade"
+        ],
+        "goods": [
+          "olive oil",
+          "wine",
+          "pottery",
+          "marble",
+          "sponges"
+        ]
+      },
+      "military_significance": "Naval power base - Athenian empire control. Rhodes: powerful navy. Crete: archery tradition.",
+      "gameplay_hooks": [
+        "Island hopping adventure (navigation, trade)",
+        "Pirate lair (Aegean pirates common)",
+        "Ancient ruins exploration (Minoan, Mycenaean)",
+        "Oracle pilgrimage (Delphi, Delos)",
+        "Naval battle (trireme combat)"
+      ],
+      "pliny_references": [
+        "Natural History 4.16-34 (Greek geography)"
+      ],
+      "campaign_seeds": [
+        "Lost treasure of Minoan Crete",
+        "Rhodian naval alliance",
+        "Delian League conspiracy",
+        "Cretan archer mercenary contract"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": false,
+        "effect": "No ley lines"
+      }
+    },
+    "magna_graecia": {
+      "id": "magna_graecia",
+      "name": "Magna Graecia",
+      "name_en": "Mainland Greece",
+      "type": "region",
+      "parent": "achaea",
+      "description": "Mainland Greece - Attica, Peloponnese, Boeotia, Thessaly. Birthplace of democracy, philosophy, Olympic games.",
+      "climate": "Mediterranean - hot dry summers, mild wet winters",
+      "terrain": "Mountainous, rocky, coastline with peninsulas",
+      "capital": "Athens (cultural, political)",
+      "major_cities": [
+        "Athens (democracy, philosophy)",
+        "Sparta (military state)",
+        "Corinth (isthmian trade)",
+        "Thebes (Boeotia)",
+        "Delphi (Oracle)",
+        "Olympia (games)"
+      ],
+      "population": "Large - Athens 50,000+, Sparta military society",
+      "resources": {
+        "natural": [
+          "olive oil",
+          "wine",
+          "marble",
+          "silver (Laurion mines)"
+        ],
+        "mineral": [
+          "silver (Laurion)",
+          "marble (Pentelic)",
+          "iron"
+        ],
+        "agricultural": [
+          "olives",
+          "grapes",
+          "grain",
+          "figs"
+        ]
+      },
+      "peoples": [
+        "graeci"
+      ],
+      "trade": {
+        "routes": [
+          "Aegean sea routes",
+          "Peloponnesian League",
+          "Delian League",
+          "Corinthian Isthmus"
+        ],
+        "goods": [
+          "olive oil",
+          "wine",
+          "pottery (Attic black-figure)",
+          "marble",
+          "philosophy (teachers)"
+        ]
+      },
+      "military_significance": "Sparta: hoplite dominance. Athens: naval power. Macedon: Philip/Alexander conquest. Roman protectorate.",
+      "gameplay_hooks": [
+        "Philosophical debate (Socrates, Plato, Aristotle)",
+        "Olympic games (athletics, competition)",
+        "Oracle of Delphi consultation",
+        "Spartan military training (agoge)",
+        "Athenian democracy politics",
+        "Macedonian invasion (Philip, Alexander)"
+      ],
+      "pliny_references": [
+        "Natural History 4.2-15 (Greek geography)",
+        "Natural History 7 (human nature)"
+      ],
+      "campaign_seeds": [
+        "Mystery of the Delphic Oracle",
+        "Spartan-King Demotion (political intrigue)",
+        "Alexander's Indian Campaign preparation",
+        "Philosopher's curse (Socrates' hemlock)",
+        "Olympic games sabotage"
+      ],
+      "elemental_affinity": {
+        "dominant": "fire",
+        "secondary": "air",
+        "effects": "+1 fire damage, advantage on saves vs heat, disadvantage on water spells"
+      },
+      "wind_patterns": {
+        "dominant_winds": [
+          "Variable"
+        ],
+        "effects": "No special wind effects"
+      },
+      "magical_resonance": {
+        "type": "neutral",
+        "effect": "No special magical effects"
+      },
+      "ley_lines": {
+        "present": true,
+        "effect": "Metallic magic is enhanced (+1 spell level for transmutation spells affecting metal). Alchemy is more efficient (+2 bonus on alchemy checks)."
+      }
+    }
+  }
+}

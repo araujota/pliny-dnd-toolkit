@@ -1,0 +1,1131 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "source": "Pliny the Elder, Roman onomastic practices, Celtic/Germanic/Greek naming traditions",
+    "description": "Naming conventions for Roman world peoples",
+    "last_updated": "2026-12-14"
+  },
+  "roman_naming": {
+    "id": "roman_naming",
+    "name": "Roman Naming Convention",
+    "name_en": "Roman Naming Convention",
+    "structure": "Praenomen (given name) + Nomen (clan name) + Cognomen (branch/nickname)",
+    "examples": [
+      {
+        "full_name": "Gaius Julius Caesar",
+        "praenomen": "Gaius",
+        "nomen": "Julius",
+        "cognomen": "Caesar",
+        "meaning": "Gaius (common praenomen), Julius (clan), Caesar (fourth-born or 'elephant' or 'cut from womb')"
+      },
+      {
+        "full_name": "Marcus Tullius Cicero",
+        "praenomen": "Marcus",
+        "nomen": "Tullius",
+        "cognomen": "Cicero",
+        "meaning": "Marcus (Mars-related), Tullius (clan), Cicero (chickpea - ancestor had bald head?)"
+      },
+      {
+        "full_name": "Publius Cornelius Scipio",
+        "praenomen": "Publius",
+        "nomen": "Cornelius",
+        "cognomen": "Scipio",
+        "meaning": "Publius (common), Cornelius (clan), Scipio (staff - ancestor carried staff?)"
+      },
+      {
+        "full_name": "Titus Flavius Vespasianus",
+        "praenomen": "Titus",
+        "nomen": "Flavius",
+        "cognomen": "Vespasianus",
+        "meaning": "Titus (common), Flavius (yellow-haired clan), Vespasianus (evening star - born at evening?)"
+      }
+    ],
+    "praenomina_common": [
+      {
+        "name": "Gaius",
+        "abbreviation": "C.",
+        "frequency": "Very common",
+        "meaning": "Rejoice (Etruscan origin?)"
+      },
+      {
+        "name": "Marcus",
+        "abbreviation": "M.",
+        "frequency": "Very common",
+        "meaning": "Dedicated to Mars"
+      },
+      {
+        "name": "Lucius",
+        "abbreviation": "L.",
+        "frequency": "Common",
+        "meaning": "Light (related to Lucina, goddess of birth)"
+      },
+      {
+        "name": "Numerius",
+        "abbreviation": "N.",
+        "frequency": "Common",
+        "meaning": "Ninth (born ninth child?)"
+      },
+      {
+        "name": "Titus",
+        "abbreviation": "T.",
+        "frequency": "Common",
+        "meaning": "Title of honor, or 'punitive'"
+      },
+      {
+        "name": "Publius",
+        "abbreviation": "P.",
+        "frequency": "Common",
+        "meaning": "Public, people-related"
+      },
+      {
+        "name": "Decimus",
+        "abbreviation": "D.",
+        "frequency": "Uncommon",
+        "meaning": "Tenth (born tenth child?)"
+      },
+      {
+        "name": "Quintus",
+        "abbreviation": "Q.",
+        "frequency": "Uncommon",
+        "meaning": "Fifth"
+      },
+      {
+        "name": "Sextus",
+        "abbreviation": "S.",
+        "frequency": "Uncommon",
+        "meaning": "Sixth"
+      },
+      {
+        "name": "Gnaeus",
+        "abbreviation": "Cn.",
+        "frequency": "Rare",
+        "meaning": "Born after (Cnaeus = 'born second time')"
+      },
+      {
+        "name": "Manius",
+        "abbreviation": "M'.",
+        "frequency": "Rare",
+        "meaning": "Good, good man"
+      },
+      {
+        "name": "Appius",
+        "abbreviation": "Ap.",
+        "frequency": "Rare",
+        "meaning": "Non-Roman origin (Sabine?)"
+      }
+    ],
+    "nomina_gentilicia_clan_names": [
+      {
+        "name": "Julius",
+        "meaning": "Down from Iulus (son of Aeneas). Julian clan claimed descent from Venus.",
+        "famous": [
+          "Gaius Julius Caesar",
+          "Augustus (originally Gaius Octavius Thurinus)"
+        ]
+      },
+      {
+        "name": "Cornelius",
+        "meaning": "Horn (cornu) or 'wave'. Cornelii Scipiones - famous generals.",
+        "famous": [
+          "Publius Cornelius Scipio Africanus",
+          "Lucius Cornelius Sulla"
+        ]
+      },
+      {
+        "name": "Claudius",
+        "meaning": "Lame (claudus). Claudii - ancient patrician clan, later emperors.",
+        "famous": [
+          "Appius Claudius Caecus (censor)",
+          "Claudius (emperor)",
+          "Nero (Julio-Claudian)"
+        ]
+      },
+      {
+        "name": "Flavius",
+        "meaning": "Yellow-haired (flavus). Flavian dynasty.",
+        "famous": [
+          "Vespasian",
+          "Titus",
+          "Domitian"
+        ]
+      },
+      {
+        "name": "Tullius",
+        "meaning": "Related to Tullus (whirlpool?). Tullii - plebeian family.",
+        "famous": [
+          "Marcus Tullius Cicero (orator)"
+        ]
+      },
+      {
+        "name": "Valerius",
+        "meaning": "To be strong (valere). Valerii - patrician clan.",
+        "famous": [
+          "Publius Valerius Publicola (Republic founder)"
+        ]
+      },
+      {
+        "name": "Antonius",
+        "meaning": "Priceless, beyond praise. Antonii - plebeian clan.",
+        "famous": [
+          "Marcus Antonius (Mark Antony)",
+          "Crinus (triumphator)"
+        ]
+      },
+      {
+        "name": "Aemilius",
+        "meaning": "Rival, emulating. Aemilii - patrician clan.",
+        "famous": [
+          "Lucius Aemilius Paullus (conquered Macedon)"
+        ]
+      },
+      {
+        "name": "Furius",
+        "meaning": "Fury (furor). Furii - clan with mythological connections.",
+        "famous": [
+          "Gaius Furius Crescens (early Republic)"
+        ]
+      },
+      {
+        "name": "Licinius",
+        "meaning": "Related to Licinus (lightning?). Licinii - plebeian clan.",
+        "famous": [
+          "Titus Licinius Crassus (general)"
+        ]
+      }
+    ],
+    "cognomina_surnames": [
+      {
+        "name": "Caesar",
+        "meaning": "Fourth-born, or 'elephant', or 'cut from womb' (caesaries = hair?). Julian clan.",
+        "usage": "Julii Caesares - became title 'Augustus'"
+      },
+      {
+        "name": "Cicero",
+        "meaning": "Chickpea (cicer). Possibly ancestor had bald head or sold chickpeas.",
+        "usage": "Tullii Cicero"
+      },
+      {
+        "name": "Scipio",
+        "meaning": "Staff, walking stick. Possibly ancestor carried staff or had bandaged leg.",
+        "usage": "Cornelii Scipiones - famous generals"
+      },
+      {
+        "name": "Africanus",
+        "meaning": "Conqueror of Africa (title, not surname). Scipio's title for Punic Wars victory.",
+        "usage": "Cornelii Scipiones Africanus"
+      },
+      {
+        "name": "Germanicus",
+        "meaning": "Conqueror of Germania (title). Title for those who victories in Germania.",
+        "usage": "Julii Claudii Germanici"
+      },
+      {
+        "name": "Britannicus",
+        "meaning": "Conqueror of Britain (title). Title for Claudius' son.",
+        "usage": "Julii Claudii Britannici"
+      },
+      {
+        "name": "Dacicus",
+        "meaning": "Conqueror of Dacia (title). Trajan's title.",
+        "usage": "Ulpia Traiana Dacica"
+      },
+      {
+        "name": "Rex",
+        "meaning": "King (title, sometimes ironic). Used for client kings or as insult.",
+        "usage": "Various - often honorific or mocking"
+      },
+      {
+        "name": "Magnus",
+        "meaning": "Great (title). Alexander Magnus, Pompey Magnus.",
+        "usage": "Honorific for great generals"
+      },
+      {
+        "name": "Felix",
+        "meaning": "Fortunate, lucky. Common cognomen.",
+        "usage": "Various clans"
+      },
+      {
+        "name": "Maximus",
+        "meaning": "Greatest. Common cognomen.",
+        "usage": "Various clans"
+      },
+      {
+        "name": "Rufus",
+        "meaning": "Red-haired. Descriptive cognomen.",
+        "usage": "Various clans"
+      },
+      {
+        "name": "Niger",
+        "meaning": "Black (hair or skin). Descriptive cognomen.",
+        "usage": "Various clans"
+      },
+      {
+        "name": "Crassus",
+        "meaning": "Fat, dense. Descriptive cognomen.",
+        "usage": "Licinii Crassi, Pompeii Crassi"
+      },
+      {
+        "name": "Balbus",
+        "meaning": "Stammerer. Descriptive cognomen.",
+        "usage": "Cornelii Balbi"
+      },
+      {
+        "name": "Cato",
+        "meaning": "Wise, prudent. Descriptive cognomen.",
+        "usage": "Porcii Catones"
+      }
+    ],
+    "slaves_freedmen_naming": {
+      "slaves": "Slaves typically given single name (Servus, Felix, Tryphon). No family name until freed.",
+      "freedmen": "When freed, take former master's praenomen + nomen. Add cognomen showing former master (e.g., 'Tullius Tiro' = Cicero's freedman secretary Tiro).",
+      "example": "Marcus Tullius Cicero's slave Tiro becomes 'Marcus Tullius Tiro' when freed."
+    },
+    "imperial_naming": {
+      "description": "Emperors take titles indicating conquest. Family members adopt imperial names.",
+      "titles": [
+        "Augustus - revered, majestic (Octavian's title)",
+        "Caesar - originally clan name, now title for heir/apparent",
+        "Pater Patriae - Father of the Fatherland (honorific)",
+        "Germanicus - conqueror of Germania",
+        "Britannicus - conqueror of Britain",
+        "Dacicus - conqueror of Dacia",
+        "Sarmaticus - conqueror of Sarmatia",
+        "Parthicus - conqueror of Parthia",
+        "Optimus - the best (honorific)",
+        " Felix - fortunate (honorific)",
+        "Magnus - great (honorific)"
+      ],
+      "example": "Titus Flavius Vespasianus Germanicus - emperor Titus, Flavian dynasty, conqueror of Germania"
+    }
+  },
+  "celtic_naming": {
+    "id": "celtic_naming",
+    "name": "Celtic/Gaulish Naming Convention",
+    "name_en": "Celtic/Gaulish Naming Convention",
+    "structure": "Single name (no clan names). Descriptive or mythological names. Some double names.",
+    "examples": [
+      {
+        "name": "Vercingetorix",
+        "meaning": "Great king (ver = great, cingeto = king, -rix = king suffix). Arverni leader."
+      },
+      {
+        "name": "Divitiacus",
+        "meaning": "The druid (divo = sacred, -tiacus = suffix). Aedui chief, Caesar's ally."
+      },
+      {
+        "name": "Orgetorix",
+        "meaning": "Very warrior (orix = warrior, -geto = very). Leader of conspiracy, executed."
+      },
+      {
+        "name": "Boudica",
+        "meaning": "Victory (bod = victory, -ica = suffix). British queen, led revolt 60-61 CE."
+      },
+      {
+        "name": "Caratacus",
+        "meaning": "Beloved (car = beloved, -acus = suffix). British king, resisted Rome."
+      },
+      {
+        "name": "Viridomarus",
+        "meaning": "Man of the sea (vir = man, -domarus = sea?). Gallic chieftain."
+      },
+      {
+        "name": "Casticus",
+        "meaning": "The youngest (cast = youngest?). Haedui chief."
+      },
+      {
+        "name": "Lisus",
+        "meaning": "The swift? Or related to light (lucere?). Gaulish chieftain."
+      }
+    ],
+    "common_elements": [
+      {
+        "element": "-rix / -rix",
+        "meaning": "King, ruler. Ver-cingetorix (great king), Dumnorix (world king), Orgetorix."
+      },
+      {
+        "element": "Bod- / -boud-",
+        "meaning": "Victory. Boudica (victory queen), Victorix."
+      },
+      {
+        "element": "Rig- / -rix",
+        "meaning": "King, ruler. Vercingetorix, Dumnorix."
+      },
+      {
+        "element": "-marus",
+        "meaning": "Sea, great. Viridomarus, Cingetorix."
+      },
+      {
+        "element": "Dev- / -deva",
+        "meaning": "God, divine. Deva (goddess), Deva-retorix."
+      },
+      {
+        "element": "Uxo-",
+        "meaning": "Excellent, noble. Uxo-rig-s (noble king)."
+      },
+      {
+        "element": "-nos",
+        "meaning": "We, our. -nos suffix in compounds."
+      },
+      {
+        "element": "Lug-",
+        "meaning": "Light, lightness. Lugus (god), Lugdunum (Lyon - 'light fortress')."
+      },
+      {
+        "element": "Tarv-",
+        "meaning": "Bull, strong. Tarvos (bull god), Tarv-s (strong)."
+      },
+      {
+        "element": "Es-",
+        "meaning": "Horse. Epona (horse goddess), Esus (horse god)."
+      }
+    ],
+    "deities": [
+      {
+        "name": "Esus",
+        "meaning": "The good god? Horse god. Sacrificed to (Roman interpretation)."
+      },
+      {
+        "name": "Taranis",
+        "meaning": "Thunder god (Welsh Taranis). Identified with Jupiter."
+      },
+      {
+        "name": "Teutates",
+        "meaning": "People god? Tribal deity. Sacrificed to (Roman interpretation)."
+      },
+      {
+        "name": "Lugus",
+        "meaning": "Light, lightness. Identified with Mercury. Lugdunum named for him."
+      },
+      {
+        "name": "Epona",
+        "meaning": "Horse goddess. Cavalry protection. Worried by Romans too."
+      },
+      {
+        "name": "Sucellus",
+        "meaning": "Strong god, hammer. Identified with Hercules."
+      },
+      {
+        "name": "Cernunnos",
+        "meaning": "Horned god. Nature, animals. Antlered figure on Pillar of the Boat."
+      }
+    ]
+  },
+  "germanic_naming": {
+    "id": "germanic_naming",
+    "name": "Germanic Naming Convention",
+    "name_en": "Germanic Naming Convention",
+    "structure": "Single name (no clan names). Descriptive, often compound names. Warrior culture.",
+    "examples": [
+      {
+        "name": "Arminius",
+        "meaning": "Whole, army (armin = army, -ius = suffix). Cherusci chief, destroyed 3 legions."
+      },
+      {
+        "name": "Maroboduus",
+        "meaning": "Great man (maro = great, -oduus = man?). Marcomanni king."
+      },
+      {
+        "name": "Catuvolcus",
+        "meaning": "Battle wolf (catu = battle, -volcus = wolf). Eburone leader."
+      },
+      {
+        "name": "Indutiomarus",
+        "meaning": "Great fighter (induo = fighter, -marus = great?). Trebii leader."
+      },
+      {
+        "name": "Cingetorix",
+        "meaning": "Girded king (cingeto = gird, -rix = king). Eburone leader, guerrilla warfare."
+      },
+      {
+        "name": "Ambiorix",
+        "meaning": "Very king (amio = very, -rix = king). Eburone leader, destroyed Roman legions."
+      },
+      {
+        "name": "Trevir",
+        "meaning": "Triple man? Or related to three (tre = three). Tribe name."
+      },
+      {
+        "name": "Suebi",
+        "meaning": "The own people? Or 'one who lives at own place'. Tribe confederation."
+      }
+    ],
+    "common_elements": [
+      {
+        "element": "-icus / -acus",
+        "meaning": "Suffix for male names. Arminius, Maroboduus."
+      },
+      {
+        "element": "-rix",
+        "meaning": "King, ruler (Celtic borrowing). Ambiorix, Cingetorix."
+      },
+      {
+        "element": "Maro-",
+        "meaning": "Great, son. Maroboduus."
+      },
+      {
+        "element": "Catu-",
+        "meaning": "Battle. Catuvolcus."
+      },
+      {
+        "element": "-wolf / -wulf",
+        "meaning": "Wolf. Common in Germanic names (Ari-wulf, etc.)."
+      },
+      {
+        "element": "-ric / -ricus",
+        "meaning": "Ruler, power. Alaric (all ruler), Theodoric (people ruler)."
+      },
+      {
+        "element": "-mund",
+        "meaning": "Protection. Edmund (prosperity protection), Raymond (protection counsel)."
+      },
+      {
+        "element": "-gar / -ger",
+        "meaning": "Spear. Edgar (spear riches), Gerd (spear enclosure)."
+      },
+      {
+        "element": "-helm",
+        "meaning": "Helmet, protection. Walter (ruler army), Emrich (universal ruler)."
+      },
+      {
+        "element": "-beraht",
+        "meaning": "Bright, famous. Albert (noble bright), Bert (bright)."
+      }
+    ],
+    "deities": [
+      {
+        "name": "Donar",
+        "meaning": "Thunder god (Thor in Norse). Identified with Hercules/Dagus."
+      },
+      {
+        "name": "Tiwaz",
+        "meaning": "Sky father god (Tyr in Norse). Single-eyed, sacrificed hand. Identified with Mars."
+      },
+      {
+        "name": "Wodan",
+        "meaning": "Fury, inspiration god (Odin in Norse). Identified with Mercury. Wild hunt leader."
+      },
+      {
+        "name": "Donar",
+        "meaning": "Thunder god. Hammer weapon, goat-drawn chariot. Sacrificed to (Roman interpretation)."
+      },
+      {
+        "name": "Nerthus",
+        "meaning": "Earth mother goddess. Identified with Terra Mater. Sacred grove, pig sacrifice."
+      },
+      {
+        "name": "Ziu",
+        "meaning": "Sky god (Norse Tyr). Identified with Jupiter. Spear, justice."
+      }
+    ]
+  },
+  "greek_naming": {
+    "id": "greek_naming",
+    "name": "Greek Naming Convention",
+    "name_en": "Greek Naming Convention",
+    "structure": "Single name (no clan names except patronymics). Descriptive or mythological names.",
+    "examples": [
+      {
+        "name": "Socrates",
+        "meaning": "Sound judgment (sokos = sound, -rates = judgment). Philosopher, executed 399 BCE."
+      },
+      {
+        "name": "Plato",
+        "meaning": "Broad, wide (platus). Or 'broad-shouldered'. Philosopher, Academy founder."
+      },
+      {
+        "name": "Aristotle",
+        "meaning": "Best purpose (aristos = best, -teles = purpose). Philosopher, Alexander's tutor."
+      },
+      {
+        "name": "Alexander",
+        "meaning": "Defender of men (alexein = defend, -andros = men). Alexander the Great."
+      },
+      {
+        "name": "Pericles",
+        "meaning": "Surrounded by excellence (peri = around, -cles = excellence). Athenian statesman."
+      },
+      {
+        "name": "Demosthenes",
+        "meaning": "Strength of the people (demos = people, -sthenes = strength). Orator."
+      },
+      {
+        "name": "Homer",
+        "meaning": "Hostage, or 'blind poet' (homao = to join?). Epic poet."
+      },
+      {
+        "name": "Euclid",
+        "meaning": "Good glory (eu = good, -kleos = glory). Mathematician."
+      }
+    ],
+    "common_elements": [
+      {
+        "element": "-cles / -clus",
+        "meaning": "Glory, fame. Pericles, Sophocles, Thucydides."
+      },
+      {
+        "element": "-andros / -andri",
+        "meaning": "Of men. Alexander (defender of men), Filippos (friend of horses)."
+      },
+      {
+        "element": "-machos",
+        "meaning": "Battle, fight. Perimachos (surrounded by battle), Telemachos (far from battle)."
+      },
+      {
+        "element": "-nomos",
+        "meaning": "Law, pasture. Solon (lawgiver), Kleisthenes (late power)."
+      },
+      {
+        "element": "-menes / -mentis",
+        "meaning": "Mind, thought. Pericles (excellence surrounded by mind)."
+      },
+      {
+        "element": "Nike-",
+        "meaning": "Victory. Nike (goddess of victory), Nikandros."
+      },
+      {
+        "element": "Theos-",
+        "meaning": "God. Theodoros (gift of God), Theokritos (god-nourished)."
+      },
+      {
+        "element": "Hippo-",
+        "meaning": "Horse. Hippocrates (horse power), Hippolyta (horse-bull)."
+      },
+      {
+        "element": "-genia",
+        "meaning": "Born of, offspring. Euphemia (good speech), Nicogene (noble-born)."
+      }
+    ]
+  },
+  "place_naming": {
+    "id": "place_naming",
+    "name": "Place Naming Conventions",
+    "name_en": "Place Naming Conventions",
+    "roman_colonies": {
+      "pattern": "Colonia + [Name] - Roman colony",
+      "examples": [
+        "Colonia Iulia Numeria - Caesar's colony",
+        "Colonia Augusta - Augustus' colony",
+        "Colonia Flavia - Flavian colony",
+        "Colonia Concordia - colony of harmony"
+      ]
+    },
+    "municipia": {
+      "pattern": "Municipium + [Name] - town with local self-government",
+      "examples": [
+        "Municipium Aemilianum",
+        "Municipium Tarentinum"
+      ]
+    },
+    "oppida": {
+      "pattern": "Oppidum + [Name] - fortified settlement (often pre-Roman)",
+      "examples": [
+        "Oppidum Gergovia (Gergovia - Gaulish hillfort)",
+        "Oppidum Alesia (Alesia - Vercingetorix's last stand)"
+      ]
+    },
+    "natural_features": {
+      "pattern": "Mons (mountain), Flumen (river), Lacus (lake), Desertum (desert), Insula (island)",
+      "examples": [
+        "Mons Vesuvius (Mount Vesuvius)",
+        "Mons Apenninus (Apennine Mountains)",
+        "Flumen Rhenus (Rhine River)",
+        "Flumen Nilus (Nile River)",
+        "Flumen Tiberis (Tiber River)",
+        "Flumen Euphrates (Euphrates River)",
+        "Lacus Lemannus (Lake Geneva)",
+        "Desertum Syrium (Syrian Desert)",
+        "Insula Sardinia (Island of Sardinia)",
+        "Insula Sicilia (Island of Sicily)"
+      ]
+    },
+    "provincial_capitals": {
+      "pattern": "[City Name] (often colonia or municipium)",
+      "examples": [
+        "Roma (Rome - capital of empire)",
+        "Mediolanum (Milan - Gaulcisalpine capital)",
+        "Massalia (Marseille - Gallia Narbonensis)",
+        "Nemausus (Nîmes - Gallia Narbonensis capital)",
+        "Lugdunum (Lyon - Gallia Lugdunensis capital)",
+        "Emerita Augusta (Mérida - Lusitania capital)",
+        "Tarraco (Tarragona - Tarraconensis capital)",
+        "Carthago (Carthage - Africa Proconsularis)",
+        "Alexandria (Alexandria - Aegyptus)",
+        "Antiochia (Antioch - Syria)",
+        "Caesarea Maritima (Judea)"
+      ]
+    }
+  },
+  "name_generators": {
+    "id": "name_generators",
+    "name": "Name Generator Lists",
+    "name_en": "Name Generator Lists",
+    "roman_praenomina_male": [
+      "Gaius",
+      "Marcus",
+      "Lucius",
+      "Numerius",
+      "Titus",
+      "Publius",
+      "Decimus",
+      "Quintus",
+      "Sextus",
+      "Gnaeus",
+      "Manius",
+      "Appius",
+      "Aulus",
+      "Tiberius",
+      "Servius",
+      "Egnatius",
+      "Vibius",
+      "Antius",
+      "Spurius",
+      "Postumus",
+      "Crispinus",
+      "Agrippa"
+    ],
+    "roman_nomina_clan_names": [
+      "Julius",
+      "Cornelius",
+      "Claudius",
+      "Flavius",
+      "Tullius",
+      "Valerius",
+      "Antonius",
+      "Aemilius",
+      "Furius",
+      "Licinius",
+      "Fabius",
+      "Aurelius",
+      "Sempronius",
+      "Quinctilius",
+      "Vibius",
+      "Pompeius",
+      "Licinius",
+      "Servilius",
+      "Atilius",
+      "Calpurnius"
+    ],
+    "roman_cognomina_surnames": [
+      "Caesar",
+      "Cicero",
+      "Scipio",
+      "Africanus",
+      "Germanicus",
+      "Britannicus",
+      "Dacicus",
+      "Magnus",
+      "Rex",
+      "Felix",
+      "Maximus",
+      "Rufus",
+      "Niger",
+      "Crassus",
+      "Balbus",
+      "Cato",
+      "Sulla",
+      "Cinna",
+      "Sertorius",
+      "Lepidus",
+      "Agrippa",
+      "Drusus",
+      "Varus",
+      "Quintilius",
+      "Varus"
+    ],
+    "celtic_gaulish_names": [
+      "Vercingetorix",
+      "Divitiacus",
+      "Orgetorix",
+      "Boudica",
+      "Caratacus",
+      "Viridomarus",
+      "Casticus",
+      "Lisus",
+      "Dumnorix",
+      "Tasgetius",
+      "Congvetalles",
+      "Liter",
+      "Gobannitus",
+      "Coloman",
+      "Adminius",
+      "Verica",
+      "Cogidubnus",
+      "Caratancus",
+      "Tudrus",
+      "Vassus"
+    ],
+    "germanic_names": [
+      "Arminius",
+      "Maroboduus",
+      "Catuvolcus",
+      "Indutiomarus",
+      "Cingetorix",
+      "Ambiorix",
+      "Trevir",
+      "Suebi",
+      "Cherusci",
+      "Tenchteri",
+      "Usipetes",
+      "Nervii",
+      "Batavi",
+      "Frisii",
+      "Chatti",
+      "Hermunduri",
+      "Marcomanni",
+      "Quadi",
+      "Suebi"
+    ],
+    "greek_names": [
+      "Socrates",
+      "Plato",
+      "Aristotle",
+      "Alexander",
+      "Pericles",
+      "Demosthenes",
+      "Homer",
+      "Euclid",
+      "Pindar",
+      "Sophocles",
+      "Euripides",
+      "Thucydides",
+      "Xenophon",
+      "Herodotus",
+      "Hippocrates",
+      "Archimedes",
+      "Pythagoras",
+      "Democritus",
+      "Epicurus",
+      "Zeno"
+    ]
+  },
+  "magical_naming": {
+    "id": "magical_naming",
+    "name": "Magical Naming",
+    "name_en": "Names with Magical Properties",
+    "description": "Certain names have magical properties or associations. Pliny (Book 28) discusses names and their power. Names can affect luck, health, destiny.",
+    "structure": {
+      "name_power": "Names carry power. Knowing true name gives power over individual. Some names attract luck, others misfortune.",
+      "omen_names": "Names that predict future (e.g., 'Felix' = lucky, 'Miser' = wretched)",
+      "divine_names": "Names of gods used as personal names (e.g., 'Iovis' = of Jupiter)",
+      "magical_names": "Names with magical properties (e.g., 'Hecate' = witchcraft, 'Apollo' = healing)"
+    },
+    "examples": {
+      "auspicious_names": [
+        {
+          "name": "Felix",
+          "meaning": "Lucky, fortunate",
+          "magical_effect": "+1 to Charisma checks, advantage on saves against fear"
+        },
+        {
+          "name": "Fortunatus",
+          "meaning": "Fortunate",
+          "magical_effect": "Once per day, reroll failed save"
+        },
+        {
+          "name": "Victor",
+          "meaning": "Conqueror",
+          "magical_effect": "+1 damage with weapon attacks"
+        },
+        {
+          "name": "Salvius",
+          "meaning": "Savior",
+          "magical_effect": "Healing spells cast on you are +1 spell level"
+        },
+        {
+          "name": "Iovis",
+          "meaning": "Of Jupiter",
+          "magical_effect": "Resistance to lightning damage, advantage on saves against storms"
+        }
+      ],
+      "inauspicious_names": [
+        {
+          "name": "Miser",
+          "meaning": "Wretched",
+          "magical_effect": "Disadvantage on Charisma checks, disadvantage on saves against fear"
+        },
+        {
+          "name": "Tristis",
+          "meaning": "Sad",
+          "magical_effect": "Disadvantage on Wisdom saves against fear"
+        },
+        {
+          "name": "Mortuus",
+          "meaning": "Dead",
+          "magical_effect": "Undead are suspicious, can sense undead"
+        },
+        {
+          "name": "Lucifuga",
+          "meaning": "Light-fleeing",
+          "magical_effect": "Disadvantage on saves against light-based attacks"
+        }
+      ],
+      "divine_names": [
+        {
+          "name": "Iovis",
+          "meaning": "Of Jupiter",
+          "magical_effect": "Resistance to lightning, advantage on saves against storms"
+        },
+        {
+          "name": "Martis",
+          "meaning": "Of Mars",
+          "magical_effect": "+1 damage with weapon attacks, advantage on Intimidation"
+        },
+        {
+          "name": "Veneris",
+          "meaning": "Of Venus",
+          "magical_effect": "+1 Charisma, advantage on Persuasion"
+        },
+        {
+          "name": "Mercurii",
+          "meaning": "Of Mercury",
+          "magical_effect": "+1 Dexterity, advantage on Deception"
+        }
+      ],
+      "magical_names": [
+        {
+          "name": "Hecate",
+          "meaning": "Witchcraft",
+          "magical_effect": "Can cast 'detect magic' once per day"
+        },
+        {
+          "name": "Apollo",
+          "meaning": "Healing",
+          "magical_effect": "Healing spells cast on you are +1 spell level"
+        },
+        {
+          "name": "Diana",
+          "meaning": "Moon, hunting",
+          "magical_effect": "Can see in darkness, advantage on Survival checks in forests"
+        },
+        {
+          "name": "Neptunus",
+          "meaning": "Sea",
+          "magical_effect": "Can breathe underwater, resistance to cold damage"
+        }
+      ]
+    },
+    "mechanical_hooks": [
+      "Name divination - DC 14 Arcana or Religion check to determine name's magical properties",
+      "True name power - knowing true name gives advantage on saves against that individual's spells",
+      "Name change ritual - DC 16 Arcana or Religion check to change name and gain new magical properties",
+      "Omen names - DM can assign names based on predicted future (e.g., baby named 'Victor' will be a conqueror)"
+    ],
+    "pliny_references": [
+      "Natural History 28 (names and their power)"
+    ],
+    "gameplay_integration": {
+      "character_creation": "Players can choose names with magical properties. DM can assign names based on predicted destiny.",
+      "narrative": "Names affect how NPCs react. Felix attracts friends, Miser repels them. Divine names attract divine attention.",
+      "magic": "Names can be used in magical rituals. True names give power over individuals. Name changes require ritual.",
+      "encounters": "NPCs with auspicious names are favored by fate. NPCs with inauspicious names are cursed."
+    }
+  },
+  "egyptian_naming": {
+    "id": "egyptian_naming",
+    "name": "Aegyptii Naming",
+    "name_en": "Egyptian Names",
+    "structure": "Theophoric names (god-containing): -ram (Seti, Ptah-ram), -naech (Hathor-naech), -mut (Amun-mut). Names describe gods or qualities.",
+    "examples": {
+      "male": [
+        "Ramesses (Seti is born)",
+        "Amunhotep (Amun is content)",
+        "Thutmose (Thoth is born)",
+        "Ptahhotep (Ptah is content)",
+        "Setnakht (Set is strong)"
+      ],
+      "female": [
+        "Nefertiti (The beautiful one has come)",
+        "Cleopatra (Father's glory)",
+        "Hatshepsut (Foremost of noble women)",
+        "Isis (Goddess Isis)",
+        "Nefertari (The beautiful companion)"
+      ]
+    },
+    "common_elements": [
+      {
+        "element": "-ram",
+        "meaning": "Seti is born / Seti is lord",
+        "god": "Seti"
+      },
+      {
+        "element": "-hotep",
+        "meaning": "Content / Peace",
+        "god": "Various"
+      },
+      {
+        "element": "-naech",
+        "meaning": "Eternal / Living",
+        "god": "Hathor"
+      },
+      {
+        "element": "-mut",
+        "meaning": "Mother / Amun-mut",
+        "god": "Amun, Mut"
+      },
+      {
+        "element": "-ptah",
+        "meaning": "Ptah",
+        "god": "Ptah"
+      },
+      {
+        "element": "-ra",
+        "meaning": "Ra / Sun",
+        "god": "Ra"
+      }
+    ],
+    "deities": [
+      {
+        "name": "Ra",
+        "name_en": "Sun God",
+        "domain": "Sun, creation, kingship",
+        "naming_use": "-ra (of Ra)"
+      },
+      {
+        "name": "Osiris",
+        "name_en": "God of Dead",
+        "domain": "Death, resurrection, afterlife",
+        "naming_use": "-osiris (of Osiris)"
+      },
+      {
+        "name": "Isis",
+        "name_en": "Goddess of Magic",
+        "domain": "Magic, healing, motherhood",
+        "naming_use": "Isis"
+      },
+      {
+        "name": "Hathor",
+        "name_en": "Goddess of Love",
+        "domain": "Love, beauty, music",
+        "naming_use": "-naech (of Hathor)"
+      },
+      {
+        "name": "Thoth",
+        "name_en": "God of Wisdom",
+        "domain": "Wisdom, magic, writing",
+        "naming_use": "-thoth (of Thoth)"
+      },
+      {
+        "name": "Anubis",
+        "name_en": "God of Dead",
+        "domain": "Death, embalming",
+        "naming_use": "-anubis (of Anubis)"
+      },
+      {
+        "name": "Seti",
+        "name_en": "God of Storms",
+        "domain": "Storms, chaos, strength",
+        "naming_use": "-ram (of Seti)"
+      },
+      {
+        "name": "Amun",
+        "name_en": "Hidden God",
+        "domain": "Air, hidden, king of gods",
+        "naming_use": "-amun (of Amun)"
+      }
+    ],
+    "magical_properties": {
+      "theophoric_power": "Names containing gods carry divine protection. 'Amunhotep' is protected by Amun.",
+      "divine_names": "Names of gods used as personal names are powerful but risky (attract divine attention).",
+      "healing_names": "Egyptian names often relate to health. 'Ptahhotep' (Ptah is content) = healed by Ptah.",
+      "afterlife_names": "Names relating to afterlife (Osiris, Anubis) protect from death, undead."
+    },
+    "pliny_references": [
+      "Natural History 22 (Egyptian medicine)",
+      "Natural History 32 (Egyptian gems)"
+    ],
+    "campaign_hooks": [
+      "Egyptian character with theophoric name - divine protection or divine attention?",
+      "Name divination - what god does name favor?",
+      "Name change ritual - change name to gain divine protection",
+      "Cursed name - name contains god that curses individual"
+    ]
+  },
+  "jewish_naming": {
+    "id": "jewish_naming",
+    "name": "Iudaei Naming",
+    "name_en": "Jewish Names",
+    "structure": "Hebrew names, often theophoric (god-containing): -el (God-containing: Michael, Gabriel), -yah (Yahweh-containing: Elijah, Jeremiah). Names describe God or qualities.",
+    "examples": {
+      "male": [
+        "Michael (Who is like God?)",
+        "Gabriel (God is my strength)",
+        "Elijah (My God is Yahweh)",
+        "Jeremiah (God exalts)",
+        "Isaiah (God is salvation)",
+        "Moses (Drawn out)"
+      ],
+      "female": [
+        "Sarah (Princess)",
+        "Rebecca (Captivating)",
+        "Leah (Weary)",
+        "Rachel (Ewe)",
+        "Miriam (Bitter or Beloved)",
+        "Esther (Star)"
+      ]
+    },
+    "common_elements": [
+      {
+        "element": "-el",
+        "meaning": "God",
+        "god": "Elohim"
+      },
+      {
+        "element": "-yah",
+        "meaning": "Yahweh",
+        "god": "Yahweh"
+      },
+      {
+        "element": "-jo",
+        "meaning": "God (prefix)",
+        "god": "Jehovah"
+      },
+      {
+        "element": "-iah",
+        "meaning": "Yahweh (suffix)",
+        "god": "Yahweh"
+      }
+    ],
+    "deities": [
+      {
+        "name": "Yahweh",
+        "name_en": "Lord",
+        "domain": "God of Israel, creator, king",
+        "naming_use": "-yah, -yah (of Yahweh)"
+      },
+      {
+        "name": "Elohim",
+        "name_en": "God",
+        "domain": "God, judge, creator",
+        "naming_use": "-el (of God)"
+      },
+      {
+        "name": "El Elyon",
+        "name_en": "God Most High",
+        "domain": "Supreme god",
+        "naming_use": "-elyon (of Most High)"
+      },
+      {
+        "name": "El Shaddai",
+        "name_en": "God Almighty",
+        "domain": "Almighty god",
+        "naming_use": "-shaddai (of Almighty)"
+      }
+    ],
+    "magical_properties": {
+      "theophoric_power": "Names containing God carry divine protection. 'Michael' (Who is like God?) = no one like God, protected by God.",
+      "divine_names": "Names of God used as personal names are powerful but risky (attract divine attention, blasphemous if misused).",
+      "covenant_names": "Circumcision on 8th day (Pliny Book 11 discusses). Covenant with God. Name change after circumcision?",
+      "prophetic_names": "Names of prophets (Elijah, Isaiah) carry prophetic power. Can cast 'divination' once per day?"
+    },
+    "pliny_references": [
+      "Natural History 7 (Jewish customs)",
+      "Natural History 11 (circumcision)"
+    ],
+    "campaign_hooks": [
+      "Jewish character with theophoric name - divine protection or divine attention?",
+      "Name divination - what god does name favor?",
+      "Name change ritual - change name to gain divine protection",
+      "Prophetic name - name carries prophecy, can cast 'divination' once per day"
+    ]
+  }
+}

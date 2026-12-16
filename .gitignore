@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local play state and credentials
+/campaigns/*
+!/campaigns/templates/
+!/campaigns/templates/**
+/campaign_mode_config.json
+*.db
+*.db-*
+*.sqlite*
+.env
+.env.*
+.pytest_cache/

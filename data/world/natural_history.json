@@ -1,0 +1,726 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "source": "Pliny the Elder, Naturalis Historia Books 8, 10, 33-37 (c. 77 CE)",
+    "description": "Natural phenomena, creatures, and resources known to the Roman world",
+    "last_updated": "2026-12-14"
+  },
+  "creatures": {
+    "lion": {
+      "id": "lion",
+      "name": "Leo",
+      "name_en": "Lion",
+      "type": "beast",
+      "category": "land_animal",
+      "habitat": "North Africa (Numidia, Mauretania), Syria, Mesopotamia. Also in Roman arenas (venationes).",
+      "region_ids": [
+        "africa_proconsularis",
+        "numidia",
+        "mauretania_tingitana",
+        "syria",
+        "mesopotamia_rome"
+      ],
+      "pliny_description": "Pliny (Book 8): 'The lion is the most brave of animals... no report of their fear.' King of beasts. Hunts by ambush, roar strikes terror. Mates once a year in winter. Lives 100+ years (legendary).",
+      "mechanical_stats": {
+        "challenge_rating": 1,
+        "armor_class": 12,
+        "hit_points": "25 (5d10)",
+        "speed": "50 ft",
+        "strength": 17,
+        "dexterity": 15,
+        "constitution": 13,
+        "intelligence": 3,
+        "wisdom": 12,
+        "charisma": 7,
+        "skills": [
+          "Perception +5",
+          "Stealth +4",
+          "Survival +3"
+        ],
+        "senses": [
+          "passive Perception 13",
+          "darkvision 60 ft"
+        ],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {
+        "keen_sight_and_smell": "Advantage on Wisdom (Perception) checks relying on sight or smell.",
+        "pounce": "If moves 20+ ft and hits with claw attack, target must make DC 14 STR save or fall prone. One attack as bonus action.",
+        "rampage": "When crits or reduces creature to 0 HP, can make bite attack as bonus action."
+      },
+      "combat_tactics": "Ambush predator - stalks prey, closes distance, attacks with claw/bite combo. Fears fire, loud noise. Roar can frighten prey (DC 13 WIS save or frightened 1 min).",
+      "encounter_hooks": [
+        "Arena combat (venatio) - captured for Rome's games",
+        "Threatens livestock in North African provinces",
+        "Hunts travelers on desert roads",
+        "Captured for triumph (triumphal procession)",
+        "Sacred to Cybele - her lions pull chariot"
+      ],
+      "loot": [
+        "lion pelt (valuable - 50 gp)",
+        "lion teeth (25 gp each)",
+        "lion claws (decorative, 10 gp each)"
+      ],
+      "rarity": "Uncommon",
+      "danger_level": "High"
+    },
+    "elephant": {
+      "id": "elephant",
+      "name": "Elephant",
+      "name_en": "Elephant",
+      "type": "beast",
+      "category": "land_animal",
+      "habitat": "North Africa, India, Parthia (war elephants).",
+      "region_ids": [
+        "africa_proconsularis",
+        "numidia",
+        "mauretania_tingitana",
+        "india_trade",
+        "parthia_core"
+      ],
+      "pliny_description": "Pliny (Book 8): 'Elephants are the most intelligent of animals... they mourn their dead.' Can learn commands, remember enemies. Lives 100+ years. Used in war - carries tower (sedile) with archers.",
+      "mechanical_stats": {
+        "challenge_rating": 4,
+        "armor_class": 12,
+        "hit_points": "76 (8d10 + 32)",
+        "speed": "40 ft",
+        "strength": 19,
+        "dexterity": 9,
+        "constitution": 17,
+        "intelligence": 5,
+        "wisdom": 10,
+        "charisma": 6,
+        "skills": null,
+        "senses": [
+          "passive Perception 10",
+          "darkvision 60 ft"
+        ],
+        "languages": null,
+        "cr": "4"
+      },
+      "abilities": {
+        "hearing": "Advantage on Wisdom (Perception) checks relying on hearing.",
+        "trampling": "Can move through creature spaces. Creatures must make DC 15 DEX save or take 2d6 bludgeoning damage and fall prone.",
+        "forceful_trunk": "Grasps object or creature. STR contest or DC 15 STR save. Can throw creature (1d6 damage + prone)."
+      },
+      "combat_tactics": "Tramples through formations, uses trunk to grab/throw. War elephants carry tower with archers. Fears fire, loud noise (but can be trained).",
+      "encounter_hooks": [
+        "War elephant in battle (Parthian or Punic)",
+        "Hunted for ivory (tusks valuable)",
+        "Trained for arena games",
+        "Gift to Rome from foreign king",
+        "Lost elephant - escaped into wilderness"
+      ],
+      "loot": [
+        "ivory tusk (250 gp each - valuable)",
+        "elephant hide (50 gp)",
+        "elephant tooth (decorative, 30 gp)"
+      ],
+      "rarity": "Rare",
+      "danger_level": "Extreme"
+    },
+    "monoceros": {
+      "id": "monoceros",
+      "name": "Monoceros",
+      "name_en": "Unicorn (Rhinoceros)",
+      "type": "monstrosity",
+      "category": "legendary_beast",
+      "habitat": "India, Ethiopia (Pliny's accounts).",
+      "region_ids": [
+        "india_trade",
+        "aethiopia_kush"
+      ],
+      "pliny_description": "Pliny (Book 8): 'The monoceros resembles the horse, the feet are elephantine, the tail is pig's, the hide is tough as scales... it has a black horn in the middle of forehead, about a cubit long.' Actually a rhinoceros. Fierce, hates elephants, traps itself in swamp.",
+      "mechanical_stats": {
+        "challenge_rating": 4,
+        "armor_class": 13,
+        "hit_points": "68 (8d10 + 24)",
+        "speed": "50 ft",
+        "strength": 21,
+        "dexterity": 8,
+        "constitution": 17,
+        "intelligence": 4,
+        "wisdom": 11,
+        "charisma": 5,
+        "skills": null,
+        "senses": [
+          "passive Perception 10",
+          "darkvision 60 ft"
+        ],
+        "languages": null,
+        "cr": "4"
+      },
+      "abilities": {
+        "charging_horn": "If moves 30+ ft straight toward target and hits, horn deals additional 2d8 piercing damage. Target must make DC 15 STR save or be knocked prone.",
+        "relentless_momentum": "When monoceros moves and attacks, can use bonus action to move half speed without provoking opportunity attacks.",
+        "heavy_horn_charge": "On critical hit with horn, target must make DC 15 CON save or be gored (additional 3d8 damage and thrown 10 ft)."
+      },
+      "combat_tactics": "Charges in straight line, uses horn to gore. Hates elephants (charges them first). Trapped in swamp (if lured).",
+      "encounter_hooks": [
+        "Hunted for horn (valuable - alchemy, poison antidote)",
+        "Expedition to India to capture",
+        "Monoceros in arena (venatio)",
+        "Sacred beast (some tribes)",
+        "Elephant vs monoceros battle"
+      ],
+      "loot": [
+        "monoceros horn (150 gp - valuable, alchemy component)",
+        "monoceros hide (armor - 100 gp, +1 AC)",
+        "monoceros teeth (decorative, 30 gp each)"
+      ],
+      "rarity": "Very Rare",
+      "danger_level": "Extreme"
+    },
+    "manticore": {
+      "id": "manticore",
+      "name": "Manticora",
+      "name_en": "Manticore",
+      "type": "monstrosity",
+      "category": "legendary_beast",
+      "habitat": "Persia, India (Pliny's accounts).",
+      "region_ids": [
+        "parthia_core",
+        "india_trade"
+      ],
+      "pliny_description": "Pliny (Book 8): 'The manticore has the face of a man, the ears of an elephant, eyes blue, the countenance of a man... it has three rows of teeth, and shoots its sting from its tail like an arrow.' Actually a lion-human hybrid with venomous tail spikes.",
+      "mechanical_stats": {
+        "challenge_rating": 7,
+        "armor_class": 14,
+        "hit_points": "127 (15d10 + 45)",
+        "speed": "40 ft, climb 30 ft",
+        "strength": 20,
+        "dexterity": 16,
+        "constitution": 18,
+        "intelligence": 8,
+        "wisdom": 10,
+        "charisma": 9,
+        "skills": [
+          "Perception +4",
+          "Stealth +7"
+        ],
+        "senses": [
+          "darkvision 60 ft",
+          "passive Perception 14"
+        ],
+        "languages": "Understand Common (but can't speak)",
+        "cr": "7"
+      },
+      "abilities": {
+        "tail_spikes": "Ranged weapon attack: +7 to hit, reach 100/200 ft, one target. Hit: 9 (2d6 + 3) piercing damage plus 7 (2d6) poison damage. Target must make DC 15 CON save or be poisoned (2d6 damage per turn, 1 min, DC 15 CON save to end).",
+        "multiattack": "Three attacks: two claw and one bite.",
+        "fearsome_roar": "Actions: manticore roars. Each creature within 60 ft must make DC 15 WIS save or be frightened for 1 minute. Can repeat as action."
+      },
+      "combat_tactics": "Shoots tail spikes from distance, closes for claw/bite if target approaches. Roars to frighten. Retreats if injured but returns for revenge.",
+      "encounter_hooks": [
+        "Territorial beast in Persian mountains",
+        "Hunted for tail spikes (poison component)",
+        "Captured for arena (venatio)",
+        "Maneater - attacks travelers on Silk Road",
+        "Manticore as mercenary (some hire beasts)"
+      ],
+      "loot": [
+        "manticore tail spikes (50 gp each - poison component)",
+        "manticore teeth (25 gp each - alchemy)",
+        "manticore pelt (rare - 200 gp)"
+      ],
+      "rarity": "Very Rare",
+      "danger_level": "Deadly"
+    },
+    "phoenix": {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "name_en": "Phoenix",
+      "type": "monstrosity",
+      "category": "legendary_beast",
+      "habitat": "Arabia Felix (Pliny's account), Egypt (Heliopolis temple).",
+      "region_ids": [
+        "syria",
+        "aegyptus"
+      ],
+      "pliny_description": "Pliny (Book 10): 'The phoenix... is said to exist in Arabia only... it comes to Egypt every 500 years, carries its father's body to Heliopolis, embaluims it in mud, then carries it to sun temple.' Burns to ashes, rises from ashes. Actually probably a heron/crane misidentified.",
+      "mechanical_stats": {
+        "challenge_rating": 3,
+        "armor_class": 15,
+        "hit_points": "59 (7d8 + 28)",
+        "speed": "10 ft, fly 60 ft",
+        "strength": 8,
+        "dexterity": 20,
+        "constitution": 16,
+        "intelligence": 14,
+        "wisdom": 14,
+        "charisma": 16,
+        "skills": [
+          "Perception +6",
+          "Insight +6"
+        ],
+        "senses": [
+          "truesight 30 ft",
+          "passive Perception 16"
+        ],
+        "languages": "Understand Celestial (but can't speak)",
+        "cr": "3"
+      },
+      "abilities": {
+        "rebirth": "When reduced to 0 HP, explodes in flames (5 ft radius, DC 15 DEX save, 3d6 fire damage). At start of next turn, reforms with full HP from ashes. Once per 500 years.",
+        "fiery_touch": "Melee spell attack: +5 to hit, reach 5 ft, one target. Hit: 7 (1d8 + 5) fire damage. Target must make DC 13 CON save or be burning (1d4 fire damage per turn, DC 13 CON save to end).",
+        "immolation": "Actions: phoenix bursts into flames. All creatures within 10 ft must make DC 15 DEX save or take 2d6 fire damage (half on save)."
+      },
+      "combat_tactics": "Flies, uses fiery touch. Avoids ground combat. Can flee (fly 60 ft). Rebirth makes it hard to kill permanently.",
+      "encounter_hooks": [
+        "Temple guardian (Heliopolis)",
+        "Hunted for feathers (valuable - resurrection component)",
+        "Phoenix as campaign ally (rare)",
+        "Phoenix egg (legendary item)",
+        "Symbol of imperial Rome (phoenix on coins)"
+      ],
+      "loot": [
+        "phoenix feather (500 gp - resurrection component)",
+        "phoenix ashes (200 gp - alchemy, poison antidote)",
+        "phoenix egg (very rare - 1000 gp, incubation required)"
+      ],
+      "rarity": "Legendary",
+      "danger_level": "High"
+    },
+    "bear": {
+      "id": "bear",
+      "name": "Ursus",
+      "name_en": "Bear",
+      "type": "beast",
+      "category": "land_animal",
+      "habitat": "Germania, Caledonia, Northern Italia, Alps. Forested mountains.",
+      "region_ids": [
+        "germania_magna",
+        "britannia",
+        "italia",
+        "gallia_belgica"
+      ],
+      "pliny_description": "Pliny (Book 8.60): 'The bear is the most powerful of wild animals after the elephant... it hibernates in winter, living on its own body fat.' Romans used bears in venationes (arena games). Germanic tribes revered bears as sacred to Arminius.",
+      "mechanical_stats": {
+        "challenge_rating": 3,
+        "armor_class": 13,
+        "hit_points": "59 (7d10 + 21)",
+        "speed": "40 ft",
+        "strength": 19,
+        "dexterity": 10,
+        "constitution": 16,
+        "intelligence": 3,
+        "wisdom": 12,
+        "charisma": 6,
+        "skills": [
+          "Perception +5",
+          "Survival +3"
+        ],
+        "senses": [
+          "darkvision 60 ft",
+          "passive Perception 13",
+          "keen smell"
+        ],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {
+        "multiattack": "Two attacks: bite and claw.",
+        "bear_agony": "If bear hits with bite, target must make DC 14 CON save or be poisoned for 1 minute. While poisoned, target is incapacitated (pain).",
+        "keen_smell": "Advantage on Wisdom (Perception) and Wisdom (Survival) checks relying on smell.",
+        "hibernation": "Bears hibernate in winter. In hibernation, they are unconscious but can be woken by damage or loud noise."
+      },
+      "combat_tactics": "Fights aggressively, uses strength and bite. Fears fire. Can be tamed by Germans (bear cavalry - Pliny mentions this, skeptically). Mother bears fiercely protect cubs.",
+      "encounter_hooks": [
+        "Arena combat (venatio) - captured for Rome's games",
+        "Bear attack on livestock in Germania",
+        "Sacred bear - Germanic tribe worships bear",
+        "Bear cub orphaned - adopt or kill?",
+        "Hunting bear for pelt (valuable)",
+        "Bear as war animal (Germanic bear cavalry)"
+      ],
+      "loot": [
+        "bear pelt (valuable - 75 gp)",
+        "bear teeth (10 gp each)",
+        "bear claws (decorative, 15 gp each)",
+        "bear gallbladder (alchemy component, 25 gp)"
+      ],
+      "rarity": "Common (forests of Germania, Caledonia, Italia)",
+      "danger_level": "High",
+      "magical_potential": {
+        "innate_ability": "Bear's strength - can be used in potions for strength. Bear parts used in Germanic shamanic rituals.",
+        "ritual_use": "Germanic tribes offer bear sacrifices to Arminius. Bear skull used as drinking vessel (by chieftains).",
+        "spell_alternative": "Can cast 'enlarge' once per day (if bear parts consumed)."
+      }
+    },
+    "wolf": {
+      "id": "wolf",
+      "name": "Lupus",
+      "name_en": "Wolf",
+      "type": "beast",
+      "category": "land_animal",
+      "habitat": "Everywhere in Roman world. Forests, mountains, plains. Especially Germania, Caledonia, Italia.",
+      "region_ids": [
+        "all"
+      ],
+      "pliny_description": "Pliny (Book 8.43): 'The wolf is the most ferocious of animals... it howls at the moon.' Wolves are intelligent, hunt in packs, fear fire. Romans sacrifice dogs to wolves (to appease them). Lycanthropy legends come from Germania.",
+      "mechanical_stats": {
+        "challenge_rating": 0.25,
+        "armor_class": 13,
+        "hit_points": "11 (2d8 + 2)",
+        "speed": "50 ft",
+        "strength": 12,
+        "dexterity": 15,
+        "constitution": 12,
+        "intelligence": 3,
+        "wisdom": 12,
+        "charisma": 6,
+        "skills": [
+          "Perception +5",
+          "Stealth +4",
+          "Survival +3"
+        ],
+        "senses": [
+          "darkvision 60 ft",
+          "passive Perception 13",
+          "keen hearing and smell"
+        ],
+        "languages": null,
+        "cr": "1/4"
+      },
+      "abilities": {
+        "keeling_scent_and_hearing": "Advantage on Wisdom (Perception) checks relying on smell or hearing.",
+        "pack_tactics": "When two or more wolves are within 30 ft of each other and both threatening the same target, they have advantage on attack rolls against that target.",
+        "fearful_howl": "Actions: wolf howls. Each creature within 300 ft must make DC 11 WIS save or be frightened for 1 minute. Can repeat as action. Howl attracts other wolves (1d6 arrive in 1d4 hours)."
+      },
+      "combat_tactics": "Pack hunters - surround prey, bite and retreat. Howl to coordinate. Fear fire, loud noise. Can be tamed (but rare). Lycanthropy: some wolves are men in wolf form.",
+      "encounter_hooks": [
+        "Wolf pack attacks village",
+        "Lycanthrope - wolf is actually human (Curse of Lycanthropy)",
+        "Sacred wolf - Germanic tribe reveres wolf",
+        "Wolf as omen - appearance near city predicts death",
+        "Hunting wolf for pelt (valuable)",
+        "Wolf attack on livestock"
+      ],
+      "loot": [
+        "wolf pelt (15 gp)",
+        "wolf teeth (3 gp each)",
+        "wolf gallbladder (alchemy component, 10 gp - used in lycanthropy potions)"
+      ],
+      "rarity": "Common (everywhere)",
+      "danger_level": "Medium (individually), High (pack)",
+      "magical_potential": {
+        "innate_ability": "Lycanthropy - some wolves are men in wolf form. Curse transmitted by bite. Wolf parts used in lycanthropy rituals.",
+        "ritual_use": "Romans sacrifice dogs to wolves (to appease them). Wolf skull used as drinking vessel (by Germanic chieftains). Wolf howl used in moon rituals.",
+        "spell_alternative": "Can cast 'locate creature' once per day (if wolf has smelled target within 24 hours)."
+      }
+    },
+    "boar": {
+      "id": "boar",
+      "name": "Aprius",
+      "name_en": "Wild Boar",
+      "type": "beast",
+      "category": "land_animal",
+      "habitat": "Forests everywhere. Germania, Italia, Gallia especially. Caledonia.",
+      "region_ids": [
+        "germania_magna",
+        "italia",
+        "gallia_lugdunensis",
+        "britannia"
+      ],
+      "pliny_description": "Pliny (Book 8.41): 'The boar is the most fierce of animals when attacked... it charges fearlessly.' Romans hunted boars in venationes. Germanic tribes revered boars as sacred to Freyr (or Thor). Boar's head worn by Germanic warriors.",
+      "mechanical_stats": {
+        "challenge_rating": 0.5,
+        "armor_class": 12,
+        "hit_points": "19 (3d8 + 6)",
+        "speed": "40 ft",
+        "strength": 13,
+        "dexterity": 10,
+        "constitution": 14,
+        "intelligence": 2,
+        "wisdom": 10,
+        "charisma": 5,
+        "skills": [
+          "Perception +4",
+          "Survival +2"
+        ],
+        "senses": [
+          "darkvision 60 ft",
+          "passive Perception 12",
+          "keen smell"
+        ],
+        "languages": null,
+        "cr": "1/2"
+      },
+      "abilities": {
+        "charge": "If boar moves 30+ ft straight toward target and hits with tusks, target must make DC 12 STR save or be knocked prone.",
+        "reckless": "Boar's attacks don't give advantage on opportunity attacks against it.",
+        "keen_smell": "Advantage on Wisdom (Perception) checks relying on smell.",
+        "fearless": "Boar has advantage on saves against being frightened."
+      },
+      "combat_tactics": "Charges recklessly, uses tusks. Fights to the death when cornered. Fears fire, dogs. Hunted by Germans for sport and food.",
+      "encounter_hooks": [
+        "Boar hunt (Germanic tradition)",
+        "Arena combat (venatio)",
+        "Sacred boar - Germanic tribe worships boar",
+        "Boar attack on crops",
+        "Boar as omen - appearance near battle predicts victory",
+        "Hunting boar for pelt (valuable)"
+      ],
+      "loot": [
+        "boar pelt (25 gp)",
+        "boar tusks (10 gp each - decorative, used by warriors)",
+        "boar gallbladder (alchemy component, 15 gp)"
+      ],
+      "rarity": "Common (forests)",
+      "danger_level": "Medium",
+      "magical_potential": {
+        "innate_ability": "Boar courage - boar parts used in potions for courage, fearlessness. Boar skull worn by Germanic warriors for protection.",
+        "ritual_use": "Germanic tribes offer boar sacrifices to gods. Boar head worn by chieftains (symbol of courage). Boar hunt as ritual.",
+        "spell_alternative": "Can cast 'rage' once per day (if boar parts consumed)."
+      }
+    }
+  },
+  "resources": {
+    "gold": {
+      "id": "gold",
+      "name": "Aurum",
+      "name_en": "Gold",
+      "type": "resource",
+      "category": "metal",
+      "sources": {
+        "hispania": {
+          "region_ids": [
+            "hispania_tarraconensis"
+          ],
+          "description": "Spanish gold mines - Duleum, Titulcia. Pliny: 'Spain produces the most gold.' Mined extensively since Carthaginian times."
+        },
+        "dalmatia": {
+          "region_ids": [
+            "achaea"
+          ],
+          "description": "Dalmatian gold mines - excellent quality. Mined for centuries."
+        },
+        "aegyptus_nubia": {
+          "region_ids": [
+            "aegyptus",
+            "aethiopia_kush"
+          ],
+          "description": "Nubian gold mines - Egyptian tradition. Mined for 4000+ years. Pharaohs used gold extensively."
+        },
+        "galatia": {
+          "region_ids": [
+            "galatia"
+          ],
+          "description": "Anatolian gold - Lydian tradition (Croesus' gold). River placer mining."
+        }
+      },
+      "market_value": "10 gp per pound (raw), 50 gp per pound (worked/artifact)",
+      "rarity": "Uncommon",
+      "mechanical_hooks": [
+        "Gold mining expeditions (labor, danger, profit)",
+        "Gold smelting (craft skill check)",
+        "Gold smithing (artisan)",
+        "Gold as currency (standard Roman coinage: aurarius, aureus)",
+        "Gold hoard discovery (random encounter)"
+      ],
+      "pliny_notes": "Pliny (Book 33): discusses gold mining, extraction methods, alloys. Warns about mercury poisoning (quicksilver used in extraction). Spanish gold most pure."
+    },
+    "pepper": {
+      "id": "pepper",
+      "name": "Piper",
+      "name_en": "Pepper",
+      "type": "resource",
+      "category": "spice",
+      "sources": {
+        "india_malabar": {
+          "region_ids": [
+            "india_trade"
+          ],
+          "description": "Malabar Coast - Muziris port. Pepper grown in Western Ghats. Most valuable spice. Monsoon sailing route from Red Sea."
+        }
+      },
+      "market_value": "5 gp per pound (retail in Rome), 1 gp per pound (wholesale)",
+      "rarity": "Rare (in Rome)",
+      "mechanical_hooks": [
+        "Spice trade expeditions (dangerous, profitable)",
+        "Pepper as currency (bribe, gift)",
+        "Pepper adulteration (fraud, investigation)",
+        "Cooking (skill check - use pepper in recipe)",
+        "Pepper as medicine (alchemy)"
+      ],
+      "pliny_notes": "Pliny (Book 12): furious about gold drain to India - 'They take from us 100 million sesterces annually!' Pepper so valuable that it was eaten with meals. Malabar Coast source described."
+    },
+    "silk": {
+      "id": "silk",
+      "name": "Sericum",
+      "name_en": "Silk",
+      "type": "resource",
+      "category": "textile",
+      "sources": {
+        "serica": {
+          "region_ids": [
+            "serica_trade"
+          ],
+          "description": "China via Silk Road. Not directly contacted by Rome. Arrives via Parthia (overland) or India (sea)."
+        }
+      },
+      "market_value": "100 gp per pound (Roman retail), 20 gp per pound (Parthian/Indian middleman)",
+      "rarity": "Very Rare",
+      "mechanical_hooks": [
+        "Silk smuggling expeditions",
+        "Silk as status symbol (sumptuary laws - attempted ban)",
+        "Silk weaving (artisan skill - if raw silk obtained)",
+        "Silk as gift/diplomacy",
+        "Silk road banditry"
+      ],
+      "pliny_notes": "Pliny (Book 12): condemns silk - 'Should then the Roman women be clothed in silk so that they may show their parts through it?' Moral panic about silk luxury. Gold drain to India/Parthia."
+    },
+    "amber": {
+      "id": "amber",
+      "name": "Succinum",
+      "name_en": "Amber",
+      "type": "resource",
+      "category": "gem",
+      "sources": {
+        "baltic_coast": {
+          "region_ids": [
+            "germania_magna",
+            "sarmatia"
+          ],
+          "description": "Baltic Sea coast - amber washed up on beaches. Highly valued by Rome. Trade route: Amber Road from Baltic to Mediterranean."
+        },
+        "sardinia": {
+          "region_ids": [
+            "sardinia"
+          ],
+          "description": "Sardinian amber - less valuable than Baltic but still traded."
+        }
+      },
+      "market_value": "15 gp per ounce (Baltic amber), 8 gp per ounce (Sardinian amber)",
+      "rarity": "Uncommon",
+      "mechanical_hooks": [
+        "Amber gathering expeditions (Baltic coast, dangerous)",
+        "Amber trade (Amber Road - long trade route)",
+        "Amber as currency (bribe, gift)",
+        "Amber jewelry (artisan skill)",
+        "Amber as magical component (electricity, preservation)"
+      ],
+      "pliny_notes": "Pliny (Book 37): describes amber (succinum), its origins (fossilized tree resin), how it reaches Rome via Amber Road. Notes amber attracts straw when rubbed (static electricity - natural sympathy)."
+    },
+    "pearls": {
+      "id": "pearls",
+      "name": "Margarita",
+      "name_en": "Pearl",
+      "type": "resource",
+      "category": "gem",
+      "sources": {
+        "red_sea": {
+          "region_ids": [
+            "arabia_petraea",
+            "aegyptus"
+          ],
+          "description": "Red Sea pearls - from Bahrain, Gulf. Most valuable. Parthian-controlled trade."
+        },
+        "sarmatia": {
+          "region_ids": [
+            "sarmatia"
+          ],
+          "description": "Northern Europe pearls - from rivers. Less valuable but still traded."
+        },
+        "britannia": {
+          "region_ids": [
+            "britannia"
+          ],
+          "description": "British pearls - from Britain. Pliny notes they're less valuable than Red Sea pearls."
+        }
+      },
+      "market_value": "50 gp per pearl (Red Sea), 25 gp per pearl (Sarmatia), 10 gp per pearl (Britannia)",
+      "rarity": "Rare",
+      "mechanical_hooks": [
+        "Pearl diving expeditions (dangerous, Red Sea)",
+        "Pearl trade (Parthian-controlled, expensive)",
+        "Pearl as currency (bribe, gift)",
+        "Pearl jewelry (artisan skill)",
+        "Pearl as magical component (purity, healing)"
+      ],
+      "pliny_notes": "Pliny (Book 9, 32): discusses pearl diving, pearl origins (oysters), how Romans get pearls (Red Sea, Parthian trade). Notes pearls dissolve in vinegar (natural antipathy). Parthia controls pearl trade, profits hugely."
+    }
+  },
+  "phenomena": {
+    "earthquake": {
+      "id": "earthquake",
+      "name": "Terremotus",
+      "name_en": "Earthquake",
+      "type": "phenomenon",
+      "category": "natural_disaster",
+      "description": "Ground shaking, collapse of structures, landslides. Common in Italy (Apennines, Campania), Asia Minor, Greece. Pliny describes 17 earthquakes in Italy alone.",
+      "region_ids": [
+        "italia",
+        "achaea",
+        "asia_minor",
+        "aegyptus"
+      ],
+      "mechanical_effects": {
+        "dc": "DC 15 DEX save or take 2d6 bludgeoning damage and be knocked prone",
+        "structures": "Buildings may collapse (50% chance for damaged structures)",
+        "duration": "1d6 rounds",
+        "aftermath": "Aftershocks possible, landslides, water supply contamination"
+      },
+      "campaign_hooks": [
+        "Earthquake destroys city - rescue mission",
+        "Earthquake reveals ancient tomb/ruin",
+        "Earthquake as divine punishment (religious interpretation)",
+        "Earthquake prediction (philosophers, priests)"
+      ],
+      "pliny_notes": "Pliny (Book 2, 17): describes earthquakes, their causes (subterranean winds), historical earthquakes. Records 17 earthquakes in Italy."
+    },
+    "volcanic_eruption": {
+      "id": "volcanic_eruption",
+      "name": "Eruptio Volcani",
+      "name_en": "Volcanic Eruption",
+      "type": "phenomenon",
+      "category": "natural_disaster",
+      "description": "Volcano erupts - lava, ash, pyroclastic flow. Vesuvius (Campania), Etna (Sicilia), Aeolian Islands. Pliny died in 79 CE eruption of Vesuvius.",
+      "region_ids": [
+        "italia",
+        "sicilia"
+      ],
+      "mechanical_effects": {
+        "lava_flow": "Moves 1d6 x 10 ft per hour. DC 15 DEX save or take 8d6 fire damage.",
+        "ash_cloud": "Heavily obscured (10 ft vision). DC 12 CON save each hour or gain 1 level of exhaustion.",
+        "pyroclastic_flow": "Instant death if caught (DC 20 DEX save for partial cover). 10d10 fire damage.",
+        "duration": "Varies - days to weeks",
+        "aftermath": "Buried cities, destroyed farmland, ashfall for miles"
+      },
+      "campaign_hooks": [
+        "Vesuvius eruption (79 CE - Pliny's death)",
+        "Volcanic island expedition (Aeolian Islands)",
+        "Volcanic ash affects crop growth",
+        "Volcano as divine punishment",
+        "Volcanic mineral/obsidian harvesting"
+      ],
+      "pliny_notes": "Pliny the Elder died in 79 CE Vesuvius eruption - tried to rescue friend Pliny the Younger at Stabiae. Younger's letters describe eruption."
+    },
+    "flood_nile": {
+      "id": "flood_nile",
+      "name": "Inundatio Nili",
+      "name_en": "Nile Flood",
+      "type": "phenomenon",
+      "category": "natural_event",
+      "description": "Annual Nile flooding (June-September). Deposits fertile silt, determines harvest. Critical to Egypt's grain production.",
+      "region_ids": [
+        "aegyptus"
+      ],
+      "mechanical_effects": {
+        "flood_height": "16 cubits = ideal harvest. Less = famine. More = destruction.",
+        "agriculture": "+2 to Agriculture checks in Nile Valley during flood season",
+        "travel": "River travel easier, but overland travel difficult (marshland)",
+        "duration": "3-4 months (June-September)"
+      },
+      "campaign_hooks": [
+        "Nile flood prediction (priests, astronomers)",
+        "Flood failure - famine, unrest",
+        "Flood too high - destruction, drowning",
+        "Nilometer politics (measuring flood height)",
+        "Ancient temple construction (flood-dependent)"
+      ],
+      "pliny_notes": "Pliny (Book 2): discusses Nile flooding, causes (seasonal rains in Ethiopia - incorrect, but his view). Nilometer described."
+    }
+  }
+}

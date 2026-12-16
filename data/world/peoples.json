@@ -1,0 +1,1123 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "source": "Pliny the Elder, Naturalis Historia (c. 77 CE), plus Caesar's De Bello Gallico, Tacitus, Strabo",
+    "description": "Peoples and cultures of the Roman world and beyond",
+    "last_updated": "2026-12-14"
+  },
+  "peoples": {
+    "romani": {
+      "id": "romani",
+      "name": "Romani",
+      "name_en": "Romans",
+      "region_ids": [
+        "italia"
+      ],
+      "language": "Latin",
+      "religion": "Roman state religion - Jupiter, Juno, Minerva, Capitolian triad. Household gods (Lares, Penates). Imperial cult (emperor worship) in provinces.",
+      "social_structure": "Patricians (senators, old families), Plebeians (common citizens), Freedmen (former slaves), Slaves. Census-based classes. Patrician-Plebeian divide still matters politically.",
+      "appearance": "Varied - Mediterranean features (Italia). Dark hair, olive to fair skin, brown to blue eyes. Romans self-identify as 'gravity' (gravitas) and 'severity' (severitas).",
+      "government": "Senate (aristocratic advisory body), Consuls (two annually elected executives), Praetors (judicial), Tribunes (popular veto), Assemblies (vote on laws). Emperor de facto ruler since Augustus.",
+      "military": "Legions (citizen soldiers, 5000-6000 men), Auxiliaries (provincial troops, cavalry, archers), Navy (Misenum, Ravenna fleets). Military discipline legendary.",
+      "economy": "Agriculture (latifundia estates), trade (Mediterranean network), mining (Spain, Dalmatia), crafts (pottery, metalwork, textiles). Slavery widespread.",
+      "famous_individuals": [
+        "Augustus (first emperor, 27 BCE-14 CE)",
+        "Tiberius (second emperor, 14-37 CE)",
+        "Caligula (third emperor, 37-41 CE)",
+        "Claudius (fourth emperor, 41-54 CE)",
+        "Nero (fifth emperor, 54-68 CE)",
+        "Vespasian (sixth emperor, 69-79 CE)",
+        "Titus (seventh emperor, 79-81 CE)",
+        "Domitian (eighth emperor, 81-96 CE)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "gravitas (gravity/dignity)",
+          "severitas (severity/sternness)",
+          "pietas (duty to gods, state, family)",
+          "dignitas (prestige)",
+          "virtus (manly courage)"
+        ],
+        "vices": [
+          "superbia (pride/arrogance)",
+          "avaritia (greed)",
+          "luxuria (excessive luxury)",
+          "crudelitas (cruelty)"
+        ],
+        "art": [
+          "architecture (aqueducts, temples, amphitheaters)",
+          "poetry (Virgil, Horace, Ovid)",
+          "history (Livy, Sallust, Tacitus)",
+          "oratory (Cicero, Quintilian)"
+        ],
+        "engineering": [
+          "roads (viae Romanae)",
+          "aqueducts",
+          "harbors",
+          "concrete (opus caementicium)",
+          "domestic heating (hypocaust)"
+        ],
+        "entertainment": [
+          "gladiator games (munera)",
+          "chariot races (Circus Maximus)",
+          "theater (comedy, tragedy)",
+          "pantomime",
+          "beast hunts (venationes)"
+        ]
+      },
+      "relationship_with_self": "Civil wars nearly destroyed Republic. Now stable but autocratic. Senate still matters but emperor has ultimate power. Citizenship expanding - Flavian dynasty extended to Hispania, Judaea.",
+      "mechanical_traits": {
+        "skills": [
+          "Persuasion (high)",
+          "Leadership (high)",
+          "Engineering (moderate)"
+        ],
+        "languages": [
+          "Latin (native)",
+          "Greek (common among educated)"
+        ],
+        "starting_equipment": [
+          "toga (citizen dress)",
+          "military equipment (if in legion)",
+          "simple jewelry",
+          "seal ring (equestrian+)"
+        ],
+        "special_rules": [
+          "Imperial cult requirement in provinces",
+          "Latin literacy standard",
+          "Citizen legal rights (appeal to people, trial by jury)"
+        ]
+      },
+      "historical_notes": "Founded 753 BCE (legend: Romulus and Remus, she-wolf suckling). Kingdom → Republic (509 BCE) → Empire (27 BCE). Punic Wars conquered Mediterranean. Julius Caesar assassinated 44 BCE. Augustus established principate.",
+      "campaign_hooks": [
+        "Senate politics and senatorial intrigue",
+        "Imperial succession crises",
+        "Legionary service and promotions",
+        "Gladiator games and arena politics",
+        "Stoic philosophy vs imperial cult",
+        "Satirical critique of Roman society"
+      ]
+    },
+    "latini": {
+      "id": "latini",
+      "name": "Latini",
+      "name_en": "Latins",
+      "region_ids": [
+        "italia"
+      ],
+      "language": "Latin (Italic dialect)",
+      "religion": "Same as Romans - state religion, household gods. Local variants of major gods.",
+      "social_structure": "Similar to Romans - patricians, plebeians, clients. Latin League cities had equal citizenship rights historically.",
+      "appearance": "Same as Romans - Mediterranean.",
+      "government": "City-states (municipia) with local senates. Latin Right (Ius Latii) - partial citizenship, could become full Roman citizens.",
+      "military": "Provided troops to early Rome. Now integrated into Roman legions.",
+      "economy": "Agriculture - olive oil, wine, grain. Trade with Rome. Some mining (silver in Tuscany).",
+      "famous_individuals": [
+        "Cincinnatus (Roman dictator, farmer)",
+        "Horatius Cocles (defended bridge against Etruscans)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "agriculture",
+          "family",
+          "local autonomy",
+          "Roman integration"
+        ],
+        "art": [
+          "temple architecture",
+          "pottery",
+          "bronze work"
+        ],
+        "entertainment": [
+          "local festivals",
+          "wrestling",
+          "horse racing"
+        ]
+      },
+      "relationship_with_rome": "Originally independent Latin League cities. Social War (91-88 BCE) fought for citizenship - won. Now fully integrated but retain local identity.",
+      "mechanical_traits": {
+        "skills": [
+          "Agriculture (high)",
+          "Local lore (high)"
+        ],
+        "languages": [
+          "Latin (native)"
+        ],
+        "starting_equipment": [
+          "farming tools",
+          "local jewelry",
+          "practical clothing"
+        ],
+        "special_rules": [
+          "Latin Right grants citizenship to their children"
+        ]
+      },
+      "historical_notes": "Latium - region south of Tuscany. Latin League fought Rome for dominance. Rome won, integrated Latin cities. Now fully Roman but distinct cultural identity.",
+      "campaign_hooks": [
+        "Local autonomy vs Roman centralization",
+        "Farmers displaced by latifundia",
+        "Local religious festivals",
+        "Latin citizenship disputes"
+      ]
+    },
+    "etrusci": {
+      "id": "etrusci",
+      "name": "Etrusci",
+      "name_en": "Etruscans",
+      "region_ids": [
+        "italia"
+      ],
+      "language": "Etruscan (now dead, only inscriptions survive)",
+      "religion": "Divination-focused (haruspicy - examining animal entrails). Temple architecture influenced Rome. Gods similar to Roman but with different names (Tin, Uni, Menrva = Jupiter, Juno, Minerva).",
+      "social_structure": "Aristocratic - kings (lucumones), priests, warriors, farmers, slaves. City-states confederation (12 cities).",
+      "appearance": "Dark hair, olive skin, beards common. Dress similar to Greeks - tunics, cloaks.",
+      "government": "City-states (Tarquinii, Caere, Vulci, Clusium). Originally kings, later aristocratic republics. Federation for religious festivals.",
+      "military": "War chariots (declined), infantry with bronze shields. Navy once dominated Tyrrhenian Sea.",
+      "economy": "Mining (iron, copper, silver), agriculture, trade with Greeks and Phoenicians. Rich in gold, silver jewelry.",
+      "famous_individuals": [
+        "Tarquinius Priscus (Etruscan king of Rome)",
+        "Porsenna (sieged Rome after Tarquin expelled)",
+        "Thebar (Etruscan diviner, augur)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "divination",
+          "banqueting",
+          "athletic games",
+          "elaborate tomb art"
+        ],
+        "art": [
+          "tomb frescoes (vivid, celebratory)",
+          "gold jewelry (excellent)",
+          "bronze sculptures (Capitoline Wolf)",
+          "temple architecture"
+        ],
+        "entertainment": [
+          "athletic games ( funeral games)",
+          "banquets",
+          "music (kithara, hydraulis precursor)"
+        ]
+      },
+      "relationship_with_rome": "Ruled Rome as kings (7th-6th century BCE). Expelled, now assimilated but cultural influence massive. Etruscan religious practices shaped Roman state religion. Last independent city-state: Arretium (Arezzo).",
+      "mechanical_traits": {
+        "skills": [
+          "Divination (high)",
+          "Art (high)",
+          "Metalworking (high)"
+        ],
+        "languages": [
+          "Etruscan (liturgical only)",
+          "Latin (common)"
+        ],
+        "starting_equipment": [
+          "divination tools (entrails examination kit)",
+          "jewelry (gold, elaborate)",
+          "temple offerings"
+        ],
+        "special_rules": [
+          "Can read omens in animal entrails",
+          "Knowledge of ancient rituals Rome forgot"
+        ]
+      },
+      "historical_notes": "Etruria - central Italy (Tuscany, Umbria). Once dominated Italy, now assimilated. Rome borrowed Etruscan religious practices, architecture, even royal insignia (fasces, curule chair). Etruscan language never fully understood - only inscriptions.",
+      "campaign_hooks": [
+        "Ancient tomb exploration and curses",
+        "Divination and omens politics",
+        "Lost Etruscan knowledge (prophecies, ritual texts)",
+        "Etruscan aristocratic conspiracies",
+        "Artifact theft (gold, bronzes)"
+      ]
+    },
+    "samnites": {
+      "id": "samnites",
+      "name": "Samnites",
+      "name_en": "Samnites",
+      "region_ids": [
+        "italia"
+      ],
+      "language": "Oscan (Italic language, related to Latin)",
+      "religion": "Similar to Latins - Italic gods, local variants. Human sacrifice reported (Roman propaganda, possibly exaggerated).",
+      "social_structure": "Tribal - clans (gentes), warriors, farmers, herders. No cities, fortified hilltop villages.",
+      "appearance": "Tall, fair-haired (some sources), warlike. Dress - wool tunics, cloaks, bronze jewelry.",
+      "government": "Tribal chiefs, war councils. No unified kingdom - loose confederation.",
+      "military": "Elite infantry - 'Samnite formation' (later adopted by Rome). Heavy infantry with large oval shields, spears, swords. Fierce warriors.",
+      "economy": "Pastoralism (sheep, cattle), agriculture (valleys), raiding (historically). Limited mining.",
+      "famous_individuals": [
+        "Gavius (Samnite leader)",
+        "Pontius Telesinus (Caudine Forks victor, 321 BCE)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "warrior code",
+          "hospitality (xenia)",
+          "loyalty to clan",
+          "bravery in battle"
+        ],
+        "art": [
+          "metalwork",
+          "pottery (less elaborate than Greeks)",
+          "tattooing (common)"
+        ],
+        "entertainment": [
+          "wrestling",
+          "boxing",
+          "horse racing",
+          "banquets"
+        ]
+      },
+      "relationship_with_rome": "Samnite Wars (343-290 BCE) - Rome fought three wars to conquer Samnium. Caudine Forks disaster (321 BCE) - Roman army forced under yoke. Now conquered but respect for Samnite warrior code. Samnites serve in Roman legions.",
+      "mechanical_traits": {
+        "skills": [
+          "Athletics (high)",
+          "Survival (wilderness)",
+          "Intimidation (high)"
+        ],
+        "languages": [
+          "Oscan",
+          "Latin (common)"
+        ],
+        "starting_equipment": [
+          "spear",
+          "large oval shield",
+          "wool cloak",
+          "bronze armlets"
+        ],
+        "special_rules": [
+          "Bonus to Intimidation checks",
+          "Resist extreme cold (mountain-hardened)"
+        ]
+      },
+      "historical_notes": "Samnium - mountainous central-southern Italy. Fierce resistance to Rome. 'Samnite' became synonymous with heavy infantry in Roman armies. Social War (91-88 BCE) - Samnites revolted, won citizenship.",
+      "campaign_hooks": [
+        "Mountain banditry",
+        "Clan vendettas",
+        "Samnite auxiliary cohorts in Roman army",
+        "Caudine Forks legacy and honor",
+        "Human sacrifice accusations (political weapon)"
+      ]
+    },
+    "galli": {
+      "id": "galli",
+      "name": "Galli",
+      "name_en": "Gauls",
+      "region_ids": [
+        "gallia_narbonensis",
+        "gallia_lugdunensis",
+        "gallia_belgica",
+        "gallia_aquitania"
+      ],
+      "language": "Gaulish (Celtic language, now extinct except Gallia Narbonensis where Latin dominant)",
+      "religion": "Druidic religion - nature worship, sacred groves (nemeta), human sacrifice (Roman propaganda + some evidence). Gods: Esus, Taranis (Thunder god), Teutates, Dis Pater (Pluto). Romanized Gauls worship Roman gods.",
+      "social_structure": "Tribal - nobles (equites), warriors, farmers, artisans, slaves, Druids (priest-judges). Client kingdoms exist.",
+      "appearance": "Tall, fair or light hair (some dyed with lime), blue/green eyes (Caesar: 'all Gauls are blue-eyed'). Mustachioed warriors. Bare-chested in battle (historically).",
+      "government": "Tribes led by chiefs or councils. Druids hold legal authority. Some tribes have kings (client kingdoms). Romanized Gauls use Roman municipal government.",
+      "military": "Fierce warriors - infantry with long swords, noble cavalry. Chariots used in battle (Caesar notes). Berserkers (frenzied warriors). Battle cries before combat.",
+      "economy": "Agriculture (grain, cattle), mining (gold in Gaul, iron), trade (wine, metals). Romanized regions heavily commercialized.",
+      "famous_individuals": [
+        "Vercingetorix (Arverni leader, defeated at Alesia 52 BCE)",
+        "Divitiacus (Aedui chief, ally of Rome)",
+        "Orgetorix (conspiracy leader, executed 61 BCE)",
+        "Boudica (British, but Gaulish cultural roots)",
+        "Amminius/Arminius (Germanic, but similar culture)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "bravery in battle",
+          "hospitality",
+          "poetic inspiration (bard)",
+          "druidic knowledge",
+          "physical strength"
+        ],
+        "art": [
+          "metalwork (torcs, jewelry)",
+          "pottery",
+          "stone carving (Moses reliefs)",
+          "coinage"
+        ],
+        "entertainment": [
+          "wrestling",
+          "chariot races",
+          "druidic poetry",
+          "feasting",
+          "game (board games)"
+        ]
+      },
+      "relationship_with_rome": "Conquered by Caesar 58-51 BCE. Now Romanized - cities, Latin language, Roman law. But rural Gaul retains Celtic culture. Druidic resistance continues. Gallic Wars (58-51 BCE) still remembered. Some tribes collaborate (Romanized aristocracy), others resist.",
+      "mechanical_traits": {
+        "skills": [
+          "Athletics (high)",
+          "Intimidation (high)",
+          "Survival (forest)"
+        ],
+        "languages": [
+          "Gaulish (rural)",
+          "Latin (urban)"
+        ],
+        "starting_equipment": [
+          "spear",
+          "shield (round or oval)",
+          "sword (long, Celtic)",
+          "torc (noble)"
+        ],
+        "special_rules": [
+          "Bonus to Intimidation in battle",
+          "Druidic magic available (if Druid character)"
+        ]
+      },
+      "historical_notes": "Gaul - roughly modern France, Belgium, parts of Germany, northern Italy. Caesar: 'Gaul is divided into three parts: Gauls, Belgae, Aquitani.' Druids held immense power - taught for 20 years, some went to Britain. Romanization accelerated under Augustus.",
+      "campaign_hooks": [
+        "Druidic conspiracy and resistance",
+        "Romanized vs traditional Gaulish tensions",
+        "Tribal unity against Rome",
+        "Gold mining exploitation",
+        "Bardic inspiration and prophecy",
+        "Aedui client kingdom politics"
+      ]
+    },
+    "belgae": {
+      "id": "belgae",
+      "name": "Belgae",
+      "name_en": "Belgae",
+      "region_ids": [
+        "gallia_belgica"
+      ],
+      "language": "Gaulish (Celtic), some Germanic tribes east of Rhine",
+      "religion": "Similar to Gauls - Druidic, nature worship. Some tribes worship Germanic gods (Donar/Thor, Tiwaz).",
+      "social_structure": "Tribal - warriors highly valued. Caesar: Belgae 'the bravest of all Gauls' and 'none go into Gaul but they are less cultivated.' Some tribes Germanic across Rhine.",
+      "appearance": "Tall, fair-haired, warlike. Similar to Gauls but less Romanized.",
+      "government": "Tribal chiefs, war councils. Some client kingdoms. Romanized cities emerging (Durocortorum/Reims).",
+      "military": "Extremely warlike - warriors dedicated to combat. Some tribes forbid agriculture (rely on trade/raiding for food, to maintain martial focus).",
+      "economy": "Agriculture (limited), trade (amber route, Rhine crossing), raiding (historically). Cattle raiding common.",
+      "famous_individuals": [
+        "Indutiomarus (Trebii leader, 54 BCE)",
+        "Cingetorix (Eburones leader, guerrilla warfare 53 BCE)",
+        "Ambiorix (Eburones leader, destroyed Roman legions 54 BCE)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "warrior code",
+          "hospitality",
+          "loyalty to tribe",
+          "contempt for agriculture (some tribes)"
+        ],
+        "art": [
+          "metalwork (torcs, jewelry)",
+          "pottery"
+        ],
+        "entertainment": [
+          "wrestling",
+          "chariot races",
+          "feasting",
+          "combat training"
+        ]
+      },
+      "relationship_with_rome": "Caesar defeated Belgae 57 BCE. Some tribes collaborated (friendly to Rome), others resisted. Ambiorix destroyed Roman legions 54 BCE. Now pacified but unrest remains. Strategic frontier zone against Germania.",
+      "mechanical_traits": {
+        "skills": [
+          "Athletics (very high)",
+          "Intimidation (very high)",
+          "Survival (forest)"
+        ],
+        "languages": [
+          "Gaulish",
+          "Germanic (eastern tribes)",
+          "Latin (urban)"
+        ],
+        "starting_equipment": [
+          "spear",
+          "shield",
+          "sword",
+          "torc (noble)"
+        ],
+        "special_rules": [
+          "Bonus to Intimidation checks",
+          "Can enter frenzy (similar to barbarian rage)"
+        ]
+      },
+      "historical_notes": "Belgica - northern Gaul. Caesar: Belgae separated from Gauls by Rhine and Marne. Some Belgae were Germanic tribes. Ambiorix's revolt (54 BCE) nearly destroyed Roman control. Now Roman province but less Romanized than southern Gaul.",
+      "campaign_hooks": [
+        "Germanic infiltration and loyalty testing",
+        "Druidic resistance",
+        "Amber trade route control",
+        "Tribal raids across Rhine",
+        "Ambiorix legacy and guerrilla warfare"
+      ]
+    },
+    "germani": {
+      "id": "germani",
+      "name": "Germani",
+      "name_en": "Germanic Tribes",
+      "region_ids": [
+        "germania_magna",
+        "gallia_belgica"
+      ],
+      "language": "Germanic (Proto-Germanic dialects)",
+      "religion": "Germanic paganism - don't worship in temples (Tacitus: 'they consider it unseemly to confine gods in human shape'). Sacred groves, nature worship. Gods: Donar (Thor), Tiwaz (Tyr), Wodan (Odin). Horse sacrifice in groves.",
+      "social_structure": "Tribal - chiefs selected for nobility + strength, war leaders elected for battle. Kingship weak. Free warriors (comitatus - war band follows chief). Slaves exist but few (poverty less than among Gauls).",
+      "appearance": "Tall, fierce blue eyes, red or blonde hair (Tacitus). Large frames, suited for cold. Bare-chested or simple cloaks. Some tattoo or paint bodies for battle.",
+      "government": "Tribes led by chiefs (principes) selected from noble families. War leaders (reges) elected for campaigns. Assemblies (mallus) discuss peace/war, approve chiefs. No standing army - all free men are warriors.",
+      "military": "Extremely warlike - every free man is a warrior. Shield walls, javelin volleys, charge. No armor (or minimal). Warriors seek glory in battle. Cowardice = shame forever.",
+      "economy": "Pastoralism (cattle raiding common), limited agriculture (grain, beer from barley), trade (amber, Roman goods). No cities, fortified farmsteads.",
+      "famous_individuals": [
+        "Arminius/Arminius (Cherusci chief, destroyed 3 legions Teutoburg Forest 9 CE)",
+        "Maroboduus (Marcomanni king, organized Germanic kingdom)",
+        "Treviri (tribe name, but famous for resistance)",
+        "Catuvolcus (Eburone leader, 54 BCE)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "bravery in battle",
+          "loyalty to war leader",
+          "contempt for agriculture (maintain martial focus)",
+          "hospitality",
+          "free speech (contacia)"
+        ],
+        "art": [
+          "metalwork (torcs, brooches)",
+          "wood carving",
+          "tattooing",
+          "weapon decoration"
+        ],
+        "entertainment": [
+          "combat training",
+          "feasting",
+          "board games (tabula)",
+          "wrestling",
+          "horse racing"
+        ]
+      },
+      "relationship_with_rome": "Never fully conquered. Teutoburg Forest (9 CE) - Arminius destroyed 3 legions under Varus. Rhine is frontier. Some tribes client kingdoms (Batavi, Treviri). Others raid freely. Roman historians fascinated by 'noble savage' Germanic freedom.",
+      "mechanical_traits": {
+        "skills": [
+          "Athletics (very high)",
+          "Intimidation (very high)",
+          "Survival (wilderness/forest)"
+        ],
+        "languages": [
+          "Germanic",
+          "Latin (rare)",
+          "Gaulish (western tribes)"
+        ],
+        "starting_equipment": [
+          "spear (framea - long spear)",
+          "shield (round, wooden)",
+          "sword (short, Germanic)",
+          "simple cloak"
+        ],
+        "special_rules": [
+          "Bonus to Intimidation checks",
+          "Can enter battle frenzy",
+          "Resist extreme cold",
+          "Horsemanship (cavalry bonus if mounted)"
+        ]
+      },
+      "historical_notes": "Germania Magna - east of Rhine. Tacitus' Germania (98 CE) describes them. Teutoburg Forest disaster (9 CE) - Arminius (Cherusci) allied tribes, destroyed 3 legions. Rome never retaliated fully. Maroboduus built Germanic kingdom (Marcomanni) but collapsed. Roman policy: divide and conquer, client kingdoms.",
+      "campaign_hooks": [
+        "Raids across Rhine frontier",
+        "Arminius legacy and Germanic unity",
+        "Druidic/Germanic religious resistance",
+        "Amber trade expeditions",
+        "Battlefield archaeology (Teutoburg Forest)",
+        "Client kingdom politics (Batavi, Treviri)",
+        "War band (comitatus) loyalty and betrayal"
+      ]
+    },
+    "britanni": {
+      "id": "britanni",
+      "name": "Britanni",
+      "name_en": "Britons",
+      "region_ids": [
+        "britannia"
+      ],
+      "language": "British Celtic (P-Celtic, related to Gaulish), some Brythonic (Welsh ancestor)",
+      "religion": "Druidic - similar to Gauls. Sacred groves (Anglesea/Mona island - druidic center). Roman gods imported but British gods persist (Belenus/Taranis, Esus, Cernunnos).",
+      "social_structure": "Tribal - noble class (equites equivalent), warriors, farmers, artisans, slaves. Client kingdoms exist. Iceni (eastern) friendly to Rome, Catuvellauni (midlands) hostile.",
+      "appearance": "Similar to Gauls - tall, fair or dark hair (some tribes red-haired), blue/green eyes. Painted bodies (woad - blue tattoo/paint), hence 'Picti' (painted ones) for northern tribes.",
+      "government": "Tribal chiefs, councils. Some client kings (Cogidubnus of Regni, Prasutagus of Iceni). Roman municipal government in south.",
+      "military": "Warlike - chariots (like Gauls), infantry, warriors. Boudica's revolt (60-61 CE) nearly expelled Rome. Southern tribes Romanized, northern tribes (Picti, Caledoni) unconquered.",
+      "economy": "Agriculture (grain, cattle), mining (tin - Cornwall, lead, silver, iron), trade (with Gaul, slaves, hunting dogs, hounds). Pearl fisheries (Hibernian strait).",
+      "famous_individuals": [
+        "Boudica (Iceni queen, led revolt 60-61 CE)",
+        "Caratacus (Catuvellauni king, resisted Rome, later client king)",
+        "Cogidubnus (Regni client king, pro-Roman)",
+        "Prasutagus (Iceni client king, Boudica's husband)",
+        "Venutius (Brigantian king, allied with Boudica)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "bravery",
+          "loyalty to tribe/king",
+          "hospitality",
+          "druidic knowledge",
+          "warrior code"
+        ],
+        "art": [
+          "metalwork (torcs, brooches)",
+          "pottery",
+          "stone carving",
+          "tattooing (woad blue)"
+        ],
+        "entertainment": [
+          "chariot races",
+          "wrestling",
+          "feasting",
+          "druidic poetry",
+          "board games"
+        ]
+      },
+      "relationship_with_rome": "Invasion 43 CE (Claudius). Boudica's revolt (60-61 CE) - burned Camulodunum, Londinium, Verulamium. Crushed by Suetonius Paulinus. Now partially pacified - south Romanized, north (Caledonia) unconquered. Agricola campaigns (78-84 CE) - Mons Graupius battle (later than Pliny, but campaign ongoing).",
+      "mechanical_traits": {
+        "skills": [
+          "Athletics (high)",
+          "Intimidation (high)",
+          "Survival (wilderness)",
+          "Seafaring (coastal tribes)"
+        ],
+        "languages": [
+          "British Celtic",
+          "Latin (urban, educated)"
+        ],
+        "starting_equipment": [
+          "spear",
+          "shield (round)",
+          "sword",
+          "torc (noble)"
+        ],
+        "special_rules": [
+          "Bonus to Intimidation checks",
+          "Resist extreme cold (if northern)",
+          "Seafaring bonus (if coastal tribe)"
+        ]
+      },
+      "historical_notes": "Britain - island south of Caledonia. Caesar raided (55, 54 BCE) but didn't conquer. Claudius invaded 43 CE (Aulus Plautius). Boudica's revolt devastated Roman forces. Now under governor. Southern tribes Romanized, tribal resistance continues.",
+      "campaign_hooks": [
+        "Druidic resistance on Anglesea (Mona)",
+        "Boudica's legacy and tribal unity",
+        "Tin mining expeditions (Cornwall)",
+        "Pictish raids from Caledonia",
+        "Client kingdom politics (Iceni, Regni)",
+        "Smuggling from Gaul",
+        "Pearl fisheries (Hibernian strait)"
+      ]
+    },
+    "aegyptii": {
+      "id": "aegyptii",
+      "name": "Aegyptii",
+      "name_en": "Egyptians",
+      "region_ids": [
+        "aegyptus"
+      ],
+      "language": "Egyptian (Coptic ancestor, hieroglyphic for religious texts), Greek (Alexandria, administration), Latin (Roman officials)",
+      "religion": "Ancient Egyptian religion - Osiris (death/rebirth), Isis (magic/motherhood), Horus (kingship), Ra (sun), Anubis (death). Temples maintained, rituals performed. But Roman imperial cult also required. Greek gods identified with Egyptian (Zeus=Amun, Poseidon=Hades...).",
+      "social_structure": "Hierarchical - priests (immense power), scribes (administrative), farmers (bulk of population), artisans, slaves. Greek/Roman class at top. Egyptian priests maintain traditional religion.",
+      "appearance": "Mediterranean/North African - olive to brown skin, dark hair, dark eyes. Dress - linen tunics, kilts (men), sheath dresses (women). Priests shave heads, wear linen.",
+      "government": "Roman prefect (governor) rules. Emperor = Pharaoh (traditional legitimacy). Local Egyptian administration continues (nomarchs = provincial governors, but Romanized). Priests hold traditional authority.",
+      "military": "Roman garrison controls. Egyptian military limited. Naval forces for Nile patrol and Red Sea trade.",
+      "economy": "Agriculture (grain - Nile flooding critical), mining (gold - Nubia, emeralds - Eastern Desert), papyrus production, Alexandria trade hub. Grain to Rome is critical - 'breadbasket of the Empire.'",
+      "famous_individuals": [
+        "Cleopatra VII (last Ptolemaic queen, died 30 BCE)",
+        "Mark Antony (defeated at Actium with Cleopatra)",
+        "Augustus (conquered Egypt 30 BCE)",
+        "Herophilus (physician, Alexandria, 3rd century BCE)",
+        "Euclid (mathematician, Alexandria, 3rd century BCE)",
+        "Hero of Alexandria (engineer, 1st century CE)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "ancestral traditions",
+          "afterlife preparation (mummification)",
+          "literacy/scribal arts",
+          "religious ritual precision",
+          "Nile cycle acceptance (fate)"
+        ],
+        "art": [
+          "temple architecture (massive, ancient)",
+          "tomb art (paintings, reliefs)",
+          "statuary (stylized, eternal)",
+          "hieroglyphic writing",
+          "papyrus scrolls"
+        ],
+        "entertainment": [
+          "religious festivals (Osiris mysteries)",
+          "music (harps, flutes)",
+          "dancing (temple dancers)",
+          "board games (Senet)"
+        ]
+      },
+      "relationship_with_rome": "Conquered 30 BCE (Augustus after Actium). Emperor = Pharaoh (traditional legitimacy). Egypt = emperor's personal property - senator forbidden to enter without permission. Grain critical to Rome - 'breadbasket.' Greek/Roman minority rules, Egyptian majority submits but maintains culture.",
+      "mechanical_traits": {
+        "skills": [
+          "scribe/ literacy (high)",
+          "Religion (ancient rituals)",
+          "Agriculture (Nile-dependent)",
+          "Mathematics (Greek influence)"
+        ],
+        "languages": [
+          "Egyptian/Coptic",
+          "Greek (Alexandria)",
+          "Latin (administration)"
+        ],
+        "starting_equipment": [
+          "linen clothing",
+          "scribe tools (if scribe)",
+          "religious amulets",
+          "simple jewelry"
+        ],
+        "special_rules": [
+          "Knowledge of ancient rituals (can perform Egyptian ceremonies)",
+          "Nile flood prediction (agriculture bonus)",
+          "Can read hieroglyphs"
+        ]
+      },
+      "historical_notes": "Egypt - ancient civilization older than Rome. Ptolemaic dynasty (305-30 BCE) - Greek Macedonian kings. Cleopatra VII defeated by Octavian (Augustus) at Actium. Now Roman province - emperor's personal domain. Alexandria = intellectual capital (Library, Mouseion). Nile flooding determines harvest.",
+      "campaign_hooks": [
+        "Nile flood prediction and grain quotas",
+        "Ancient tomb exploration and curses",
+        "Priestly conspiracy and religious resistance",
+        "Alexandrian intellectual politics (Greek vs Egyptian vs Roman)",
+        "Gold mining expeditions to Nubia",
+        "Smuggling of forbidden religious texts",
+        "Apocalypse/prophecy texts (Jewish/Christian/Egyptian syncretism)"
+      ]
+    },
+    "graeci": {
+      "id": "graeci",
+      "name": "Graeci",
+      "name_en": "Greeks",
+      "region_ids": [
+        "achaea",
+        "asia_minor",
+        "insularum_graeciae",
+        "magna_graecia"
+      ],
+      "language": "Greek (Attic, Ionic, Doric dialects)",
+      "religion": "Olympian gods - Zeus, Hera, Athena, Apollo, Artemis, Ares, Aphrodite, Hephaestus, Hermes, Dionysus, Demeter, Hestia. Oracle of Delphi (Apollo). Mystery cults (Eleusinian, Dionysian, Orphic).",
+      "social_structure": "City-states (poleis) - Athens (democracy), Sparta (oligarchy/military), Thebes, Corinth. Citizens, metics (resident foreigners), slaves. Greeks view Romans as 'barbarians' but admire power.",
+      "appearance": "Mediterranean - olive skin, dark hair, dark eyes. Dress - himation (cloak), chiton (tunic), sandals. Philosophers wear simple robes.",
+      "government": "City-states independent (though Roman-controlled). Democratic (Athens), oligarchic (Sparta), tyrannical (some). Roman governors oversee. Greek intellectual tradition persists.",
+      "military": "Phalanx infantry (hoplites - armored, spear, shield), navy (triremes declining), siege warfare. Roman legions now dominant but Greek tactical knowledge respected.",
+      "economy": "Agriculture (olive oil, wine, grain), trade (Mediterranean network), crafts (pottery, metalwork, textiles), philosophy/arts (not material wealth but cultural capital).",
+      "famous_individuals": [
+        "Homer (epic poetry - Iliad, Odyssey, 8th century BCE)",
+        "Socrates (philosopher, executed 399 BCE)",
+        "Plato (philosopher, Academy founder, 427-347 BCE)",
+        "Aristotle (philosopher, Alexander's tutor, 384-322 BCE)",
+        "Alexander the Great (king, conquered Persia, 356-323 BCE)",
+        "Euclid (mathematician, Alexandria)",
+        "Galen (physician, 2nd century CE - later than Pliny but famous)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "philosophy (love of wisdom)",
+          "rationality",
+          "beauty (kalon)",
+          "athletic excellence (Olympic games)",
+          "democratic participation (Athens)",
+          "honor/timê"
+        ],
+        "art": [
+          "sculpture (idealized human form)",
+          "architecture (temples - Parthenon)",
+          "theater (tragedy, comedy)",
+          "pottery (black-figure, red-figure)",
+          "philosophy (written dialogues)"
+        ],
+        "entertainment": [
+          "Olympic games (every 4 years)",
+          "theater festivals (Dionysia)",
+          "symposia (banquets with drinking, philosophy)",
+          "athletic contests",
+          "philosophical debates"
+        ]
+      },
+      "relationship_with_rome": "Conquered by Rome (2nd century BCE). Greeks view Romans as 'barbarians' (no Greek language) but admire Roman power and order. Greek tutors for Roman children. Roman generals fascinated by Greek culture. Athens intellectual center even under Roman rule. Hadrian later great philhellene emperor.",
+      "mechanical_traits": {
+        "skills": [
+          "Philosophy (high)",
+          "Oratory (high)",
+          "Athletics (moderate)",
+          "Knowledge (ancient texts)"
+        ],
+        "languages": [
+          "Greek (native)",
+          "Latin (educated Greeks learn)"
+        ],
+        "starting_equipment": [
+          "himation/chiton",
+          "philosophical texts",
+          "scroll",
+          "stylus",
+          "simple jewelry"
+        ],
+        "special_rules": [
+          "Can read ancient Greek texts (philosophy, science, poetry)",
+          "Philosophy checks (Wisdom/Intelligence) have bonus",
+          "Oratory checks have bonus"
+        ]
+      },
+      "historical_notes": "Greece - homeland of Western civilization. City-states (poleis) - Athens (democracy), Sparta (military), Thebes, Corinth. Alexander the Great (356-323 BCE) conquered Persia, spread Hellenistic culture. Rome conquered Greece (146 BCE - Corinth destroyed). Now Roman province but cultural superiority complex persists.",
+      "campaign_hooks": [
+        "Philosophical schools (Platonic Academy, Stoic, Epicurean)",
+        "Mystery cults (Eleusinian, Dionysian, Orphic)",
+        "Ancient ruin exploration (Troy, Mycenae, Knossos)",
+        "City-state rivalries",
+        "Oracle of Delphi politics",
+        "Olympic games (before Roman era)",
+        "Greek intellectual vs Roman political tensions"
+      ]
+    },
+    "parthi": {
+      "id": "parthi",
+      "name": "Parthi",
+      "name_en": "Parthians",
+      "region_ids": [
+        "parthia_core"
+      ],
+      "language": "Parthian (Iranian language, Pahlavi script), Aramaic (administration)",
+      "religion": "Zoroastrianism - Ahura Mazda (good), Angra Mainyu (evil), fire temples, dualistic cosmology. Mithra cult (later Roman mystery religion originated here). Traditional Iranian gods also worshipped.",
+      "social_structure": "Aristocratic - noble families (Seven Great Houses of Parthia), king (Arsacid dynasty), warriors, farmers, artisans, slaves. Feudal structure - nobles control provinces, owe military service.",
+      "appearance": "Iranian - olive to brown skin, dark hair, dark eyes. Dress - trousers (Persian), tunics, cloaks, soft caps. Cavalry-focused culture.",
+      "government": "King (Arsacid dynasty) - but nobles have significant power. Feudal structure - nobles rule provinces, owe military service. Constant noble politics, assassination, civil war.",
+      "military": "Cavalry-focused - cataphracts (heavy armored cavalry), horse archers (feigned retreat, Parthian shot - shooting backwards while riding). No large infantry. Terrifying to face.",
+      "economy": "Trade (Silk Road control, incense route), agriculture (irrigation - oases, river valleys), pastoralism (horses, cattle), mining (lapis lazuli - Afghanistan trade).",
+      "famous_individuals": [
+        "Arsaces I (founder, 247 BCE)",
+        "Mithridates I (conquered Mesopotamia, 171-138 BCE)",
+        "Orodes II (defeated Crassus at Carrhae, 53 BCE)",
+        "Phraates IV (diplomatic relations with Augustus)",
+        "Vologases I (contemporary with Pliny, 51-78 CE)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "horsemanship ( excellence)",
+          "loyalty to king (but noble autonomy)",
+          "hospitality",
+          "Zoroastrian dualism (good vs evil)",
+          "poetry/music"
+        ],
+        "art": [
+          "metalwork (rhyta, jewelry)",
+          "textile weaving (carpets)",
+          "rock reliefs (Naqsh-e Rustam)",
+          "coinage (Greek + Parthian legends)"
+        ],
+        "entertainment": [
+          "horse racing",
+          "polo (chorgn)",
+          "hunting (royal)",
+          "music (barbiton, drums)",
+          "feasting"
+        ]
+      },
+      "relationship_with_rome": "Rome's eastern rival. Carrhae (53 BCE) - defeated Crassus, killed Roman army, captured eagle standards. Now Arsacid dynasty (Vologases I). Constant tension - Armenia, Mesopotamia contested. Silk Road control critical. Parthian cataphracts terrifying.",
+      "mechanical_traits": {
+        "skills": [
+          "Riding (horse archery)",
+          "Intimidation (cataphract charge)",
+          "Survival (desert/steppe)"
+        ],
+        "languages": [
+          "Parthian",
+          "Aramaic (administration)",
+          "Greek (rare)"
+        ],
+        "starting_equipment": [
+          "composite bow",
+          "sword (akinakes - curved)",
+          "spear",
+          "scale armor or leather",
+          "horse (if cavalry)"
+        ],
+        "special_rules": [
+          "Parthian shot tactic (shoot backwards while retreating)",
+          "Cataphract charge (heavy cavalry bonus)",
+          "Resist desert heat"
+        ]
+      },
+      "historical_notes": "Parthia - Iranian empire east of Rome. Founded by Arsaces I (247 BCE). Defeated Rome at Carrhae (53 BCE) - killed Crassus, captured standards. Now Arsacid dynasty. Cavalry-based - cataphracts (armored horse/rider), horse archers. Control Silk Road. Rome can't invade - supply lines too long.",
+      "campaign_hooks": [
+        "Diplomatic missions to Parthian court",
+        "Silk Road trade expeditions",
+        "Lost eagle standards recovery (Carrhae)",
+        "Armenian succession crises",
+        "Parthian cataphract encounters",
+        "Zoroastrian fire temple politics",
+        "Noble house conspiracies"
+      ]
+    },
+    "sarmatae": {
+      "id": "sarmatae",
+      "name": "Sarmatae",
+      "name_en": "Sarmatians",
+      "region_ids": [
+        "sarmatia"
+      ],
+      "language": "Iranian (Sarmatian dialect, related to Scythian, Ossetian ancestor)",
+      "religion": "Nature worship, sacred groves (no temples - like Germans). Worship deities in groves. Horse sacrifice common. Some worship sun, moon, earth gods.",
+      "social_structure": "Tribal confederation - Rohiloi (noble priest-warrior caste), war bands, farmers (some tribes), nomadic herders. Women share warfare duties (Amazon legend origin?).",
+      "appearance": "Iranian/nomadic - tall, fair-haired (some), blue/green eyes. Dress - trousers (Persian influence), tunics, cloaks, fur hats. Mounted warriors.",
+      "government": "Tribal chiefs, war councils. No unified kingdom - loose confederation. Some kings (Iranian aristocracy). Nomadic - move with seasons.",
+      "military": "Elite cavalry - horse archers, lancers. Feigned retreat (like Parthians). Mounted combat excellence. Terrifying raiders. Some tribes have chariots (war chariots).",
+      "economy": "Pastoralism (horses, cattle, sheep), trade (amber route, slaves), raiding (Roman provinces when weak). Limited agriculture (some tribes settled).",
+      "famous_individuals": [
+        "Rhesa (Scythian/Sarmatian king, allied with Darius)",
+        "Scepsis (Sarmatian chief, diplomatic mission to Rome)",
+        "Various tribal chiefs (not recorded by name)"
+      ],
+      "cultural_traits": {
+        "values": [
+          "horsemanship ( excellence)",
+          "bravery",
+          "loyalty to war leader",
+          "freedom (nomadic independence)",
+          "hospitality"
+        ],
+        "art": [
+          "metalwork (animal style - intertwined beasts)",
+          "wood carving",
+          "tattooing",
+          "weapon decoration"
+        ],
+        "entertainment": [
+          "horse racing",
+          "hunting",
+          "feasting",
+          "combat training",
+          "music (lyre, drums)"
+        ]
+      },
+      "relationship_with_rome": "Never conquered - too mobile, too wide. Raid into Roman provinces when weak. Serve as auxiliary cavalry in Roman army. Pliny describes them as fierce, free, drinking fermented millet. Some tribes friendly to Rome (client relationships), others raid.",
+      "mechanical_traits": {
+        "skills": [
+          "Riding (horse archery)",
+          "Survival (steppe)",
+          "Intimidation (raiding parties)"
+        ],
+        "languages": [
+          "Sarmatian (Iranian dialect)",
+          "Iranian (common)",
+          "Latin (rare)"
+        ],
+        "starting_equipment": [
+          "composite bow",
+          "sword (akinakes)",
+          "spear",
+          "leather or scale armor",
+          "horse (if cavalry)"
+        ],
+        "special_rules": [
+          "Mounted combat bonus",
+          "Can enter battle frenzy",
+          "Resist extreme temperatures (steppe-hardened)"
+        ]
+      },
+      "historical_notes": "Sarmatia - Pontic-Caspian steppe. Nomadic Iranian peoples. Pliny describes: drink fermented millet, worship deities in groves (no temples), women share warfare duties (Amazon legend origin?). Never conquered - too mobile. Raid when weak. Roman auxiliary cavalry source.",
+      "campaign_hooks": [
+        "Steppe nomad raids",
+        "Horse trading expeditions",
+        "Diplomatic missions to Sarmatian kings",
+        "Amber trade route through steppe",
+        "Sarmatian auxiliary cavalry in Roman army",
+        "Amazon legend investigation",
+        "Sacred grove religious sites"
+      ]
+    },
+    "monopyres": {
+      "id": "monopyres",
+      "name": "Monopyres",
+      "name_en": "One-Eyed People",
+      "region_ids": [
+        "aethiopia_kush",
+        "india_trade"
+      ],
+      "language": "Unknown (Pliny doesn't specify)",
+      "religion": "Animistic - worship sun and moon. Some say they worship one-eyed gods.",
+      "social_structure": "Tribal - led by eldest one-eyed individual. Value eye-sharpness. Other tribes view them as cursed or blessed.",
+      "appearance": "Single eye in center of forehead. Otherwise normal human appearance. Height 4-5 feet. Dark skin. Some say they have enhanced senses to compensate for lost depth perception.",
+      "warfare": {
+        "weapons": [
+          "Spears",
+          "bows",
+          "clubs"
+        ],
+        "tactics": "Ambush predators - use terrain, avoid open ground. Enhanced hearing compensates for lost depth perception. Fight in groups.",
+        "notable_traits": [
+          "Enhanced hearing",
+          "Enhanced smell",
+          "Poor depth perception (disadvantage on ranged attacks beyond 30 ft)"
+        ]
+      },
+      "economy": "Hunters-gatherers. Trade with neighboring tribes for metal tools. Some work as scouts or spies (one eye is unusual, memorable).",
+      "customs": {
+        "greeting": "Touch foreheads (where eye is) - sign of trust",
+        "funerary": "Buried with eye covered (to protect them in afterlife)",
+        "coming_of_age": "Hunt alone in wilderness for 3 days and return (proves capability)",
+        "marriage": "Arranged between tribes. One-eyed marry one-eyed (or sometimes normals - controversial)."
+      },
+      "relations_with_rome": "Rome views them as curiosities or portents. Some kept in menageries. Some enslaved. Some venerated as seers (one eye sees truth).",
+      "famous_individuals": [
+        {
+          "name": "Teiresias (legend)",
+          "description": "Greek prophet who was turned into a woman and back, gaining prophetic powers. Some link Monopyres to Teiresias legend."
+        }
+      ],
+      "cultural_traits_with_gameplay_effects": {
+        "enhanced_senses": "+2 Wisdom (Perception), advantage on Survival checks relying on hearing or smell",
+        "poor_depth_perception": "Disadvantage on ranged attack rolls beyond 30 ft",
+        "outsider_perspective": "+1 Persuasion when dealing with other outsider races (understand being different)",
+        "seer_potential": "Can cast 'detect magic' once per day (belief-based, natural magic)"
+      },
+      "naming_conventions": {
+        "male": "Single name, often descriptive (e.g., 'Sharp Ear', 'Dark Eye')",
+        "female": "Single name, often descriptive (e.g., 'Bright Eye', 'Moon See')",
+        "note": "No family names. Names describe individual traits."
+      },
+      "pliny_references": [
+        "Natural History 7.16"
+      ],
+      "campaign_hooks": [
+        "Monopyres scout hired for expedition - enhanced senses useful but expensive",
+        "Monopyres tribe threatened - rescue or negotiate passage",
+        "Monopyres as seers - their prophecy is sought by Romans",
+        "Monopyres as outcasts - other tribes view them as cursed",
+        "Monopyres as slaves - captured by slavers, rescue mission",
+        "Monopyres as spies - one eye is unusual, memorable for infiltration"
+      ],
+      "magical_potential": {
+        "innate_magic": "Seer magic - their single eye sees truth, magic, deception. Can detect lies, illusions, magical concealment.",
+        "ritual_use": "Monopyres parts used in divination rituals. Their eye used in truth serums, see invisibility potions.",
+        "spell_alternative": "Can cast 'detect magic' or 'see invisibility' once per day (belief-based, natural magic)."
+      }
+    },
+    "gymnosophistae": {
+      "id": "gymnosophistae",
+      "name": "Gymnosophistae",
+      "name_en": "Naked Philosophers",
+      "region_ids": [
+        "india_trade"
+      ],
+      "language": "Sanskrit (Indian), some know Greek",
+      "religion": "Hindu or Buddhist - ascetic tradition. Renounce material world, pursue spiritual knowledge.",
+      "social_structure": "Guru-disciple lineage. Live in forests, near rivers. Value knowledge, detachment, asceticism. Some live near royal courts as advisors.",
+      "appearance": "Naked (no clothing - renounce material possessions). Shaven heads. Some mark bodies with ash or sandalwood. Lean from ascetic practices. Ageless appearance (legend says).",
+      "warfare": {
+        "weapons": [
+          "None (pacifists)"
+        ],
+        "tactics": "Avoid combat. Use wisdom, negotiation, spiritual power. Some know magic (yoga, meditation).",
+        "notable_traits": [
+          "Pacifist",
+          "Magical potential (yoga, meditation)",
+          "Ageless appearance (legend)"
+        ]
+      },
+      "economy": "Renounce wealth. Live on alms from villagers. Some wealthy patrons support them. Teach for free (knowledge is not commodity).",
+      "customs": {
+        "greeting": "Press palms together (namaste) - sign of respect",
+        "funerary": "Cremated (release soul from body). Ashes scattered in river.",
+        "coming_of_age": "Leave family, live in forest, study with guru for 12 years",
+        "marriage": "Some remain celibate (ascetic), some marry (householder philosophers)."
+      },
+      "relations_with_rome": "Rome views them with curiosity and respect. Some emperors (like Alexander in legend) sought their wisdom. Some view them as frauds or dangerous (undermine Roman values).",
+      "famous_individuals": [
+        {
+          "name": "Calanus (legend)",
+          "description": "Gymnosophist who accompanied Alexander. Walked into fire at death (self-immolation). Alexander tried to stop him."
+        },
+        {
+          "name": "Iarchas (legend)",
+          "description": "Gymnosophist who advised Indian kings. Expert in dreams, omens."
+        }
+      ],
+      "cultural_traits_with_gameplay_effects": {
+        "ascetic_discipline": "Resistance to poison and disease (advantage on CON saves), can go without food/water for 3 days",
+        "meditation": "Can meditate for hours without moving. Advantage on WIS saves while meditating.",
+        "ageless_appearance": "Appears younger than actual age. Can pass off as younger (or older).",
+        "spiritual_power": "Can cast 'bless' or 'curse' once per day (belief-based, natural magic). Some know yoga magic."
+      },
+      "naming_conventions": {
+        "male": "Sanskrit name, often philosophical (e.g., 'Atman' (soul), 'Brahman' (absolute), 'Yoga' (union))",
+        "female": "Sanskrit name, often philosophical (e.g., 'Shakti' (power), 'Maya' (illusion), 'Karma' (action))",
+        "note": "No family names. Names describe spiritual qualities or goals."
+      },
+      "pliny_references": [
+        "Natural History 7.13",
+        "7.14"
+      ],
+      "campaign_hooks": [
+        "Gymnosophist advisor sought by king - political influence",
+        "Gymnosophist trial - accused of undermining Roman values",
+        "Gymnosophist as spy - naked philosophers move unseen",
+        "Gymnosophist as healer - their knowledge of herbs is valuable",
+        "Gymnosophist as magical teacher - learn yoga magic from them",
+        "Gymnosophist as omen - their appearance near city predicts spiritual awakening"
+      ],
+      "magical_potential": {
+        "innate_magic": "Yoga magic - control body functions (hold breath, stop heart, control temperature). Meditation magic (clairvoyance, prophecy). Ascetic magic (resist poison, disease, extreme temperatures).",
+        "ritual_use": "Gymnosophist teachings used in spiritual rituals. Their mantras used in meditation magic. Their ash used in purification rituals.",
+        "spell_alternative": "Can cast 'bless', 'curse', 'detect thought' once per day (belief-based, natural magic). Some know yoga magic (homebrew spells)."
+      }
+    },
+    "sciapodes": {
+      "id": "sciapodes",
+      "name": "Sciapodes",
+      "name_en": "Shadow-Feet People",
+      "region_ids": [
+        "aethiopia_kush",
+        "india_trade"
+      ],
+      "language": "Unknown (Pliny doesn't specify)",
+      "religion": "Animistic - worship sun. Use foot as shade (solar worship symbol).",
+      "social_structure": "Tribal - led by eldest. Share shade (foot) communally. Value cooperation, hospitality. View solitary peoples as strange (inefficient, weak).",
+      "appearance": "One enormous foot (3-4 feet long) used as sunshade. Normal human body. Lie on backs to shade themselves. Strong legs. Height 4-5 feet. Dark skin.",
+      "warfare": {
+        "weapons": [
+          "Clubs",
+          "slings"
+        ],
+        "tactics": "Avoid combat - use speed and shade to escape. If forced to fight, use foot as club (1d6 bludgeoning). Can shade allies to protect them from ranged attacks (arrows).",
+        "notable_traits": [
+          "Sun shade (protection from heat, light attacks)",
+          "Shadow travel (move through sand without tracks)",
+          "Musical footwork (foot-tapping communication)"
+        ]
+      },
+      "economy": "Hunters-gatherers. Trade shade (their foot) for food or water. Some work as guides (know desert routes). Some as performers (musical footwork).",
+      "customs": {
+        "greeting": "Tap foot on ground - sign of trust",
+        "funerary": "Buried with foot covered (to protect them in afterlife)",
+        "coming_of_age": "Cross desert alone using only foot-shade (proves capability)",
+        "marriage": "Arranged between tribes. Shade-sharing is important (economic and social)."
+      },
+      "relations_with_rome": "Rome views them as curiosities or portents. Some kept in menageries. Some enslaved. Some venerated as sun-worshippers.",
+      "famous_individuals": [],
+      "cultural_traits_with_gameplay_effects": {
+        "sun_shade": "Can provide shade for up to 6 creatures within 10 ft. Grants advantage on CON saves against extreme heat. Can't attack while providing shade.",
+        "shadow_travel": "Can travel across desert without leaving tracks. Can move through sand at half speed without sinking.",
+        "musical_footwork": "Can tap foot to create rhythmic sounds (up to 1 mile away in quiet conditions). Can communicate simple messages via foot-tapping code.",
+        "heat_resistance": "Resistance to fire damage. Advantage on saves against extreme heat."
+      },
+      "naming_conventions": {
+        "male": "Single name, often descriptive (e.g., 'Big Foot', 'Shade Giver', 'Sand Walker')",
+        "female": "Single name, often descriptive (e.g., 'Shadow', 'Sun Shade', 'Desert Singer')",
+        "note": "No family names. Names describe individual traits or abilities."
+      },
+      "pliny_references": [
+        "Natural History 7.16"
+      ],
+      "campaign_hooks": [
+        "Sciapodes guide hired for desert crossing - expensive but worth it",
+        "Sciapodes tribe threatened - rescue or negotiate passage",
+        "Sciapodes as performers - musical footwork entertains Romans",
+        "Sciapodes as outcasts - other tribes view them as strange",
+        "Sciapodes as slaves - captured by slavers, rescue mission",
+        "Sciapodes as guides - know desert routes, shade sources"
+      ],
+      "magical_potential": {
+        "innate_magic": "Shade magic - their foot can provide magical shade that protects from sun, heat, and even light-based attacks. Their foot-tapping can communicate over long distances.",
+        "ritual_use": "Sciapodes parts used in shade-making rituals. Their foot used in sun protection magic.",
+        "spell_alternative": "Can cast 'protect from sun' (homebrew spell) once per day by extending foot (provides shade for 1 hour)."
+      }
+    }
+  }
+}

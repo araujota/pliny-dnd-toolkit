@@ -1,0 +1,719 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "source": "Synthesis of all Pliny world-lore data",
+    "description": "How all Pliny world-lore elements tie together into actual D&D 5e gameplay. This is the 'glue' that makes the setting playable.",
+    "last_updated": "2026-12-14"
+  },
+  "gameplay_systems": {
+    "elemental_magic_system": {
+      "description": "All magic is tied to the four elements (fire, air, water, earth). Spells have elemental descriptors. Regions have elemental affinities that affect magic.",
+      "spell_school_element_mapping": {
+        "evocation": {
+          "primary_element": "fire",
+          "secondary_element": "air",
+          "effect": "+1 damage in fire-affinity regions, -1 in water-affinity regions"
+        },
+        "transmutation": {
+          "primary_element": "earth",
+          "secondary_element": "air",
+          "effect": "+1 damage in earth-affinity regions, -1 in air-affinity regions"
+        },
+        "abjuration": {
+          "primary_element": "air",
+          "secondary_element": "water",
+          "effect": "+1 duration in air-affinity regions, -1 in earth-affinity regions"
+        },
+        "conjuration": {
+          "primary_element": "water",
+          "secondary_element": "air",
+          "effect": "+1 damage in water-affinity regions, -1 in fire-affinity regions"
+        },
+        "divination": {
+          "primary_element": "air",
+          "secondary_element": "all",
+          "effect": "Advantage in regions with ley lines or divine magical resonance"
+        },
+        "enchantment": {
+          "primary_element": "water",
+          "secondary_element": "air",
+          "effect": "+1 DC in water-affinity regions, -1 in fire-affinity regions"
+        },
+        "illusion": {
+          "primary_element": "air",
+          "secondary_element": "water",
+          "effect": "+1 DC in air-affinity regions, -1 in earth-affinity regions"
+        },
+        "necromancy": {
+          "primary_element": "earth",
+          "secondary_element": "all",
+          "effect": "+1 damage in earth-affinity regions, undead stronger in void regions"
+        }
+      },
+      "elemental_combinations_in_spells": {
+        "fire_air": {
+          "spells": [
+            "call_lightning",
+            "storm_ward",
+            "flaming_sphere"
+          ],
+          "effect": "Lightning damage, storm control, inspiration"
+        },
+        "fire_earth": {
+          "spells": [
+            "meteor_swarm",
+            "volcanic_burst",
+            "wall_of_fire"
+          ],
+          "effect": "Volcanic activity, metalworking, smelting"
+        },
+        "fire_water": {
+          "spells": [
+            "steam_blast",
+            "scalding_bubble",
+            "create_water"
+          ],
+          "effect": "Steam, boiling, conflict between elements"
+        },
+        "air_water": {
+          "spells": [
+            "control_weather",
+            "sleet_storm",
+            "create_or_destroy_water"
+          ],
+          "effect": "Rain spells, fog, weather control"
+        },
+        "air_earth": {
+          "spells": [
+            "dust_devil",
+            "spike_growth",
+            "move_earth"
+          ],
+          "effect": "Sandstorm, erosion, dust devil"
+        },
+        "water_earth": {
+          "spells": [
+            "transmute mud",
+            "stone_shape",
+            "passwall"
+          ],
+          "effect": "Mud, clay golems, creation from earth"
+        }
+      },
+      "regional_elemental_effects": {
+        "fire_regions": {
+          "regions": [
+            "aegyptus",
+            "africa_byzacium",
+            "mauretania_tingitana",
+            "arabia_petraea"
+          ],
+          "effects": [
+            "+1 fire damage",
+            "Advantage on saves vs heat",
+            "Disadvantage on water spells",
+            "Fire spells cost -1 spell level (min 1)"
+          ],
+          "rituals": [
+            "Fire walking (walk on fire)",
+            "Sun blessing (bless by sun)",
+            "Volcanic divination (read lava)"
+          ]
+        },
+        "water_regions": {
+          "regions": [
+            "aethiopia_kush",
+            "india_trade",
+            "serica_trade",
+            "britannia"
+          ],
+          "effects": [
+            "+1 water damage",
+            "Resistance to cold",
+            "Disadvantage on fire spells",
+            "Water spells cost -1 spell level (min 1)"
+          ],
+          "rituals": [
+            "Water walking (walk on water)",
+            "Moon blessing (bless by moon)",
+            "Ocean divination (read tides)"
+          ]
+        },
+        "air_regions": {
+          "regions": [
+            "gallia_belgica",
+            "gallia_lugdunensis",
+            "hispania_tarraconensis",
+            "asia_minor"
+          ],
+          "effects": [
+            "+1 air damage",
+            "Advantage on Perception checks",
+            "Disadvantage on earth spells",
+            "Air spells cost -1 spell level (min 1)"
+          ],
+          "rituals": [
+            "Wind walking (walk on wind)",
+            "Storm blessing (bless by storm)",
+            "Sky divination (read clouds)"
+          ]
+        },
+        "earth_regions": {
+          "regions": [
+            "germania_magna",
+            "sarmatia",
+            "italia",
+            "achaea"
+          ],
+          "effects": [
+            "+1 earth damage",
+            "Resistance to cold",
+            "Disadvantage on fire spells",
+            "Earth spells cost -1 spell level (min 1)"
+          ],
+          "rituals": [
+            "Earth walking (walk on stone)",
+            "Mountain blessing (bless by mountain)",
+            "Ground divination (read earth)"
+          ]
+        },
+        "balanced_regions": {
+          "regions": [
+            "aegyptus",
+            "italia",
+            "achaea",
+            "syria"
+          ],
+          "effects": [
+            "No bonus or penalty",
+            "All spells cost normal",
+            "Neutral magical resonance"
+          ],
+          "rituals": [
+            "Balanced magic (all elements equal)",
+            "Temple blessing (bless by temple)",
+            "Crossroads divination (read omens)"
+          ]
+        }
+      }
+    },
+    "wind_weather_system": {
+      "description": "Winds (Pliny Book 2) affect travel, combat, magic, and health. Each wind has elemental qualities and effects.",
+      "wind_effects_on_travel": {
+        "notus_south": {
+          "effects": [
+            "DC 12 CON save daily or gain 1 exhaustion (heat)",
+            "Plants grow faster (+1 day earlier harvest)",
+            "Fire spells deal +1 damage"
+          ],
+          "regions": [
+            "aegyptus",
+            "africa_byzacium",
+            "mauretania_tingitana"
+          ]
+        },
+        "septentrimo_north": {
+          "effects": [
+            "Resistance to cold (advantage on CON saves vs cold)",
+            "Crops are hardier (+1 DC to survive frost)",
+            "Earth spells deal +1 damage"
+          ],
+          "regions": [
+            "gallia_belgica",
+            "gallia_lugdunensis",
+            "hispania_tarraconensis"
+          ]
+        },
+        "eurus_east": {
+          "effects": [
+            "DC 12 CON save daily or disadvantage on attacks (rain, sluggish)",
+            "Plants grow well (+1 yield)",
+            "Water spells deal +1 damage"
+          ],
+          "regions": [
+            "asia_minor",
+            "achaea",
+            "syria"
+          ]
+        },
+        "zephyrus_west": {
+          "effects": [
+            "Advantage on Charisma checks (joyful atmosphere)",
+            "Plants bloom early (+1 week earlier)",
+            "Both fire and water spells deal +1 damage (paradoxical)"
+          ],
+          "regions": [
+            "italia",
+            "gallia_narbonensis",
+            "hispania_tarraconensis"
+          ]
+        },
+        "boreas_cold": {
+          "effects": [
+            "DC 14 CON save daily or gain 1 exhaustion (cold)",
+            "Rivers freeze (travel easier)",
+            "Cold spells deal +2 damage",
+            "Crops die (-50% yield)"
+          ],
+          "regions": [
+            "germania_magna",
+            "sarmatia"
+          ]
+        },
+        "auster_hot": {
+          "effects": [
+            "DC 15 CON save daily or gain 1 exhaustion (heat) AND disadvantage on WIS saves (madness)",
+            "Crops die",
+            "Fire spells deal +2 damage",
+            "Insanity risk"
+          ],
+          "regions": [
+            "aegyptus",
+            "africa_byzacium",
+            "mauretania_tingitana"
+          ]
+        }
+      },
+      "wind_magic_rituals": {
+        "wind_divination": {
+          "description": "Read wind direction and strength to predict events.",
+          "dc": 14,
+          "skill": "Nature or Survival",
+          "success": "Reveals: weather for next 24 hours, omen (good/bad), distant events carried on wind",
+          "failure": "False reading, misleading omen",
+          "critical_failure": "Wind spirit offended, storm summoned"
+        },
+        "wind_walking": {
+          "description": "Summons gentle wind to carry caster.",
+          "duration": "10 minutes",
+          "effect": "Flight 30 ft",
+          "requirement": "Zephyrus or gentle air wind",
+          "failure": "Fall if wind stops"
+        },
+        "storm_calling": {
+          "description": "Summon storm wind (Boreas or Auster).",
+          "dc": 16,
+          "skill": "Arcana or Nature",
+          "success": "Creates storm, rain, lightning. 48-hour duration.",
+          "failure": "Storm might not stop. Risk: uncontrollable storm.",
+          "critical_failure": "Summon greater storm elemental (CR 8+)"
+        }
+      }
+    },
+    "humor_health_system": {
+      "description": "Four humors (blood, yellow bile, black bile, phlegm) correspond to elements and affect personality, health, and gameplay.",
+      "humor_effects_on_character": {
+        "sanguine_blood": {
+          "element": "air",
+          "personality": "Optimistic, social, adventurous, impulsive",
+          "ability_bonus": "+1 Charisma",
+          "skill_bonus": "Advantage on Persuasion, disadvantage on Wisdom (Insight)",
+          "disease": "Plethora (excess blood) - inflammation, fever",
+          "treatment": "Bloodletting, cooling foods (water-based)"
+        },
+        "choleric_yellow_bile": {
+          "element": "fire",
+          "personality": "Ambitious, leader, quick-tempered, energetic",
+          "ability_bonus": "+1 Strength",
+          "skill_bonus": "Advantage on Intimidation, disadvantage on Wisdom (Insight)",
+          "disease": "Cholera (excess yellow bile) - fever, anger, inflammation",
+          "treatment": "Cooling foods (water-based), bloodletting"
+        },
+        "melancholic_black_bile": {
+          "element": "earth",
+          "personality": "Analytical, quiet, artistic, prone to depression",
+          "ability_bonus": "+1 Intelligence",
+          "skill_bonus": "Advantage on Investigation, disadvantage on Charisma",
+          "disease": "Melancholia (excess black bile) - depression, fear, insomnia",
+          "treatment": "Warming foods (fire-based), bloodletting"
+        },
+        "phlegmatic_phlegm": {
+          "element": "water",
+          "personality": "Calm, relaxed, patient, introspective",
+          "ability_bonus": "+1 Wisdom",
+          "skill_bonus": "Advantage on Wisdom (Insight), disadvantage on Charisma",
+          "disease": "Catarrh (excess phlegm) - congestion, cough, lethargy",
+          "treatment": "Warming foods (fire-based), purging"
+        }
+      },
+      "medicine_skill_checks": {
+        "diagnose_humor": {
+          "dc": 12,
+          "skill": "Medicine",
+          "success": "Identify dominant humor and disease",
+          "failure": "Misdiagnosis, wrong treatment"
+        },
+        "treat_humor_imbalance": {
+          "dc": 15,
+          "skill": "Medicine",
+          "success": "Restore humoral balance, cure disease",
+          "failure": "Treatment ineffective, disease worsens",
+          "critical_failure": "Patient dies or suffers permanent effect"
+        },
+        "bloodletting": {
+          "dc": 14,
+          "skill": "Medicine",
+          "success": "Remove excess humor, restore balance",
+          "failure": "Patient loses 1d4 HP, imbalance worsens",
+          "critical_failure": "Patient dies from blood loss"
+        }
+      }
+    },
+    "astrology_planetary_system": {
+      "description": "Planets (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn) influence events, personality, and magic. Astrology reads celestial positions.",
+      "planetary_influences": {
+        "sun": {
+          "element": "fire",
+          "metal": "gold",
+          "day": "Sunday",
+          "deity": "Sol Invictus",
+          "effects": [
+            "Life-giving",
+            "King",
+            "Authority",
+            "Success",
+            "Health"
+          ],
+          "gameplay_effect": "+1 Charisma, advantage on Persuasion (leadership). Gold items +10% value. Sun spells +1 damage."
+        },
+        "moon": {
+          "element": "water",
+          "metal": "silver",
+          "day": "Monday",
+          "deity": "Luna",
+          "effects": [
+            "Tides",
+            "Growth",
+            "Madness",
+            "Change",
+            "Dreams",
+            "Magic"
+          ],
+          "gameplay_effect": "+1 Intelligence, advantage on Arcana (moon magic). Silver items +10% value. Water/enchantment spells +1 damage. Full moon causes madness."
+        },
+        "mars": {
+          "element": "fire",
+          "metal": "iron",
+          "day": "Tuesday",
+          "deity": "Mars",
+          "effects": [
+            "War",
+            "Courage",
+            "Aggression",
+            "Iron",
+            "Steel",
+            "Conflict"
+          ],
+          "gameplay_effect": "+1 Strength, advantage on Intimidation (warrior). Iron items +10% value. Fire/thunder spells +1 damage. War more likely during Mars retrograde."
+        },
+        "mercury": {
+          "element": "air",
+          "metal": "quicksilver",
+          "day": "Wednesday",
+          "deity": "Mercury",
+          "effects": [
+            "Communication",
+            "Travel",
+            "Magic",
+            "Trickery",
+            "Commerce",
+            "Theft"
+          ],
+          "gameplay_effect": "+1 Dexterity, advantage on Deception (trickster). Quickilver items rare but valuable. Air/illusion spells +1 damage. Travel faster during Mercury retrograde."
+        },
+        "jupiter": {
+          "element": "air",
+          "metal": "tin",
+          "day": "Thursday",
+          "deity": "Jupiter",
+          "effects": [
+            "Kings",
+            "Law",
+            "Justice",
+            "Success",
+            "Expansion",
+            "Luck"
+          ],
+          "gameplay_effect": "+1 Wisdom, advantage on History (law, kings). Tin items +10% value. Lightning/thunder spells +1 damage. Legal cases more likely to succeed during Jupiter's exaltation."
+        },
+        "venus": {
+          "element": "water",
+          "metal": "copper",
+          "day": "Friday",
+          "deity": "Venus",
+          "effects": [
+            "Love",
+            "Beauty",
+            "Art",
+            "Harmony",
+            "Peace",
+            "Luxury"
+          ],
+          "gameplay_effect": "+1 Charisma, advantage on Performance (art, beauty). Copper items +10% value. Enchantment/healing spells +1 damage. Love affairs more likely during Venus's exaltation."
+        },
+        "saturn": {
+          "element": "earth",
+          "metal": "lead",
+          "day": "Saturday",
+          "deity": "Saturn",
+          "effects": [
+            "Time",
+            "Death",
+            "Agriculture",
+            "Restriction",
+            "Melancholy",
+            "Gold (in lead)"
+          ],
+          "gameplay_effect": "+1 Constitution, disadvantage on Charisma (melancholic). Lead items rare but valuable (shielding). Earth/necromancy spells +1 damage. Death more likely during Saturn retrograde."
+        }
+      },
+      "planetary_hours": {
+        "description": "Each day ruled by a planet. Hours of that day ruled by sequential planets (Chaldean order). Certain activities favored under certain planets.",
+        "chaldean_order": [
+          "Saturn",
+          "Jupiter",
+          "Mars",
+          "Sun",
+          "Venus",
+          "Mercury",
+          "Moon"
+        ],
+        "favorable_activities": {
+          "battle": "Mars hour (+1 damage)",
+          "negotiation": "Jupiter hour (+1 DC to persuade)",
+          "travel": "Mercury hour (+10% speed)",
+          "rituals": "Matching planetary hour (bonus +2)",
+          "healing": "Sun hour (+1 HP healed)",
+          "divination": "Moon hour (+1 DC to divination)",
+          "trade": "Venus hour (+10% profit)",
+          "crafting": "Saturn hour (+1 quality)"
+        }
+      },
+      "astrology_checks": {
+        "read_horoscope": {
+          "dc": 12,
+          "skill": "Arcana",
+          "success": "Reveals: dominant planet, personality traits, favorable/unfavorable times"
+        },
+        "read_decan": {
+          "dc": 14,
+          "skill": "Arcana or History",
+          "success": "Reveals: deity influence, effect on personality, lucky/unlucky time"
+        },
+        "read_omen": {
+          "dc": 16,
+          "skill": "Arcana",
+          "success": "Reveals: portent (good/bad), event predicted, timing. Risk: false omen if check fails by 5+."
+        }
+      }
+    },
+    "sympathy_antipathy_magic": {
+      "description": "Natural magic exploits sympathies (attractions) and antipathies (repulsions) between substances. This is the basis of Pliny's magic system.",
+      "sympathetic_magic_rituals": {
+        "healing_ritual": {
+          "description": "Use sympathetic substances from healthy body part to heal injured part.",
+          "example": "Eagle heart for heart trouble, lion heart for courage",
+          "dc": 14,
+          "skill": "Medicine or Nature",
+          "success": "Heal 1d8 + Wisdom modifier HP",
+          "failure": "No effect, materials wasted",
+          "critical_failure": "Harm target instead of healing"
+        },
+        "weather_control": {
+          "description": "Use substances sympathetic to element.",
+          "example": "Fire for heat, water for rain, air for wind",
+          "dc": 15,
+          "skill": "Nature or Arcana",
+          "success": "Control weather in 1-mile radius for 1 hour",
+          "failure": "Weather unchanged",
+          "critical_failure": "Summon elemental spirit (CR 4+)"
+        },
+        "locate_creature": {
+          "description": "Use piece of creature with sympathetic substance to find location.",
+          "example": "Hair, blood, scale, feather",
+          "dc": 13,
+          "skill": "Nature or Arcana",
+          "success": "Direction and distance to creature",
+          "failure": "No effect",
+          "critical_failure": "Attract attention of creature or its guardian"
+        },
+        "curse_ritual": {
+          "description": "Use antipathetic substances to harm.",
+          "example": "Lyncx on diamond to shatter, garlic on vampire",
+          "dc": 16,
+          "skill": "Arcana or Religion",
+          "success": "Curse target ( disadvantage on attacks, saves, or ability checks)",
+          "failure": "Curse backfires on caster",
+          "critical_failure": "Summon vengeful spirit (CR 6+)"
+        }
+      },
+      "alchemy_system": {
+        "description": "Alchemy transforms base metals into noble metals, creates elixirs, manipulates elements through natural processes.",
+        "stages": [
+          {
+            "stage": "nigredo_blackening",
+            "description": "Decomposition, putrefaction. Base material broken down.",
+            "dc": 14,
+            "skill": "Arcana or Nature",
+            "result": "Prima materia (first matter)",
+            "failure": "Material destroyed",
+            "critical_failure": "Toxic fumes (CON save or poison)"
+          },
+          {
+            "stage": "albedo_whitening",
+            "description": "Purification, washing. Impurities removed.",
+            "dc": 15,
+            "skill": "Arcana or Nature",
+            "result": "Purified substance",
+            "failure": "Impurities remain",
+            "critical_failure": "Explosion (fire damage to nearby creatures)"
+          },
+          {
+            "stage": "citrinitas_yellowing",
+            "description": "Illumination, solar infusion. Fire applied.",
+            "dc": 16,
+            "skill": "Arcana or Nature",
+            "result": "Philosopher's stone (if successful)",
+            "failure": "Substance lost",
+            "critical_failure": "Fire elemental summoned (CR 5)"
+          },
+          {
+            "stage": "rubedo_reddening",
+            "description": "Completion, perfection. Gold created.",
+            "dc": 17,
+            "skill": "Arcana or Nature",
+            "result": "Philosopher's stone, elixir of life",
+            "failure": "Substance corrupted",
+            "critical_failure": "Gold becomes lead, curse on alchemist"
+          }
+        ],
+        "alchemy_rituals": {
+          "transmute_lead_to_gold": {
+            "description": "Use Philosopher's stone to transmute lead into gold.",
+            "dc": 18,
+            "skill": "Arcana",
+            "result": "1 lb of lead becomes 1 lb of gold",
+            "failure": "Lead remains lead",
+            "critical_failure": "Lead becomes poison (CON save or die)"
+          },
+          "elixir_of_life": {
+            "description": "Create elixir of life (extend lifespan).",
+            "dc": 20,
+            "skill": "Arcana",
+            "result": "Extend lifespan by 1d20 years",
+            "failure": "Elixir lost",
+            "critical_failure": "Elixir becomes poison (CON save or die)"
+          },
+          "elixir_of_youth": {
+            "description": "Create elixir of youth (reverse aging).",
+            "dc": 19,
+            "skill": "Arcana",
+            "result": "Reverse aging by 1d20 years",
+            "failure": "Elixir lost",
+            "critical_failure": "Elixir becomes poison (CON save or die)"
+          }
+        }
+      }
+    },
+    "hybrid_species_gameplay": {
+      "description": "Hybrid species (from hybrid_species.json) have innate magical abilities tied to their animal half. These are natural magic, not learned spellcasting.",
+      "magical_abilities_summary": {
+        "cynocephali": {
+          "innate_magic": "Scent-tracing, detect lies (smell fear hormones)",
+          "ritual_use": "Divination rituals, ward off evil spirits",
+          "spell_alternative": "Can cast 'locate creature' once per day by scent"
+        },
+        "blemmyes": {
+          "innate_magic": "Voice magic (commands over long distances, inspire allies, confuse enemies)",
+          "ritual_use": "Water-finding rituals, desert navigation magic",
+          "spell_alternative": "Can cast 'detect magic' once per day by singing"
+        },
+        "sciapodes": {
+          "innate_magic": "Shade magic (protect from sun, heat, light attacks), foot-tapping communication",
+          "ritual_use": "Shade-making rituals, sun protection magic",
+          "spell_alternative": "Can cast 'protect from sun' once per day by extending foot"
+        },
+        "myrmidons": {
+          "innate_magic": "Insect magic (command insects via pheromones, sense emotions, protective shields)",
+          "ritual_use": "Insect-commanding rituals, love potions, courage elixirs",
+          "spell_alternative": "Can cast 'animal messenger' or 'insect plague' via pheromone command"
+        },
+        "empusae": {
+          "innate_magic": "Shape-changing magic, sense human emotions (smell fear), summon donkeys",
+          "ritual_use": "Shape-changing rituals, fear potions, assassination magic",
+          "spell_alternative": "Can cast 'change self' at will, 'find steed' (donkey) once per day"
+        },
+        "lamiae": {
+          "innate_magic": "Hypnotic magic (charm via gaze), communicate with serpents telepathically, sense emotions",
+          "ritual_use": "Charm magic, poison potions, serpent-commanding rituals",
+          "spell_alternative": "Can cast 'charm person' at will (DC 16), 'locate animal' (if serpent available) once per day"
+        }
+      },
+      "hybrid_species_encounters": {
+        "cynocephali_encounters": [
+          "Cynocephali as mercenaries (smell-tracing)",
+          "Cynocephali as guards (detect lies)",
+          "Cynocephali as allies against undead (smell undead)",
+          "Cynocephali as enemies (guard sacred mountain)"
+        ],
+        "blemmyes_encounters": [
+          "Blemmyes as desert guides (voice carries)",
+          "Blemmyes as warriors (voice magic confuses enemies)",
+          "Blemmyes as allies against undead (voice magic wards them)",
+          "Blemmyes as enemies (guard oasis)"
+        ],
+        "sciapodes_encounters": [
+          "Sciapodes as desert guides (shade protection)",
+          "Sciapodes as performers (musical footwork)",
+          "Sciapodes as allies against undead (shade magic)",
+          "Sciapodes as enemies (guard desert temple)"
+        ],
+        "myrmidons_encounters": [
+          "Myrmidons as scouts (insect magic)",
+          "Myrmidons as assassins (insect magic)",
+          "Myrmidons as allies against undead (insect magic repels)",
+          "Myrmidons as enemies (guard sacred grove)"
+        ],
+        "empusae_encounters": [
+          "Empusae as seducers (shape-changing)",
+          "Empusae as assassins (shape-changing, poison)",
+          "Empusae as allies against undead (shape-changing confuse)",
+          "Empusae as enemies (guard cursed ruin)"
+        ],
+        "lamiae_encounters": [
+          "Lamiae as seducers (charm via gaze)",
+          "Lamiae as assassins (charm, poison)",
+          "Lamiae as allies against undead (charm undead)",
+          "Lamiae as enemies (guard cursed temple)"
+        ]
+      }
+    }
+  },
+  "gameplay_integration_summary": {
+    "description": "How all systems tie together into actual gameplay",
+    "key_points": [
+      "Elemental magic is tied to regions - players must adapt spells to region's elemental affinity",
+      "Winds affect travel, combat, magic, and health - players must plan routes carefully",
+      "Humors affect personality, health, and gameplay - players must manage character health",
+      "Astrology influences events, personality, magic - players must time activities carefully",
+      "Sympathy/antipathy magic is natural magic - players must gather materials carefully",
+      "Hybrid species have innate magic - players must understand their abilities"
+    ],
+    "player_agency": [
+      "Players choose region based on elemental affinity for their spellcasting",
+      "Players plan routes based on wind patterns and weather",
+      "Players manage character health based on humors",
+      "Players time activities based on planetary hours",
+      "Players gather materials for sympathetic magic rituals",
+      "Players understand hybrid species abilities for encounters"
+    ],
+    "dm_guidance": [
+      "Use regional elemental affinities to challenge players (fire region = water spells weaker)",
+      "Use wind patterns to create travel challenges (heat exhaustion, cold exposure)",
+      "Use humors to create character challenges (melancholic = disadvantage on Charisma)",
+      "Use astrology to create timing challenges (Mars hour = better for battle)",
+      "Use sympathy/antipathy magic to create puzzle challenges (find materials)",
+      "Use hybrid species to create encounter variety (unique abilities, lore)"
+    ]
+  }
+}

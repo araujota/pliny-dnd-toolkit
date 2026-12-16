@@ -1,0 +1,309 @@
+{
+  "metadata": {
+    "version": "2.0.0-pliny",
+    "description": "Pliny-adapted warlock patrons. Replaces standard 5e patrons (Fiend, Great Old One, etc.) with entities from Pliny's cosmology: planetary intelligences, wind spirits, elemental forces, and hybrid species. No mixing rosters — patrons are fully bespoke.",
+    "created": "2026-12-14",
+    "source": "Pliny the Elder, Naturalis Historia; cosmology.json; gameplay_integration.json"
+  },
+  "patrons": {
+    "sol": {
+      "display_name": "Sol Invictus",
+      "domain": "planetary_intelligence",
+      "element": "fire",
+      "metal": "gold",
+      "day": "Sunday",
+      "pliny_refs": ["Book 2 (Sol, the sun god, celestial influences)", "Book 37 (gold, solar symbolism)"],
+      "benefits": {
+        "1st": "Detect magic (at will, tuned to fire/abjuration effects)",
+        "3rd": "Identify (1/day, reveals magical properties of object)",
+        "5th": "Daylight (1/day, sunlight effect)",
+        "7th": "Fire shield (resistance to fire damage, 1 hour)",
+        "9th": "Planar ally (fire elemental only)"
+      },
+      "spells": [
+        "ignis_orbis",
+        "ritus_planetae",
+        "scutum_aegis",
+        "salus_vulnerantis"
+      ],
+      "feature_hooks": {
+        "planetary_hour_bonus": "+1 fire damage on all spell damage during the hour of Sol (Sunday sunrise hour)",
+        "gold_sympathy": "Gold items worth 100+ gp gain +10% value when carried by the warlock"
+      },
+      "flavor": "The unconquered sun; a planetary intelligence of fire, gold, and kingship. Sol's favor grants leadership, clarity, and destructive solar power."
+    },
+    "luna": {
+      "display_name": "Luna",
+      "domain": "planetary_intelligence",
+      "element": "water",
+      "metal": "silver",
+      "day": "Monday",
+      "pliny_refs": ["Book 2 (Luna, the moon goddess, tides, growth)", "Book 37 (silver, lunar symbolism)"],
+      "benefits": {
+        "1st": "Detect magic (at will, tuned to divination/illusion effects)",
+        "3rd": "Sleep (1/day, moonlight induces slumber)",
+        "5th": "Water breathing (1 hour, lunar tides breathe for you)",
+        "7th": "Dream (contact otherworldly intelligence during sleep)",
+        "9th": "Commune (question the moon's shadows)"
+      },
+      "spells": [
+        "divinare_venting",
+        "ritus_planetae",
+        "sympathetica_sanatio",
+        "redditus_animae"
+      ],
+      "feature_hooks": {
+        "planetary_hour_bonus": "Advantage on divination checks during the hour of Luna (Monday sunrise hour)",
+        "silver_sympathy": "Silver items worth 100+ gp gain +10% value when carried by the warlock"
+      },
+      "flavor": "The moon goddess; a planetary intelligence of water, silver, and hidden knowledge. Luna's favor grants divination, dreams, and the secrets of the tides."
+    },
+    "mars": {
+      "display_name": "Mars Gradivus",
+      "domain": "planetary_intelligence",
+      "element": "fire",
+      "metal": "iron",
+      "day": "Tuesday",
+      "pliny_refs": ["Book 2 (Mars, the war god)", "Book 34 (iron, martial metallurgy)"],
+      "benefits": {
+        "1st": "Detect magic (at will, tuned to evocation/enchantment effects)",
+        "3rd": "Spiritual weapon (1/day, spectral shield or spear of iron)",
+        "5th": "Remove curse (1/day, martial blessing breaks enchantments)",
+        "7th": " stoneskin (resistance to physical damage, 1 hour)",
+        "9th": "Flame strike (pillar of iron fire)"
+      },
+      "spells": [
+        "ictus_invisibilia",
+        "ritus_planetae",
+        "antipathia_maledictum",
+        "tempestas_invocatio"
+      ],
+      "feature_hooks": {
+        "planetary_hour_bonus": "+1 damage on weapon attacks during the hour of Mars (Tuesday sunrise hour)",
+        "iron_sympathy": "Iron items worth 100+ gp gain +10% value when carried by the warlock"
+      },
+      "flavor": "The war god; a planetary intelligence of fire, iron, and martial glory. Mars's favor grants warrior prowess, tactical insight, and destructive force."
+    },
+    "mercurius": {
+      "display_name": "Mercurius",
+      "domain": "planetary_intelligence",
+      "element": "air",
+      "metal": "quicksilver",
+      "day": "Wednesday",
+      "pliny_refs": ["Book 2 (Mercurius, the messenger god, trickster)", "Book 34 (quicksilver, alchemy)"],
+      "benefits": {
+        "1st": "Detect magic (at will, tuned to illusion/transmutation effects)",
+        "3rd": "Mirror image (1/day, quicksilver duplicates)",
+        "5th": "Talk to animals (1 hour, messenger beasts understand you)",
+        "7th": "DimENSION door (1/day, mercenary travel between shadows)",
+        "9th": "Modify memory (alter memories of a creature)"
+      },
+      "spells": [
+        "ambulare_ventis",
+        "ritus_planetae",
+        "divinare_venting",
+        "contra_magiam"
+      ],
+      "feature_hooks": {
+        "planetary_hour_bonus": "+10 feet speed during the hour of Mercurius (Wednesday sunrise hour)",
+        "quicksilver_sympathy": "Quicksilver items are rare but gain +15% value when carried by the warlock"
+      },
+      "flavor": "The messenger god; a planetary intelligence of air, quicksilver, and cunning. Mercurius's favor grants speed, deception, and the ability to move between planes."
+    },
+    "iuppiter": {
+      "display_name": "Iuppiter Optimus Maximus",
+      "domain": "planetary_intelligence",
+      "element": "air",
+      "metal": "tin",
+      "day": "Thursday",
+      "pliny_refs": ["Book 2 (Iuppiter, the king of gods, sky father)", "Book 34 (tin, celestial metal)"],
+      "benefits": {
+        "1st": "Detect magic (at will, tuned to abjuration/evocation effects)",
+        "3rd": "Dispel magic (1/day, divine authority breaks magic)",
+        "5th": "Directive (1/day, divine command compels obedience)",
+        "7th": "Proxy (divine servant, celestial eagle or storm cloud)",
+        "9th": "Storm of vengeance (great storm centered on you)"
+      },
+      "spells": [
+        "tempestas_invocatio",
+        "ritus_planetae",
+        "ignis_orbis",
+        "scutum_aegis"
+      ],
+      "feature_hooks": {
+        "planetary_hour_bonus": "Maximum damage on one attack per turn during the hour of Iuppiter (Thursday sunrise hour)",
+        "tin_sympathy": "Tin items worth 100+ gp gain +10% value when carried by the warlock"
+      },
+      "flavor": "The king of the gods; a planetary intelligence of air, lightning, and divine authority. Iuppiter's favor grants command, storm power, and celestial judgment."
+    },
+    "venus": {
+      "display_name": "Venus Genetrix",
+      "domain": "planetary_intelligence",
+      "element": "water",
+      "metal": "copper",
+      "day": "Friday",
+      "pliny_refs": ["Book 2 (Venus, the love goddess, beauty, genesis)", "Book 34 (copper, Venusian metal)"],
+      "benefits": {
+        "1st": "Detect magic (at will, tuned to enchantment/illusion effects)",
+        "3rd": "Calm emotions (1/day, peace or passion at your command)",
+        "5th": "Plant growth (1/day, accelerate plant growth, beauty blooms)",
+        "7th": "Protection from poison (resistance to poison, beauty preserves)",
+        "9th": "Modify memory (alter memories of love, desire, beauty)"
+      },
+      "spells": [
+        "salus_vulnerantis",
+        "ritus_planetae",
+        "sympathetica_sanatio",
+        "humorum_restitutio"
+      ],
+      "feature_hooks": {
+        "planetary_hour_bonus": "Healing spells restore +1 HP per spell level during the hour of Venus (Friday sunrise hour)",
+        "copper_sympathy": "Copper items worth 100+ gp gain +10% value when carried by the warlock"
+      },
+      "flavor": "The mother goddess; a planetary intelligence of water, copper, beauty, and generation. Venus's favor grants healing, charm, and the power to inspire love."
+    },
+    "saturnus": {
+      "display_name": "Saturnus",
+      "domain": "planetary_intelligence",
+      "element": "earth",
+      "metal": "lead",
+      "day": "Saturday",
+      "pliny_refs": ["Book 2 (Saturnus, the god of time, bound melancholic)", "Book 34 (lead, Saturnian metal)"],
+      "benefits": {
+        "1st": "Detect magic (at will, tuned to necromancy/transmutation effects)",
+        "3rd": "Blindness/deafness (1/day, Saturn's shadow blinds or silences)",
+        "5th": "Contingency (1/day, time-delayed trigger, Saturn's patience)",
+        "7th": "Enclosing stone (resistance to all damage but immobilized, Saturn's prison)",
+        "9th": "Time stop (stop time for 6 seconds, Saturn's dominion)"
+      },
+      "spells": [
+        "antipathia_maledictum",
+        "ritus_planetae",
+        "contra_magiam",
+        "humorum_restitutio"
+      ],
+      "feature_hooks": {
+        "planetary_hour_bonus": "Resistance to fear and time magic during the hour of Saturnus (Saturday sunrise hour)",
+        "lead_sympathy": "Lead items are rare but gain +15% value when carried by the warlock"
+      },
+      "flavor": "The god of time and bound melancholy; a planetary intelligence of earth, lead, and inevitable decay. Saturnus's favor grants temporal mastery, endurance, and the weight of ages."
+    },
+    "notus": {
+      "display_name": "Notus (South Wind)",
+      "domain": "wind_spirit",
+      "element": "air",
+      "pliny_refs": ["Book 2 (Notus, the south wind, heat, storms)", "Book 18 (wind effects on travel, agriculture)"],
+      "benefits": {
+        "1st": "Find familiar (at will, summon wind spirit as familiar)",
+        "3rd": "Wind walk (ride winds, fly speed 30 feet)",
+        "5th": "Control weather (change weather, 1-mile radius)",
+        "7th": "Conjure elemental (air elemental only)",
+        "9th": "Storm of vengeance (great storm, Notus's fury)"
+      },
+      "spells": [
+        "ambulare_ventis",
+        "divinare_venting",
+        "tempestas_invocatio",
+        "ritus_planetae"
+      ],
+      "feature_hooks": {
+        "wind_bonus": "+1 damage on air-element spells when Notus is active (south wind blowing)",
+        "heat_sympathy": "In hot regions (fire affinity), Notus grants resistance to fire damage"
+      },
+      "flavor": "The south wind; a wind spirit of heat, storms, and agricultural growth. Notus's favor grants wind-walking, storm command, and the fury of the southern tempest."
+    },
+    "zephyrus": {
+      "display_name": "Zephyrus (West Wind)",
+      "domain": "wind_spirit",
+      "element": "air",
+      "pliny_refs": ["Book 2 (Zephyrus, the west wind, gentle breeze, spring)", "Book 16 (flowers, spring winds)"],
+      "benefits": {
+        "1st": "Charm personality (at will, gentle breeze calms hostility)",
+        "3rd": "Wind walk (ride gentle winds, fly speed 40 feet, no hover required)",
+        "5th": "Speak with animals (1 hour, messenger birds carry messages)",
+        "7th": "Freedom of movement (wind carries you through difficult terrain)",
+        "9th": "Mirage (great illusion, west wind's deceptive beauty)"
+      },
+      "spells": [
+        "ambulare_ventis",
+        "divinare_venting",
+        "salus_vulnerantis",
+        "ritus_planetae"
+      ],
+      "feature_hooks": {
+        "wind_bonus": "Advantage on Charisma checks when Zephyrus is active (west wind blowing, joyful atmosphere)",
+        "spring_sympathy": "In regions with water affinity, Zephyrus grants advantage on Persuasion checks"
+      },
+      "flavor": "The west wind; a wind spirit of gentle breezes, spring, and joy. Zephyrus's favor grants graceful movement, charm, and the beauty of blooming seasons."
+    },
+    "cynocephali_patron": {
+      "display_name": "Cynocephali (Dog-Headed Ones)",
+      "domain": "hybrid_species",
+      "pliny_refs": ["Book 7 (Cynocephali, dog-headed tribes, India)", "Book 8 (exotic peoples, border tribes)"],
+      "benefits": {
+        "1st": "Speak with dogs and canines (at will, understand dog language)",
+        "3rd": "Pack tactics (advantage on attack rolls when ally is within 5 feet)",
+        "5th": "Darkvision (60 feet, see in darkness as bright light)",
+        "7th": "Share spells (one ally within 30 feet gains benefit of one spell)",
+        "9th": "Planar ally (canine elemental or celestial dog)"
+      },
+      "spells": [
+        "ictus_invisibilia",
+        "salus_vulnerantis",
+        "antipathia_maledictum",
+        "ritus_planetae"
+      ],
+      "feature_hooks": {
+        "pack_hunter": "+1 damage on attacks when at least one ally is within 5 feet of the target",
+        "loyalty": "Familiars in the shape of canines gain +2 HP per hit die"
+      },
+      "flavor": "The dog-headed ones of India; a hybrid species patron of loyalty, pack tactics, and canine intelligence. Cynocephali's favor grants pack coordination and beast companionship."
+    },
+    "lamia_patron": {
+      "display_name": "Lamia (Child-Devourer)",
+      "domain": "hybrid_species",
+      "pliny_refs": ["Book 7 (Lamiae, child-devouring serpentine women)", "Book 8 (monstrous races, Libya)"],
+      "benefits": {
+        "1st": "Detect emotion (at will, sense desires and fears)",
+        "3rd": "Charm personality (1/day, serpentine beauty compels obedience)",
+        "5th": "Speak with animals (serpents and reptiles understand you)",
+        "7th": "DimENSION door (1/day, serpentine travel through shadows)",
+        "9th": "Symbol (inscribing a lamian symbol of devouring death)"
+      },
+      "spells": [
+        "antipathia_maledictum",
+        "humorum_restitutio",
+        "contra_magiam",
+        "ritus_planetae"
+      ],
+      "feature_hooks": {
+        "life_drain": "When you reduce a creature to 0 HP, gain temporary HP equal to its CR (max 5x level)",
+        "serpent_charm": "Creatures with Intelligence 3 or lower automatically fail saves against your charm effects"
+      },
+      "flavor": "The lamiae of Libya; serpentine women who devour children but grant power to their chosen. Lamia's favor grants emotional manipulation, life drain, and the seduction of the serpent."
+    },
+    "empusa_patron": {
+      "display_name": "Empusae (Night-Haunting Spirits)",
+      "domain": "hybrid_species",
+      "pliny_refs": ["Book 7 (Empusae, shapeshifting night spirits)", "Book 28 (night terrors, lamiae, empusae)"],
+      "benefits": {
+        "1st": "Detect poison and disease (at will, sense corruption)",
+        "3rd": "Night vision (120 feet, see in darkness as daylight)",
+        "5th": "Dream (visit otherworldly realm during sleep, gather secrets)",
+        "7th": "Blink (shortened teleportation, shadow-step between planes)",
+        "9th": "Dream (project awareness into sleeping creatures' dreams)"
+      },
+      "spells": [
+        "divinare_venting",
+        "antipathia_maledictum",
+        "redditus_animae",
+        "ritus_planetae"
+      ],
+      "feature_hooks": {
+        "night_haunting": "Advantage on attack rolls against creatures that are frightened or asleep",
+        "shapeshift": "Once per long rest, assume the shape of a Tiny beast (not a hybrid) for 1 hour"
+      },
+      "flavor": "The Empusae of night; shapeshifting spirits who haunt travelers and devour flesh. Empusa's favor grants night vision, dream-walking, and the terror of the dark."
+    }
+  }
+}

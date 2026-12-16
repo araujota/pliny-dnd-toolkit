@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "version": "2.0.0-pliny",
+    "description": "Pliny setting language roster. Real historical languages attested in Pliny's world, with scripts renderable in text (Unicode), difficulty tiers for learning mechanics, and culture/region mappings from peoples.json/regions.json. Replaces generic 5e 'Common'.",
+    "created": "2026-12-14",
+    "source": "Pliny the Elder, Naturalis Historia; data/world/peoples.json; data/world/regions.json"
+  },
+  "languages": {
+    "latin": {
+      "display_name": "Latin",
+      "script": "Latin alphabet",
+      "difficulty": "common",
+      "cultures": [
+        "romani",
+        "latini"
+      ],
+      "regions": [
+        "italia",
+        "africa_proconsularis",
+        "hispania_tarraconensis",
+        "achaea",
+        "asia_minor",
+        "gallia_narbonensis"
+      ],
+      "register_examples": {
+        "formal": "Gaius Caesar, imperator, legiones suas adortus est. (formal oratory register)",
+        "casual": "Salve, frater. Quid agis? (conversational register)",
+        "literary": "Arma virumque cano, Troiae qui primus ab oris. (scholarly register, Virgil)"
+      },
+      "flavor": "The language of Rome; lingua franca of the Western Mediterranean, administration, and law.",
+      "historical_context": "Spoken along trade networks: mediterranean_sealanes, via_appia, amber_road."
+    },
+    "graeca": {
+      "display_name": "Greek (Ἑλληνική)",
+      "script": "Greek alphabet (polytonic)",
+      "difficulty": "common",
+      "cultures": [
+        "graeci"
+      ],
+      "regions": [
+        "achaea",
+        "asia_minor",
+        "aegyptus",
+        "magna_graecia",
+        "insularum_graeciae",
+        "bithynia",
+        "cyrenaica"
+      ],
+      "sample_text": "Γῆς ὄρη尼 καὶ ποντίου Poseidonos κλειτά ἔργα. (Homer, Odyssey 1.1 — scholarly register)",
+      "flavor": "The language of philosophy, science, and eastern commerce; lingua franca of the Eastern Mediterranean.",
+      "historical_context": "Spoken along trade networks: mediterranean_sealanes, black_sea_routes, incense_route."
+    },
+    "gaulish": {
+      "display_name": "Gaulish (Gauloises)",
+      "script": "Latin alphabet (limited attestation; Gaulish used Latin letters for writing)",
+      "difficulty": "rare",
+      "cultures": [
+        "galli",
+        "belgae"
+      ],
+      "regions": [
+        "gallia_lugdunensis",
+        "gallia_aquitania",
+        "gallia_belgica",
+        "gallia_narbonensis"
+      ],
+      "sample_text": "os (mouth), devos (god), rix (king) — attested Gaulish vocabulary",
+      "flavor": "The Celtic language of Gaul; spoken by the Galli and Belgae, now extinct except in loanwords and place names.",
+      "historical_context": "Spoken along trade networks: amber_road, rhine_trade_routes."
+    },
+    "germanic": {
+      "display_name": "Germanic (Proto-Germanic dialects)",
+      "script": "Runes (Elder Futhark, limited attestation)",
+      "difficulty": "rare",
+      "cultures": [
+        "germani"
+      ],
+      "regions": [
+        "germania_magna",
+        "germania_inferior"
+      ],
+      "sample_text": "Runes attested in Germanic (e.g., futhorc 'F', uruz 'U', þurs 'Thurs')",
+      "flavor": "The Proto-Germanic dialects of the Germani; spoken beyond the Rhine, known to Rome mainly through warfare and trade.",
+      "historical_context": "Spoken along trade networks: amber_road, rhine_trade_routes."
+    },
+    "britannic": {
+      "display_name": "British Celtic (P-Celtic)",
+      "script": "Greek alphabet (limited attestation; Britannii used Greek letters for some writing)",
+      "difficulty": "rare",
+      "cultures": [
+        "britanni"
+      ],
+      "regions": [
+        "britannia"
+      ],
+      "sample_text": "Brythonic ancestor of Welsh; attested in personal names and place names (e.g., Artorio-'bear king', Morio-'sea king')",
+      "flavor": "The P-Celtic language of Britannia; related to Gaulish, ancestor of Welsh.",
+      "historical_context": "Spoken along trade networks: tin_routes, atlantic_trade."
+    },
+    "aegyptiaca": {
+      "display_name": "Egyptian (Hieroglyphic/Demotic/Coptic)",
+      "script": "Hieroglyphic (𓂾𓈖𓆑), Demotic (ⴰⵢⵓⵔ), Coptic (ⲁⲃⲃⲁ)",
+      "difficulty": "exotic",
+      "cultures": [
+        "aegyptii"
+      ],
+      "regions": [
+        "aegyptus"
+      ],
+      "sample_text": "𓂾𓈖𓆑 (nfr — 'good/beautiful'), 𓉔𓅱𓃭 (pr-ꜥꜣ 'great house/pharaoh')",
+      "flavor": "The ancient language of Egypt; hieroglyphic for religious texts, Demotic for administration, Coptic (ancestor) for late period.",
+      "historical_context": "Spoken along trade networks: incense_route, red_sea_routes, nile_trade."
+    },
+    "aramaica": {
+      "display_name": "Aramaic (אֲרָמִית)",
+      "script": "Aramaic script (Hebrew square script ancestor)",
+      "difficulty": "rare",
+      "cultures": [
+        "parthi"
+      ],
+      "regions": [
+        "syria",
+        "mesopotamia_rome",
+        "iudaea"
+      ],
+      "sample_text": "שלם (shalom — peace), מלכא (malka — king)",
+      "flavor": "The lingua franca of the Near East; administration language of Parthia and trade across the Silk Road.",
+      "historical_context": "Spoken along trade networks: incense_route, silk_road, spice_routes."
+    },
+    "parthica": {
+      "display_name": "Parthian (Pahlavi)",
+      "script": "Pahlavi script (Book Pahlavi)",
+      "difficulty": "exotic",
+      "cultures": [
+        "parthi"
+      ],
+      "regions": [
+        "parthia_core",
+        "armenia_minor"
+      ],
+      "sample_text": "Pahlavi script attested in Parthian inscriptions (e.g., 'xwarrah' divine glory)",
+      "flavor": "The Iranian language of the Parthian Empire; rival to Rome in the East, controller of the Silk Road.",
+      "historical_context": "Spoken along trade networks: silk_road, spice_routes."
+    },
+    "sanskritum": {
+      "display_name": "Sanskrit (संस्कृतम्)",
+      "script": "Devanagari ancestor (Brahmi script)",
+      "difficulty": "exotic",
+      "cultures": [
+        "gymnosophistae"
+      ],
+      "regions": [
+        "india_trade",
+        "serica_trade"
+      ],
+      "sample_text": "संस्कृतम् (saṃskṛtam — 'refined/cultivated'), the language of the Gymnosophists and Indian sages",
+      "flavor": "The language of Indian philosophy and the Gymnosophists; reaches the Roman world via trade and philosophical exchange.",
+      "historical_context": "Spoken along trade networks: silk_road, spice_routes, indian_ocean_route."
+    },
+    "osca": {
+      "display_name": "Oscan",
+      "script": "Oscan alphabet (Italic script, related to Greek letters)",
+      "difficulty": "rare",
+      "cultures": [
+        "samnites"
+      ],
+      "regions": [
+        "italia"
+      ],
+      "sample_text": "Oscan inscriptions attested (e.g., 'pende' 'five', 'meddiss' 'middle')",
+      "flavor": "The Italic language of the Samnites; Rome's ancient rival in central Italy, now known only from inscriptions.",
+      "historical_context": "Spoken along trade networks: tyrrhenian_sealanes."
+    },
+    "etrusca": {
+      "display_name": "Etruscan",
+      "script": "Etruscan alphabet (derived from Greek)",
+      "difficulty": "exotic",
+      "cultures": [
+        "etrusci"
+      ],
+      "regions": [
+        "italia"
+      ],
+      "sample_text": "Etruscan inscriptions attested (e.g., 'cei' 'I am', 'χθρε' 'ground/land' in Etruscan script)",
+      "flavor": "The language of ancient Etruria; Rome's predecessor civilization, now dead, surviving only in inscriptions.",
+      "historical_context": "Spoken along trade networks: tyrrhenian_sealanes."
+    },
+    "punic": {
+      "display_name": "Punic (פוני)",
+      "script": "Punic alphabet (Phoenician-derived)",
+      "difficulty": "rare",
+      "cultures": [],
+      "regions": [
+        "africa_byzacium",
+        "hispania_tarraconensis",
+        "africa_proconsularis"
+      ],
+      "sample_text": "Punic inscriptions attested (e.g., 'bdʿšmn' 'Eshmunbaal', 'mlqrt' 'Tanit queen')",
+      "flavor": "The Phoenician-derived language of Carthage; Rome's great rival for Mediterranean supremacy, now suppressed.",
+      "historical_note": "Language of Carthage (destroyed 146 BCE); survived as a rural vernacular in Africa Proconsularis into the Roman period. Not a language of Roman citizens.",
+      "historical_context": "Spoken along trade networks: mediterranean_sealanes, western_mediterranean_routes."
+    }
+  }
+}

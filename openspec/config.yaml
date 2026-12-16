@@ -1,0 +1,21 @@
+schema: spec-driven
+
+context: |
+  Project: DM Engine — deterministic game-state authority for LLM-driven D&D-style text adventures.
+  The engine owns truth (HP, dice, inventory, conditions, combat order, quests); the LLM owns fiction (narration, NPC voice, intent parsing).
+  Source spec: SPEC.md at project root (v0.1.0-draft, 2026-12-13). All architecture decisions trace to it.
+  Language: Python 3.14, pure stdlib where possible. Rules engine = pure functions, no I/O. Persistence = SQLite (stdlib sqlite3). RNG = seeded, named streams, deterministic replay.
+  Platform: Windows (host), but code must be cross-platform (pathlib, no OS-specific calls).
+  Testing: pytest. Every rules resolver gets unit tests. Deterministic replay is a release gate.
+  Rules content: D&D 5e SRD (CC-BY-4.0) as data, versioned, not hardcoded. No protected WotC content.
+  Do not fabricate test results. Tick a task checkbox only after its named check actually passes.
+
+rules:
+  proposal:
+    - Keep proposals under 500 words
+    - Always state what is out of scope
+  tasks:
+    - Break tasks into chunks of max 2 hours
+    - Every task must name its verification check (test name, command, or observable)
+  specs:
+    - Requirements use SHALL/MUST language with at least one WHEN/THEN scenario each

@@ -1,0 +1,77 @@
+{
+  "blinded": {
+    "duration_hours": null,
+    "description": "Can't see; automatic fail on sight-based checks; attacks against have advantage, attacker's attacks against have disadvantage",
+    "removal": "spell, ability check"
+  },
+  "charmed": {
+    "duration_hours": 1,
+    "description": "Can't attack the charmer; charmer has advantage on social interaction checks",
+    "removal": "spell, damage from charmer"
+  },
+  "deafened": {
+    "duration_hours": null,
+    "description": "Can't hear; automatic fail on hearing-based checks",
+    "removal": "spell, restoration"
+  },
+  "exhaustion": {
+    "duration_hours": null,
+    "description": "Disadvantage on ability checks; stacking effects",
+    "removal": "long rest, specific magic"
+  },
+  "frightened": {
+    "duration_hours": 1,
+    "description": "Disadvantage on ability checks and attack rolls while source is visible; can't move closer",
+    "removal": "spell, source out of sight"
+  },
+  "grappled": {
+    "duration_hours": null,
+    "description": "Speed 0; end if attacker incapacitated, escape check",
+    "removal": "escape check, incapacitation"
+  },
+  "incapacitated": {
+    "duration_hours": null,
+    "description": "No actions or reactions",
+    "removal": "spell, hit points restored"
+  },
+  "invisible": {
+    "duration_hours": null,
+    "description": "Heavily obscured; advantage on attack rolls, attacks against have disadvantage",
+    "removal": "attack roll, spell, damage dealt"
+  },
+  "paralyzed": {
+    "duration_hours": 1,
+    "description": "Incapacitated, can't move; automatic fail on Str/Dex saves; attacks against are critical hits if within 5 feet",
+    "removal": "spell, damage"
+  },
+  "petrified": {
+    "duration_hours": null,
+    "description": "Transformed into stone; incapacitated, resist all damage, vulnerability to physical damage",
+    "removal": "greater restoration, specific magic"
+  },
+  "poisoned": {
+    "duration_hours": 1,
+    "description": "Disadvantage on attack rolls and ability checks",
+    "removal": "spell, restoration, end of duration"
+  },
+  "prone": {
+    "duration_hours": null,
+    "description": "Only crawl movement; disadvantage on attack rolls; melee attacks against have advantage",
+    "removal": "stand up action"
+  },
+  "restrained": {
+    "duration_hours": null,
+    "description": "Speed 0; disadvantage on attack rolls; attacks against have advantage; Str/Dex saves disadvantage",
+    "removal": "escape check, spell"
+  },
+  "unconscious": {
+    "duration_hours": null,
+    "description": "Incapacitated, drop what's held, can't move; automatic fail on Str/Dex saves; attacks against are critical hits if within 5 feet",
+    "removal": "damage (unless at 0 HP), spell, rest"
+  },
+  "stunned": {
+    "duration_hours": 1,
+    "description": "Incapacitated, can't move, automatic fail on Str/Dex saves; attacks against have advantage",
+    "removal": "spell, damage, end of duration"
+  }
+}

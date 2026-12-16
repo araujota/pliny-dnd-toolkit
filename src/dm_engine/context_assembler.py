@@ -1,0 +1,803 @@
+"""Context assembler — region-scoped, deterministic world-lore projection.
+
+Design decision D4 (design.md): the context assembler is a deterministic
+projection, region-scoped, filtered. Same inputs always produce the same output.
+
+ALL data is loaded from data/world/ and data/rules/ files at runtime — no
+hardcoded region IDs. Sections injected per turn (per gameplay-context-injection
+spec):
+- Region description, climate, terrain, elemental affinity (from regions.json
+  + gameplay_integration.json)
+- Active winds and their effects (from gameplay_integration.json wind data)
+- Languages present in the region (from languages.json)
+- Humoral data (if character state provided)
+- Planetary hours (if game time provided)
+
+Budget management: sections carry priorities; truncation drops lowest priority first.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from dm_engine.planetary_hour import GameTime
+
+
+# --- Data loading (cached, from actual data files) ---
+
+_WORLD_DIR = Path(__file__).parent.parent.parent / "data" / "world"
+_RULES_DIR = Path(__file__).parent.parent.parent / "data" / "rules"
+
+
+@lru_cache(maxsize=1)
+def _load_gameplay_integration() -> dict[str, Any]:
+    """Load gameplay_integration.json (cached)."""
+    path = _WORLD_DIR / "gameplay_integration.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def _load_regions() -> dict[str, Any]:
+    """Load regions.json (cached)."""
+    path = _WORLD_DIR / "regions.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("regions", {})
+
+
+@lru_cache(maxsize=1)
+def _load_languages() -> dict[str, Any]:
+    """Load languages.json (cached)."""
+    path = _RULES_DIR / "languages.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("languages", {})
+
+
+@lru_cache(maxsize=1)
+def _build_elemental_affinities() -> dict[str, str]:
+    """Build region -> elemental affinity mapping from gameplay_integration.json.
+
+    Parses regional_elemental_effects (fire_regions, water_regions, etc.)
+    and returns a flat dict mapping region_id to element.
+    """
+    gi = _load_gameplay_integration()
+    elemental = gi.get("gameplay_systems", {}).get("elemental_magic_system", {})
+    regional = elemental.get("regional_elemental_effects", {})
+
+    affinities: dict[str, str] = {}
+
+    # Map element keys to element names
+    element_map = {
+        "fire_regions": "fire",
+        "water_regions": "water",
+        "air_regions": "air",
+        "earth_regions": "earth",
+        "balanced_regions": "balanced",
+    }
+
+    for key, element in element_map.items():
+        region_data = regional.get(key, {})
+        for region_id in region_data.get("regions", []):
+            # First assignment wins (fire > water > air > earth > balanced priority)
+            if region_id not in affinities:
+                affinities[region_id] = element
+
+    return affinities
+
+
+@lru_cache(maxsize=1)
+def _build_region_winds() -> dict[str, list[dict[str, Any]]]:
+    """Build region -> active winds mapping from gameplay_integration.json.
+
+    Parses wind_effects_on_travel and returns region_id -> list of wind dicts.
+    """
+    gi = _load_gameplay_integration()
+    winds_system = gi.get("gameplay_systems", {}).get("wind_weather_system", {})
+    wind_travel = winds_system.get("wind_effects_on_travel", {})
+
+    region_winds: dict[str, list[dict[str, Any]]] = {}
+
+    for wind_id, wind_data in wind_travel.items():
+        for region_id in wind_data.get("regions", []):
+            if region_id not in region_winds:
+                region_winds[region_id] = []
+            region_winds[region_id].append({
+                "wind_id": wind_id,
+                "effects": wind_data.get("effects", []),
+            })
+
+    return region_winds
+
+
+@lru_cache(maxsize=1)
+def _build_region_languages() -> dict[str, list[str]]:
+    """Build region -> language IDs mapping from languages.json."""
+    languages = _load_languages()
+    region_langs: dict[str, list[str]] = {}
+
+    for lid, ldef in languages.items():
+        for region in ldef.get("regions", []):
+            if region not in region_langs:
+                region_langs[region] = []
+            region_langs[region].append(lid)
+
+    return region_langs
+
+
+# --- Public API ---
+
+
+@lru_cache(maxsize=1)
+def _load_conditions() -> dict[str, Any]:
+    """Load conditions.json (cached). Top-level keys are condition ids."""
+    path = _RULES_DIR / "conditions.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def _load_natural_history() -> dict[str, Any]:
+    """Load natural_history.json creatures (cached)."""
+    path = _WORLD_DIR / "natural_history.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("creatures", {})
+
+
+@lru_cache(maxsize=1)
+def _load_hybrid_species() -> dict[str, Any]:
+    """Load hybrid_species.json species (cached)."""
+    path = _WORLD_DIR / "hybrid_species.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("hybrid_species", {})
+
+
+@lru_cache(maxsize=1)
+def _load_humor_effects() -> dict[str, Any]:
+    """Load humor_effects_on_character from gameplay_integration.json (cached)."""
+    gi = _load_gameplay_integration()
+    return (
+        gi.get("gameplay_systems", {})
+        .get("humor_health_system", {})
+        .get("humor_effects_on_character", {})
+    )
+
+
+# Humoral short-name -> data key mapping (grounded in data keys)
+_HUMOR_KEY_MAP = {
+    "sanguine": "sanguine_blood",
+    "choleric": "choleric_yellow_bile",
+    "melancholic": "melancholic_black_bile",
+    "phlegmatic": "phlegmatic_phlegm",
+}
+
+
+# --- Public API: blocks ---
+
+
+def creature_block(region_id: str) -> str:
+    """Render the creature block: habitat-filtered creatures + hybrids.
+
+    Sources:
+    - natural_history.json creatures with region_ids matching the region
+    - hybrid_species.json species whose habitat includes the region
+      (primary or secondary)
+
+    Args:
+        region_id: The region to filter by.
+
+    Returns:
+        Formatted block string (empty-safe; never crashes on unknown regions).
+    """
+    lines = ["## Creatures & Hybrids of the Region"]
+    found_any = False
+
+    # Natural history creatures
+    creatures = _load_natural_history()
+    creature_names = []
+    for cid, cdef in creatures.items():
+        if region_id in cdef.get("region_ids", []):
+            name = cdef.get("name_en", cdef.get("name", cid))
+            cr = cdef.get("mechanical_stats", {}).get("challenge_rating", "?")
+            creature_names.append(f"{name} (CR {cr})")
+
+    if creature_names:
+        found_any = True
+        lines.append("Known creatures: " + "; ".join(creature_names))
+
+    # Hybrid species (habitat-filtered)
+    species = _load_hybrid_species()
+    hybrid_names = []
+    for sid, sdef in species.items():
+        hab = sdef.get("habitat", {})
+        primary = hab.get("primary_regions", [])
+        secondary = hab.get("secondary_regions", [])
+        if region_id in primary:
+            name = sdef.get("name_en", sdef.get("name", sid))
+            hybrid_names.append(f"{name} (primary habitat)")
+        elif region_id in secondary:
+            name = sdef.get("name_en", sdef.get("name", sid))
+            hybrid_names.append(f"{name} (secondary habitat)")
+
+    if hybrid_names:
+        found_any = True
+        lines.append("Hybrid species: " + "; ".join(hybrid_names))
+
+    if not found_any:
+        return f"## Creatures & Hybrids of the Region\nNo catalogued creatures or hybrid species in {region_id}."
+
+    return "\n".join(lines)
+
+
+def humor_block(humor: str) -> str:
+    """Render the humoral effects block for a character's dominant humor.
+
+    Source: gameplay_integration.json humor_effects_on_character.
+
+    Args:
+        humor: Short humor name ("sanguine", "choleric", "melancholic",
+            "phlegmatic") or a full data key.
+
+    Returns:
+        Formatted block string.
+    """
+    effects = _load_humor_effects()
+
+    # Resolve the data key
+    key = _HUMOR_KEY_MAP.get(humor.lower(), humor.lower())
+    hdef = effects.get(key)
+
+    if not hdef:
+        return f"## Humoral State\nUnknown humor '{humor}'; no humoral effects injected."
+
+    lines = [f"## Humoral State: {key.replace('_', ' ')}"]
+    lines.append(f"Element: {hdef.get('element', '?')}")
+    lines.append(f"Personality: {hdef.get('personality', '?')}")
+    lines.append(f"Ability bonus: {hdef.get('ability_bonus', '?')}")
+    lines.append(f"Skill effects: {hdef.get('skill_bonus', '?')}")
+    disease = hdef.get("disease", "")
+    if disease:
+        lines.append(f"Disease risk: {disease}")
+    treatment = hdef.get("treatment", "")
+    if treatment:
+        lines.append(f"Treatment: {treatment}")
+
+    return "\n".join(lines)
+
+
+def condition_block(conditions: list[str]) -> str:
+    """Render the active-conditions block from conditions.json.
+
+    Args:
+        conditions: List of condition ids (e.g., ["poisoned", "exhaustion"]).
+
+    Returns:
+        Formatted block string; empty string for empty input.
+    """
+    if not conditions:
+        return ""
+
+    conditions_data = _load_conditions()
+    lines = ["## Active Conditions"]
+
+    for cid in conditions:
+        cdef = conditions_data.get(cid)
+        if cdef:
+            desc = cdef.get("description", "No description.")
+            duration = cdef.get("duration_hours")
+            removal = cdef.get("removal", "")
+            parts = [f"{cid}: {desc}"]
+            if duration is not None:
+                parts.append(f"duration {duration}h")
+            if removal:
+                parts.append(f"removal: {removal}")
+            lines.append("- " + " | ".join(parts))
+        else:
+            lines.append(f"- {cid}: (not catalogued in conditions.json)")
+
+    return "\n".join(lines)
+
+
+def flag_block(world_flags: dict[str, bool]) -> str:
+    """Render the world-flags block (narrative triggers).
+
+    Only flags set to True are injected.
+
+    Args:
+        world_flags: Dict of flag_name -> bool.
+
+    Returns:
+        Formatted block string; empty string if no active flags.
+    """
+    active = {k: v for k, v in world_flags.items() if v}
+    if not active:
+        return ""
+
+    lines = ["## World Flags (Active)"]
+    for flag_name in active:
+        # Humanize flag names for DM readability
+        readable = flag_name.replace("_", " ")
+        lines.append(f"- {readable}: ACTIVE — narrate omens, hazards, and "
+                     f"consequences consistent with this flag.")
+
+    return "\n".join(lines)
+
+
+def languages_present_in_region(region_id: str) -> list[dict[str, Any]]:
+    """Resolve which languages are spoken in a region.
+
+    Args:
+        region_id: The region to check (e.g., "aegyptus", "italia")
+
+    Returns:
+        List of language entries with language_id, display_name, script, difficulty.
+    """
+    region_langs = _build_region_languages()
+    languages = _load_languages()
+
+    lang_ids = region_langs.get(region_id, [])
+    result = []
+
+    for lid in lang_ids:
+        ldef = languages.get(lid, {})
+        result.append({
+            "language_id": lid,
+            "display_name": ldef.get("display_name", lid),
+            "script": ldef.get("script", "unknown"),
+            "difficulty": ldef.get("difficulty", "common"),
+        })
+
+    return result
+
+
+def elemental_affinity_for_region(region_id: str) -> str | None:
+    """Get the elemental affinity for a region.
+
+    Returns:
+        Element name ("fire", "water", "air", "earth", "balanced") or None.
+    """
+    affinities = _build_elemental_affinities()
+    return affinities.get(region_id)
+
+
+def winds_for_region(region_id: str) -> list[dict[str, Any]]:
+    """Get the active winds for a region.
+
+    Returns:
+        List of dicts with wind_id and effects.
+    """
+    region_winds = _build_region_winds()
+    return region_winds.get(region_id, [])
+
+
+@dataclass(frozen=True)
+class ContextSection:
+    """A single section of assembled context."""
+
+    section_id: str
+    priority: int  # Higher number = higher priority (kept longer under budget pressure)
+    content: str
+    token_estimate: int = 0
+
+    def __post_init__(self) -> None:
+        # Auto-estimate token count if not provided
+        if self.token_estimate == 0 and self.content:
+            object.__setattr__(self, "token_estimate", estimate_token_count(self.content))
+
+
+def estimate_token_count(text: str) -> int:
+    """Rough token estimation (~4 chars per token for English/Latin text).
+
+    This is a heuristic for budget management, not exact tokenization.
+    """
+    if not text:
+        return 0
+    return max(1, len(text) // 4)
+
+
+def _wind_display_name(wind_id: str) -> str:
+    """Convert wind ID (e.g., 'notus_south') to display name ('Notus')."""
+    parts = wind_id.split("_")
+    if parts:
+        return parts[0].capitalize()
+    return wind_id
+
+
+def assemble_region_context(region_id: str) -> str:
+    """Assemble the full context snapshot for a region.
+
+    Injects (from actual data files):
+    - Region name, description, climate, terrain (from regions.json)
+    - Elemental affinity (from gameplay_integration.json)
+    - Active winds and their effects (from gameplay_integration.json)
+    - Languages present (from languages.json)
+
+    Args:
+        region_id: The region to assemble context for
+
+    Returns:
+        Formatted context string for injection into the DM's context window.
+    """
+    sections: list[tuple[int, str]] = []
+
+    regions = _load_regions()
+    rdef = regions.get(region_id)
+
+    # 1. Region description (priority 10 - always keep)
+    if rdef:
+        desc = f"{rdef.get('name', region_id)}: {rdef.get('description', 'No description.')}"
+    else:
+        desc = f"Unknown region: {region_id}"
+    sections.append((10, f"## Region\n{desc}"))
+
+    # 2. Climate and terrain (priority 8)
+    if rdef:
+        env_parts = []
+        climate = rdef.get("climate", "")
+        terrain = rdef.get("terrain", [])
+        if climate:
+            env_parts.append(f"Climate: {climate}")
+        if terrain:
+            env_parts.append(f"Terrain: {', '.join(terrain)}")
+        if env_parts:
+            sections.append((8, "## Environment\n" + "\n".join(env_parts)))
+
+    # 3. Elemental affinity (priority 7)
+    affinity = elemental_affinity_for_region(region_id)
+    if affinity:
+        sections.append((7, f"## Elemental Affinity: {affinity.capitalize()}"))
+
+    # 4. Active winds (priority 6)
+    winds = winds_for_region(region_id)
+    if winds:
+        wind_lines = ["## Active Winds"]
+        for wind in winds:
+            wind_name = _wind_display_name(wind["wind_id"])
+            wind_lines.append(f"- {wind_name}")
+            for effect in wind.get("effects", []):
+                wind_lines.append(f"  - {effect}")
+        sections.append((6, "\n".join(wind_lines)))
+
+    # 5. Languages present (priority 5)
+    langs = languages_present_in_region(region_id)
+    if langs:
+        lang_lines = ["## Languages Present"]
+        for lang in langs:
+            lang_lines.append(f"- {lang['display_name']} ({lang['script']}, {lang['difficulty']})")
+        sections.append((5, "\n".join(lang_lines)))
+
+    # Combine all sections
+    return "\n\n".join(content for _, content in sections)
+
+
+def assemble_full_context(
+    region_id: str,
+    character_state: dict[str, Any] | None = None,
+    game_time: dict[str, Any] | None = None,
+    budget_tokens: int = 4000,
+) -> str:
+    """Assemble the full context snapshot with optional character and time data.
+
+    Args:
+        region_id: Current region
+        character_state: Optional dict with humor, conditions, languages
+        game_time: Optional dict with day_of_week, hour
+        budget_tokens: Maximum tokens to include (priority-based truncation)
+
+    Returns:
+        Formatted context string.
+    """
+    # Start with region context
+    sections = [assemble_region_context(region_id)]
+
+    # Add character state if provided
+    if character_state:
+        humor = character_state.get("dominant_humor")
+        if humor:
+            sections.append(f"## Character Humor: {humor}")
+
+        conditions = character_state.get("conditions", [])
+        if conditions:
+            sections.append("## Active Conditions: " + ", ".join(conditions))
+
+    # Add game time if provided
+    if game_time:
+        day = game_time.get("day_of_week", "")
+        hour = game_time.get("hour", 0)
+        if day:
+            sections.append(f"## Game Time: {day}, hour {hour}")
+
+    # Combine and truncate if over budget
+    full_context = "\n\n".join(sections)
+
+    if estimate_token_count(full_context) > budget_tokens:
+        # Simple truncation: keep first N chars that fit budget
+        max_chars = budget_tokens * 4
+        full_context = full_context[:max_chars] + "\n[... truncated for budget]"
+
+    return full_context
+
+
+
+def campaign_state_block(campaign_state: dict[str, Any] | None = None) -> str:
+    """Render the campaign narrative state block (NPCs, locations, story beats, relationships).
+    
+    Args:
+        campaign_state: Dict with npc_registry, narrative_beats, locations, relationship_map.
+    
+    Returns:
+        Formatted block string; empty string if no campaign state provided.
+    """
+    if not campaign_state:
+        return ""
+    
+    lines = ["## Campaign Narrative State"]
+    
+    # NPC summary
+    npc_registry = campaign_state.get('npc_registry', {})
+    if npc_registry:
+        lines.append("\n### Active NPCs:")
+        for npc_id, npc_data in npc_registry.items():
+            status = npc_data.get('status', 'unknown')
+            faction = npc_data.get('faction', 'unknown')
+            name = npc_data.get('name', npc_id)
+            lines.append(f"- {name}: {status} ({faction})")
+    
+    # Location summary
+    locations = campaign_state.get('locations', {})
+    if locations:
+        lines.append("\n### Known Locations:")
+        for loc_id, loc_data in locations.items():
+            status = loc_data.get('status', 'unknown')
+            region = loc_data.get('region', 'unknown')
+            name = loc_data.get('name', loc_id)
+            lines.append(f"- {name}: {status} ({region})")
+    
+    # Recent narrative beats
+    narrative_beats = campaign_state.get('narrative_beats', [])
+    if narrative_beats:
+        lines.append("\n### Recent Story Beats:")
+        for beat in narrative_beats[-5:]:  # Last 5 beats
+            date = beat.get('date', 'unknown')
+            description = beat.get('description', 'unknown')
+            lines.append(f"- {date}: {description}")
+    
+    # Key relationships
+    relationship_map = campaign_state.get('relationship_map', {})
+    if relationship_map:
+        lines.append("\n### Key Relationships:")
+        for entity_id, rels in relationship_map.items():
+            allies = rels.get('allies', [])
+            enemies = rels.get('enemies', [])
+            if allies or enemies:
+                lines.append(f"- {entity_id}:")
+                if allies:
+                    lines.append(f"  Allies: {', '.join(allies)}")
+                if enemies:
+                    lines.append(f"  Enemies: {', '.join(enemies)}")
+    
+    return "\n".join(lines)
+
+
+def get_turn_context(
+    region_id: str,
+    game_time: "GameTime | None" = None,
+    season: str | None = None,
+    character_state: dict[str, Any] | None = None,
+    world_flags: dict[str, bool] | None = None,
+    narrative_history: list[dict[str, Any]] | None = None,
+    campaign_state: dict[str, Any] | None = None,
+    budget_tokens: int = 4000,
+) -> str:
+    """Assemble the full per-turn context snapshot with budget management.
+
+    Blocks (priority order, highest first):
+    1. Region block (priority 10 — fixed, never truncated)
+    2. Campaign state block (priority 9 — NPCs, locations, story beats, relationships)
+    3. Environment block (priority 9 — fixed)
+    4. Elemental affinity (priority 7)
+    5. Wind block (priority 6)
+    6. Creature block (priority 5)
+    7. Languages block (priority 4)
+    8. Planetary block (priority 8 when game_time given)
+    9. Humor block (priority 3 when character has dominant_humor)
+    10. Condition block (priority 3 when character has conditions)
+    11. Flag block (priority 2 when world flags active)
+    12. Narrative history (priority 1 — sliding window, oldest turns drop first)
+
+    Budget management (spec: gameplay-context-injection):
+    - Hard cap: budget_tokens (caller passes 80% of model context window)
+    - Truncation drops lowest priority first
+    - Fixed sections (region/environment) are never truncated
+    - Narrative history is a sliding window: oldest turns drop first
+
+    Args:
+        region_id: Current region.
+        game_time: Optional GameTime for planetary hour block.
+        season: Optional season for wind selection.
+        character_state: Optional dict with dominant_humor, conditions.
+        world_flags: Optional dict of narrative flag -> bool.
+        narrative_history: Optional list of {"turn": int, "text": str} dicts.
+        budget_tokens: Maximum tokens for the assembled context.
+
+    Returns:
+        Formatted context string.
+    """
+    from dm_engine.planetary_hour import planetary_hour_block
+    from dm_engine.wind_selection import select_wind, wind_block
+
+    # Build prioritized sections
+    sections: list[ContextSection] = []
+
+    # 1. Region block (fixed, priority 10)
+    sections.append(ContextSection(
+        section_id="region",
+        priority=10,
+        content=assemble_region_context(region_id),
+    ))
+
+    # 2. Campaign state block (priority 9 — NPCs, locations, story beats, relationships)
+    if campaign_state:
+        sections.append(ContextSection(
+            section_id="campaign_state",
+            priority=9,
+            content=campaign_state_block(campaign_state),
+        ))
+
+    # 2. Wind block (priority 6) — use wind_selection for deterministic pick
+    wind_sel = select_wind(region_id, season=season)
+    sections.append(ContextSection(
+        section_id="wind",
+        priority=6,
+        content=wind_block(wind_sel),
+    ))
+
+    # 3. Planetary block (priority 8) — only when game_time given
+    if game_time is not None:
+        sections.append(ContextSection(
+            section_id="planetary",
+            priority=8,
+            content=planetary_hour_block(game_time),
+        ))
+
+    # 4. Creature block (priority 5)
+    sections.append(ContextSection(
+        section_id="creatures",
+        priority=5,
+        content=creature_block(region_id),
+    ))
+
+    # 5. Character state blocks
+    if character_state:
+        humor = character_state.get("dominant_humor")
+        if humor:
+            sections.append(ContextSection(
+                section_id="humor",
+                priority=3,
+                content=humor_block(humor),
+            ))
+        conditions = character_state.get("conditions", [])
+        if conditions:
+            sections.append(ContextSection(
+                section_id="conditions",
+                priority=3,
+                content=condition_block(conditions),
+            ))
+
+    # 6. World flags (priority 2)
+    if world_flags:
+        flags_content = flag_block(world_flags)
+        if flags_content:
+            sections.append(ContextSection(
+                section_id="flags",
+                priority=2,
+                content=flags_content,
+            ))
+
+    # 7. Narrative history (priority 1 — sliding window)
+    if narrative_history:
+        history_lines = ["## Narrative History (recent turns)"]
+        for entry in narrative_history:
+            turn = entry.get("turn", "?")
+            text = entry.get("text", "")
+            history_lines.append(f"Turn {turn}: {text}")
+        sections.append(ContextSection(
+            section_id="narrative",
+            priority=1,
+            content="\n".join(history_lines),
+        ))
+
+    # Budget management (spec: gameplay-context-injection):
+    # 1. Fixed sections (region) are ALWAYS included first, never truncated.
+    # 2. Remaining sections are added in priority order until budget is hit.
+    # 3. Narrative history is a sliding window: oldest turns drop first.
+    # 4. Low-priority sections (priority <= 3) may be summarized if they
+    #    partially fit; everything else is dropped entirely.
+
+    fixed_ids = ("region",)
+    fixed_sections = [s for s in sections if s.section_id in fixed_ids]
+    variable_sections = [s for s in sections if s.section_id not in fixed_ids]
+    variable_sections.sort(key=lambda s: s.priority, reverse=True)
+
+    budget_chars = budget_tokens * 4
+    kept: list[ContextSection] = []
+    used = 0
+
+    # 1. Fixed sections always fit (they define the budget floor)
+    for section in fixed_sections:
+        kept.append(section)
+        used += len(section.content)
+
+    # 2. Narrative history: sliding window — keep newest turns that fit
+    narrative_section = None
+    other_sections = []
+    for section in variable_sections:
+        if section.section_id == "narrative":
+            narrative_section = section
+        else:
+            other_sections.append(section)
+
+    # 3. Add other sections in priority order
+    for section in other_sections:
+        section_chars = len(section.content)
+        if used + section_chars <= budget_chars:
+            kept.append(section)
+            used += section_chars
+        else:
+            # Over budget: try to fit a truncated version of low-priority sections
+            remaining = budget_chars - used
+            if remaining > 200 and section.priority <= 3:
+                # Summarize (truncate with marker) instead of dropping
+                truncated = section.content[:remaining - 30] + "\n[... summarized]"
+                kept.append(ContextSection(
+                    section_id=section.section_id,
+                    priority=section.priority,
+                    content=truncated,
+                ))
+                used = budget_chars
+            # else: drop the section entirely
+
+    # 4. Narrative history: sliding window from the newest end
+    if narrative_section:
+        remaining = budget_chars - used
+        if remaining > 50:
+            # Parse the history lines and keep only what fits (newest first)
+            lines = narrative_section.content.split("\n")
+            header = lines[0]  # "## Narrative History (recent turns)"
+            entry_lines = lines[1:]
+            # Each entry is one line: "Turn N: text"
+            # Keep newest entries (reverse order) until budget exhausted
+            kept_entries = []
+            entry_budget = remaining - len(header) - 1
+            for line in reversed(entry_lines):
+                line_len = len(line) + 1  # +1 for newline
+                if entry_budget - line_len >= 0:
+                    kept_entries.append(line)
+                    entry_budget -= line_len
+                else:
+                    break
+            if kept_entries:
+                # Restore original order (oldest kept first)
+                kept_entries.reverse()
+                window_content = header + "\n" + "\n".join(kept_entries)
+                kept.append(ContextSection(
+                    section_id="narrative",
+                    priority=1,
+                    content=window_content,
+                ))
+            # If nothing fits, the narrative section is dropped entirely
+
+    # Re-order kept sections: fixed sections first (region), then by priority
+    kept.sort(key=lambda s: (0 if s.section_id in fixed_ids else 1, -s.priority))
+
+    return "\n\n".join(s.content for s in kept if s.content)

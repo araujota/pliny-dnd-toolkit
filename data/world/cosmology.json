@@ -1,0 +1,757 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "source": "Pliny the Elder, Naturalis Historia Books 2 (Cosmos), 7 (Marvels), 11-12 (Elements), 33-37 (Minerals/Magic)",
+    "description": "Pliny's cosmological structure: elements, winds, humors, astral influences, and the natural magic system",
+    "last_updated": "2026-12-14"
+  },
+  "cosmological_structure": {
+    "pliny_world_model": {
+      "description": "Pliny adopts the Aristotelian/Ptolemaic model: geocentric universe with concentric spheres. Earth at center, then air, then aether (celestial spheres). Each element has natural place and natural motion.",
+      "structure": {
+        "earth": "Center of universe - heavy, tends downward. Four sub-elements compose earth: cold, dry, wet, hot in various combinations.",
+        "water": "Above earth - wet element, tends downward but floats on earth. Oceans, rivers, rain.",
+        "air": "Above water - wet/hot element, tends upward. Atmosphere, weather, winds.",
+        "fire": "Above air - hot element, tends upward (highest of sublunar elements). Flame, heat, light.",
+        "aether": "Beyond moon - quintessence, perfect, unchanging. Celestial spheres, stars, planets. Divine realm.",
+        "primum_mobile": "Outermost sphere - drives all other spheres. Divine intelligence."
+      },
+      "sublunar_vs_celestial": {
+        "sublunar_realm": "Below moon - change, decay, imperfection. Four elements in combination. Everything here is subject to generation and corruption.",
+        "celestial_realm": "Above moon - aether, perfect, unchanging, divine. Stars and planets move in perfect circles. Nothing decays here.",
+        "gameplay_implication": "Magic that affects celestial realm (divination, astrology) is different from magic that affects sublunar realm (elemental magic, alchemy)."
+      }
+    },
+    "four_elements": {
+      "description": "Pliny (Book 2, 11-12) describes the four elements as the basis of all matter. Each has two qualities: hot/cold, wet/dry. Combinations create all substances.",
+      "elements": {
+        "fire": {
+          "qualities": "Hot + Dry",
+          "nature": "Active, transformative, destructive, purifying",
+          "natural_place": "Above air, below aether",
+          "natural_motion": "Upward (toward moon)",
+          "humor_association": "Yellow bile (choler)",
+          "astrological_association": "Aries, Leo, Sagittarius (fire signs)",
+          "planetary_association": "Sun, Mars",
+          "gameplay_effects": {
+            "spell_school": "Evocation (fire descriptors)",
+            "magic_item": "Items of fire resistance, flame tongues, sun damage",
+            "alchemy": "Calcination - purifying by fire, removing moisture",
+            "personality": "Choleric - ambitious, leader, quick-tempered, energetic",
+            "weather": "Heat waves, drought, lightning, volcanic activity",
+            "combat": "Fire damage, burning condition, light sources, sun damage"
+          },
+          "pliny_references": [
+            "Book 2.1-14 (elements)",
+            "Book 36 (fire in gems)",
+            "Book 35 (painting - fire pigments)"
+          ]
+        },
+        "air": {
+          "qualities": "Hot + Wet",
+          "nature": "Active, life-giving, communicative, changeable",
+          "natural_place": "Above water, below fire",
+          "natural_motion": "Upward (but slower than fire)",
+          "humor_association": "Blood (sanguis)",
+          "astrological_association": "Gemini, Libra, Aquarius (air signs)",
+          "planetary_association": "Jupiter, Mercury, Moon",
+          "gameplay_effects": {
+            "spell_school": "Transmutation (air descriptors), Divination (wind-reading)",
+            "magic_item": "Items of flight, wind control, sound manipulation",
+            "alchemy": "Congelation or sublimation - purifying by air",
+            "personality": "Sanguine - optimistic, social, adventurous, impulsive",
+            "weather": "Wind, storms, clouds, birds",
+            "combat": "Lightning damage, thunder damage, thunderwave, gust of wind"
+          },
+          "pliny_references": [
+            "Book 2.15-45 (winds)",
+            "Book 18 (agriculture - air importance)",
+            "Book 7 (air-breathing creatures)"
+          ]
+        },
+        "water": {
+          "qualities": "Cold + Wet",
+          "nature": "Passive, life-giving, adaptive, mysterious",
+          "natural_place": "Above earth, below air",
+          "natural_motion": "Downward (but floats on earth)",
+          "humor_association": "Phlegm",
+          "astrological_association": "Cancer, Scorpio, Pisces (water signs)",
+          "planetary_association": "Moon, Venus, Neptune (if known)",
+          "gameplay_effects": {
+            "spell_school": "Abjuration (water barriers), Conjuration (water elementals)",
+            "magic_item": "Items of water breathing, cold resistance, healing (water-based)",
+            "alchemy": "Mixture or solution - purifying by water",
+            "personality": "Phlegmatic - calm, relaxed, patient, introspective",
+            "weather": "Rain, fog, rivers, seas, tides",
+            "combat": "Cold damage, drowning, water breathing, ice damage"
+          },
+          "pliny_references": [
+            "Book 2 (water cycle)",
+            "Book 9 (marine life)",
+            "Book 31 (pearls, gems - water origin)"
+          ]
+        },
+        "earth": {
+          "qualities": "Cold + Dry",
+          "nature": "Passive, stable, nurturing, stubborn",
+          "natural_place": "Center of universe (below water)",
+          "natural_motion": "Downward (toward center)",
+          "humor_association": "Black bile (melancholic)",
+          "astrological_association": "Taurus, Virgo, Capricorn (earth signs)",
+          "planetary_association": "Saturn",
+          "gameplay_effects": {
+            "spell_school": "Transmutation (earth descriptors), Necromancy (earth/death)",
+            "magic_item": "Items of earth support, stone shape, tremorsense",
+            "alchemy": "Coagulation or fixation - stabilizing by earth",
+            "personality": "Melancholic - analytical, quiet, artistic, prone to depression",
+            "weather": "Earthquakes, landslides, caves, mountains",
+            "combat": "Bludgeoning damage, earthquake, stone shape, pass without trace"
+          },
+          "pliny_references": [
+            "Book 2 (earth as foundation)",
+            "Book 33-37 (minerals, metals, gems - earth's bounty)",
+            "Book 7 (underground peoples)"
+          ]
+        }
+      },
+      "elemental_combinations": {
+        "description": "All substances are combinations of two or more elements. Quality balance determines properties.",
+        "combinations": [
+          {
+            "combination": "Fire + Air",
+            "result": "Lightning, storm, inspiration",
+            "gameplay": "Lightning damage, storm spells, bardic inspiration"
+          },
+          {
+            "combination": "Fire + Earth",
+            "result": "Lava, volcano, metal (smelted)",
+            "gameplay": "Volcanic activity, metalworking, smelting"
+          },
+          {
+            "combination": "Fire + Water",
+            "result": "Steam, conflict, purification",
+            "gameplay": "Steam, boiling, conflict between elements"
+          },
+          {
+            "combination": "Air + Water",
+            "result": "Rain, mist, weather",
+            "gameplay": "Rain spells, fog, weather control"
+          },
+          {
+            "combination": "Air + Earth",
+            "result": "Dust, sand, wind erosion",
+            "gameplay": "Sandstorm, erosion, dust devil"
+          },
+          {
+            "combination": "Water + Earth",
+            "result": "Mud, clay, life (from mud)",
+            "gameplay": "Mud, clay golems, creation from earth"
+          }
+        ],
+        "balance": {
+          "description": "Health is balance of elements/humors. Disease is imbalance. Treatment restores balance.",
+          "gameplay_implication": "Healing magic might involve restoring elemental balance. Poisons corrupt elements. Antidotes restore balance."
+        }
+      }
+    },
+    "humors_and_personality": {
+      "description": "Pliny (inherited from Hippocrates/Galen) describes four humors corresponding to four elements. Personality types, diseases, and treatments based on humoral balance.",
+      "humors": {
+        "blood_sanguis": {
+          "element": "Air (hot + wet)",
+          "personality": "Sanguine - optimistic, social, adventurous, impulsive",
+          "season": "Spring",
+          "astrological": "Gemini, Libra, Aquarius",
+          "planetary": "Jupiter, Moon",
+          "organs": "Heart, arteries",
+          "gameplay_effect": "Character with blood-dominant humor gets +1 Charisma, disadvantage on Wisdom (Insight) checks (too optimistic). Healer can diagnose via pulse (DC 12 Medicine check).",
+          "disease": "Plethora (excess blood) - inflammation, fever. Treatment: bloodletting, cooling foods (water-based).",
+          "pliny_references": [
+            "Book 11 (human body)",
+            "Book 20 (medical uses of plants)",
+            "Book 26 (medicine)"
+          ]
+        },
+        "yellow_choler": {
+          "element": "Fire (hot + dry)",
+          "personality": "Choleric - ambitious, leader, quick-tempered, energetic",
+          "season": "Summer",
+          "astrological": "Aries, Leo, Sagittarius",
+          "planetary": "Sun, Mars",
+          "organs": "Liver, gallbladder",
+          "gameplay_effect": "Character with yellow bile-dominant humor gets +1 Strength, disadvantage on Wisdom (Insight) checks (too impulsive). Healer can diagnose via pulse (DC 12 Medicine check).",
+          "disease": "Cholera (excess yellow bile) - fever, anger, inflammation. Treatment: cooling foods (water-based), bloodletting.",
+          "pliny_references": [
+            "Book 11 (human body)",
+            "Book 20 (medical uses of plants)",
+            "Book 26 (medicine)"
+          ]
+        },
+        "black_bile": {
+          "element": "Earth (cold + dry)",
+          "personality": "Melancholic - analytical, quiet, artistic, prone to depression",
+          "season": "Autumn",
+          "astrological": "Taurus, Virgo, Capricorn",
+          "planetary": "Saturn",
+          "organs": "Spleen, stomach",
+          "gameplay_effect": "Character with black bile-dominant humor gets +1 Intelligence, disadvantage on Charisma checks (too withdrawn). Healer can diagnose via pulse (DC 12 Medicine check).",
+          "disease": "Melancholia (excess black bile) - depression, fear, insomnia. Treatment: warming foods (fire-based), bloodletting.",
+          "pliny_references": [
+            "Book 7 (melancholia and genius)",
+            "Book 11 (human body)",
+            "Book 26 (medicine)"
+          ]
+        },
+        "phlegm": {
+          "element": "Water (cold + wet)",
+          "personality": "Phlegmatic - calm, relaxed, patient, introspective",
+          "season": "Winter",
+          "astrological": "Cancer, Scorpio, Pisces",
+          "planetary": "Moon, Venus",
+          "organs": "Brain, lungs",
+          "gameplay_effect": "Character with phlegm-dominant humor gets +1 Wisdom, disadvantage on Charisma checks (too passive). Healer can diagnose via pulse (DC 12 Medicine check).",
+          "disease": "Catarrh (excess phlegm) - congestion, cough, lethargy. Treatment: warming foods (fire-based), purging.",
+          "pliny_references": [
+            "Book 11 (human body)",
+            "Book 20 (medical uses of plants)",
+            "Book 26 (medicine)"
+          ]
+        }
+      },
+      "gameplay_integration": {
+        "character_creation": "DM can assign humor based on character personality. Humoral dominance affects ability scores, skills, roleplay.",
+        "medicine_skill": "Characters with Medicine skill can diagnose humoral imbalance. DC 12 Medicine check to identify dominant humor and disease. DC 15 to treat effectively.",
+        "healing_magic": "Healing spells might restore humoral balance. 'Cure wounds' could balance blood (air). 'Lesser restoration' could balance yellow bile (fire).",
+        "alchemy": "Alchemical treatments target humors. Cooling balms (water) treat fever. Warming tonics (fire) treat melancholy.",
+        "narrative": "Characters with imbalanced humors might act out of character. Story hook: cure a noble's melancholia, treat a soldier's choleric rage."
+      }
+    },
+    "winds_and_weather": {
+      "description": "Pliny (Book 2.15-45) catalogs winds extensively. Each wind has name, direction, region, effects on health/crops/mood. Winds are carriers of elemental qualities.",
+      "major_winds": {
+        "notus": {
+          "name": "Notus",
+          "name_en": "South Wind",
+          "direction": "South",
+          "element": "Fire + Air (hot + wet)",
+          "region": "Mediterranean, Africa",
+          "effects": "Hot, brings storms, causes fever, ripens fruits, makes men lustful",
+          "gameplay_effect": "Characters traveling in Notus wind must make DC 12 CON save each day or gain 1 exhaustion (heat stroke). Plants grow faster (+1 day earlier harvest). Fire spells deal +1 damage.",
+          "pliny_references": [
+            "Book 2.30-35",
+            "Book 17 (agriculture)",
+            "Book 20 (medical effects)"
+          ]
+        },
+        "septrimo": {
+          "name": "Septentrino",
+          "name_en": "North Wind",
+          "direction": "North",
+          "element": "Earth + Air (cold + dry)",
+          "region": "Mediterranean, Europe",
+          "effects": "Cold, dry, brings clear weather, hardens crops, makes men strong",
+          "gameplay_effect": "Characters traveling in Septentrimo wind are resistant to cold (advantage on CON saves vs cold). Crops are hardier (+1 DC to survive frost). Earth spells deal +1 damage.",
+          "pliny_references": [
+            "Book 2.15-20",
+            "Book 17 (agriculture)",
+            "Book 20 (medical effects)"
+          ]
+        },
+        "eurus": {
+          "name": "Eurus",
+          "name_en": "East Wind",
+          "direction": "East",
+          "element": "Water + Air (cold + wet)",
+          "region": "Mediterranean, Asia Minor",
+          "effects": "Moist, brings rain, causes illness, softens crops, makes men lazy",
+          "gameplay_effect": "Characters traveling in Eurus wind must make DC 12 CON save each day or gain disadvantage on attacks (rain, sluggish). Plants grow well (+1 yield). Water spells deal +1 damage.",
+          "pliny_references": [
+            "Book 2.20-25",
+            "Book 17 (agriculture)",
+            "Book 20 (medical effects)"
+          ]
+        },
+        "zephyrus": {
+          "name": "Zephyrus",
+          "name_en": "West Wind",
+          "direction": "West",
+          "element": "Fire + Water (hot + wet - paradoxical)",
+          "region": "Mediterranean, Italia",
+          "effects": "Mild, brings spring, brings flowers, makes men joyful",
+          "gameplay_effect": "Characters traveling in Zephyrus wind have advantage on Charisma checks (joyful atmosphere). Plants bloom early (+1 week earlier). Both fire and water spells deal +1 damage (paradoxical element).",
+          "pliny_references": [
+            "Book 2.25-30",
+            "Book 17 (agriculture)",
+            "Book 20 (medical effects)"
+          ]
+        },
+        "boreas": {
+          "name": "Boreas",
+          "name_en": "North Wind (Cold)",
+          "direction": "North",
+          "element": "Earth + Air (cold + dry)",
+          "region": "Thrace, Scythia, Northern Europe",
+          "effects": "Cold, brings snow, freezes rivers, kills crops, makes men hardy",
+          "gameplay_effect": "Characters traveling in Boreas wind must make DC 14 CON save each day or gain 1 exhaustion (cold). Rivers freeze (travel easier). Cold spells deal +2 damage. Crops die (-50% yield).",
+          "pliny_references": [
+            "Book 2.15-20",
+            "Book 17 (agriculture)",
+            "Book 20 (medical effects)"
+          ]
+        },
+        "austro": {
+          "name": "Auster",
+          "name_en": "South Wind (Hot)",
+          "direction": "South",
+          "element": "Fire + Air (hot + dry)",
+          "region": "Africa, Libya, Egypt",
+          "effects": "Hot, brings desert heat, causes madness, kills crops, makes men desperate",
+          "gameplay_effect": "Characters traveling in Auster wind must make DC 15 CON save each day or gain 1 exhaustion (heat stroke) AND disadvantage on WIS saves (madness). Crops die. Fire spells deal +2 damage. Insanity risk.",
+          "pliny_references": [
+            "Book 2.30-35",
+            "Book 17 (agriculture)",
+            "Book 20 (medical effects)"
+          ]
+        }
+      },
+      "wind_magic": {
+        "description": "Winds carry elemental qualities. Magic can manipulate winds to change weather, carry spells, or affect mood/health.",
+        "spells": [
+          {
+            "spell": "Gust of Wind",
+            "effect": "Creates wind of one element. Fire wind (Notus) deals +1 fire damage. Water wind (Eurus) douses fires. Earth wind (Septentrimo) knocks prone. Air wind (Zephyrus) carries creatures."
+          },
+          {
+            "spell": "Control Weather",
+            "effect": "Summon specific wind. Notus (heat), Septentrimo (cold), Eurus (rain), Zephyrus (mild). Affects 48-hour radius."
+          },
+          {
+            "spell": "Wind Wall",
+            "effect": "Wall of wind from one element. Blocks projectiles, creates barrier."
+          },
+          {
+            "spell": "Call Lightning",
+            "effect": "Air + Fire combination. Lightning from sky. Thunder damage."
+          },
+          {
+            "spell": "Control Water",
+            "effect": "Manipulate water element. part water, stop flow, direct flow."
+          }
+        ],
+        "rituals": [
+          {
+            "ritual": "Wind Divination",
+            "effect": "Read wind direction and strength to predict events. DC 14 Nature or Survival check. Success reveals: weather for next 24 hours, omen (good/bad), distant events carried on wind."
+          },
+          {
+            "ritual": "Wind Walking",
+            "effect": "Summons gentle wind to carry caster. Flight 30 ft for 10 minutes. Requires Zephyrus or gentle air wind."
+          },
+          {
+            "ritual": "Storm Calling",
+            "effect": "Summon storm wind (Boreas or Auster). Creates storm, rain, lightning. Requires DC 16 Arcana or Nature check. Risk: storm might not stop."
+          }
+        ]
+      }
+    },
+    "astral_influences": {
+      "description": "Pliny (Book 2, 18) discusses astral influences - planets and stars affect weather, crops, health, destiny. Astrology is 'rational' to Pliny (though he critiques extreme forms).",
+      "celestial_bodies": {
+        "sun": {
+          "name": "Sol",
+          "element": "Fire",
+          "metal": "Gold",
+          "day": "Sunday",
+          "deity": "Sol Invictus (Apollo)",
+          "effects": "Life-giving, king, authority, success, health",
+          "gameplay_effect": "Characters born under sun have +1 Charisma, advantage on Persuasion checks (leadership). Gold items are more valuable (+10%). Sun spells deal +1 damage. Disease is worse during solar eclipses.",
+          "pliny_references": [
+            "Book 2 (sun importance)",
+            "Book 33 (gold - solar metal)",
+            "Book 37 (gems - solar gems)"
+          ]
+        },
+        "moon": {
+          "name": "Luna",
+          "element": "Water",
+          "metal": "Silver",
+          "day": "Monday",
+          "deity": "Luna (Diana, Hecate)",
+          "effects": "Tides, growth, madness, change, dreams, magic",
+          "gameplay_effect": "Characters born under moon have +1 Intelligence, advantage on Arcana checks (moon magic). Silver items are more valuable (+10%). Water and enchantment spells deal +1 damage. Full moon causes madness in some (lycanthropy, werewolf legend).",
+          "pliny_references": [
+            "Book 2 (moon influence)",
+            "Book 33 (silver - lunar metal)",
+            "Book 37 (gems - lunar gems)",
+            "Book 28 (moon magic)"
+          ]
+        },
+        "mars": {
+          "name": "Mars",
+          "element": "Fire",
+          "metal": "Iron",
+          "day": "Tuesday",
+          "deity": "Mars (Ares)",
+          "effects": "War, courage, aggression, iron, steel, conflict",
+          "gameplay_effect": "Characters born under Mars have +1 Strength, advantage on Intimidation checks (warrior). Iron items are more valuable (+10%). Fire and thunder spells deal +1 damage. War is more likely during Mars retrograde.",
+          "pliny_references": [
+            "Book 2 (Mars influence)",
+            "Book 34 (iron - martial metal)",
+            "Book 37 (gems - martial gems)"
+          ]
+        },
+        "mercury": {
+          "name": "Mercurius",
+          "element": "Air",
+          "metal": "Quicksilver (mercury)",
+          "day": "Wednesday",
+          "deity": "Mercury (Hermes)",
+          "effects": "Communication, travel, magic, trickery, commerce, theft",
+          "gameplay_effect": "Characters born under Mercury have +1 Dexterity, advantage on Deception checks (trickster). Quickilver items are rare but valuable. Air and illusion spells deal +1 damage. Travel is faster during Mercury retrograde (legends say).",
+          "pliny_references": [
+            "Book 2 (Mercury influence)",
+            "Book 33 (quicksilver - tricky metal)",
+            "Book 37 (gems - communicative gems)"
+          ]
+        },
+        "jupiter": {
+          "name": "Iuppiter",
+          "element": "Air",
+          "metal": "Tin",
+          "day": "Thursday",
+          "deity": "Jupiter (Zeus)",
+          "effects": "Kings, law, justice, success, expansion, luck",
+          "gameplay_effect": "Characters born under Jupiter have +1 Wisdom, advantage on History checks (law, kings). Tin items are more valuable (+10%). Lightning and thunder spells deal +1 damage. Legal cases are more likely to succeed during Jupiter's exaltation.",
+          "pliny_references": [
+            "Book 2 (Jupiter influence)",
+            "Book 34 (tin - regal metal)",
+            "Book 37 (gems - regal gems)"
+          ]
+        },
+        "venus": {
+          "name": "Venus",
+          "element": "Water",
+          "metal": "Copper",
+          "day": "Friday",
+          "deity": "Venus (Aphrodite)",
+          "effects": "Love, beauty, art, harmony, peace, luxury",
+          "gameplay_effect": "Characters born under Venus have +1 Charisma, advantage on Performance checks (art, beauty). Copper items are more valuable (+10%). Enchantment and healing spells deal +1 damage. Love affairs are more likely during Venus's exaltation.",
+          "pliny_references": [
+            "Book 2 (Venus influence)",
+            "Book 34 (copper - love metal)",
+            "Book 37 (gems - love gems)"
+          ]
+        },
+        "saturn": {
+          "name": "Saturnus",
+          "element": "Earth",
+          "metal": "Lead",
+          "day": "Saturday",
+          "deity": "Saturn (Cronus)",
+          "effects": "Time, death, agriculture, restriction, melancholy, gold (in lead)",
+          "gameplay_effect": "Characters born under Saturn have +1 Constitution, disadvantage on Charisma checks (melancholic). Lead items are rare but valuable (for shielding). Earth and necromancy spells deal +1 damage. Death is more likely during Saturn retrograde.",
+          "pliny_references": [
+            "Book 2 (Saturn influence)",
+            "Book 34 (lead - time/death metal)",
+            "Book 37 (gems - melancholy gems)"
+          ]
+        }
+      },
+      "astrology": {
+        "description": "Astrology reads celestial positions to predict events, determine personality, time activities. Pliny accepts astrology as 'natural' but critiques extreme forms (chaldean astrologers claiming to control fate).",
+        "astrological_traditions": [
+          {
+            "tradition": "Egyptian (decans)",
+            "description": "36 decans (10° each) along ecliptic, each with deity, effect. Egyptian astrologers most respected by Pliny.",
+            "gameplay_effect": "DC 14 Arcana or History check to read decan position. Success reveals: deity influence, effect on personality, lucky/unlucky time."
+          },
+          {
+            "tradition": "Greek (Hellenistic)",
+            "description": "Zodiac signs, planetary aspects, houses. Most common in Roman world.",
+            "gameplay_effect": "DC 12 Arcana check to read horoscope. Success reveals: dominant planet, personality traits, favorable/unfavorable times."
+          },
+          {
+            "tradition": "Chaldean (Babylonian)",
+            "description": "Omen reading from celestial events. Most mystical, least scientific. Pliny critiques this.",
+            "gameplay_effect": "DC 16 Arcana check to read omen. Success reveals: portent (good/bad), event predicted, timing. Risk: false omen if check fails by 5+."
+          }
+        ],
+        "astrology_spells": [
+          {
+            "spell": "Detect Magic (Astrological Variant)",
+            "effect": "Read celestial influences. See planetary positions, dominant planet, auspicious/inauspicious times.",
+            "dc": 12
+          },
+          {
+            "spell": "Divination (Astrological Variant)",
+            "effect": "Ask question, receive astrological answer. Read planetary positions, aspects, omens.",
+            "dc": 15
+          },
+          {
+            "spell": "Commune (Astral Variant)",
+            "effect": "Contact planetary deity or celestial intelligence. Ask question, receive answer. Risk: divine retribution if check fails by 5+.",
+            "dc": 18
+          }
+        ],
+        "planetary_hours": {
+          "description": "Each day ruled by a planet. Hours of that day ruled by sequential planets (Chaldean order). Certain activities favored under certain planets.",
+          "chaldean_order": [
+            "Saturn",
+            "Jupiter",
+            "Mars",
+            "Sun",
+            "Venus",
+            "Mercury",
+            "Moon"
+          ],
+          "day_hours": {
+            "sunday_sun": "Hour 1: Sun, Hour 2: Venus, Hour 3: Mercury, Hour 4: Moon, Hour 5: Saturn, Hour 6: Jupiter, Hour 7: Mars",
+            "monday_moon": "Hour 1: Moon, Hour 2: Saturn, Hour 3: Jupiter, Hour 4: Mars, Hour 5: Sun, Hour 6: Venus, Hour 7: Mercury",
+            "tuesday_mars": "Hour 1: Mars, Hour 2: Sun, Hour 3: Venus, Hour 4: Mercury, Hour 5: Moon, Hour 6: Saturn, Hour 7: Jupiter",
+            "wednesday_mercury": "Hour 1: Mercury, Hour 2: Moon, Hour 3: Saturn, Hour 4: Jupiter, Hour 5: Mars, Hour 6: Sun, Hour 7: Venus",
+            "thursday_jupiter": "Hour 1: Jupiter, Hour 2: Mars, Hour 3: Sun, Hour 4: Venus, Hour 5: Mercury, Hour 6: Moon, Hour 7: Saturn",
+            "friday_venus": "Hour 1: Venus, Hour 2: Mercury, Hour 3: Moon, Hour 4: Saturn, Hour 5: Jupiter, Hour 6: Mars, Hour 7: Sun",
+            "saturday_saturn": "Hour 1: Saturn, Hour 2: Jupiter, Hour 3: Mars, Hour 4: Sun, Hour 5: Venus, Hour 6: Mercury, Hour 7: Moon"
+          },
+          "gameplay_effect": "Players can time activities to planetary hours. Battle: Mars hour (+1 damage). Negotiation: Jupiter hour (+1 DC to persuade). Travel: Mercury hour (+10% speed). Rituals: matching planetary hour (bonus)."
+        }
+      }
+    },
+    "sympathy_and_antipathy": {
+      "description": "Pliny (Book 36-37) discusses sympathy (sympatheia) and antipathy (antipatheia) - natural attractions/repulsions between substances. This is the basis of natural magic.",
+      "sympathy_examples": [
+        {
+          "substances": [
+            "Magnet (lodestone)",
+            "Iron"
+          ],
+          "effect": "Magnet attracts iron. Natural sympathy.",
+          "gameplay": "Magnet attracts iron objects. Can be used to find iron, disarm opponents, or as magical compass."
+        },
+        {
+          "substances": [
+            "Electrum (amber)",
+            "Straw"
+          ],
+          "effect": "Electrum (amber) attracts straw when rubbed. Natural sympathy.",
+          "gameplay": "Amber attracts small objects when rubbed. Can be used as divination tool or party trick."
+        },
+        {
+          "substances": [
+            "Lyncx (lynx urine)",
+            "Diamond"
+          ],
+          "effect": "Lyncx dissolves diamond. Natural antipathy.",
+          "gameplay": "Lynx urine can dissolve diamonds. Used by gem cutters. Alchemical solvent."
+        },
+        {
+          "substances": [
+            "Garlic",
+            "Leeches"
+          ],
+          "effect": "Garlic repels leeches. Natural antipathy.",
+          "gameplay": "Garlic wards off leeches, parasites. Can be used to protect from swamp creatures."
+        },
+        {
+          "substances": [
+            "Heliotrope (sunflower)",
+            "Sun"
+          ],
+          "effect": "Heliotrope follows sun. Natural sympathy.",
+          "gameplay": "Heliotrope turns toward sun. Can be used to track sun position, predict weather."
+        },
+        {
+          "substances": [
+            "Eagle",
+            "Fire"
+          ],
+          "effect": "Eagle loves fire (stares into sun). Natural sympathy.",
+          "gameplay": "Eagle has resistance to fire. Eagle parts can be used in fire magic."
+        },
+        {
+          "substances": [
+            "Ibis",
+            "Crocodile"
+          ],
+          "effect": "Ibis kills crocodile. Natural antipathy.",
+          "gameplay": "Ibis parts can be used to repel crocodiles, or in potions to kill crocodiles."
+        }
+      ],
+      "antipathy_examples": [
+        {
+          "substances": [
+            "Lyncx (lynx urine)",
+            "Diamond"
+          ],
+          "effect": "Lyncx dissolves diamond. Natural antipathy.",
+          "gameplay": "Lynx urine dissolves diamonds. Alchemical solvent."
+        },
+        {
+          "substances": [
+            "Garlic",
+            "Leeches"
+          ],
+          "effect": "Garlic repels leeches. Natural antipathy.",
+          "gameplay": "Garlic wards off leeches."
+        },
+        {
+          "substances": [
+            "Venus (copper)",
+            "Mars (iron)"
+          ],
+          "effect": "Copper repels iron (or vice versa). Natural antipathy.",
+          "gameplay": "Copper and iron don't bond well. Copper items are less effective against iron golems."
+        },
+        {
+          "substances": [
+            "Water",
+            "Fire"
+          ],
+          "effect": "Water extinguishes fire. Natural antipathy.",
+          "gameplay": "Water damage vs fire creatures. Fire damage vs water creatures."
+        },
+        {
+          "substances": [
+            "Earth",
+            "Water"
+          ],
+          "effect": "Earth absorbs water (mud). Natural sympathy/antipathy mix.",
+          "gameplay": "Earth spells are effective against water creatures (mud, absorb water)."
+        }
+      ],
+      "magic_system": {
+        "description": "Natural magic exploits sympathies and antipathies. Not 'spells' in D&D sense, but natural laws that can be ritualized or exploited.",
+        "sympathetic_magic": {
+          "principle": "Like attracts like. Use sympathetic substances to create effects.",
+          "examples": [
+            {
+              "effect": "Healing",
+              "method": "Use sympathetic substances from healthy body part to heal injured part (e.g., eagle heart for heart trouble).",
+              "dc": 14,
+              "skill": "Medicine or Nature"
+            },
+            {
+              "effect": "Weather control",
+              "method": "Use substances sympathetic to element (fire for heat, water for rain, air for wind).",
+              "dc": 15,
+              "skill": "Nature or Arcana"
+            },
+            {
+              "effect": "Locate creature",
+              "method": "Use piece of creature (hair, blood) with sympathetic substance to find location.",
+              "dc": 13,
+              "skill": "Nature or Arcana"
+            },
+            {
+              "effect": "Curse",
+              "method": "Use antipathetic substances to harm (e.g., lyncx on diamond to shatter, garlic on vampire).",
+              "dc": 16,
+              "skill": "Arcana or Religion"
+            }
+          ]
+        },
+        "ritual_magic": {
+          "principle": "Rituals exploit natural sympathies/antipathies through formalized actions, timing, materials.",
+          "examples": [
+            {
+              "ritual": "Planetary ritual",
+              "method": "Perform at correct planetary hour, with correct metal, color, plant, animal. Bonus to check.",
+              "dc": 15,
+              "skill": "Arcana or Religion",
+              "bonus": "+2 if correct timing/materials"
+            },
+            {
+              "ritual": "Elemental ritual",
+              "method": "Use substances sympathetic to element (fire for fire, water for water, etc.). Bonus to check.",
+              "dc": 15,
+              "skill": "Nature or Arcana",
+              "bonus": "+2 if correct materials"
+            },
+            {
+              "ritual": "Lunar ritual",
+              "method": "Perform at correct moon phase. Magic stronger at full moon, weaker at new moon.",
+              "dc": 14,
+              "skill": "Arcana or Nature",
+              "bonus": "+2 at full moon, -2 at new moon"
+            },
+            {
+              "ritual": "Divination",
+              "method": "Read omens (wind, bird flight, entrails, stars). DC varies by method.",
+              "dc": -6,
+              "skill": "Nature, Survival, Arcana, Religion"
+            }
+          ]
+        },
+        "alchemy": {
+          "principle": "Transform base metals into noble metals, create elixirs, manipulate elements through natural processes.",
+          "stages": [
+            {
+              "stage": "Nigredo (blackening)",
+              "description": "Decomposition, putrefaction. Base material broken down.",
+              "dc": 14,
+              "skill": "Arcana or Nature",
+              "result": "Prima materia (first matter)"
+            },
+            {
+              "stage": "Albedo (whitening)",
+              "description": "Purification, washing. Impurities removed.",
+              "dc": 15,
+              "skill": "Arcana or Nature",
+              "result": "Purified substance"
+            },
+            {
+              "stage": "Citrinitas (yellowing)",
+              "description": "Illumination, solar infusion. Fire applied.",
+              "dc": 16,
+              "skill": "Arcana or Nature",
+              "result": "Philosopher's stone (if successful)"
+            },
+            {
+              "stage": "Rubedo (reddening)",
+              "description": "Completion, perfection. Gold created.",
+              "dc": 17,
+              "skill": "Arcana or Nature",
+              "result": "Philosopher's stone, elixir of life"
+            }
+          ],
+          "gameplay_effect": "Alchemical crafting: DC 14+ Arcana or Nature check. Success creates item/potion. Failure wastes materials. Critical failure creates dangerous substance (explosion, poison)."
+        }
+      }
+    },
+    "magical_races_and_hybrids": {
+      "description": "Hybrid species (from hybrid_species.json) have innate magical abilities tied to their animal half. These are natural magic, not learned spellcasting.",
+      "magical_abilities_by_species": {
+        "cynocephali": {
+          "innate_magic": "Scent-tracing - can track creatures across any distance by scent, even magical scents. Detect lies (smell fear hormones).",
+          "ritual_use": "Cynocephali parts used in divination rituals. Their barks can ward off evil spirits (belief-based).",
+          "spell_alternative": "Can cast 'locate creature' once per day by scent (if they've smelled the target within 24 hours)."
+        },
+        "blemmyes": {
+          "innate_magic": "Voice magic - their chest voice can carry commands over long distances, inspire allies, or confuse enemies. Their songs can heal (belief-based) or hypnotize.",
+          "ritual_use": "Blemmyes parts used in water-finding rituals. Their voice used in desert navigation magic.",
+          "spell_alternative": "Can cast 'detect magic' once per day by singing (vibrations sense magical resonance)."
+        },
+        "sciapodes": {
+          "innate_magic": "Shade magic - their foot can provide magical shade that protects from sun, heat, and even light-based attacks. Their foot-tapping can communicate over long distances.",
+          "ritual_use": "Sciapodes parts used in shade-making rituals. Their foot used in sun protection magic.",
+          "spell_alternative": "Can cast 'protect from sun' (homebrew spell) once per day by extending foot (provides shade for 1 hour)."
+        },
+        "myrmidons": {
+          "innate_magic": "Insect magic - can command insects via pheromones, sense emotions via chemical signals, create protective pheromone shields.",
+          "ritual_use": "Myrmidon parts used in insect-commanding rituals. Their pheromones used in love potions, courage elixirs.",
+          "spell_alternative": "Can cast 'animal messenger' (if ant available) or 'insect plague' (once per week) via pheromone command."
+        },
+        "empusae": {
+          "innate_magic": "Shape-changing magic - can change form at will. Can sense human emotions (smell fear). Can summon donkeys via magic.",
+          "ritual_use": "Empusa parts used in shape-changing rituals, fear potions, assassination magic. Their teeth used in truth serums.",
+          "spell_alternative": "Can cast 'change self' (like disguise self but permanent shape-changing) at will. Can cast 'find steed' (donkey) once per day."
+        },
+        "lamiae": {
+          "innate_magic": "Hypnotic magic - can charm creatures via gaze. Can communicate with serpents telepathically. Can sense human emotions (smell fear).",
+          "ritual_use": "Lamia parts used in charm magic, poison potions, serpent-commanding rituals. Their eyes used in truth serums.",
+          "spell_alternative": "Can cast 'charm person' (at will, DC 16) via gaze. Can cast 'locate animal' (if serpent available) once per day."
+        }
+      }
+    }
+  }
+}

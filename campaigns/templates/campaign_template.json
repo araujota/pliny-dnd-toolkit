@@ -1,0 +1,54 @@
+{
+  "campaign_id": null,
+  "campaign_name": null,
+  "campaign_description": null,
+  "created_date": null,
+  "last_session_date": null,
+  "current_session": null,
+  "campaign_mode": "pliny_historical_campaign",
+  "settings": {
+    "era": "flavian_dynasty",
+    "starting_region": "italia",
+    "starting_date": "79 CE",
+    "difficulty": "standard",
+    "magic_level": "high",
+    "hybrid_species_enabled": true,
+    "elemental_magic_enabled": true,
+    "astrology_enabled": true,
+    "rules_version": "2.0.0-pliny"
+  },
+  "characters": {
+    "active_character_id": null,
+    "roster": [],
+    "retired_characters": []
+  },
+  "story": {
+    "current_arc": null,
+    "active_plot_hooks": [],
+    "completed_plot_hooks": [],
+    "npc_relationships": [],
+    "faction_reputation": [],
+    "quests": [],
+    "discovered_locations": [],
+    "unlocked_achievements": []
+  },
+  "game_state": {
+    "session_count": 0,
+    "total_playtime_hours": 0,
+    "milestones": [],
+    "combat_encounters": [],
+    "trades": [],
+    "diplomatic_actions": [],
+    "game_time": {
+      "day_of_week": null,
+      "hour": null,
+      "season": null
+    },
+    "world_flags": {}
+  },
+  "notes": {
+    "dm_notes": "",
+    "player_notes": "",
+    "session_recaps": []
+  }
+}
