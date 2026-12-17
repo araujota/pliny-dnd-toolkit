@@ -1,0 +1,482 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Loot tables for enemy defeat, container search, and hoard generation. Grounded in D&D 5e treasure tables (CR-based) and Pliny-era Roman economy (coins: as, sestertius, denarius, aureus).",
+    "created": "2026-12-16",
+    "source": "D&D 5e DMG (CC-BY-4.0); Pliny the Elder, Naturalis Historia (Roman economy); data/world/regions.json (regional resources)"
+  },
+  "enemy_loot_by_cr": {
+    "0-4": {
+      "coins": {
+        "distribution": {
+          "as": [
+            0,
+            20
+          ],
+          "sestertius": [
+            0,
+            50
+          ],
+          "denarius": [
+            0,
+            5
+          ]
+        },
+        "roll": "2d6 x 10 as, 1d6 x 10 sestertius, 1d4 denarius (if denarius roll >= 3)"
+      },
+      "items": {
+        "chance_mundane": 0.6,
+        "mundane_table": [
+          "rope_hempen",
+          "torch",
+          "rations",
+          "waterskin",
+          "dagger",
+          "sling"
+        ],
+        "chance_magic": 0.05,
+        "magic_rarity_distribution": {
+          "common": 0.8,
+          "uncommon": 0.2
+        }
+      },
+      "gems": {
+        "chance": 0.1,
+        "table": [
+          "agate_eye",
+          "small_quartz",
+          "semi_precious_glass"
+        ]
+      }
+    },
+    "5-10": {
+      "coins": {
+        "distribution": {
+          "as": [
+            0,
+            50
+          ],
+          "sestertius": [
+            0,
+            200
+          ],
+          "denarius": [
+            0,
+            20
+          ],
+          "aureus": [
+            0,
+            2
+          ]
+        },
+        "roll": "3d6 x 20 as, 4d6 x 10 sestertius, 2d6 denarius, 1d4 aureus (if aureus roll >= 3)"
+      },
+      "items": {
+        "chance_mundane": 0.5,
+        "mundane_table": [
+          "gladius",
+          "pilum",
+          "scutum",
+          "lorica_hamata",
+          "potion_of_healing"
+        ],
+        "chance_magic": 0.15,
+        "magic_rarity_distribution": {
+          "common": 0.4,
+          "uncommon": 0.45,
+          "rare": 0.15
+        }
+      },
+      "gems": {
+        "chance": 0.25,
+        "table": [
+          "emerald_small",
+          "sapphire_small",
+          "amber_bead",
+          "pearl"
+        ]
+      }
+    },
+    "11-16": {
+      "coins": {
+        "distribution": {
+          "as": [
+            0,
+            100
+          ],
+          "sestertius": [
+            0,
+            500
+          ],
+          "denarius": [
+            0,
+            50
+          ],
+          "aureus": [
+            0,
+            10
+          ]
+        },
+        "roll": "6d6 x 20 as, 8d6 x 50 sestertius, 4d6 denarius, 2d6 aureus"
+      },
+      "items": {
+        "chance_mundane": 0.4,
+        "mundane_table": [
+          "spatha",
+          "lorica_segmentata",
+          "pugio_caseus",
+          "potion_of_greater_healing"
+        ],
+        "chance_magic": 0.35,
+        "magic_rarity_distribution": {
+          "uncommon": 0.3,
+          "rare": 0.5,
+          "very_rare": 0.2
+        }
+      },
+      "gems": {
+        "chance": 0.5,
+        "table": [
+          "emerald",
+          "sapphire",
+          "diamond_small",
+          "ruby",
+          "opal"
+        ]
+      }
+    },
+    "17-20": {
+      "coins": {
+        "distribution": {
+          "as": [
+            0,
+            200
+          ],
+          "sestertius": [
+            0,
+            2000
+          ],
+          "denarius": [
+            0,
+            200
+          ],
+          "aureus": [
+            0,
+            50
+          ]
+        },
+        "roll": "10d6 x 50 as, 12d6 x 100 sestertius, 8d6 denarius, 4d6 aureus"
+      },
+      "items": {
+        "chance_mundane": 0.3,
+        "mundane_table": [
+          "vorpal_sword_equivalent",
+          "armor_of_shield_equivalent"
+        ],
+        "chance_magic": 0.6,
+        "magic_rarity_distribution": {
+          "rare": 0.4,
+          "very_rare": 0.45,
+          "legendary": 0.15
+        }
+      },
+      "gems": {
+        "chance": 0.8,
+        "table": [
+          "diamond",
+          "ruby_large",
+          "emerald_large",
+          "sapphire_large",
+          "phoenix_ash_vial"
+        ]
+      }
+    }
+  },
+  "container_loot": {
+    "small_chest": {
+      "coins": {
+        "distribution": {
+          "as": [
+            0,
+            30
+          ],
+          "sestertius": [
+            0,
+            100
+          ],
+          "denarius": [
+            0,
+            10
+          ]
+        },
+        "roll": "2d6 x 10 as, 3d6 x 20 sestertius, 1d4 denarius"
+      },
+      "items": {
+        "count": "1d4",
+        "chance_magic": 0.08,
+        "magic_rarity_distribution": {
+          "common": 0.7,
+          "uncommon": 0.3
+        }
+      },
+      "gems": {
+        "chance": 0.15,
+        "table": [
+          "agate_eye",
+          "small_quartz"
+        ]
+      }
+    },
+    "large_chest": {
+      "coins": {
+        "distribution": {
+          "as": [
+            0,
+            100
+          ],
+          "sestertius": [
+            0,
+            500
+          ],
+          "denarius": [
+            0,
+            50
+          ],
+          "aureus": [
+            0,
+            5
+          ]
+        },
+        "roll": "4d6 x 20 as, 6d6 x 50 sestertius, 3d6 denarius, 1d4 aureus"
+      },
+      "items": {
+        "count": "2d4",
+        "chance_magic": 0.25,
+        "magic_rarity_distribution": {
+          "uncommon": 0.6,
+          "rare": 0.4
+        }
+      },
+      "gems": {
+        "chance": 0.4,
+        "table": [
+          "emerald_small",
+          "sapphire_small",
+          "amber_bead"
+        ]
+      }
+    },
+    "corpse": {
+      "coins": {
+        "distribution": {
+          "as": [
+            0,
+            10
+          ],
+          "sestertius": [
+            0,
+            20
+          ]
+        },
+        "roll": "1d6 x 5 as, 1d4 x 5 sestertius (what they had on them)"
+      },
+      "items": {
+        "count": "1d2",
+        "chance_magic": 0.03,
+        "magic_rarity_distribution": {
+          "common": 1.0
+        }
+      },
+      "gems": {
+        "chance": 0.05,
+        "table": [
+          "small_quartz"
+        ]
+      }
+    },
+    "ruin_cache": {
+      "coins": {
+        "distribution": {
+          "as": [
+            0,
+            200
+          ],
+          "sestertius": [
+            0,
+            1000
+          ],
+          "denarius": [
+            0,
+            100
+          ],
+          "aureus": [
+            0,
+            20
+          ]
+        },
+        "roll": "6d6 x 30 as, 10d6 x 50 sestertius, 4d6 denarius, 2d6 aureus"
+      },
+      "items": {
+        "count": "3d6",
+        "chance_magic": 0.4,
+        "magic_rarity_distribution": {
+          "uncommon": 0.4,
+          "rare": 0.45,
+          "very_rare": 0.15
+        }
+      },
+      "gems": {
+        "chance": 0.6,
+        "table": [
+          "emerald",
+          "sapphire",
+          "diamond_small",
+          "ruby",
+          "opal"
+        ]
+      }
+    },
+    "hoard_dragon_lair": {
+      "coins": {
+        "distribution": {
+          "as": [
+            0,
+            500
+          ],
+          "sestertius": [
+            0,
+            5000
+          ],
+          "denarius": [
+            0,
+            500
+          ],
+          "aureus": [
+            0,
+            100
+          ]
+        },
+        "roll": "20d6 x 50 as, 24d6 x 100 sestertius, 12d6 denarius, 6d6 aureus"
+      },
+      "items": {
+        "count": "6d6",
+        "chance_magic": 1.0,
+        "magic_rarity_distribution": {
+          "rare": 0.5,
+          "very_rare": 0.35,
+          "legendary": 0.15
+        }
+      },
+      "gems": {
+        "chance": 1.0,
+        "table": [
+          "diamond",
+          "ruby_large",
+          "emerald_large",
+          "sapphire_large",
+          "phoenix_ash_vial",
+          "golden_fleece_fragment"
+        ]
+      }
+    }
+  },
+  "regional_loot_themes": {
+    "italia": {
+      "trade_goods": [
+        "wine_amphora",
+        "olive_oil_jar",
+        "grain_sack",
+        "marble_small"
+      ],
+      "magic_item_bias": "roman_religion",
+      "price_modifier": 1.2
+    },
+    "gallia_lugdunensis": {
+      "trade_goods": [
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "sling"
+      ],
+      "magic_item_bias": "gaulish_religion",
+      "price_modifier": 1.1
+    },
+    "aegyptus": {
+      "trade_goods": [
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "waterskin"
+      ],
+      "magic_item_bias": "egyptian_necropolis",
+      "price_modifier": 1.3
+    },
+    "syria": {
+      "trade_goods": [
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "incense"
+      ],
+      "magic_item_bias": "syrian_temple",
+      "price_modifier": 1.2
+    },
+    "britannia": {
+      "trade_goods": [
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "waterskin"
+      ],
+      "magic_item_bias": "brittonic_otherworld",
+      "price_modifier": 1.0
+    },
+    "hispania_tarraconensis": {
+      "trade_goods": [
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "sling"
+      ],
+      "magic_item_bias": "celtiberian_warrior",
+      "price_modifier": 1.15
+    },
+    "asia_minor": {
+      "trade_goods": [
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "incense"
+      ],
+      "magic_item_bias": "anatolian_temple",
+      "price_modifier": 1.2
+    },
+    "germania_magna": {
+      "trade_goods": [
+        "amber_bead",
+        "furs",
+        "iron_ingot",
+        "honey_jar"
+      ],
+      "magic_item_bias": "germanic",
+      "price_modifier": 0.85
+    },
+    "achaea": {
+      "trade_goods": [
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "olive_oil"
+      ],
+      "magic_item_bias": "hellenic_oracle",
+      "price_modifier": 1.25
+    }
+  }
+}

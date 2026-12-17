@@ -1,0 +1,436 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Magic items inspired by Pliny the Elder's Naturalis Historia (Books 28-37). Grounded in ancient Roman/Greek accounts of gems, antidotes, ritual practices, and mythical creatures.",
+    "created": "2026-12-16",
+    "source": "Pliny the Elder, Naturalis Historia; D&D 5e SRD (CC-BY-4.0) mechanics"
+  },
+  "items": {
+    "mole_ear_amulet": {
+      "display_name": "Amulet of the Mole's Ear",
+      "rarity": "common",
+      "pliny_ref": "Book 30, Ch. 25: 'A tooth, extracted from a living mole and attached as an amulet, cures toothache.'",
+      "effect": "Advantage on Constitution saves vs. disease and poison.",
+      "value_cp": 750,
+      "attunement": false,
+      "description": "A dried mole's ear strung on leather. Peasants chew it for toothache; scholars wear it for immunity to filth fever."
+    },
+    "swallow_stone": {
+      "display_name": "Swallow's Stone",
+      "rarity": "common",
+      "pliny_ref": "Book 30, Ch. 25: 'Bits of stone from the crops of baby swallows fastened to the left upper arm; swallows administer a bit of stone to each chick when hatched.'",
+      "effect": "Once per long rest, gain advantage on one Athletics or Acrobatics check (the stone 'administers strength').",
+      "value_cp": 600,
+      "attunement": false,
+      "description": "A small stone taken from a swallow's nest, wrapped in linen. Gaulish shepherds carry them for luck in leaping."
+    },
+    "serpent_tooth_pouch": {
+      "display_name": "Serpent's Tooth Pouch",
+      "rarity": "common",
+      "pliny_ref": "Book 30, Ch. 24: 'A snake's heart, eaten or worn as an amulet, is considered efficacious.'",
+      "effect": "Resistance to poison damage while carried (not consumed).",
+      "value_cp": 800,
+      "attunement": false,
+      "description": "A fang from a snake, wrapped in gazelle-skin. Roman antidotarii (drug-sellers) claim it neutralizes venom."
+    },
+    "vulture_lung_charm": {
+      "display_name": "Charm of the Vulture's Lung",
+      "rarity": "common",
+      "pliny_ref": "Book 30, Ch. 26: 'Aphrodisiac for men are the right parts of a vulture's lung, worn as an amulet in a piece of crane's skin.'",
+      "effect": "Advantage on Charisma (Persuasion) checks vs. the opposite sex (once per scene).",
+      "value_cp": 500,
+      "attunement": false,
+      "description": "A fragment of dried vulture lung in crane-skin. Disreputable, but effective."
+    },
+    "emerald_of_vitality": {
+      "display_name": "Emerald of Vitality",
+      "rarity": "uncommon",
+      "pliny_ref": "Book 37, Ch. 11: 'Emeralds have the special virtue of preserving eyesight. If the sight hath dimmed and wearied with intense poring over anything, the beholding of an emerald doth refresh and restore it again.'",
+      "effect": "Advantage on Constitution saves and Wisdom (Medicine) checks. Once per long rest, as a reaction, gain +4 to an ability check or saving throw.",
+      "value_cp": 3000,
+      "attunement": true,
+      "description": "A deep-green emerald, cool to the touch. Pliny claims it restores sight and health to the weary."
+    },
+    "sapphire_of_divine_favor": {
+      "display_name": "Sapphire of Divine Favor",
+      "rarity": "uncommon",
+      "pliny_ref": "Book 37, Ch. 3: 'Sapphires protect the wearer from envy and attract divine favor.'",
+      "effect": "Advantage on saving throws against being charmed or frightened. Once per day, reroll a failed save.",
+      "value_cp": 3500,
+      "attunement": true,
+      "description": "A sky-blue sapphire, set in silver. Greek philosophers wear it to repel the evil eye."
+    },
+    "adamant_wardstone": {
+      "display_name": "Adamant Wardstone",
+      "rarity": "uncommon",
+      "pliny_ref": "Book 37, Ch. 55: 'Adamas prevails over poisons and renders them powerless, dispels attacks of wild distraction and drives groundless fears from the mind.'",
+      "effect": "Immunity to poison damage and the frightened condition. Advantage onWisdom saves vs. fear.",
+      "value_cp": 4000,
+      "attunement": true,
+      "description": "A shard of adamant (undamaged diamond or steel), cold and hard. The Magi use it to test for poison."
+    },
+    "druidic_mist_veil": {
+      "display_name": "Druidic Mist Veil",
+      "rarity": "uncommon",
+      "pliny_ref": "Book 16 (Gaulish druidic practices), inferred: Druids used mistletoe and oak for ritual; Gaulish warriors painted themselves to blend into mist.",
+      "effect": "Once per short rest, as a bonus action, gain advantage on Dexterity (Stealth) checks for 1 minute (heavily obscured by magical mist).",
+      "value_cp": 2500,
+      "attunement": true,
+      "description": "A veil of grey cloth, woven with oak leaves and mistletoe. Gaulish druids gift it to those who walk between worlds."
+    },
+    "nile_sapphire_pendant": {
+      "display_name": "Pendant of the Nile Sapphire",
+      "rarity": "uncommon",
+      "pliny_ref": "Book 37 (Egyptian gems), inferred: Egyptians valued blue stones for the Nile's life-giving water.",
+      "effect": "Once per long rest, as an action, drink clean water from air (creates 1 pint of pure water).",
+      "value_cp": 2800,
+      "attunement": false,
+      "description": "A blue sapphire on a gold chain, shaped like a lotus. Priests of Isis carry it for thirst in the desert."
+    },
+    "jupiter_iron_ring": {
+      "display_name": "Ring of Jupiter's Iron",
+      "rarity": "uncommon",
+      "pliny_ref": "Book 34 (ironworking), Book 28 (Roman religious rites): Iron was sacred to Mars and Jupiter; Roman soldiers carried iron rings for luck.",
+      "effect": "+1 bonus to Strength (Athletics) checks and saving throws vs. being grappled or restrained.",
+      "value_cp": 3200,
+      "attunement": true,
+      "description": "A ring of cold iron, etched with Jupiter's symbol (eagle or thunderbolt). Legionaries swear by it."
+    },
+    "phoenix_feather_pendant": {
+      "display_name": "Phoenix Feather Pendant",
+      "rarity": "rare",
+      "pliny_ref": "Book 10, Ch. 2: 'The phoenix... lives 540 years... burns to ashes, rises from ashes.' Pliny doubts its existence but records the myth.",
+      "effect": "Once per campaign, when you are reduced to 0 HP, you can use your reaction to drop to 1 HP instead. The feather turns to ash afterward.",
+      "value_cp": 25000,
+      "attunement": true,
+      "description": "A single golden feather, warm to the touch. If genuine, it is the last relic of Arabia's immortal bird."
+    },
+    "medusa_bronze_shield": {
+      "display_name": "Bronze Shield of Medusa's Gaze",
+      "rarity": "rare",
+      "pliny_ref": "Book 34 (bronze-working), Book 7 (Roman shields): Inferred from Roman military equipment; Medusa's head was apotropaic (warding evil).",
+      "effect": "+1 AC. Once per long rest, as a action, force a creature within 30 ft. to make a DC 15 Wisdom save or be frightened for 1 minute (they see a vision of the Gorgon).",
+      "value_cp": 15000,
+      "attunement": true,
+      "description": "A small bronze shield (18\" diameter), embossed with Medusa's face. Roman officers carry it to terrify enemies."
+    },
+    "circe_cup_of_domination": {
+      "display_name": "Cup of Circe",
+      "rarity": "rare",
+      "pliny_ref": "Book 8 (magical beasts), Book 29 (potions): Inferred from Circe's myth \u2014 she transformed men into beasts with drugs and herbs.",
+      "effect": "Once per long rest, as an action, target one humanoid within 10 ft. to make a DC 16 Wisdom save or be charmed for 1 hour (you have advantage on Persuasion checks vs. them).",
+      "value_cp": 18000,
+      "attunement": true,
+      "description": "A silver goblet, inlaid with herbs and enchantments. Wine poured into it gleams with unnatural light."
+    },
+    "minotaur_labyrinth_key": {
+      "display_name": "Key of the Labyrinth",
+      "rarity": "rare",
+      "pliny_ref": "Book 36 (architecture), inferred: Daedalus's labyrinth was an engineering marvel; a key would be its master.",
+      "effect": "Once per day, as an action, ask one question about navigation or paths, and the GM must answer truthfully (e.g., 'Which way is safe?' 'Where is the exit?').",
+      "value_cp": 20000,
+      "attunement": false,
+      "description": "A bronze key, shaped like a thread (Theseus's clue). It hums when near hidden doors or traps."
+    },
+    "golden_fleece_fragment": {
+      "display_name": "Fragment of the Golden Fleece",
+      "rarity": "rare",
+      "pliny_ref": "Book 8 (Colchis, golden fleece), Book 33 (gold): Jason and the Argonauts sought the fleece in Colchis (Black Sea).",
+      "effect": "While attuned, you have resistance to slashing and piercing damage from beasts and monstrosities (the fleece's protective magic).",
+      "value_cp": 22000,
+      "attunement": true,
+      "description": "A small scrap of golden wool, impossibly bright. Colchian shepherds revere it as Zeus's gift."
+    },
+    "theophrastus_rock": {
+      "display_name": "Theophrastus's Stone of Truth",
+      "rarity": "very_rare",
+      "pliny_ref": "Book 37 (gems), Book 30 (magic): Theophrastus (Pliny's source) wrote on stones' properties; some were believed to reveal lies.",
+      "effect": "While attuned, you have advantage on Wisdom (Insight) checks to detect lies. Once per day, as a reaction, you can automatically succeed on one Insight check.",
+      "value_cp": 150000,
+      "attunement": true,
+      "description": "A smooth grey stone, cool and heavy. Philosophers use it to test oaths and expose deceit."
+    },
+    "prometheus_fire_starter": {
+      "display_name": "Prometheus's Ember",
+      "rarity": "very_rare",
+      "pliny_ref": "Book 2 (celestial fire), Book 35 (materials): Prometheus stole fire from the gods; an ember of his theft would be divine.",
+      "effect": "While attuned, you can produce fire at will (as the produce flame spell). Once per long rest, as an action, throw a bolt of fire (4d6 fire damage, 60 ft., DC 16 Dex save for half).",
+      "value_cp": 200000,
+      "attunement": true,
+      "description": "A glowing coal, never burning out, held in a bronze cage. Zeus's punishment for Prometheus was eternal; this ember is his defiance."
+    },
+    "atlantean_atlas": {
+      "display_name": "Atlas of the Atlantides",
+      "rarity": "very_rare",
+      "pliny_ref": "Book 2 (geography), Book 5 (Atlas mountains, Atlantic): The Atlantides were nymphs who held up the heavens; an atlas would map divine geometry.",
+      "effect": "While attuned, you always know your location and direction (even magically concealed). Once per day, as a ritual (1 hour), you can scry on a location you've visited.",
+      "value_cp": 180000,
+      "attunement": true,
+      "description": "A scroll case holding a map of the known world, drawn in gold on vellum. The lines shift to show true distances."
+    },
+    "phoenix_ash_vial": {
+      "display_name": "Vial of Phoenix Ash",
+      "rarity": "legendary",
+      "pliny_ref": "Book 10, Ch. 2: 'The phoenix... burns to ashes, rises from ashes.' Arabia Felix is the only source.",
+      "effect": "Once per campaign, as a ritual (10 minutes), you can revive a dead creature (as if by raise dead), provided the creature died within the last hour and you have all its body parts. The vial empties afterward.",
+      "value_cp": 1000000,
+      "attunement": true,
+      "description": "A sealed glass vial containing grey ash that never settles. If genuine, it is the residue of Arabia's immortal bird."
+    },
+    "caculus_brand": {
+      "display_name": "Brand of Cacus",
+      "rarity": "legendary",
+      "pliny_ref": "Book 1 (mythical beasts), Book 7 (monsters): Cacus was a fire-breathing monster stolen cattle from Hercules; his brand would be infernal.",
+      "effect": "While attuned, you gain resistance to fire damage and immunity to being frightened by beasts and monstrosities. Once per long rest, as an action, breathe fire in a 15-ft. cone (4d6 fire damage, DC 16 Dex save for half).",
+      "value_cp": 800000,
+      "attunement": true,
+      "description": "A branding iron, always hot to the touch, shaped like a bull's head. It smells of sulfur and burnt hair."
+    },
+    "cerberus_tooth_talisman": {
+      "display_name": "Talisman of the Cerberus Tooth",
+      "rarity": "legendary",
+      "pliny_ref": "Book 8 (hounds of Hades), Book 10 (monsters): Cerberus guarded the gates of the Underworld; his tooth would be infernal.",
+      "effect": "While attuned, you can see invisible creatures and undead. Once per day, as an action, let loose a howl that forces undead and fiends within 30 ft. to make a DC 18 Wisdom save or be turned for 1 minute.",
+      "value_cp": 900000,
+      "attunement": true,
+      "description": "A fang the size of a dagger, black as night, cold as death. It growls softly when undead approach."
+    },
+    "ring_of_avidius_cursed": {
+      "display_name": "Cursed Ring of Avarice",
+      "rarity": "rare",
+      "pliny_ref": "Book 33 (greed for gold): Pliny condemns Roman greed for gold and silver; a cursed ring would embody this sin.",
+      "effect": "While attuned, you gain +2 to Charisma (Persuasion) checks to acquire wealth. However, you have disadvantage on Wisdom saves against any effect that would tempt you to part with gold. If you fail such a save, you must succeed on a DC 15 Wisdom save or throw the ring away (it returns to you within 1 mile).",
+      "value_cp": 12000,
+      "attunement": true,
+      "cursed": true,
+      "description": "A gold ring, set with a black diamond. It whispers of wealth untold \u2014 and the sin of wanting more."
+    },
+    "golden_sickle_of_gaul": {
+      "display_name": "Golden Sickle of Gaul",
+      "rarity": "rare",
+      "pliny_ref": "Pliny HN 16.95: Gaulish druids cut mistletoe with a golden sickle on the sixth day of the moon.",
+      "effect": "While holding this sickle, you can harvest mistletoe as an action (no proficiency needed). Mistletoe harvested with this sickle grants advantage on saves against poison and disease. The sickle also functions as a +1 shortsword.",
+      "value_cp": 15000,
+      "attunement": true,
+      "description": "A golden sickle used by Gaulish druids for harvesting sacred mistletoe. The blade glints with inner light even in darkness, and the handle is wrapped in oak bark that never decays.",
+      "region_origin": [
+        "gallia_lugdunensis",
+        "gallia_belgica",
+        "gallia_aquitania"
+      ]
+    },
+    "nemeton_acorn_pendant": {
+      "display_name": "Acorn of the Nemeton",
+      "rarity": "uncommon",
+      "pliny_ref": "Gaulish sacred groves (nemeton) recorded by Roman authors. Pliny HN 16.94: druids worship in groves dedicated to the gods.",
+      "effect": "While carrying this acorn, you can cast speak with plants once per day. Plants within 30 ft of you are friendly and can share basic information about their surroundings.",
+      "value_cp": 2000,
+      "attunement": false,
+      "description": "A perfect acorn from the sacred oak of a Gaulish nemeton, polished smooth and strung on leather. It hums faintly when near other plants dedicated to the same gods.",
+      "region_origin": [
+        "gallia_lugdunensis",
+        "gallia_aquitania"
+      ]
+    },
+    "taranis_thunder_ring": {
+      "display_name": "Ring of Taranis",
+      "rarity": "very_rare",
+      "pliny_ref": "Gaulish thunder god Taranis, recorded by Lucan and on Gaulish coinage with wheel symbols. Pliny HN 2.61: Gaulish gods and Roman interpretations.",
+      "effect": "While wearing this ring, you can cast call lightning once per long rest (save DC 15). Additionally, you have resistance to lightning damage.",
+      "value_cp": 75000,
+      "attunement": true,
+      "description": "A bronze ring embossed with the wheel symbol of Taranis, the Gaulish thunder god. Small arcs of electricity dance across the wheel when the wearer is in a storm or holds a weapon.",
+      "region_origin": [
+        "gallia_lugdunensis",
+        "gallia_belgica"
+      ]
+    },
+    "otherworld_apple_branch": {
+      "display_name": "Branch of Apples (Avalon)",
+      "rarity": "rare",
+      "pliny_ref": "Brittonic Otherworld mythology: islands of apples (Avalon/M\u00f4n). Silver bough in Virgil's Aeneid (6.771) reflects Celtic otherworld traditions.",
+      "effect": "While holding this branch, you can cast misty step at will (no material components). The branch never wilts, and mist shrouds you when you cast from it.",
+      "value_cp": 20000,
+      "attunement": true,
+      "description": "A branch from the sacred apple trees of the Brittonic Otherworld, silver-barked and always heavy with fruit that never falls. Cutting it releases the smell of orchards at twilight.",
+      "region_origin": [
+        "britannia"
+      ]
+    },
+    "mist_thread_spool": {
+      "display_name": "Spool of Guidance Thread",
+      "rarity": "uncommon",
+      "pliny_ref": "Brittonic/Celtic Otherworld traditions: thread used to find one's way through mist or labyrinth (Ariadne's thread parallels).",
+      "effect": "This spool holds 10 ft of silvery thread. As an action, you can unspool the thread and it finds its way home (to where it was last stored), even through solid barriers. The thread is immune to damage and cannot be cut.",
+      "value_cp": 3000,
+      "attunement": false,
+      "description": "A wooden spool wound with thread that glimmers like mist. When unspooled, the thread moves of its own accord, leading through darkness and barriers toward its destination.",
+      "region_origin": [
+        "britannia"
+      ]
+    },
+    "eye_of_horus_amulet": {
+      "display_name": "Wedjat Eye of Horus",
+      "rarity": "rare",
+      "pliny_ref": "Egyptian magical papyri and cippi of Horus: protection against venomous bites and stings. Pliny HN 37.11: Egyptian gems and amulets.",
+      "effect": "While wearing this amulet, you have advantage on saves against poison and disease. Once per long rest, you can touch a creature and end one disease or poison effect on it.",
+      "value_cp": 18000,
+      "attunement": true,
+      "description": "A faience amulet shaped like the Wedjat eye, painted blue and green, strung on linen. The eye seems to follow observers, and it never collects dust.",
+      "region_origin": [
+        "aegyptus"
+      ]
+    },
+    "book_of_the_dead_papyrus": {
+      "display_name": "Papyrus of the Dead",
+      "rarity": "very_rare",
+      "pliny_ref": "Egyptian Book of the Dead (Funeral Rites of the Ancient Egyptians), spells for protection in the underworld. Roman-period Egyptian magical texts.",
+      "effect": "This papyrus contains 10 spells. While holding it, you can cast one spell per long rest from this list: speak with dead, protection from evil and good, lesser restoration, remove curse, or revive (the last requires a 10th-level slot equivalent). The papyrus has 3 charges and regains 1d3 expended charges daily at dawn.",
+      "value_cp": 120000,
+      "attunement": true,
+      "description": "A scroll of Egyptian funerary texts, written in hieroglyphs that shift and change when no one is looking. Reading aloud grants brief visions of the Duat (underworld).",
+      "region_origin": [
+        "aegyptus"
+      ]
+    },
+    "isis_knot_bracelet": {
+      "display_name": "Knot of Isis",
+      "rarity": "uncommon",
+      "pliny_ref": "Isis worship in the Roman world: Iseium Campense in Rome, Temple of Isis at Pompeii (buried 79 CE). Isis as healer and protector.",
+      "effect": "While wearing this bracelet, you have advantage on heals and death saving throws. Once per day, you can touch a creature and grant it advantage on one death saving throw.",
+      "value_cp": 4000,
+      "attunement": false,
+      "description": "A braided bracelet tied with the knot of Isis, a symbol of protection and healing. The knot never loosens, no matter how much the bracelet is worn.",
+      "region_origin": [
+        "aegyptus",
+        "italia"
+      ]
+    },
+    "sacred_fish_scale": {
+      "display_name": "Scale of the Sacred Fish",
+      "rarity": "uncommon",
+      "pliny_ref": "Cult of Atargatis at Hierapolis: sacred fish that could not be eaten. Lucian, De Dea Syria: fish pond sacred to the goddess.",
+      "effect": "While carrying this scale, you can breathe underwater for up to 1 hour (no need to surface). The scale glimmers blue-green in water.",
+      "value_cp": 3500,
+      "attunement": false,
+      "description": "A single scale from the sacred fish of Atargatis, shimmering with iridescent light. It is cool to the touch and never dries out, even in the desert.",
+      "region_origin": [
+        "syria",
+        "mesopotamia_rome"
+      ]
+    },
+    "dove_of_atargatis_statuette": {
+      "display_name": "Dove of Atergatis",
+      "rarity": "rare",
+      "pliny_ref": "Atargatis worship: doves sacred to the goddess. Lucian, De Dea Syria: doves flew free in the temple precinct.",
+      "effect": "This statuette can be transformed into a familiar (use owl or hawk stats) once per day. The familiar serves you for 1 hour, then returns to statuette form. While the familiar is active, you can communicate with birds.",
+      "value_cp": 12000,
+      "attunement": true,
+      "description": "A small bronze statuette of a dove, sacred to Atargatis. In moonlight, the statue's eyes glow, and it sometimes ruffles its wings before returning to stillness.",
+      "region_origin": [
+        "syria"
+      ]
+    },
+    "galli_eunuch_dagger": {
+      "display_name": "Dagger of the Galli",
+      "rarity": "rare",
+      "pliny_ref": "Galli priests of Atargatis/Cybele: ritual castration and ecstatic worship. Roman authors (Juvenal, Catullus) describe the Galli.",
+      "effect": "While holding this dagger, you can cast suggestion once per day (save DC 14). The dagger grants advantage on CHA checks to influence worshippers of Atargatis or Cybele.",
+      "value_cp": 16000,
+      "attunement": true,
+      "description": "A slender ceremonial dagger used by the Galli in rites to the Syrian goddess. The hilt is wrapped in linen, and the blade is etched with ecstatic symbols that seem to move when viewed from the corner of the eye.",
+      "region_origin": [
+        "syria",
+        "asia_minor"
+      ]
+    },
+    "bandua_warrior_torC": {
+      "display_name": "Torc of Bandua",
+      "rarity": "very_rare",
+      "pliny_ref": "Lusitanian and Galician war god Bandua, worshipped by warrior brotherhoods. Epigraphic evidence from Hispania (1st century CE).",
+      "effect": "While wearing this torc, you gain +1 to AC and advantage on STR checks and saves against being grappled or restrained. Once per long rest, you can cast shield of faith (no concentration required).",
+      "value_cp": 90000,
+      "attunement": true,
+      "description": "A heavy gold torc in the style of Hispano-Celtic warrior aristocracy, embossed with the wheel symbol of Bandua. It hums faintly before battle.",
+      "region_origin": [
+        "hispania_lusitania",
+        "hispania_tarraconensis"
+      ]
+    },
+    "endovelicus_healing_spring_water": {
+      "display_name": "Water of Endovelicus",
+      "rarity": "uncommon",
+      "pliny_ref": "Lusitanian god Endovelicus (Belenus): healing and prophecy. Inscriptions from sanctuaries in Hispania record votive offerings for healing.",
+      "effect": "This vial holds 1 flask of sacred water. As an action, you can drink it or give it to another creature. The drinker regains 2d6+2 hit points and ends one disease or poison effect. The vial holds 3 doses and regains all expended doses daily at dawn.",
+      "value_cp": 2500,
+      "attunement": false,
+      "description": "A clay vial stoppered with wax, containing water from a healing spring dedicated to Endovelicus. The water tastes of iron and pine, and it never spoils.",
+      "region_origin": [
+        "hispania_lusitania"
+      ]
+    },
+    "celtiberian_oath_bracelet": {
+      "display_name": "Bracelet of the Warrior Brotherhood",
+      "rarity": "uncommon",
+      "pliny_ref": "Celtiberian warrior brotherhoods (hetairoi) recorded by Greek and Roman authors. Oath-brothers fought together until death.",
+      "effect": "While wearing this bracelet, you have advantage on CHA checks to rally or inspire allies who share an oath with you (as determined by the GM). Once per short rest, you can grant an ally within 30 ft advantage on one attack roll or saving throw.",
+      "value_cp": 3000,
+      "attunement": false,
+      "description": "A bronze bracelet engraved with Celtic knots, worn by oath-bound warriors of Celtiberian brotherhoods. The bracelet grows warm when near other wearers of the same brotherhood's tokens.",
+      "region_origin": [
+        "hispania_tarraconensis"
+      ]
+    },
+    "laurel_of_delphi_crown": {
+      "display_name": "Laurel Crown of Delphi",
+      "rarity": "rare",
+      "pliny_ref": "Oracle of Delphi: Pythia chewed laurel leaves to enter trance. Plutarch (1st century CE) was priest at Delphi. Laurel sacred to Apollo.",
+      "effect": "While wearing this crown, you can cast augury once per day (no material components). Additionally, you have advantage on WIS checks to discern divine messages or omen interpretation.",
+      "value_cp": 14000,
+      "attunement": true,
+      "description": "A crown of laurel leaves that never wilt, dedicated to Apollo at Delphi. The leaves rustle with faint whispers when someone asks a question of the gods.",
+      "region_origin": [
+        "achaea",
+        "insularum_graeciae"
+      ]
+    },
+    "eleusinian_mystery_key": {
+      "display_name": "Key of the Eleusinian Mysteries",
+      "rarity": "very_rare",
+      "pliny_ref": "Eleusinian Mysteries: initiation promises a better afterlife. Secret rites in the Telesterion at Eleusis. Roman-period initiation still practiced.",
+      "effect": "This bronze key can open any non-magical lock, but only once. After use, the key crumbles to dust. Additionally, while holding the key, you have advantage on saves against being frightened by undead or constructs.",
+      "value_cp": 60000,
+      "attunement": false,
+      "description": "A bronze key shaped like a sheaf of wheat, the sacred symbol of Demeter. It is cold to the touch and seems to absorb light around it.",
+      "region_origin": [
+        "achaea",
+        "insularum_graeciae"
+      ]
+    },
+    "artemis_epesia_statuette": {
+      "display_name": "Statuette of Artemis of Ephesus",
+      "rarity": "rare",
+      "pliny_ref": "Cult of Artemis Ephesia: Temple at Ephesus (one of the Seven Wonders). Pliny HN 16.211: the temple and cult.",
+      "effect": "While carrying this statuette, you can cast lesser restoration once per day. Additionally, you have advantage on saves against being petrified or turned to stone.",
+      "value_cp": 18000,
+      "attunement": true,
+      "description": "A small wooden statuette of Artemis of Ephesus, carved with multiple bull-testicles (a misinterpretation of the cult image by Romans). The statue is warm to the touch and smells of incense.",
+      "region_origin": [
+        "asia_minor"
+      ]
+    },
+    "pergamon_altar_fragment": {
+      "display_name": "Fragment of the Great Altar",
+      "rarity": "very_rare",
+      "pliny_ref": "Pergamon: capital of the Attalid kingdom, Great Altar dedicated to Zeus and Athena. Roman-period architecture and sculpture.",
+      "effect": "While holding this marble fragment, you can cast protection from evil and good (no concentration required) and have advantage on saves against being charmed or frightened by celestial or fey creatures.",
+      "value_cp": 55000,
+      "attunement": true,
+      "description": "A fragment of the marble Great Altar of Pergamon, carved with a Gigantomachy relief. The fragment hums with divine power, and small sparks fly when evil approaches.",
+      "region_origin": [
+        "asia_minor",
+        "bithynia"
+      ]
+    }
+  }
+}
