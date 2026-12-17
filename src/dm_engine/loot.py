@@ -1,0 +1,475 @@
+"""Loot generation engine — randomized treasure from enemies, containers, hoards.
+
+Design decision: Loot is determined by enemy CR (D&D 5e DMG bands), region
+(data/world/regions.json resources), and container type. Uses RNGService for
+deterministic rolls. Magic item rarity follows D&D 5e distribution.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from dm_engine.rng import RNGService
+
+
+@dataclass
+class LootResult:
+    """Result of a loot roll."""
+
+    coins: dict[str, int] = field(default_factory=dict)
+    items: list[dict[str, Any]] = field(default_factory=list)  # [{item_id, quantity, value_cp}]
+    gems: list[dict[str, Any]] = field(default_factory=list)
+    magic_items: list[dict[str, Any]] = field(default_factory=list)
+    raw_rolls: dict[str, Any] = field(default_factory=dict)  # For replay/debug
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "coins": self.coins,
+            "items": self.items,
+            "gems": self.gems,
+            "magic_items": self.magic_items,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "LootResult":
+        return cls(
+            coins=data.get("coins", {}),
+            items=data.get("items", []),
+            gems=data.get("gems", []),
+            magic_items=data.get("magic_items", []),
+        )
+
+
+class LootGenerator:
+    """Generates randomized loot from defeated enemies, containers, hoards."""
+
+    def __init__(
+        self,
+        rng_service: RNGService,
+        loot_tables_path: str | Path | None = None,
+        magic_items_path: str | Path | None = None,
+    ):
+        """Initialize loot generator.
+
+        Args:
+            rng_service: RNGService for deterministic rolls.
+            loot_tables_path: Path to loot_tables.json. Defaults to data/world/.
+            magic_items_path: Path to magic_items_pliny.json. Defaults to data/rules/.
+        """
+        self._rng = rng_service
+
+        if loot_tables_path is None:
+            loot_tables_path = Path(__file__).parent.parent.parent / "data" / "world" / "loot_tables.json"
+        if magic_items_path is None:
+            magic_items_path = Path(__file__).parent.parent.parent / "data" / "rules" / "magic_items_pliny.json"
+
+        self._loot_tables = json.loads(Path(loot_tables_path).read_text(encoding="utf-8"))
+        self._magic_items_data = json.loads(Path(magic_items_path).read_text(encoding="utf-8"))
+        self._magic_items = self._magic_items_data["items"]
+
+    def _roll_cr_band(self, cr: int) -> str:
+        """Determine CR band (0-4, 5-10, 11-16, 17-20)."""
+        if cr <= 4:
+            return "0-4"
+        elif cr <= 10:
+            return "5-10"
+        elif cr <= 16:
+            return "11-16"
+        else:
+            return "17-20"
+
+    def _roll_coins(self, cr: int, stream: str) -> dict[str, int]:
+        """Roll coins for an enemy of given CR."""
+        cr_band = self._roll_cr_band(cr)
+        coins_data = self._loot_tables["enemy_loot_by_cr"][cr_band]["coins"]
+        distribution = coins_data["distribution"]
+
+        coins = {}
+        coin_rng = self._rng.get_stream(f"loot_coins_{stream}")
+
+        # as (copper)
+        as_min, as_max = distribution.get("as", [0, 0])
+        if as_max > 0:
+            coins["as"] = coin_rng.randint(as_min, as_max)
+        else:
+            coins["as"] = 0
+
+        # sestertius
+        ses_min, ses_max = distribution.get("sestertius", [0, 0])
+        if ses_max > 0:
+            coins["sestertius"] = coin_rng.randint(ses_min, ses_max)
+        else:
+            coins["sestertius"] = 0
+
+        # denarius
+        den_min, den_max = distribution.get("denarius", [0, 0])
+        if den_max > 0:
+            coins["denarius"] = coin_rng.randint(den_min, den_max)
+        else:
+            coins["denarius"] = 0
+
+        # aureus
+        aur_min, aur_max = distribution.get("aureus", [0, 0])
+        if aur_max > 0:
+            coins["aureus"] = coin_rng.randint(aur_min, aur_max)
+        else:
+            coins["aureus"] = 0
+
+        return coins
+
+    def _roll_mundane_items(self, cr: int, stream: str) -> list[dict[str, Any]]:
+        """Roll mundane items (weapons, gear, trade goods)."""
+        cr_band = self._roll_cr_band(cr)
+        items_data = self._loot_tables["enemy_loot_by_cr"][cr_band]["items"]
+
+        chance_mundane = items_data["chance_mundane"]
+        mundane_table = items_data["mundane_table"]
+
+        item_rng = self._rng.get_stream(f"loot_items_{stream}")
+        roll = item_rng.random()
+
+        if roll < chance_mundane:
+            # Roll 1d3 items
+            item_count = item_rng.randint(1, 3)
+            items = []
+            for _ in range(item_count):
+                item_id = item_rng.choice(mundane_table)
+                items.append({"item_id": item_id, "quantity": 1})
+            return items
+
+        return []
+
+    def _roll_magic_item(self, cr: int, region_id: str | None, stream: str) -> list[dict[str, Any]]:
+        """Roll magic items based on CR and region bias."""
+        cr_band = self._roll_cr_band(cr)
+        items_data = self._loot_tables["enemy_loot_by_cr"][cr_band]["items"]
+
+        chance_magic = items_data["chance_magic"]
+        rarity_dist = items_data["magic_rarity_distribution"]
+
+        magic_rng = self._rng.get_stream(f"loot_magic_{stream}")
+        roll = magic_rng.random()
+
+        if roll >= chance_magic:
+            return []
+
+        # Determine rarity
+        rarity = self._weighted_choice(magic_rng, rarity_dist)
+
+        # Filter magic items by rarity and region bias
+        candidates = []
+        for item_id, item_data in self._magic_items.items():
+            if item_data["rarity"] != rarity:
+                continue
+
+            # Region bias (if specified)
+            if region_id:
+                region_theme = self._get_region_theme(region_id)
+                if region_theme:
+                    bias = region_theme.get("magic_item_bias")
+                    if bias and not self._matches_theme(item_id, bias):
+                        continue  # Skip items that don't match regional theme
+
+            candidates.append(item_id)
+
+        if not candidates:
+            # Fallback: any item of that rarity
+            candidates = [item_id for item_id, item_data in self._magic_items.items() if item_data["rarity"] == rarity]
+
+        if not candidates:
+            return []
+
+        # Pick one
+        item_id = magic_rng.choice(candidates)
+        item_data = self._magic_items[item_id]
+
+        return [{
+            "item_id": item_id,
+            "display_name": item_data["display_name"],
+            "rarity": rarity,
+            "pliny_ref": item_data.get("pliny_ref", ""),
+            "effect": item_data.get("effect", ""),
+            "value_cp": item_data["value_cp"],
+            "attunement": item_data.get("attunement", False),
+            "cursed": item_data.get("cursed", False),
+        }]
+
+    def _roll_gems(self, cr: int, stream: str) -> list[dict[str, Any]]:
+        """Roll gems."""
+        cr_band = self._roll_cr_band(cr)
+        gems_data = self._loot_tables["enemy_loot_by_cr"][cr_band]["gems"]
+
+        chance_gems = gems_data["chance"]
+        gem_table = gems_data["table"]
+
+        gem_rng = self._rng.get_stream(f"loot_gems_{stream}")
+        roll = gem_rng.random()
+
+        if roll >= chance_gems:
+            return []
+
+        # Roll 1d4 gems
+        gem_count = gem_rng.randint(1, 4)
+        gems = []
+        for _ in range(gem_count):
+            gem_id = gem_rng.choice(gem_table)
+            # Estimate gem value (common: 500 cp, uncommon: 1500, rare: 5000)
+            value_cp = 500 if "small" in gem_id or "agate" in gem_id else 1500 if "emerald" in gem_id or "sapphire" in gem_id else 5000
+            gems.append({"gem_id": gem_id, "quantity": 1, "value_cp": value_cp})
+
+        return gems
+
+    def _weighted_choice(self, rng: random.Random, weights: dict[str, float]) -> str:
+        """Weighted random choice from {option: weight} dict."""
+        options = list(weights.keys())
+        weights_list = [weights[k] for k in options]
+        choice = rng.choices(options, weights=weights_list, k=1)[0]
+        return choice
+
+    def _get_region_theme(self, region_id: str) -> dict[str, Any] | None:
+        """Get regional loot theme from loot_tables.json."""
+        return self._loot_tables.get("regional_loot_themes", {}).get(region_id)
+
+    def _matches_theme(self, item_id: str, theme: str) -> bool:
+        """Check if item matches regional theme (keyword match on item_id or display_name)."""
+        item_data = self._magic_items.get(item_id, {})
+        display_name = item_data.get("display_name", "").lower()
+        pliny_ref = item_data.get("pliny_ref", "").lower()
+
+        # Theme keywords
+        theme_keywords = {
+            "roman_religion": ["jupiter", "mars", "roman", "legionary"],
+            "druidic": ["druidic", "oak", "mistletoe", "gaulish", "mist"],
+            "egyptian": ["nile", "egypt", "anubis", "isis", "lotus"],
+            "hellenistic": ["greek", "philosoph", "stoic", "oracle"],
+            "celtic": ["celtic", "gaulish", "mist", "stone"],
+            "roman_military": ["legionary", "military", "imperial", "mars"],
+            "greek_classical": ["greek", "philosoph", "oracle", "atlantean"],
+            "germanic": ["germanic", "wolf", "forest", "nature"],
+        }
+
+        keywords = theme_keywords.get(theme, [])
+        text = (item_id + " " + display_name + " " + pliny_ref).lower()
+
+        return any(kw in text for kw in keywords)
+
+    def roll_enemy_loot(self, cr: int, region_id: str | None, encounter_id: str, enemy_id: str) -> LootResult:
+        """Roll loot for defeating an enemy.
+
+        Args:
+            cr: Challenge rating of the enemy.
+            region_id: Region where the encounter occurred (optional).
+            encounter_id: Encounter ID (for RNG stream naming).
+            enemy_id: Enemy character ID (for RNG stream naming).
+
+        Returns:
+            LootResult with coins, items, gems, magic_items.
+        """
+        stream = f"{encounter_id}_{enemy_id}"
+
+        coins = self._roll_coins(cr, stream)
+        items = self._roll_mundane_items(cr, stream)
+        magic_items = self._roll_magic_item(cr, region_id, stream)
+        gems = self._roll_gems(cr, stream)
+
+        return LootResult(
+            coins=coins,
+            items=items,
+            gems=gems,
+            magic_items=magic_items,
+            raw_rolls={"cr": cr, "region_id": region_id, "stream": stream},
+        )
+
+    def roll_container_loot(
+        self,
+        container_type: str,
+        region_id: str | None,
+        encounter_id: str,
+        container_id: str,
+    ) -> LootResult:
+        """Roll loot for searching a container (chest, corpse, ruin, hoard).
+
+        Args:
+            container_type: One of: small_chest, large_chest, corpse, ruin_cache, hoard_dragon_lair.
+            region_id: Region where the container is (optional).
+            encounter_id: Encounter ID (for RNG stream naming).
+            container_id: Container ID (for RNG stream naming).
+
+        Returns:
+            LootResult with coins, items, gems, magic_items.
+        """
+        if container_type not in self._loot_tables["container_loot"]:
+            raise ValueError(f"Invalid container type: {container_type}")
+
+        stream = f"{encounter_id}_{container_id}"
+        container_data = self._loot_tables["container_loot"][container_type]
+
+        # Coins
+        coins_dist = container_data["coins"]["distribution"]
+        coins = {}
+        coin_rng = self._rng.get_stream(f"loot_coins_{stream}")
+        for coin_type, (min_val, max_val) in coins_dist.items():
+            coins[coin_type] = coin_rng.randint(min_val, max_val) if max_val > 0 else 0
+
+        # Items
+        items = []
+        items_data = container_data["items"]
+        item_rng = self._rng.get_stream(f"loot_items_{stream}")
+
+        # Parse count expression (e.g., "1d4", "2d4", "3d6")
+        count_expr = items_data["count"]
+        if "d" in count_expr:
+            num_dice, die_sides = count_expr.split("d")
+            item_count = sum(item_rng.randint(1, int(die_sides)) for _ in range(int(num_dice)))
+        else:
+            item_count = int(count_expr)
+
+        # Roll regional trade goods
+        region_theme = self._get_region_theme(region_id) if region_id else None
+        if region_theme:
+            trade_goods = region_theme["trade_goods"]
+            for _ in range(item_count):
+                item_id = item_rng.choice(trade_goods)
+                items.append({"item_id": item_id, "quantity": 1})
+
+        # Magic item chance
+        chance_magic = items_data["chance_magic"]
+        magic_rarity_dist = items_data["magic_rarity_distribution"]
+
+        magic_rng = self._rng.get_stream(f"loot_magic_{stream}")
+        roll = magic_rng.random()
+
+        magic_items = []
+        if roll < chance_magic:
+            rarity = self._weighted_choice(magic_rng, magic_rarity_dist)
+            candidates = [item_id for item_id, item_data in self._magic_items.items() if item_data["rarity"] == rarity]
+
+            # Region bias
+            if region_theme:
+                bias = region_theme.get("magic_item_bias")
+                if bias:
+                    biased_candidates = [c for c in candidates if self._matches_theme(c, bias)]
+                    if biased_candidates:
+                        candidates = biased_candidates
+
+            if candidates:
+                item_id = magic_rng.choice(candidates)
+                item_data = self._magic_items[item_id]
+                magic_items.append({
+                    "item_id": item_id,
+                    "display_name": item_data["display_name"],
+                    "rarity": rarity,
+                    "pliny_ref": item_data.get("pliny_ref", ""),
+                    "effect": item_data.get("effect", ""),
+                    "value_cp": item_data["value_cp"],
+                    "attunement": item_data.get("attunement", False),
+                    "cursed": item_data.get("cursed", False),
+                })
+
+        # Gems
+        gems = []
+        gems_data = container_data["gems"]
+        chance_gems = gems_data["chance"]
+        gem_table = gems_data["table"]
+
+        gem_rng = self._rng.get_stream(f"loot_gems_{stream}")
+        roll = gem_rng.random()
+
+        if roll < chance_gems:
+            gem_count = gem_rng.randint(1, 6)
+            for _ in range(gem_count):
+                gem_id = gem_rng.choice(gem_table)
+                value_cp = 500 if "small" in gem_id or "agate" in gem_id else 1500 if "emerald" in gem_id or "sapphire" in gem_id else 5000
+                gems.append({"gem_id": gem_id, "quantity": 1, "value_cp": value_cp})
+
+        return LootResult(
+            coins=coins,
+            items=items,
+            gems=gems,
+            magic_items=magic_items,
+            raw_rolls={"container_type": container_type, "region_id": region_id, "stream": stream},
+        )
+
+    def roll_hoard_loot(self, cr_band: str, stream: str) -> LootResult:
+        """Roll loot for a large hoard (dragon lair, treasure vault).
+
+        Args:
+            cr_band: One of: 0-4, 5-10, 11-16, 17-20.
+            stream: RNG stream name.
+
+        Returns:
+            LootResult with coins, items, gems, magic_items.
+        """
+        if cr_band not in self._loot_tables["enemy_loot_by_cr"]:
+            raise ValueError(f"Invalid CR band: {cr_band}")
+
+        hoard_data = self._loot_tables["enemy_loot_by_cr"][cr_band]
+
+        # Coins (10x normal)
+        coins_dist = hoard_data["coins"]["distribution"]
+        coins = {}
+        coin_rng = self._rng.get_stream(f"loot_coins_hoard_{stream}")
+        for coin_type, (min_val, max_val) in coins_dist.items():
+            coins[coin_type] = coin_rng.randint(min_val * 10, max_val * 10) if max_val > 0 else 0
+
+        # Items (guaranteed magic, 6d6 + guaranteed legendary chance)
+        items = []
+        items_data = hoard_data["items"]
+        item_rng = self._rng.get_stream(f"loot_items_hoard_{stream}")
+
+        # 6d6 mundane items
+        mundane_count = sum(item_rng.randint(1, 6) for _ in range(6))
+        for _ in range(mundane_count):
+            item_id = item_rng.choice(items_data["mundane_table"])
+            items.append({"item_id": item_id, "quantity": 1})
+
+        # Guaranteed magic items (1d4 + legendary 15% chance)
+        magic_count = item_rng.randint(1, 4)
+        magic_items = []
+
+        magic_rng = self._rng.get_stream(f"loot_magic_hoard_{stream}")
+        for _ in range(magic_count):
+            # 15% chance legendary, else roll from rarity dist
+            legendary_roll = magic_rng.random()
+            if legendary_roll < 0.15:
+                rarity = "legendary"
+            else:
+                rarity = self._weighted_choice(magic_rng, items_data["magic_rarity_distribution"])
+
+            candidates = [item_id for item_id, item_data in self._magic_items.items() if item_data["rarity"] == rarity]
+            if candidates:
+                item_id = magic_rng.choice(candidates)
+                item_data = self._magic_items[item_id]
+                magic_items.append({
+                    "item_id": item_id,
+                    "display_name": item_data["display_name"],
+                    "rarity": rarity,
+                    "pliny_ref": item_data.get("pliny_ref", ""),
+                    "effect": item_data.get("effect", ""),
+                    "value_cp": item_data["value_cp"],
+                    "attunement": item_data.get("attunement", False),
+                    "cursed": item_data.get("cursed", False),
+                })
+
+        # Gems (guaranteed, 1d12)
+        gems = []
+        gems_data = hoard_data["gems"]
+        gem_rng = self._rng.get_stream(f"loot_gems_hoard_{stream}")
+
+        gem_count = gem_rng.randint(1, 12)
+        for _ in range(gem_count):
+            gem_id = gem_rng.choice(gems_data["table"])
+            value_cp = 5000 if "large" in gem_id else 1500
+            gems.append({"gem_id": gem_id, "quantity": 1, "value_cp": value_cp})
+
+        return LootResult(
+            coins=coins,
+            items=items,
+            gems=gems,
+            magic_items=magic_items,
+            raw_rolls={"cr_band": cr_band, "stream": stream},
+        )
