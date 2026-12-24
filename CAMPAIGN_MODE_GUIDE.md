@@ -195,7 +195,7 @@ Type /help for available commands.
 
 ## Creating a Character
 
-To create a character, you'll need to use the Python API directly (not available in CLI yet):
+Create a character using `/createpc` with JSON options or the Python API:
 
 ```python
 from campaign_mode_manager import CampaignModeManager
@@ -205,11 +205,12 @@ manager.enter_mode()
 
 character = manager.create_character(
     "Marcus Valerius",
-    "Fighter",
-    "Roman",
-    strength=16,
-    dexterity=14,
-    constitution=15
+    "miles",
+    "romani",
+    ability_scores={"method": "standard_array", "base_scores": {
+        "strength": 15, "dexterity": 14, "constitution": 13,
+        "intelligence": 12, "wisdom": 10, "charisma": 8
+    }}
 )
 ```
 

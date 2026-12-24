@@ -547,7 +547,6 @@ class DungeonDirector:
         result=self.d.loot.roll_container_loot(box["type"],d["region_id"],"dungeon-v2:"+key,container_id,
                         strict_region=True,planned_rarity=box["rarity"])
         recipient=self.d._pc(recipient_id);summary=add_loot_to_character(recipient,result)
-        if "combat_state" in recipient: recipient["combat_state"]["inventory"]=deepcopy(recipient["inventory"])
         receipt={"dungeon_key":key,"cell_id":cell["id"],"container_id":container_id,"recipient_id":recipient_id,
                  "region_id":d["region_id"],"rarity":box["rarity"],"loot":result.to_dict(),"summary":summary,"already_claimed":False}
         box["receipt"]=receipt

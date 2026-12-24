@@ -261,7 +261,7 @@ class XPTracker:
         
         if new_level > self.level:
             levels_gained = new_level - self.level
-            self.pending_level_up_from = self.level
+            if not self.pending_level_up:self.pending_level_up_from = self.level
             self.level = new_level
             self.pending_level_up = True
             level_up_info = {
@@ -322,7 +322,7 @@ class XPTracker:
         # Get class data
         class_key = None
         for key, class_info in classes_data.get("classes", {}).items():
-            if class_info.get("base_id") == character_class:
+            if key == character_class.lower() or class_info.get("base_id") == character_class.lower():
                 class_key = key
                 break
         

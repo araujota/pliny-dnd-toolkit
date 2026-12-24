@@ -203,7 +203,11 @@ class TestPhase2Integration:
         events = event_store.get_events("camp_p2")
         assert len(events) > 0
 
-        # Replay from scratch — replay_campaign can work without a snapshot
+        # Old unlogged entity creation cannot be reconstructed without an anchor.
+        with pytest.raises(ValueError,match="anchored snapshot"):
+            replay_campaign(event_store, "camp_p2")
+        live=store.load_campaign("camp_p2")
+        event_store.save_snapshot("camp_p2",event_store.get_latest_event_id("camp_p2"),live.to_dict(),"test")
         final_state = replay_campaign(event_store, "camp_p2")
 
         # Load actual current state
@@ -265,10 +269,13 @@ class TestPhase2Integration:
         # Get events
         events = event_store.get_events("camp_determinism")
 
+        live=store.load_campaign("camp_determinism")
+        event_store.save_snapshot("camp_determinism",event_store.get_latest_event_id("camp_determinism"),live.to_dict(),"test")
         # Replay twice using replay_campaign
         replay1 = replay_campaign(event_store, "camp_determinism")
         replay2 = replay_campaign(event_store, "camp_determinism")
 
-        # Both replays should produce valid states (character tracking not yet implemented in replay)
+        assert replay1.to_dict()==live.to_dict()
+        # Both replays should produce identical valid states
         assert replay1.id == replay2.id
         assert replay1.name == replay2.name

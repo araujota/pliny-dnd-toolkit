@@ -247,6 +247,7 @@ def sell_item_from_inventory(
     Returns:
         Result dict: {success: bool, message: str, coins_received: {...}, total_received_cp: int}
     """
+    if type(value_cp)is not int or value_cp<0:raise ValueError("Value must be a nonnegative integer")
     # Ensure character has inventory and wealth
     if "inventory" not in character:
         character["inventory"] = []
@@ -257,7 +258,9 @@ def sell_item_from_inventory(
     item_found = False
     for i, inv_item in enumerate(character["inventory"]):
         if inv_item["item_id"] == item_id:
-            character["inventory"].pop(i)
+            if inv_item.get("quantity",1)<=0:continue
+            if inv_item.get("quantity",1)>1:inv_item["quantity"]-=1
+            else:character["inventory"].pop(i)
             item_found = True
             break
 

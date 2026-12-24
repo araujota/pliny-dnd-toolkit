@@ -10,6 +10,7 @@ This module provides:
 from __future__ import annotations
 
 import json
+from dm_engine.campaign_repository import CampaignRepository, tracker_write, tracker_read
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -45,18 +46,18 @@ class CampaignStateTracker:
     
     def __init__(self, campaign_path: Path):
         self.campaign_path = campaign_path
-        self.campaign = self._load_campaign()
-    
-    def _load_campaign(self) -> dict[str, Any]:
-        """Load campaign JSON."""
-        with open(self.campaign_path) as f:
-            return json.load(f)
-    
+        self.repository=CampaignRepository(campaign_path)
+        self._in_transaction=False
+        self._bind_campaign(self.repository.read())
+
+    def _bind_campaign(self,campaign):
+        self.campaign=campaign
+
     def _save_campaign(self):
-        """Save campaign JSON."""
-        with open(self.campaign_path, 'w') as f:
-            json.dump(self.campaign, f, indent=2)
-    
+        # The surrounding operation commits once, under the repository lock.
+        if not self._in_transaction:raise RuntimeError("Use a tracker mutation API")
+
+    @tracker_read
     def get_character(self, character_id: str) -> dict[str, Any] | None:
         """Get character by ID."""
         for char in self.campaign['characters']['roster']:
@@ -64,8 +65,10 @@ class CampaignStateTracker:
                 return char
         return None
     
+    @tracker_write
     def update_hp(self, character_id: str, new_hp: int, source: str = "", notes: str = "") -> dict[str, Any]:
         """Update character HP and record damage event."""
+        if any(e["state"]["status"] in {"active","suspended"} for e in self.campaign.get("game_state",{}).get("mechanical_encounters",{}).values()):raise ValueError("Use the mechanical encounter action/turn API during combat")
         char = self.get_character(character_id)
         if not char:
             return {"error": f"Character {character_id} not found"}
@@ -73,6 +76,7 @@ class CampaignStateTracker:
         old_hp = char.get('hp_current', 0)
         max_hp = char.get('hp_max', 0)
         
+        if type(new_hp)is not int:raise ValueError("HP must be an integer")
         # Clamp HP
         new_hp = max(0, min(new_hp, max_hp))
         
@@ -101,12 +105,15 @@ class CampaignStateTracker:
             "damage_amount": old_hp - new_hp if new_hp < old_hp else 0
         }
     
+    @tracker_write
     def heal_hp(self, character_id: str, amount: int, source: str = "") -> dict[str, Any]:
         """Heal character HP."""
+        if any(e["state"]["status"] in {"active","suspended"} for e in self.campaign.get("game_state",{}).get("mechanical_encounters",{}).values()):raise ValueError("Use the mechanical encounter action/turn API during combat")
         char = self.get_character(character_id)
         if not char:
             return {"error": f"Character {character_id} not found"}
         
+        if type(amount)is not int or amount<0:raise ValueError("Healing must be a nonnegative integer")
         old_hp = char.get('hp_current', 0)
         max_hp = char.get('hp_max', 0)
         
@@ -120,6 +127,7 @@ class CampaignStateTracker:
             "healed": new_hp - old_hp
         }
     
+    @tracker_write
     def update_game_time(self, date: str = None, time: str = None, scale: str = None) -> dict[str, Any]:
         """Update game time."""
         game_state = self.campaign.get('game_state', {})
@@ -153,8 +161,10 @@ class CampaignStateTracker:
         
         return game_time
     
+    @tracker_write
     def start_encounter(self) -> dict[str, Any]:
         """Start a combat encounter."""
+        if self.campaign.get("game_state",{}).get("mechanical_encounters") and any(e["state"]["status"] in {"active","suspended"} for e in self.campaign["game_state"]["mechanical_encounters"].values()):raise ValueError("Use the mechanical encounter turn API")
         game_state = self.campaign.get('game_state', {})
         game_time = game_state.get('game_time', {})
         
@@ -174,8 +184,10 @@ class CampaignStateTracker:
             "encounter_start_time": game_time['encounter_start_time']
         }
     
+    @tracker_write
     def advance_encounter_round(self) -> dict[str, Any]:
         """Advance to next combat round."""
+        if self.campaign.get("game_state",{}).get("mechanical_encounters") and any(e["state"]["status"] in {"active","suspended"} for e in self.campaign["game_state"]["mechanical_encounters"].values()):raise ValueError("Use the mechanical encounter turn API")
         game_state = self.campaign.get('game_state', {})
         game_time = game_state.get('game_time', {})
         
@@ -194,8 +206,10 @@ class CampaignStateTracker:
             "encounter_round": game_time['encounter_round']
         }
     
+    @tracker_write
     def end_encounter(self) -> dict[str, Any]:
         """End combat encounter."""
+        if self.campaign.get("game_state",{}).get("mechanical_encounters") and any(e["state"]["status"] in {"active","suspended"} for e in self.campaign["game_state"]["mechanical_encounters"].values()):raise ValueError("Use the mechanical encounter turn API")
         game_state = self.campaign.get('game_state', {})
         game_time = game_state.get('game_time', {})
         
@@ -214,6 +228,7 @@ class CampaignStateTracker:
             "encounter_round": 0
         }
     
+    @tracker_read
     def reconcile_state(self) -> dict[str, Any]:
         """Reconcile campaign state on session load.
         
@@ -244,7 +259,7 @@ class CampaignStateTracker:
                     if xp_total >= threshold:
                         computed_level = level
             
-            if computed_level != stored_level:
+            if computed_level != stored_level and not (xp_tracker.get("pending_level_up") and computed_level>stored_level):
                 warnings.append({
                     "character_id": char['character_id'],
                     "type": "xp_level_mismatch",

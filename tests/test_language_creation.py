@@ -129,7 +129,7 @@ class TestCultureBasedStartingLanguages:
 
     def test_unknown_culture_gets_no_languages(self, manager, campaign):
         """Unknown culture gets no starting languages."""
-        char = manager.create_character("Nobody", "miles", "unknown_culture", ability_scores={
+        char = manager.create_character("Nobody", "miles", "unknown_culture", allow_custom_culture=True, ability_scores={
             'method': 'point_buy',
             'base_scores': {
                 'strength': 15,
