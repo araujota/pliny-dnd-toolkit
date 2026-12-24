@@ -77,6 +77,24 @@ class CharacterState:
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     updated_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
+    # Optional player-equivalent build and frozen action/loot metadata. Legacy
+    # characters deserialize with defaults, without altering existing sheets.
+    level: int = 1
+    race_id: str | None = None
+    class_id: str | None = None
+    subclass_id: str | None = None
+    region_id: str | None = None
+    equipment: list[str] = field(default_factory=list)
+    known_spells: list[str] = field(default_factory=list)
+    features: list[str] = field(default_factory=list)
+    languages: list[str] = field(default_factory=list)
+    actions: dict[str, dict[str, Any]] = field(default_factory=dict)
+    profile: dict[str, Any] = field(default_factory=dict)
+    attacks_per_turn: int = 1
+    resistances: list[str] = field(default_factory=list)
+    vulnerabilities: list[str] = field(default_factory=list)
+    immunities: list[str] = field(default_factory=list)
+
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["ability_scores"] = self.ability_scores.to_dict()
@@ -97,7 +115,7 @@ class CharacterState:
             for level, value in spell_slots_raw.items():
                 if isinstance(value, int):
                     spell_slots[int(level)] = (value, value)
-                elif isinstance(value, list) and len(value) == 2:
+                elif isinstance(value, (list, tuple)) and len(value) == 2:
                     spell_slots[int(level)] = (value[0], value[1])
                 else:
                     raise ValueError(f"Invalid spell_slots format for level {level}: {value}")

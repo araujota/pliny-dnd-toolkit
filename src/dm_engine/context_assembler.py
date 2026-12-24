@@ -664,6 +664,17 @@ def campaign_state_block(campaign_state: dict[str, Any] | None = None) -> str:
             name = npc_data.get('name', npc_id)
             lines.append(f"- {name}: {status} ({faction})")
     
+    # Durable mechanical actor identity and current combat state. Full sheets
+    # are available from the director; don't duplicate all actions in context.
+    for npc_id, actor in campaign_state.get("mechanical_npcs", {}).items():
+        lines.append(f"- Named NPC {actor['name']} ({npc_id}): level {actor['level']} "
+                     f"{actor.get('race_id')} {actor.get('class_id')}/{actor.get('subclass_id')}; "
+                     f"HP {actor['hp_current']}/{actor['hp_max']}; AC {actor['ac']}")
+    for key, combat in campaign_state.get("mechanical_encounters",{}).items():
+        state=combat["state"]
+        current=state["combatants"][state["current_turn_index"]]["character_id"]
+        lines.append(f"- Mechanical combat {key} (round {state['current_round']}): current actor {current}. "
+                     f"Inspect /combat {key} for full sheets and actions.")
     # Location summary
     locations = campaign_state.get('locations', {})
     if locations:

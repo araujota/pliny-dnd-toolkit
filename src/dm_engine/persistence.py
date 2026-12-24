@@ -24,6 +24,14 @@ from dm_engine.state import (
 from dm_engine.events import EventStore
 
 
+# Stored alongside existing stats, so old databases require no schema rewrite.
+_ACTOR_FIELDS = (
+    "level", "race_id", "class_id", "subclass_id", "region_id", "equipment",
+    "known_spells", "features", "languages", "actions", "profile",
+    "attacks_per_turn", "resistances", "vulnerabilities", "immunities",
+)
+
+
 def _parse_spell_slots(raw: dict[str, Any]) -> dict[int, tuple[int, int]]:
     """Parse spell_slots JSON into {level: (current, max)} with backward compatibility."""
     slots: dict[int, tuple[int, int]] = {}
@@ -226,6 +234,9 @@ class CampaignStore:
             char.is_dead = stats.get("is_dead", False)
             char.is_stable = stats.get("is_stable", False)
             char.location_id = stats.get("location_id")  # Phase 2: location tracking
+            for field in _ACTOR_FIELDS:
+                if field in stats:
+                    setattr(char, field, stats[field])
             campaign.characters[char.id] = char
 
         # Load locations
@@ -324,6 +335,7 @@ class CampaignStore:
                 "is_stable": char.is_stable,
                 "location_id": char.location_id,  # Phase 2: location tracking
             }
+            stats.update({field: getattr(char, field) for field in _ACTOR_FIELDS})
             self._conn.execute(
                 """
                 INSERT OR REPLACE INTO characters
@@ -464,6 +476,9 @@ class CampaignStore:
         char.is_stable = stats.get("is_stable", False)
         char.location_id = stats.get("location_id")  # Phase 2: location tracking
 
+        for field in _ACTOR_FIELDS:
+            if field in stats:
+                setattr(char, field, stats[field])
         return char
 
     def close(self) -> None:

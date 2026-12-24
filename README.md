@@ -69,3 +69,10 @@ guide, all 32 regional dossiers, native traditions, searchable source registry,
 and API/CLI examples. New content is in the regular rules and world data
 rather than a separate narration-only document. Use `/catalog bible <region_id>`,
 `/search book <terms>`, and `/regional <kind>` to query it.
+
+### Regional encounters and persistent named opponents
+
+See [Regional Combat](docs/REGIONAL_COMBAT.md) for named player-equivalent
+NPCs, 90 creature profiles, deterministic regional encounters, typed combat
+actions, dungeon sites and one-time body/cache rewards. The campaign CLI and
+Python manager expose the same persistent state.

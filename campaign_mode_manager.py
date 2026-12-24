@@ -523,6 +523,17 @@ class CampaignModeManager:
                 raise ValueError(f"Unknown patron: {kwargs['patron_id']}") from None
             character["patron_id"] = kwargs["patron_id"]
 
+        if kwargs.get("character_subclass") is not None:
+            from dm_engine.actor_factory import ActorFactory
+            factory=ActorFactory(self.dm_engine_dir / "data")
+            builder_class=character_class
+            if builder_class not in factory.generation["classes"]:
+                builder_class=next((cid for cid in factory.generation["classes"] if factory.world.lookup("class",cid).get("base_id")==character_class),None)
+            sub=kwargs["character_subclass"]
+            if not builder_class or sub not in factory.world.lookup("subclass",builder_class) or kwargs.get("character_level",1)<factory.subclass_unlock(builder_class,sub):
+                raise ValueError("Unknown or locked character subclass")
+            character["character_subclass"]=sub
+
         # Apply kwargs
         for key, value in kwargs.items():
             if key in character:
@@ -879,6 +890,10 @@ class CampaignModeManager:
             "narrative_beats": self.active_campaign.get("narrative_beats", []),
             "locations": self.active_campaign.get("locations", {}),
             "relationship_map": self.active_campaign.get("relationship_map", {}),
+            "mechanical_npcs": {k: v for k,v in self.active_campaign["game_state"].get("mechanical_npcs",{}).items()
+                                if v.get("region_id")==region_id and v.get("profile",{}).get("kind")=="named"},
+            "mechanical_encounters": {k:v for k,v in self.active_campaign["game_state"].get("mechanical_encounters",{}).items()
+                                       if v["state"]["status"]=="active"},
         }
         if not any(campaign_state.values()):
             campaign_state = None  # Nothing tracked; omit block entirely
@@ -921,6 +936,9 @@ class CampaignModeManager:
             raise ValueError("No active campaign")
         if region_id not in self.get_world_catalog().ids("region"):
             raise ValueError(f"Unknown region: {region_id}")
+        if region_id != (self.active_campaign["game_state"].get("current_region") or self.active_campaign["settings"]["starting_region"]):
+            if any(e["state"]["status"] == "active" for e in self.active_campaign["game_state"].get("mechanical_encounters", {}).values()):
+                raise ValueError("Finish or disengage the active encounter before changing region")
         self.active_campaign["game_state"]["current_region"] = region_id
         self.save_campaign()
         return region_id
@@ -948,6 +966,10 @@ class CampaignModeManager:
             raise ValueError("A stable nonempty container ID is required")
         campaign = deepcopy(self.active_campaign)
         gs = campaign["game_state"]
+        if container_id.startswith("cache_") and any(container_id in d["containers"] for d in gs.get("mechanical_dungeons", {}).values()):
+            raise ValueError("Registered dungeon cache requires claim_dungeon_loot")
+        if any(e["state"]["status"]=="active" for e in gs.get("mechanical_encounters",{}).values()):
+            raise ValueError("Finish active combat before recovering container loot")
         claims = gs.setdefault("container_loot_claims", {})
         if container_id in claims:
             receipt = claims[container_id]
@@ -966,12 +988,14 @@ class CampaignModeManager:
             self.dm_engine_dir / "data" / "world" / "loot_tables.json",
             self.dm_engine_dir / "data" / "rules" / "magic_items_pliny.json",
         )
-        loot = generator.roll_container_loot(container_type, region, "container", container_id)
+        loot = generator.roll_container_loot(container_type, region, "container", container_id, strict_region=True)
         char = next(c for c in campaign["characters"]["roster"]
                     if c["character_id"] == self.active_character_id)
         # Existing equipment fields are not migrated; generated goods are held
         # separately in inventory and coins/gems in wealth.
         summary = add_loot_to_character(char, loot)
+        if "combat_state" in char:
+            char["combat_state"]["inventory"] = deepcopy(char["inventory"])
         receipt = {"container_id": container_id, "container_type": container_type,
                    "region_id": region, "character_id": char["character_id"],
                    "loot": loot.to_dict(), "summary": summary}
@@ -981,3 +1005,79 @@ class CampaignModeManager:
         self.active_campaign = campaign
         self.active_character = char
         return {**deepcopy(receipt), "already_claimed": False}
+
+
+    def _mechanical_transaction(self, method: str, *args, **kwargs):
+        """Copy, validate, mutate and atomically publish one campaign snapshot.
+
+        The manager remains a single-writer API. Errors leave previous in-memory
+        and disk state unchanged; no separate NPC/encounter database is needed.
+        """
+        from copy import deepcopy
+        from dm_engine.encounter_director import EncounterDirector
+        if not self.active_campaign:
+            raise ValueError("No active campaign")
+        campaign = deepcopy(self.active_campaign)
+        director = EncounterDirector(campaign, self.dm_engine_dir / "data")
+        result = getattr(director, method)(*args, **kwargs)
+        if getattr(result, "to_dict", None):
+            result = result.to_dict()
+        campaign["last_session_date"] = datetime.now().isoformat()
+        self._write_campaign(campaign)
+        self.active_campaign = campaign
+        self.active_character = next((r for r in campaign["characters"]["roster"]
+                                      if r["character_id"] == self.active_character_id), None)
+        return deepcopy(result)
+
+    def generate_named_npc(self, npc_key: str, *, level: int, **build):
+        return self._mechanical_transaction("named", npc_key, level=level, **build)
+
+    def get_mechanical_actor(self, actor_id: str):
+        from dm_engine.encounter_director import EncounterDirector
+        from copy import deepcopy
+        if not self.active_campaign:
+            raise ValueError("No active campaign")
+        return EncounterDirector(deepcopy(self.active_campaign), self.dm_engine_dir / "data").actor(actor_id).to_dict()
+
+    def start_regional_encounter(self, encounter_key: str, **options):
+        return self._mechanical_transaction("start", encounter_key, **options)
+
+    def get_mechanical_encounter(self, encounter_key: str):
+        from dm_engine.encounter_director import EncounterDirector
+        from copy import deepcopy
+        if not self.active_campaign:
+            raise ValueError("No active campaign")
+        return EncounterDirector(deepcopy(self.active_campaign), self.dm_engine_dir / "data").inspect(encounter_key)
+
+    def resolve_combat_action(self, encounter_key: str, action_key: str, actor_id: str,
+                              target_id: str, action_id: str, *, distance_ft: int):
+        return self._mechanical_transaction("action", encounter_key, action_key, actor_id,
+                                            target_id, action_id, distance_ft=distance_ft)
+
+    def advance_combat_turn(self, encounter_key: str, turn_key: str, *, actor_id: str, round_no: int):
+        return self._mechanical_transaction("advance", encounter_key, turn_key,
+                                            actor_id=actor_id, round_no=round_no)
+
+    def finish_mechanical_encounter(self, encounter_key: str):
+        return self._mechanical_transaction("finish", encounter_key)
+
+    def claim_enemy_loot(self, encounter_key: str, enemy_id: str, *, accessible_remains: bool,
+                         recipient_id: str | None = None):
+        return self._mechanical_transaction("enemy_loot", encounter_key, enemy_id,
+                                            recipient_id or self.active_character_id,
+                                            accessible_remains=accessible_remains)
+
+    def create_regional_dungeon(self, dungeon_key: str, location_id: str, *, tier: int = 1, rooms: int = 3):
+        return self._mechanical_transaction("create_dungeon", dungeon_key, location_id,
+                                            tier=tier, rooms=rooms)
+
+    def claim_dungeon_loot(self, dungeon_key: str, container_id: str, *, accessible: bool,
+                           recipient_id: str | None = None):
+        return self._mechanical_transaction("dungeon_loot", dungeon_key, container_id,
+                                            recipient_id or self.active_character_id, accessible=accessible)
+
+    def start_named_boss_encounter(self, encounter_key: str, **options):
+        return self._mechanical_transaction("boss", encounter_key, **options)
+
+    def start_dungeon_encounter(self, dungeon_key: str, room: int, **options):
+        return self._mechanical_transaction("dungeon_encounter", dungeon_key, room, **options)

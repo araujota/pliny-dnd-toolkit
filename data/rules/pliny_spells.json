@@ -27,7 +27,8 @@
       "healing_dice": "1d8 + spellcasting_modifier",
       "healing_dice_count": 1,
       "higher_levels": "adds 1d8 per slot level above 1st",
-      "flavor": "The physician's touch; humoral balance restored through natural remedies cataloged by Pliny."
+      "flavor": "The physician's touch; humoral balance restored through natural remedies cataloged by Pliny.",
+      "effect_status": "implemented_single_target_in_campaign_director"
     },
     "ictus_invisibilia": {
       "display_name": "Ictus Invisibilia",
@@ -49,7 +50,8 @@
       "damage_type": "force",
       "missiles": 3,
       "higher_levels": "adds 1 missile per slot level above 1st",
-      "flavor": "Invisible darts of celestial force; the sympathies of the elements wielded against a target."
+      "flavor": "Invisible darts of celestial force; the sympathies of the elements wielded against a target.",
+      "effect_status": "implemented_single_target_in_campaign_director"
     },
     "scutum_aegis": {
       "display_name": "Scutum Aegis",
@@ -98,7 +100,8 @@
       "half_on_save": true,
       "higher_levels": "adds 1d6 damage per slot level above 3rd",
       "material_component": "a pinch of sulfur or alum (mineral fire-starters from Book 34)",
-      "flavor": "A sphere of volcanic fire; the destructive power of Etna's slopes channeled by the rerum investigator."
+      "flavor": "A sphere of volcanic fire; the destructive power of Etna's slopes channeled by the rerum investigator.",
+      "effect_status": "implemented_single_target_in_campaign_director"
     },
     "contra_magiam": {
       "display_name": "Contra Magiam",
@@ -501,7 +504,7 @@
         "NH 8 animal care"
       ],
       "evidence_status": "game_invention",
-      "effect_status": "narrator_adjudicated",
+      "effect_status": "implemented_single_target_in_campaign_director",
       "healing_dice": "1d8 + spellcasting_modifier",
       "healing_dice_count": 1,
       "target_type": "willing beast"
@@ -696,7 +699,7 @@
         "NH 2"
       ],
       "evidence_status": "game_invention",
-      "effect_status": "narrator_adjudicated",
+      "effect_status": "implemented_single_target_in_campaign_director",
       "damage_dice": "2d6",
       "damage_type": "radiant",
       "saving_throw": "constitution",
@@ -844,7 +847,7 @@
         "NH 10.86; 29.23"
       ],
       "evidence_status": "game_invention",
-      "effect_status": "narrator_adjudicated",
+      "effect_status": "implemented_single_target_in_campaign_director",
       "damage_dice": "3d6",
       "damage_type": "cold",
       "saving_throw": "dexterity",
@@ -1136,7 +1139,7 @@
         "NH 2; NH 36"
       ],
       "evidence_status": "game_invention",
-      "effect_status": "narrator_adjudicated",
+      "effect_status": "implemented_single_target_in_campaign_director",
       "damage_dice": "4d8",
       "damage_type": "fire",
       "saving_throw": "dexterity",
@@ -1188,7 +1191,8 @@
         "Kushite Apedemak imagery; invented adaptation"
       ],
       "evidence_status": "game_invention",
-      "effect_status": "narrator_adjudicated"
+      "effect_status": "implemented_single_target_in_campaign_director",
+      "temporary_hp_dice": "2d8"
     },
     "foedus_umbrae": {
       "display_name": "Covenant of the Shade",

@@ -95,7 +95,7 @@ def test_playable_ancestry_and_cultural_languages_and_patron_persist(tmp_path):
     campaign = mgr.create_campaign("Han border", starting_region="serica_trade")
     c = mgr.create_character("Traveler", "rerum_investigator", "cloud_serpent_kin",
                              ability_scores=ALLOC, patron_id="xiwangmu")
-    assert c["ability_scores"]["charisma"] == 10
+    assert c["ability_scores"]["charisma"] == 9
     assert c["patron_id"] == "xiwangmu"
     assert "Fictional bargain:" in mgr.get_turn_context()
     assert "Ancestry (fictional)" in mgr.get_turn_context()
@@ -109,10 +109,12 @@ def test_playable_ancestry_and_cultural_languages_and_patron_persist(tmp_path):
 def test_all_expansion_creature_attacks_and_critical_dice():
     authored = [(cid, CAT.lookup("creature", cid)) for cid in CAT.ids("creature")]
     authored = [(cid, row) for cid, row in authored if row.get("actions")]
-    assert len(authored) == 61
+    assert len(authored) == 90
     for cid, row in authored:
-        region = row["region_ids"][0]
+        region = next((r for r in row["region_ids"] if r != "all"), "italia")
         for action_id, action in row["actions"].items():
+            if action["resolution"] != "single_attack_roll":
+                continue  # Save-based signatures are exercised by the director suite.
             result = CAT.resolve_creature_attack(region, cid, action_id, target_ac=12,
                                                  distance_ft=action["range_ft"], seed=79,
                                                  action_key="verification")

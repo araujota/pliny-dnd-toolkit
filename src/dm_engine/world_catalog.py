@@ -116,39 +116,30 @@ class WorldCatalog:
         return rng.choice(candidates)
 
     def creature_combatant(self, region_id: str, creature_id: str,
-                           instance_id: str, campaign_id: str):
-        """Build an NPC CharacterState and a CombatEngine spec from authored stats.
+                           instance_id: str, campaign_id: str, *, rank: str = "typical"):
+        """Build a frozen authored creature actor and CombatEngine spec.
 
-        Uses listed average HP and first listed AC (baseline attire). Does not
-        interpret special abilities, alternative AC clauses, or tactics prose.
-        The caller owns persistence and decides whether combat actually occurs.
+        Explicit selection includes noncombatant/speculative creatures; the
+        regional combat director separately filters default hostile candidates.
         """
-        from dm_engine.state import AbilityScores, CharacterState
-
+        from dm_engine.actor_factory import ActorFactory
         if not instance_id:
             raise ValueError("A creature instance ID is required")
-        candidates = {entry["creature_id"]: entry for entry in self.region_creatures(region_id, include_speculative=True)}
-        if creature_id not in candidates:
-            raise ValueError(f"{creature_id!r} is not a catalogued creature in {region_id}")
-        definition = candidates[creature_id]["definition"]
-        stats = definition["mechanical_stats"]
+        npc = ActorFactory(self.data_dir).creature(
+            campaign_id, region_id, creature_id, instance_id,
+            rank=rank, allow_nonhostile=True,
+        )
+        npc.id = instance_id
+        return npc, {"character_id": instance_id, "side": "npc",
+                     "dex_modifier": (npc.ability_scores.dexterity-10)//2,
+                     "hp_at_start": npc.hp_current}
 
-        def leading_int(field: str) -> int:
-            match = re.match(r"^([0-9]+)", str(stats[field]))
-            if not match:
-                raise ValueError(f"Unparseable {creature_id} {field}: {stats[field]}")
-            return int(match.group(1))
-
-        scores = AbilityScores(**{name: stats[name] for name in (
-            "strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")})
-        hp = leading_int("hit_points")
-        npc = CharacterState(id=instance_id, campaign_id=campaign_id,
-                             character_type="npc", name=definition.get("name_en", creature_id),
-                             ability_scores=scores, hp_current=hp, hp_max=hp,
-                             ac=leading_int("armor_class"), speed=leading_int("speed"))
-        spec = {"character_id": instance_id, "side": "npc",
-                "dex_modifier": (scores.dexterity - 10) // 2, "hp_at_start": hp}
-        return npc, spec
+    def creature_profile(self, creature_id: str) -> dict[str, Any]:
+        """Exact threat, stat variants, actions and exclusive loot for a creature."""
+        c = self.lookup("creature", creature_id)
+        return {"creature_id": creature_id, "name":c["name_en"], "regions":c["region_ids"],
+                "source_refs":c.get("source_refs",[]),"evidence_status":c.get("evidence_status","legacy textual adaptation"),
+                "description":c.get("pliny_description"),**c["encounter_profile"], "actions":c["actions"]}
 
     def region_lore(self, region_id: str) -> dict[str, Any]:
         """Return geography, local peoples, resources, and natural phenomena."""
@@ -188,6 +179,9 @@ class WorldCatalog:
                 "location": "location_ids", "faction": "faction_ids"}
         if kind not in keys:
             raise ValueError(f"Unsupported regional content kind: {kind}")
+        if kind == "creature":
+            return [{"id": row["creature_id"], "definition": row["definition"]}
+                    for row in self.region_creatures(region_id)]
         pack = self.region_bible(region_id)
         return [{"id": entry_id, "definition": self.lookup(kind, entry_id)}
                 for entry_id in pack.get(keys[kind], [])]
@@ -213,7 +207,7 @@ class WorldCatalog:
 
     def resolve_creature_attack(self, region_id: str, creature_id: str, action_id: str,
                                 *, target_ac: int, distance_ft: int, seed: int,
-                                action_key: str) -> dict[str, Any]:
+                                action_key: str, rank: str = "typical") -> dict[str, Any]:
         """Roll an authored basic attack without mutating game state.
 
         Caller validates turn/action economy, line-of-sight, target, conditions,
@@ -235,8 +229,11 @@ class WorldCatalog:
             raise ValueError("A unique action key and valid target AC are required")
         if type(distance_ft) is not int or not 0 <= distance_ft <= action["range_ft"]:
             raise ValueError("Target outside attack range")
-        stats = definition["mechanical_stats"]
-        mod = (stats[action["attack_ability"]] - 10) // 2 + action["proficiency_bonus"]
+        if rank not in definition["encounter_profile"]["variants"]:
+            raise ValueError("Unknown creature rank")
+        variant=definition["encounter_profile"]["variants"][rank]
+        stats=variant["ability_scores"]
+        mod = (stats[action["attack_ability"]] - 10) // 2 + variant["proficiency_bonus"]
         stream = f"creature-attack:{region_id}:{creature_id}:{action_id}:{action_key}"
         rng = RNGService(seed)
         resolution = resolve_attack(rng.roll_d20(stream + ":hit"), mod, target_ac)
@@ -253,7 +250,7 @@ class WorldCatalog:
             expression = f"{count}d{sides}{damage_mod:+d}"
             damage_roll = rng.roll(stream + ":damage", expression)
             damage = max(0, damage_roll.total)
-        return {"creature_id": creature_id, "action_id": action_id,
+        return {"creature_id": creature_id, "action_id": action_id, "rank":rank,
                 "action_key": action_key, "resolution": asdict(resolution),
                 "damage_roll": asdict(damage_roll) if damage_roll else None,
                 "raw_damage": damage, "damage_type": action["damage_type"],

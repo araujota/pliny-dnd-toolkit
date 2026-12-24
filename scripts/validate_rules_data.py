@@ -234,6 +234,85 @@ def validate_loot(errors: list[str]) -> None:
                 errors.append(f"Loot region {region}: missing magic item {item_id!r}")
 
 
+def validate_encounter_data(errors: list[str]) -> None:
+    """Cross-reference every new region/build/profile and enforce loot isolation."""
+    import re
+    from fractions import Fraction
+
+    world=load_json(WORLD_DIR/"natural_history.json").get("creatures",{})
+    regions=load_json(WORLD_DIR/"regions.json").get("regions",{})
+    rules=load_json(RULES_DIR/"pliny_items.json")
+    core=load_json(RULES_DIR/"items.json").get("items",{})
+    items={**core,**rules.get("weapons",{}),**rules.get("equipment",{}),**rules.get("trade_goods",{})}
+    tables=load_json(WORLD_DIR/"loot_tables.json")
+    common_goods={i for t in tables["regional_loot_themes"].values() for i in t["trade_goods"]}
+    common_goods|={i for band in tables["enemy_loot_by_cr"].values() for i in band["items"]["mundane_table"]}
+    gen=load_json(RULES_DIR/"npc_generation.json")
+    classes=load_json(RULES_DIR/"classes.json")
+    class_ids=set(classes["classes"])|set(classes["new_classes"])
+    progress=load_json(RULES_DIR/"progression.json")
+    spells=load_json(RULES_DIR/"pliny_spells.json")["spells"]
+    if set(regions)!=set(gen.get("regions",{})) or set(regions)!=set(tables["regional_loot_themes"]):
+        errors.append("Regional NPC generation/loot must cover exactly every region")
+    if class_ids!=set(gen.get("classes",{})) or class_ids!=set(gen.get("subclass_builds",{})):
+        errors.append("NPC generation must cover all classes/subclasses")
+    for rid,cfg in gen["regions"].items():
+        if not cfg.get("name_pool") or not cfg.get("class_pool") or not set(cfg["class_pool"])<=class_ids:
+            errors.append(f"NPC generation {rid}: missing names or invalid class pool")
+        for item_id in cfg["weapons"]+cfg["armor"]+[cfg["shield"]]:
+            if item_id not in items:errors.append(f"NPC generation {rid}: invalid equipment {item_id}")
+    abilities={"strength","dexterity","constitution","intelligence","wisdom","charisma"}
+    for cid,cfg in gen["classes"].items():
+        if set(cfg["ability_priority"])!=abilities or len(cfg["ability_priority"])!=6:
+            errors.append(f"NPC generation {cid}: invalid priority list")
+        sub=gen["subclass_builds"].get(cid,{})
+        if set(sub)!=set(progress["subclass_definitions"].get(cid,{})):
+            errors.append(f"NPC generation {cid}: missing subclass profile")
+        for key,values in sub.items():
+            if not set(values.get("priority",[]))<=abilities or not set(values.get("spells",[]))<=set(spells):
+                errors.append(f"NPC generation {cid}/{key}: bad build reference")
+    owned={}
+    conditions=set(load_json(RULES_DIR/"conditions.json"))
+    for cid,c in world.items():
+        prefix=f"Creature {cid}"
+        try:
+            if not set(c["region_ids"])<=set(regions)|{"all"}: raise ValueError("unknown region")
+            profile=c["encounter_profile"];ranks=profile["variants"]
+            if set(ranks)!={"lesser","typical","greater"}: raise ValueError("missing variants")
+            ratings=[Fraction(ranks[r]["challenge_rating"]) for r in ("lesser","typical","greater")]
+            if ratings!=sorted(ratings) or ratings[1]!=Fraction(str(c["mechanical_stats"]["challenge_rating"])):
+                raise ValueError("invalid challenge range")
+            levels=[ranks[r]["encounter_level"] for r in ("lesser","typical","greater")]
+            if levels!=sorted(levels) or not all(1<=x<=20 for x in levels):raise ValueError("invalid level range")
+            if not profile["strength_rationale"] or not c["actions"]:raise ValueError("missing lore/action")
+            for rank,v in ranks.items():
+                if v["hp"]<1 or v["ac"]<1 or not set(v["ability_scores"])==abilities or not all(1<=x<=30 for x in v["ability_scores"].values()):
+                    raise ValueError(f"invalid variant {rank}")
+                if v["loot_tier"] not in tables["enemy_loot_by_cr"] or v["xp"]<1:
+                    raise ValueError("invalid loot tier or XP")
+            for action_id,action in c["actions"].items():
+                if action["resolution"] not in {"single_attack_roll","saving_throw"} or not re.fullmatch(r"\d+d(4|6|8|10|12|20|100)",action["damage_dice"]) or action["range_ft"]<0:
+                    raise ValueError(f"invalid {action_id} action/dice")
+                if action["resolution"]=="single_attack_roll" and (action["attack_ability"] not in abilities or action["damage_ability"] not in abilities):
+                    raise ValueError(f"invalid {action_id} ability")
+                if action["resolution"]=="saving_throw" and (action["save_ability"] not in abilities or action.get("condition_on_failure") not in conditions|{None}):
+                    raise ValueError(f"invalid {action_id} save/condition")
+            policy=profile["loot"]["policy"]
+            if policy not in {"animal","monster","carried","manifest","sacred","peaceful"}:raise ValueError("invalid loot policy")
+            if policy in {"sacred","peaceful"} and (profile["default_hostile_candidate"] or profile["loot"]["exclusive_drops"]):
+                raise ValueError("sacred/peaceful creature has inappropriate default hostility or drops")
+            for drop in profile["loot"]["exclusive_drops"]:
+                iid=drop["item_id"]
+                if iid in common_goods or iid in owned or items[iid]["exclusive_creature_id"]!=cid or not 0<=drop["chance"]<=1 or type(drop["quantity"]) is not int or drop["quantity"]<1:
+                    raise ValueError(f"invalid exclusive drop {iid}")
+                owned[iid]=cid
+        except (KeyError,TypeError,ValueError,ZeroDivisionError) as exc:
+            errors.append(f"{prefix}: {exc}")
+    for iid,item in items.items():
+        if "exclusive_creature_id" in item and owned.get(iid)!=item["exclusive_creature_id"]:
+            errors.append(f"Orphaned exclusive creature item {iid}")
+
+
 def main() -> int:
     """Run all validations. Returns 0 on success, 1 on failure."""
     errors: list[str] = []
@@ -244,6 +323,7 @@ def main() -> int:
     validate_patrons(errors)
     validate_languages(errors)
     validate_loot(errors)
+    validate_encounter_data(errors)
 
     if errors:
         print(f"VALIDATION FAILED: {len(errors)} error(s)")
