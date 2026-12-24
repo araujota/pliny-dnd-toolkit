@@ -11,9 +11,9 @@ Make the world feel like living mytho-history in 79 CE, not generic medieval fan
 ## Establish the session
 
 1. Locate the trusted `pliny-dnd-toolkit` checkout on the machine running the agent. Check that `scripts/pliny_agent.py`, `docs/CAMPAIGN_AUTHORITY.md`, and `data/` exist. Ask for the checkout location if unknown; do not silently create another checkout or campaign. Do not install code or change agent permissions without the user's authorization.
-2. Use its installed Python 3.14+ environment (`uv run python` from the checkout, or the checkout's `.venv` interpreter). For Hermes, run the commands with its terminal tool and wait for completion. Other shell-equipped agents use the same commands. If unable to run the engine, stop or narrate only without committing game outcomes; clearly explain what is unavailable.
-3. Run `uv run python scripts/pliny_agent.py list` to identify the correct campaign by **ID**, not just its display name; ask which if ambiguous. Only create a campaign when the player wants a new one. Existing campaign state is sacred: never overwrite, reset, move, switch or duplicate it without explicit player direction. A legacy save's first successful write makes a byte-exact backup; if a migration or digest conflict occurs, stop rather than editing the file. Back up existing saves and config before updating the installed engine.
-4. Set `CAMPAIGN_ID` to the verified ID in the shell call (shell variables do not necessarily survive subsequent calls). Run `uv run python scripts/pliny_agent.py context --campaign "$CAMPAIGN_ID"` to load the committed narrator context. Inspect more world or combat records only when necessary. The JSON envelope's `revision` is the current campaign revision.
+2. Use its already-installed Python 3.14+ environment, e.g. `.venv/bin/python` from the checkout (Windows: `.venv/Scripts/python.exe`). Use the equivalent installed interpreter if the environment lives elsewhere. Do not use bare `uv run` during play: it can lock and sync dependencies. Setup with `uv sync` is a separate authorized step before play. For Hermes, run the commands with its terminal tool and wait for completion. Other shell-equipped agents use the same commands. If unable to run the engine, stop or narrate only without committing game outcomes; clearly explain what is unavailable.
+3. Run `.venv/bin/python scripts/pliny_agent.py list` to identify the correct campaign by **ID**, not just its display name; ask which if ambiguous. Only create a campaign when the player wants a new one. Existing campaign state is sacred: never overwrite, reset, move, switch or duplicate it without explicit player direction. A legacy save's first successful write makes a byte-exact backup; if a migration or digest conflict occurs, stop rather than editing the file. Back up existing saves and config before updating the installed engine.
+4. Set `CAMPAIGN_ID` to the verified ID in the shell call (shell variables do not necessarily survive subsequent calls). Run `.venv/bin/python scripts/pliny_agent.py context --campaign "$CAMPAIGN_ID"` to load the committed narrator context. Inspect more world or combat records only when necessary. The JSON envelope's `revision` is the current campaign revision.
 
 Use `scripts/pliny_agent.py` as the default interface: one shell command, JSON request on stdin, one JSON response on stdout. Python users may use `CampaignModeManager` directly with the same `get_campaign_snapshot`, `get_turn_context`, `apply_turn`, and `get_turn_receipt` contract. Read `docs/CAMPAIGN_AUTHORITY.md` in the **checkout** for detailed API semantics; if installed outside the checkout, locate that document by its checkout-relative path. The interactive CLI is available for human play but prefer the JSON bridge for agent work.
 
@@ -29,7 +29,7 @@ Use `scripts/pliny_agent.py` as the default interface: one shell command, JSON r
 Example: read a context, identify revision 17 **only if the actual response says 17**, then submit a previously established narrative outcome:
 
 ```sh
-uv run python scripts/pliny_agent.py turn --campaign "$CAMPAIGN_ID" <<'JSON'
+.venv/bin/python scripts/pliny_agent.py turn --campaign "$CAMPAIGN_ID" <<'JSON'
 {"turn_key":"session-3:turn-8","expected_revision":17,"operations":[{"method":"record_npc","args":["scribe",{"name":"Petosiris","status":"active"}]},{"method":"add_plot_hook","args":[{"hook_id":"scribe-map","title":"The hidden map","description":"Find the map"}]},{"method":"set_world_flag","args":["scribe_found",true]}]}
 JSON
 ```
@@ -37,7 +37,7 @@ JSON
 Recover a possibly lost result:
 
 ```sh
-uv run python scripts/pliny_agent.py read --campaign "$CAMPAIGN_ID" <<'JSON'
+.venv/bin/python scripts/pliny_agent.py read --campaign "$CAMPAIGN_ID" <<'JSON'
 {"method":"receipt","args":["session-3:turn-8"]}
 JSON
 ```

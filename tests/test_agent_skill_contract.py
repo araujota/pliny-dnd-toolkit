@@ -41,6 +41,8 @@ def test_skill_mirrors_are_identical_and_portable():
     assert '\n---\n' in text and len(text.splitlines()) < 500
     for token in ('apply_turn', 'expected_revision', 'already_applied', 'receipt', 'discover_dungeon', 'dungeon_map', 'never award combat XP again'):
         assert token.lower() in text.lower()
+    assert '.venv/bin/python scripts/pliny_agent.py' in text
+    assert 'uv run python scripts/pliny_agent.py' not in text
     subprocess.run([sys.executable, str(ROOT/'scripts/sync_agent_skills.py')], check=True, capture_output=True)
 
 

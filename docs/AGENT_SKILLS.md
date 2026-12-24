@@ -4,7 +4,7 @@ The `pliny-dm` skill is a portable Agent Skills document, shipped **inside this 
 
 ## Setup
 
-1. Back up existing campaign files and `campaign_mode_config.json` before updating. Use a trusted checkout containing the versioned campaign authority and `scripts/pliny_agent.py`. Run `uv sync` to install its Python environment. Confirm that the agent's shell is actually operating on the same machine and checkout as the campaign (remote and local files are not interchangeable).
+1. Back up existing campaign files and `campaign_mode_config.json` before updating. Use a trusted checkout containing the versioned campaign authority and `scripts/pliny_agent.py`. Run `uv sync` to install its Python environment as a separate setup step before play. Confirm that the agent's shell is actually operating on the same machine and checkout as the campaign (remote and local files are not interchangeable).
 2. Start the chosen agent **in the checkout** and explicitly activate `pliny-dm`. If the harness asks about project trust or tool permission, review the repo and authorize it only if you want the agent to run it. Do not grant broad global shell permission solely to play a campaign.
 3. Ask: “Use the `pliny-dm` skill. List my campaigns; let me choose the one to resume.” If there is a single named target and you want to resume it, give its exact ID or name. The agent then reads the committed context.
 4. For each move, the agent calls the engine synchronously; it narrates after receiving a success receipt. If an engine write fails, an action is rejected, or the response gets lost, it stops or resolves the receipt from committed state before advancing.
@@ -29,17 +29,19 @@ Cloud-hosted agents cannot play a campaign that only exists locally on your PC u
 
 ## Shell interface (all runtimes)
 
-`uv run python scripts/pliny_agent.py list` returns campaign IDs. Choose explicitly; never default to the newest campaign based just on a vague prompt. The `--campaign` option is required for `status`, `context`, `read`, and `turn`. For use from another directory, invoke the script through the correct checkout's installed interpreter. The script's optional `--root` is for an **explicit** data/template root (for example a disposable test fixture), not an inferred alternative campaign location.
+Use the already-installed checkout interpreter for gameplay (shown as `.venv/bin/python`; on Windows, substitute `.venv/Scripts/python.exe`). Bare `uv run` can [automatically lock and sync dependencies](https://docs.astral.sh/uv/concepts/projects/sync/#automatic-lock-and-sync); keep dependency installation separate from gameplay.
+
+`.venv/bin/python scripts/pliny_agent.py list` returns campaign IDs. Choose explicitly; never default to the newest campaign based just on a vague prompt. The `--campaign` option is required for `status`, `context`, `read`, and `turn`. For use from another directory, invoke the script through the correct checkout's installed interpreter. The script's optional `--root` is for an **explicit** data/template root (for example a disposable test fixture), not an inferred alternative campaign location.
 
 ```sh
 # Only create when requested; avoid retrying create if the response is lost.
-uv run python scripts/pliny_agent.py create <<'JSON'
+.venv/bin/python scripts/pliny_agent.py create <<'JSON'
 {"campaign_name":"Across the Nile","starting_region":"aegyptus","master_seed":79}
 JSON
 
 # Replace with the verified ID returned by create or list.
-uv run python scripts/pliny_agent.py context --campaign "$CAMPAIGN_ID"
-uv run python scripts/pliny_agent.py read --campaign "$CAMPAIGN_ID" <<'JSON'
+.venv/bin/python scripts/pliny_agent.py context --campaign "$CAMPAIGN_ID"
+.venv/bin/python scripts/pliny_agent.py read --campaign "$CAMPAIGN_ID" <<'JSON'
 {"method":"regional_content","args":["aegyptus","creature"]}
 JSON
 ```
