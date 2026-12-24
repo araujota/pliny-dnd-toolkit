@@ -229,7 +229,7 @@ class CampaignModeManager:
             encoding='utf-8'
         )
     
-    def enter_mode(self, campaign_id: Optional[str] = None) -> Dict[str, Any]:
+    def enter_mode(self, campaign_id: Optional[str] = None, *, select: bool = True) -> Dict[str, Any]:
         """Enter Pliny Historical Campaign mode.
         
         Args:
@@ -239,7 +239,7 @@ class CampaignModeManager:
             Campaign state dictionary
         """
         if campaign_id:
-            return self._load_campaign(campaign_id)
+            return self._load_campaign(campaign_id, select=select)
         else:
             # Load most recent campaign
             return self._load_most_recent_campaign()
@@ -345,7 +345,7 @@ class CampaignModeManager:
         self._bind(campaign)
         return deepcopy(campaign)
     
-    def _load_campaign(self, campaign_id: str) -> Dict[str, Any]:
+    def _load_campaign(self, campaign_id: str, *, select: bool = True) -> Dict[str, Any]:
         """Load a campaign by ID.
         
         Args:
@@ -371,10 +371,11 @@ class CampaignModeManager:
 
         self._bind(campaign)
 
-        # Update config
-        self.config["campaign_state"]["current_campaign_id"] = campaign_id
-        self._save_config()
-        
+        # Explicit agent calls can load a campaign without altering the UI selection.
+        if select:
+            self.config["campaign_state"]["current_campaign_id"] = campaign_id
+            self._save_config()
+
         return deepcopy(campaign)
     
     def _load_most_recent_campaign(self) -> Dict[str, Any]:
