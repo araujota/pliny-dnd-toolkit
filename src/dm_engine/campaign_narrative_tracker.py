@@ -11,6 +11,7 @@ This module provides:
 from __future__ import annotations
 
 import json
+from dm_engine.campaign_repository import CampaignRepository, tracker_write, tracker_read
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -97,35 +98,37 @@ class CampaignNarrativeTracker:
     
     def __init__(self, campaign_path: Path):
         self.campaign_path = campaign_path
-        self.campaign = self._load_campaign()
-        self.npc_registry = self.campaign.get('npc_registry', {})
-        self.narrative_beats = self.campaign.get('narrative_beats', [])
-        self.locations = self.campaign.get('locations', {})
-        self.relationship_map = self.campaign.get('relationship_map', {})
-    
-    def _load_campaign(self) -> dict[str, Any]:
-        """Load campaign JSON."""
-        with open(self.campaign_path) as f:
-            return json.load(f)
-    
+        self.repository=CampaignRepository(campaign_path)
+        self._in_transaction=False
+        self._bind_campaign(self.repository.read())
+
+    def _bind_campaign(self,campaign):
+        self.campaign=campaign
+        self.npc_registry = campaign.get('npc_registry', {})
+        self.narrative_beats = campaign.get('narrative_beats', [])
+        self.locations = campaign.get('locations', {})
+        self.relationship_map = campaign.get('relationship_map', {})
+
     def _save_campaign(self):
-        """Save campaign JSON."""
-        with open(self.campaign_path, 'w') as f:
-            json.dump(self.campaign, f, indent=2)
-    
+        # The surrounding operation commits once, under the repository lock.
+        if not self._in_transaction:raise RuntimeError("Use a tracker mutation API")
+
     # NPC methods
+    @tracker_read
     def get_npc(self, npc_id: str) -> NPC | None:
         """Get NPC by ID."""
         if npc_id in self.npc_registry:
             return NPC.from_dict(npc_id, self.npc_registry[npc_id])
         return None
     
+    @tracker_write
     def add_npc(self, npc_id: str, npc_data: dict[str, Any]):
         """Add or update NPC."""
         self.npc_registry[npc_id] = npc_data
         self.campaign['npc_registry'] = self.npc_registry
         self._save_campaign()
     
+    @tracker_write
     def update_npc_interaction(self, npc_id: str, interaction_notes: str = ""):
         """Update last interaction date and add notes."""
         if npc_id not in self.npc_registry:
@@ -144,6 +147,7 @@ class CampaignNarrativeTracker:
         
         return npc
     
+    @tracker_read
     def get_npcs_by_faction(self, faction: str) -> list[NPC]:
         """Get all NPCs in a faction."""
         npcs = []
@@ -152,6 +156,7 @@ class CampaignNarrativeTracker:
                 npcs.append(NPC.from_dict(npc_id, npc_data))
         return npcs
     
+    @tracker_read
     def get_npcs_by_status(self, status: str) -> list[NPC]:
         """Get all NPCs with a specific status."""
         npcs = []
@@ -161,17 +166,20 @@ class CampaignNarrativeTracker:
         return npcs
     
     # Narrative beat methods
+    @tracker_write
     def add_narrative_beat(self, beat: NarrativeBeat):
         """Add a narrative beat."""
         self.narrative_beats.append(beat.to_dict())
         self.campaign['narrative_beats'] = self.narrative_beats
         self._save_campaign()
     
+    @tracker_read
     def get_narrative_beats(self, limit: int = 10) -> list[NarrativeBeat]:
         """Get recent narrative beats."""
         recent = self.narrative_beats[-limit:]
         return [NarrativeBeat.from_dict(beat) for beat in recent]
     
+    @tracker_read
     def get_beats_by_npc(self, npc_id: str) -> list[NarrativeBeat]:
         """Get all beats involving an NPC."""
         beats = []
@@ -180,6 +188,7 @@ class CampaignNarrativeTracker:
                 beats.append(NarrativeBeat.from_dict(beat_data))
         return beats
     
+    @tracker_read
     def get_beats_by_location(self, location: str) -> list[NarrativeBeat]:
         """Get all beats at a location."""
         beats = []
@@ -189,16 +198,19 @@ class CampaignNarrativeTracker:
         return beats
     
     # Location methods
+    @tracker_read
     def get_location(self, location_id: str) -> dict[str, Any] | None:
         """Get location by ID."""
         return self.locations.get(location_id)
     
+    @tracker_write
     def add_location(self, location_id: str, location_data: dict[str, Any]):
         """Add or update location."""
         self.locations[location_id] = location_data
         self.campaign['locations'] = self.locations
         self._save_campaign()
     
+    @tracker_read
     def get_npcs_at_location(self, location_id: str) -> list[NPC]:
         """Get all NPCs at a location."""
         location = self.get_location(location_id)
@@ -210,20 +222,24 @@ class CampaignNarrativeTracker:
                 for npc_id in npc_ids if npc_id in self.npc_registry]
     
     # Relationship methods
+    @tracker_read
     def get_relationships(self, entity_id: str) -> dict[str, Any] | None:
         """Get relationships for an entity."""
         return self.relationship_map.get(entity_id)
     
+    @tracker_read
     def get_allies(self, entity_id: str) -> list[str]:
         """Get allies of an entity."""
         rels = self.get_relationships(entity_id)
         return rels.get('allies', []) if rels else []
     
+    @tracker_read
     def get_enemies(self, entity_id: str) -> list[str]:
         """Get enemies of an entity."""
         rels = self.get_relationships(entity_id)
         return rels.get('enemies', []) if rels else []
     
+    @tracker_write
     def update_relationship(self, entity_id: str, relationship_type: str, target_id: str):
         """Add a relationship."""
         if entity_id not in self.relationship_map:
@@ -239,6 +255,7 @@ class CampaignNarrativeTracker:
         self._save_campaign()
     
     # Query methods for gameplay
+    @tracker_read
     def get_campaign_context(self) -> dict[str, Any]:
         """Get full campaign context for DM reference."""
         return {
@@ -248,6 +265,7 @@ class CampaignNarrativeTracker:
             "relationships": self.relationship_map
         }
     
+    @tracker_read
     def summarize_campaign(self) -> str:
         """Get a summary of the campaign state."""
         summary_lines = []

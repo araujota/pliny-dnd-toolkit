@@ -117,6 +117,46 @@ def _apply_event(state: CampaignState, event: GameEvent) -> None:
                         char.inventory.pop(i)
                     break
 
+    elif event.event_type == "spell_slot_expend":
+        char=state.characters.get(payload["character_id"])
+        if char:char.spell_slots[int(payload["spell_level"])]=(payload["slots_remaining"],payload["slots_max"])
+    elif event.event_type == "spell_slots_restored":
+        char=state.characters.get(payload["character_id"])
+        if char:char.spell_slots={int(k):(v,v) for k,v in payload["slots"].items()}
+    elif event.event_type == "spell_slots_recovered":
+        char=state.characters.get(payload["character_id"])
+        if char:char.spell_slots[0]=(payload["slots"],payload["slots"])
+    elif event.event_type == "condition_duration_set":
+        char=state.characters.get(payload["character_id"])
+        if char:char.conditions.setdefault(payload["condition_id"],{})["expiry_time_hours"]=payload["expiry_time_hours"]
+    elif event.event_type == "condition_expired":
+        char=state.characters.get(payload["character_id"])
+        if char:char.conditions.pop(payload["condition_id"],None)
+    elif event.event_type == "character_moved":
+        char=state.characters.get(payload["character_id"])
+        if char:char.location_id=payload["to_location"]
+    elif event.event_type == "item_transferred":
+        source=payload["from_character"];target=payload["to_character"]
+        if source in state.characters and target in state.characters:
+            _inventory_delta(state.characters[source],payload["item_id"],-payload["quantity"])
+            _inventory_delta(state.characters[target],payload["item_id"],payload["quantity"])
+    elif event.event_type == "location_connection_added":
+        a,b=payload["location_id"],payload["connected_to"]
+        if a in state.locations and b in state.locations:
+            if b not in state.locations[a].neighbors:state.locations[a].neighbors.append(b)
+            if a not in state.locations[b].neighbors:state.locations[b].neighbors.append(a)
+    elif event.event_type == "location_exploration_updated":
+        loc=state.locations.get(payload["location_id"])
+        if loc:loc.exploration_state=payload["new_state"]
+    elif event.event_type in {"item_picked_up","item_dropped"}:
+        char=state.characters.get(payload["character_id"]);loc=state.locations.get(payload["location_id"]);item=payload["item_id"]
+        if char and loc:
+            if event.event_type=="item_picked_up":
+                if item in loc.items_present:loc.items_present.remove(item)
+                _inventory_delta(char,item,payload["quantity"])
+            else:
+                _inventory_delta(char,item,-payload["quantity"])
+                if item not in loc.items_present:loc.items_present.append(item)
     elif event.event_type == "world_flag_set":
         flag_key = payload.get("flag_key")
         value = payload.get("value")
@@ -128,54 +168,34 @@ def _apply_event(state: CampaignState, event: GameEvent) -> None:
     # mutate campaign state in MVP — they're logged for audit/replay only.
 
 
-def replay_campaign(
-    event_store: EventStore,
-    campaign_id: str,
-    snapshot_blob: str | None = None,
-) -> CampaignState:
-    """Replay a full campaign from its most recent snapshot.
+def _inventory_delta(char,item,quantity):
+    for entry in list(char.inventory):
+        if entry["item_id"]==item:
+            entry["quantity"]+=quantity
+            if entry["quantity"]<0:raise ValueError("Invalid inventory event")
+            if entry["quantity"]==0:char.inventory.remove(entry)
+            return
+    if quantity<0:raise ValueError("Missing inventory item during replay")
+    char.inventory.append({"item_id":item,"quantity":quantity})
 
-    Args:
-        event_store: The event store to query.
-        campaign_id: The campaign to replay.
-        snapshot_blob: Optional explicit snapshot. If None, loads the latest.
 
-    Returns:
-        Reconstructed CampaignState.
+def replay_campaign(event_store: EventStore,campaign_id: str,snapshot_blob: str|None=None,*,snapshot_event_id:int|None=None)->CampaignState:
+    """Replay the isolated legacy SQLite event service from a known anchor.
+
+    Historical SQLite saves may lack creation events. Without a complete
+    snapshot they cannot reconstruct entities; refuse instead of silently
+    returning an empty campaign. JSON live campaigns use CampaignRepository.
     """
+    stored=event_store.load_latest_snapshot(campaign_id)
     if snapshot_blob is None:
-        snapshot_blob = event_store.load_latest_snapshot(campaign_id)
-
-    if snapshot_blob is None:
-        # No snapshot — replay from the beginning
-        events = event_store.get_events(campaign_id)
-        if not events:
-            raise ValueError(f"No events found for campaign {campaign_id}")
-
-        # Create empty campaign state
-        state = CampaignState(
-            id=campaign_id,
-            name="Replayed Campaign",  # Placeholder
-            master_seed=0,  # Will be overwritten by first event
-            game_time=events[0].game_time,
-        )
-
-        for event in events:
-            _apply_event(state, event)
-
-        return state
-
-    # Load snapshot and find the event_id it was taken at
-    # (In a full implementation, we'd store event_id in the snapshot record)
-    # For MVP, we just replay all events from the snapshot
-    snapshot_data = json.loads(snapshot_blob)
-    state = CampaignState.from_dict(snapshot_data)
-
-    # Replay all events after the snapshot
-    # (In a full implementation, we'd filter events by event_id > snapshot_event_id)
-    events = event_store.get_events(campaign_id)
-
-    for event in events:
-        _apply_event(state, event)
-
-    return state
+        if stored is None:raise ValueError("Legacy replay requires a complete anchored snapshot; export the persisted campaign instead")
+        watermark,blob=stored
+    else:
+        blob=json.loads(snapshot_blob)
+        if snapshot_event_id is None:
+            if stored is None or blob!=stored[1]:raise ValueError("Explicit snapshot requires snapshot_event_id")
+            watermark=stored[0]
+        else:watermark=snapshot_event_id
+    if type(watermark)is not int or watermark<0 or watermark>event_store.get_latest_event_id(campaign_id):raise ValueError("Invalid snapshot watermark")
+    if blob.get("id")!=campaign_id:raise ValueError("Snapshot belongs to different campaign")
+    return replay_from_snapshot(json.dumps(blob),event_store.get_events(campaign_id,after_event_id=watermark))

@@ -37,6 +37,10 @@ Available Commands:
   /session                 - Add new session
   /hooks                   - Show plot hooks
   /context                 - Render the current agent turn context
+  /turn <key> <revision> <JSON operations> - Commit all agent-turn writes atomically
+  /createpc <JSON object>  - Create PC (name, class, race, ability_scores, etc.)
+  /characterexport <id>   - Read a detached portable character passport
+  /characterdeparture <key> - Recover a previously committed transfer passport
   /region <id>             - Record current region (no travel simulation)
   /catalog <kind> [id]     - List or inspect exact authored lore entries
   /search <kind> <terms>   - Search the bible, books, sources or catalog IDs
@@ -120,6 +124,7 @@ def cmd_status(manager, args):
     print(f"Campaign: {status['campaign_name']}")
     print(f"Description: {status['campaign_description']}")
     print(f"Status: {status['status']}")
+    print(f"State schema/revision: {status['schema_version']}/{status['revision']}")
     print(f"Session count: {status['session_count']}")
     print(f"Last session: {status['last_session_date']}")
     print(f"Active character: {status['active_character_id']}")
@@ -171,6 +176,7 @@ def cmd_create(manager, args):
 
 def cmd_characters(manager, args):
     """Handle /characters command"""
+    manager._refresh()
     if not manager.active_campaign:
         print("Not in campaign mode. Use /enter first.")
         return
@@ -187,6 +193,7 @@ def cmd_characters(manager, args):
     for char in roster:
         active_marker = " → ACTIVE" if char['character_id'] == manager.active_campaign['characters']['active_character_id'] else ""
         print(f"  {char['character_name']}{active_marker}")
+        print(f"    ID: {char['character_id']}")
         print(f"    Class: {char['character_class']}")
         print(f"    Race: {char['character_race']}")
         print(f"    Level: {char['character_level']}")
@@ -196,6 +203,7 @@ def cmd_characters(manager, args):
 
 def cmd_character(manager, args):
     """Handle /character command"""
+    manager._refresh()
     if not args:
         print("Usage: /character <character_name>")
         return
@@ -221,6 +229,7 @@ def cmd_character(manager, args):
 
 def cmd_sessions(manager, args):
     """Handle /sessions command"""
+    manager._refresh()
     if not manager.active_campaign:
         print("Not in campaign mode. Use /enter first.")
         return
@@ -259,6 +268,7 @@ def cmd_session(manager, args):
 
 def cmd_hooks(manager, args):
     """Handle /hooks command"""
+    manager._refresh()
     if not manager.active_campaign:
         print("Not in campaign mode. Use /enter first.")
         return
@@ -492,6 +502,23 @@ def main():
                     try:
                         handlers[command](manager, args)
                     except (KeyError, ValueError) as error:
+                        print(f"Error: {error}")
+                elif command in {"characterexport", "characterdeparture"}:
+                    try:
+                        if len(args) != 1: raise ValueError("Supply an exact character ID or departure key")
+                        result = manager.export_character(args[0]) if command == "characterexport" else manager.get_character_departure(args[0])
+                        print(json.dumps(result, ensure_ascii=False, indent=2))
+                    except (ValueError, KeyError, TypeError, OSError) as error:
+                        print(f"Error: {error}")
+                elif command in {"turn","createpc"}:
+                    try:
+                        if command=="turn":
+                            if len(args)<3:raise ValueError("Usage: /turn <key> <revision> <JSON operations>")
+                            result=manager.apply_turn(args[0],int(args[1]),json.loads(" ".join(args[2:])))
+                        else:
+                            options=json.loads(" ".join(args));result=manager.create_character(**options)
+                        print(json.dumps(result,ensure_ascii=False,indent=2))
+                    except (ValueError,KeyError,TypeError,OSError) as error:
                         print(f"Error: {error}")
                 elif command in {"profile","npc","actor","encounter","boss","dungeonfight","combat","act","advance","disengage","enemyloot","dungeon","dungeonloot","dungeonroll","dungeontypes","dungeonenter","dungeonmove","dungeonexit","dungeonlook","dungeonmap","dungeonnote","dungeonrest"}:
                     from dm_engine.state import RuleViolationError

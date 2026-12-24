@@ -226,7 +226,16 @@ prompt = tracker.get_level_up_prompt("monachus")
 # - Choice descriptions and options
 ```
 
-### Integration with Campaign Persistence
+### Integration with Campaign Persistence (live manager)
+
+The old standalone tracker is a calculator; actual campaign XP is now owned
+by the versioned manager. Combat victories award XP atomically. Other awards
+and level-up choices use `manager.award_xp` and `manager.apply_level_up`, or
+both in the same `manager.apply_turn` batch. Existing XP tracker history is
+preserved on migration. See [Campaign authority](CAMPAIGN_AUTHORITY.md) for
+receipt and upgrade semantics. Do not write tracker records directly to JSON.
+
+### Legacy standalone serialization reference
 
 The XP tracker can be serialized and stored in the campaign file:
 

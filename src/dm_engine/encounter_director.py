@@ -61,7 +61,6 @@ class EncounterDirector:
     def actor(self,actor_id:str)->CharacterState:
         if actor_id in self.actors: return CharacterState.from_dict(self.actors[actor_id])
         row=self._pc(actor_id)
-        if "combat_state" in row: return CharacterState.from_dict(row["combat_state"])
         return self.factory.player(self.cid,row,self.region)
 
     def _save_actor(self, actor:CharacterState):
@@ -69,13 +68,15 @@ class EncounterDirector:
             self.actors[actor.id]=actor.to_dict()
         else:
             row=self._pc(actor.id)
-            row["combat_state"]=actor.to_dict()
             row["hp_current"]=actor.hp_current
             row["hp_max"]=actor.hp_max
             row["temp_hp"]=actor.temp_hp
             row["spell_slots"]={str(k):list(v) for k,v in actor.spell_slots.items()}
             row["conditions"]=deepcopy(actor.conditions)
             row["inventory"]=deepcopy(actor.inventory)
+            row["hit_dice_current"]=actor.hit_dice_current
+            row["hit_dice_max"]=actor.hit_dice_max
+            row["combat_runtime"]={k:deepcopy(actor.profile[k]) for k in ("temp_hp_effect",) if k in actor.profile}
             # For legacy player equipment preserve other unparsed entries. Remove
             # only an item whose actual thrown attack consumed its last copy.
             if actor.actions:
@@ -279,7 +280,15 @@ class EncounterDirector:
 
     def inspect(self,key:str)->dict:
         e=self.encounters[key]
-        return {**deepcopy(e),"actors":{id:self.actor(id).to_dict() for id in e["party_ids"]+e["enemy_ids"]}}
+        # Departed PCs remain inspectable in completed historical encounters,
+        # but actor() deliberately never makes them playable again.
+        archived = {r["character_id"]: r for r in self.campaign["characters"].get("retired_characters", [])
+                    if isinstance(r, dict) and r.get("status") == "transferred"}
+        def historical(id):
+            if id in archived and e["state"]["status"] not in {"active", "suspended"}:
+                return {**self.factory.player(self.cid, archived[id], e["region_id"]).to_dict(), "retired": True}
+            return self.actor(id).to_dict()
+        return {**deepcopy(e),"actors":{id:historical(id) for id in e["party_ids"]+e["enemy_ids"]}}
 
     @staticmethod
     def _roll_dice(rng,stream,dice,bonus=0,critical=False):
@@ -345,6 +354,29 @@ class EncounterDirector:
         rng=RNGService(self.seed);stream=f"action:{state.id}:{state.current_round}:{actor_id}:{action_id}:{usage['count']}"
         scores=actor.ability_scores.to_dict();tscores=target.ability_scores.to_dict()
         raw=0;effect=False;roll_info={};resolution=spec["resolution"]
+        # World effects are part of the action receipt, not separate narrative
+        # mutations. Resolve region/patron against the same committed snapshot.
+        affinity=None; spell_element=None; settings=self.campaign["settings"]
+        if spec.get("source")=="spell":
+            spell=self.world.lookup("spell",action_id);spell_element=spell.get("elemental_descriptor","balanced")
+            if settings.get("elemental_magic_enabled",True) and spell_element in {"fire","water","earth","air","balanced"} and not healing:
+                from dm_engine.elemental_affinity import resolve_elemental_affinity,get_region_affinity
+                affinity=resolve_elemental_affinity(spell_element,get_region_affinity(self.region),spec.get("slot_level",0),0)
+        def world_damage(amount):
+            value=amount;changes={}
+            if affinity:
+                value=max(0,value+affinity.damage_bonus-affinity.damage_penalty)
+                changes["elemental_delta"]=value-amount
+                changes["elemental_dc_modifier"]=affinity.dc_modifier
+            patron=actor.profile.get("patron_id");gt=self.gs.get("game_time",{})
+            if settings.get("astrology_enabled",True) and patron and gt.get("day_of_week") in ("Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday") and type(gt.get("hour"))is int and 1<=gt["hour"]<=24:
+                if (patron=="sol" and spec.get("damage_type")=="fire") or (patron=="mars" and spec.get("source")=="weapon") or (patron=="notus" and spell_element=="air"):
+                    from dm_engine.patron_hooks import apply_patron_hour_bonus
+                    from dm_engine.wind_selection import select_wind
+                    result=apply_patron_hour_bonus(patron,gt["day_of_week"],gt["hour"],value,active_wind=select_wind(self.region,gt.get("season")).wind_id)
+                    changes["patron_id"]=patron;changes["patron_delta"]=result.final_damage-value;value=result.final_damage
+            if changes:roll_info["world_modifiers"]=changes
+            return value
         if resolution=="single_attack_roll":
             roll=rng.roll_d20(stream+":hit")
             # Basic deterministic condition rules; mutually cancelling adv/disadv.
@@ -359,18 +391,19 @@ class EncounterDirector:
             effect=attack.outcome in (Outcome.HIT,Outcome.CRITICAL_SUCCESS)
             if effect:
                 die=self._roll_dice(rng,stream+":damage",spec["damage_dice"],modifier(scores[spec["damage_ability"]]),attack.outcome==Outcome.CRITICAL_SUCCESS)
-                roll_info["damage"]=asdict(die);raw=max(0,die.total)
+                roll_info["damage"]=asdict(die);raw=world_damage(max(0,die.total))
         elif resolution=="saving_throw":
             dc=spec.get("save_dc") or 8+actor.proficiency_bonus+modifier(scores[spec.get("ability_dc") or spec["casting_ability"]])
+            if affinity:dc+=affinity.dc_modifier
             save=resolve_saving_throw((rng.roll_d20(stream+":save"),),modifier(tscores[spec["save_ability"]]),dc)
             effect=save.outcome==Outcome.FAILURE
             roll_info["save"]=asdict(save)
             if effect or spec.get("half_on_save"):
                 die=self._roll_dice(rng,stream+":damage",spec["damage_dice"])
-                raw=max(0,die.total if effect else die.total//2);roll_info["damage"]=asdict(die)
+                adjusted_roll=world_damage(max(0,die.total));raw=adjusted_roll if effect else adjusted_roll//2;roll_info["damage"]=asdict(die)
         elif resolution=="automatic_damage":
             rolls=[self._roll_dice(rng,stream+f":missile:{i}",spec["damage_dice"]) for i in range(spec.get("missiles",1))]
-            raw=sum(max(0,x.total) for x in rolls);effect=True;roll_info["missiles"]=[asdict(x) for x in rolls]
+            raw=world_damage(sum(max(0,x.total) for x in rolls));effect=True;roll_info["missiles"]=[asdict(x) for x in rolls]
         elif healing:
             bonus=spec.get("healing_bonus",0)
             if resolution=="temporary_hp": bonus=0
@@ -433,6 +466,10 @@ class EncounterDirector:
         receipt={"request":fingerprint,"round":state.current_round,"raw":raw,"hp_before":before,"hp_after":target.hp_current,
                  "temp_hp_before":temp_before,"temp_hp_after":target.temp_hp,"rolls":roll_info,"defeated":target.hp_current==0,
                  "encounter_status":state.status,"reborn":reborn,"already_applied":False}
+        if state.status=="completed":
+            from dm_engine.campaign_progression import victory_xp
+            xp= victory_xp(self.campaign,e,self.actor)
+            if xp:receipt["xp_award"]=deepcopy(xp)
         e["action_receipts"][action_key]=receipt
         if e.get("dungeon_key"):
             self.dungeon().sync(self.dungeons[e["dungeon_key"]]["cells"][e["dungeon_cell"]])
@@ -496,8 +533,6 @@ class EncounterDirector:
             self._save_actor(actor)
         recipient=self._pc(recipient_id)
         summary=add_loot_to_character(recipient,loot)
-        if "combat_state" in recipient:
-            recipient["combat_state"]["inventory"]=deepcopy(recipient["inventory"])
         receipt={"encounter_key":key,"enemy_id":enemy_id,"recipient_id":recipient_id,"region_id":e["region_id"],"loot":loot.to_dict(),"summary":summary,"already_claimed":False}
         self.claims[enemy_id]=receipt
         return deepcopy(receipt)
@@ -540,8 +575,6 @@ class EncounterDirector:
         loot=self.loot.roll_container_loot(cell["type"],d["request"]["region_id"],"dungeon:"+key,container_id,strict_region=True)
         recipient=self._pc(recipient_id)
         summary=add_loot_to_character(recipient,loot)
-        if "combat_state" in recipient:
-            recipient["combat_state"]["inventory"]=deepcopy(recipient["inventory"])
         receipt={"dungeon_key":key,"container_id":container_id,"region_id":d["request"]["region_id"],"recipient_id":recipient_id,"loot":loot.to_dict(),"summary":summary,"already_claimed":False}
         cell["receipt"]=receipt
         return deepcopy(receipt)

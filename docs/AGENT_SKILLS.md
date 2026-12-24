@@ -1,0 +1,59 @@
+# Run Pliny with your agent
+
+The `pliny-dm` skill is a portable Agent Skills document, shipped **inside this repository**, not an automatic global agent installation. It teaches the agent how to use the engine, keep state changes blocking and idempotent, respect the dungeon map and grounded lore, and narrate only committed outcomes. It does not change agent permissions, connect a service, submit gameplay without the player's request, or install anything on its own.
+
+## Setup
+
+1. Back up existing campaign files and `campaign_mode_config.json` before updating. Use a trusted checkout containing the versioned campaign authority and `scripts/pliny_agent.py`. Run `uv sync` to install its Python environment as a separate setup step before play. Confirm that the agent's shell is actually operating on the same machine and checkout as the campaign (remote and local files are not interchangeable).
+2. Start the chosen agent **in the checkout** and explicitly activate `pliny-dm`. If the harness asks about project trust or tool permission, review the repo and authorize it only if you want the agent to run it. Do not grant broad global shell permission solely to play a campaign.
+3. Ask: “Use the `pliny-dm` skill. List my campaigns; let me choose the one to resume.” If there is a single named target and you want to resume it, give its exact ID or name. The agent then reads the committed context.
+4. For each move, the agent calls the engine synchronously; it narrates after receiving a success receipt. If an engine write fails, an action is rejected, or the response gets lost, it stops or resolves the receipt from committed state before advancing.
+
+## Agent discovery paths
+
+There is **one canonical skill** at [`.agents/skills/pliny-dm/SKILL.md`](../.agents/skills/pliny-dm/SKILL.md). Native mirrors are committed byte-identical for Claude Code and OpenClaw; update the canonical file and run `python scripts/sync_agent_skills.py --write` rather than editing copies independently.
+
+| Agent | How to use from this checkout |
+|---|---|
+| Hermes Agent | Its project skill discovery reads `.agents/skills/` in a git checkout. If the repo is not trusted yet, review it, then from the checkout run `hermes skills trust` yourself. Start a Hermes session there and invoke `/pliny-dm`. [Hermes project skills and trust](https://hermesagent.com/docs/user-guide/features/skills#project-local-skills). |
+| OpenAI Codex CLI / IDE | The `.agents/skills/` project directory is the canonical source. From the checkout select `pliny-dm` via `/skills` or mention `$pliny-dm`. [OpenAI skills guide](https://developers.openai.com/codex/skills). |
+| Claude Code | The native `.claude/skills/pliny-dm/SKILL.md` copy is included. Open the checkout, then invoke `/pliny-dm`. [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load). |
+| Gemini CLI | It supports the common `.agents/skills/` alias. Use `/skills list` to confirm discovery, and ask to use `pliny-dm`; allow activation if prompted. [Gemini CLI agent skills](https://geminicli.com/docs/cli/skills/). |
+| GitHub Copilot CLI / supported IDE agent | It supports project `.agents/skills/` (or `.claude/skills/`). Ask to use `pliny-dm` from the repository. [GitHub's agent skill setup](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills). |
+| OpenClaw | If the checkout is the agent's workspace, the `skills/pliny-dm/SKILL.md` mirror is available. Otherwise copy the skill directory to the intended workspace's `skills/` after reviewing it. [OpenClaw skills](https://docs.openclaw.ai/tools/skills). |
+| Cursor / Grok Build and other Agent Skills-compatible tools | Select the canonical skill via the project's `.agents/skills/` discovery if supported by your version, or import the folder through the harness's documented skill installation workflow. No plugin or global installation is required in compatible workspace agents. [Agent Skills documentation](https://docs.grok.com/build/agents-window/skills). |
+
+If an older Hermes release or a session outside the checkout cannot discover project skills, inspect existing `pliny-dm` skills before adding a copy to the configured Hermes skill directory (default `~/.hermes/skills/pliny-dm/`). Alternatively, configure Hermes's `skills.external_dirs` to include the checkout's `.agents/skills` using the documented Hermes configuration. Do not overwrite a custom existing skill without review. When activating outside the checkout, give the agent its absolute engine path. A skill copied to a user's home must be refreshed when this repo changes; repository discovery avoids stale copies.
+
+Cloud-hosted agents cannot play a campaign that only exists locally on your PC unless they have authorized access to the checkout and save. Do not use a cloud code-review agent to mutate a real local campaign. These are documented compatibility paths, not a claim that every external harness was installed or independently run by this repository's test suite.
+
+## Shell interface (all runtimes)
+
+Use the already-installed checkout interpreter for gameplay (shown as `.venv/bin/python`; on Windows, substitute `.venv/Scripts/python.exe`). Bare `uv run` can [automatically lock and sync dependencies](https://docs.astral.sh/uv/concepts/projects/sync/#automatic-lock-and-sync); keep dependency installation separate from gameplay.
+
+`.venv/bin/python scripts/pliny_agent.py list` returns campaign IDs. Choose explicitly; never default to the newest campaign based just on a vague prompt. The `--campaign` option is required for `status`, `context`, `read`, and `turn`. For use from another directory, invoke the script through the correct checkout's installed interpreter. The script's optional `--root` is for an **explicit** data/template root (for example a disposable test fixture), not an inferred alternative campaign location.
+
+```sh
+# Only create when requested; avoid retrying create if the response is lost.
+.venv/bin/python scripts/pliny_agent.py create <<'JSON'
+{"campaign_name":"Across the Nile","starting_region":"aegyptus","master_seed":79}
+JSON
+
+# Replace with the verified ID returned by create or list.
+.venv/bin/python scripts/pliny_agent.py context --campaign "$CAMPAIGN_ID"
+.venv/bin/python scripts/pliny_agent.py read --campaign "$CAMPAIGN_ID" <<'JSON'
+{"method":"regional_content","args":["aegyptus","creature"]}
+JSON
+```
+
+Only `turn` mutates a pre-existing campaign. All argument-bearing requests use one JSON object on stdin. Success is `{"ok":true,"campaign_id":"...","schema_version":1,"revision":17,"result":...}`. The committed turn receipt is nested under `result`. A failed operation returns `{"ok":false,"error_type":"...","error":"..."}` and a nonzero exit code. A transport failure means **unknown**, not automatically aborted; retry the exact request or read its receipt before deciding progress. `list` and `create` have their own simple result envelopes.
+
+Use `status` for revision metadata; `context` for narrator state and today's active room; `read` for exact `characters` (IDs), `character_sheet`, `character_export`, `character_import_preview`, `character_departure`, `actor`, `encounter`, `dungeon_types`, `dungeon_map`, `dungeon_room`, `snapshot`, `ids`, `lookup`, `search`, `regional_content`, `creature_profile`, `suggest_creature`, `spell_rule`, `item_rule`, or `receipt` queries. Raw snapshots, encounter internals and full dungeon maps are **GM only**, not player-visible by default. No arbitrary read method can invoke a mutation. Every `turn` request includes the last observed revision, stable turn key, and array of public manager operations. Example operations and receipt logic are in the [skill](../.agents/skills/pliny-dm/SKILL.md) and [campaign authority guide](CAMPAIGN_AUTHORITY.md).
+
+For an existing PC in a different campaign, follow the [character passport guide](CHARACTER_PORTABILITY.md). Copy is non-destructive; an explicitly requested transfer commits source retirement and destination arrival separately, with durable recovery. Do not use fresh character creation to approximate a saved build.
+
+For explicitly invited Telegram multiplayer, follow the [thin multiplayer relay guide](TELEGRAM_MULTIPLAYER.md). Ordinary solo play uses no relay. Once enabled, only the hosted decision API can commit progress. To **join someone else's game**, use their verified Telegram invite or /join code from the player's own account, await seat admission, and submit decisions to the host bot; no local engine or host credential is required.
+
+## Maintainers
+
+Run `uv run python scripts/sync_agent_skills.py` to check native mirrors; only `--write` refreshes them. Run `uv run python -m pytest -q tests/test_agent_skill_contract.py` for the actual shell protocol, explicit campaign selection, replay and rollback tests. The broader live gameplay battery is in `scripts/agent_playtest/`. Never run it against an actual player's save. Skill guidance cannot force a model to use its tools; the revision/receipt protocol and actual transaction lock enforce the mechanical part, and the skill supplies the behavioral boundary for narration.

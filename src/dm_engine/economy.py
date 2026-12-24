@@ -88,8 +88,9 @@ class EconomyMutator:
         for coin_type, amount in coins.items():
             if coin_type not in COIN_RATES:
                 raise ValueError(f"Invalid coin type: {coin_type}")
-            if amount < 0:
-                raise ValueError(f"Cannot add negative amount: {amount}")
+            if type(amount)is not int or amount < 0:
+                raise ValueError(f"Coin amount must be a nonnegative integer: {amount}")
+        for coin_type, amount in coins.items():
             self._wealth.coins[coin_type] += amount
 
     def spend_coins(self, coins: dict[str, int]) -> bool:
@@ -105,8 +106,8 @@ class EconomyMutator:
         for coin_type, amount in coins.items():
             if coin_type not in COIN_RATES:
                 raise ValueError(f"Invalid coin type: {coin_type}")
-            if amount < 0:
-                raise ValueError(f"Cannot spend negative amount: {amount}")
+            if type(amount)is not int or amount < 0:
+                raise ValueError(f"Coin amount must be a nonnegative integer: {amount}")
             if self._wealth.coins.get(coin_type, 0) < amount:
                 return False
 

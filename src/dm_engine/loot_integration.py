@@ -247,6 +247,7 @@ def sell_item_from_inventory(
     Returns:
         Result dict: {success: bool, message: str, coins_received: {...}, total_received_cp: int}
     """
+    if type(value_cp)is not int or value_cp<0:raise ValueError("Value must be a nonnegative integer")
     # Ensure character has inventory and wealth
     if "inventory" not in character:
         character["inventory"] = []
@@ -257,7 +258,9 @@ def sell_item_from_inventory(
     item_found = False
     for i, inv_item in enumerate(character["inventory"]):
         if inv_item["item_id"] == item_id:
-            character["inventory"].pop(i)
+            if inv_item.get("quantity",1)<=0:continue
+            if inv_item.get("quantity",1)>1:inv_item["quantity"]-=1
+            else:character["inventory"].pop(i)
             item_found = True
             break
 
@@ -271,6 +274,8 @@ def sell_item_from_inventory(
 
     # Sell item (actual API: sell_item returns int, modifies wealth in place)
     wealth_state = WealthState.from_dict(character["wealth"])
+    # Snapshot the denominations before the mutator credits the sale.
+    before_coins = dict(wealth_state.coins)
     economy_mutator = EconomyMutator(wealth=wealth_state)
 
     total_cp = economy_mutator.sell_item(item_id=item_id, value_cp=value_cp, haggle=haggle)
@@ -278,12 +283,13 @@ def sell_item_from_inventory(
     # Sync wealth back
     character["wealth"] = economy_mutator.wealth.to_dict()
 
-    # Get coins received (the difference from before)
-    # For simplicity, just report the total cp received
+    coins_received = {coin: amount - before_coins.get(coin, 0)
+                      for coin, amount in economy_mutator.wealth.coins.items()
+                      if amount > before_coins.get(coin, 0)}
     return {
         "success": True,
         "message": f"Sold {item_id} for {total_cp} cp.",
-        "coins_received": {},  # Could calculate from wealth diff if needed
+        "coins_received": coins_received,
         "total_received_cp": total_cp,
     }
 

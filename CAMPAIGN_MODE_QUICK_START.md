@@ -25,14 +25,9 @@ print(f"Entered: {campaign['campaign_name']}")
 # Create a new character
 character = manager.create_character(
     "Marcus Aemilius",      # Character name
-    "Fighter",              # Character class
-    "Human",                # Character race
-    strength=16,            # Ability scores
-    dexterity=12,
-    constitution=14,
-    intelligence=10,
-    wisdom=11,
-    charisma=13,
+    "miles",              # Character class
+    "romani",             # Culture
+    ability_scores={"method":"standard_array","base_scores":{"strength":15,"dexterity":14,"constitution":13,"intelligence":12,"wisdom":10,"charisma":8}},
     character_background="Soldier",
     character_alignment="Lawful Good"
 )
@@ -162,11 +157,9 @@ campaign = manager.create_campaign(
 # Create a character
 character = manager.create_character(
     "Marcus Aemilius",
-    "Fighter",
-    "Human",
-    strength=16,
-    dexterity=12,
-    constitution=14
+    "miles",
+    "romani",
+    ability_scores={"method":"standard_array","base_scores":{"strength":15,"dexterity":14,"constitution":13,"intelligence":12,"wisdom":10,"charisma":8}}
 )
 
 # Add a session

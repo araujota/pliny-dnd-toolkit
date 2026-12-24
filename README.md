@@ -32,6 +32,20 @@ The manager starts with [blank settings](campaign_mode_config.example.json). You
 Run `uv run python -m pytest` in a separate test checkout. Some tests create local campaigns.
 
 
+## Agent-facing state protocol
+
+**Install/play with an agent:** the repository includes the portable [Pliny DM skill](.agents/skills/pliny-dm/SKILL.md), native Claude Code and OpenClaw mirrors, and a JSON shell bridge for Hermes, Codex, Gemini CLI, Copilot, and compatible agents. See [agent setup and invocation](docs/AGENT_SKILLS.md). The skill codifies the blocking write-and-receipt rule; no agent installation or global permission changes are performed automatically.
+
+**Use `CampaignModeManager.apply_turn(turn_key, expected_revision, operations)`**
+for all writes belonging to an agent turn. Wait for the committed receipt before
+narrating outcomes or reading the next decision context. Retrying the same key
+and exact request returns the saved receipt; stale or conflicting requests
+are rejected. `get_turn_context()` and `/status` expose the current revision.
+Existing saves migrate on first successful write with a byte-exact legacy
+backup. Do not edit campaign JSON outside the manager or use old concurrent
+writers. See [Campaign state authority](docs/CAMPAIGN_AUTHORITY.md) for migration,
+API, leveling, legacy SQLite import, and live test instructions.
+
 ## Agent-facing world queries
 
 The Python manager and interactive CLI are narrator-independent. For example,
@@ -80,3 +94,9 @@ Python manager expose the same persistent state.
 ### Procedural dungeon exploration
 
 Use `/dungeonroll <stable-event-key>` at meaningful adventure exploration opportunities, or `/dungeon <key> [JSON options]` for an explicit GM-created site. The engine generates named, regional cell graphs (5–18 rooms), freezes real encounters, rolls loot grades separately from contents, and persists the party's position, visits, cleared fights, opened boxes and notes. Enter, inspect and traverse through `/dungeonenter`, `/dungeonlook`, `/dungeonmap`, `/dungeonmove`, `/dungeonfight`, `/dungeonloot`, and `/dungeonexit`. See [Dungeon engine](docs/DUNGEON_ENGINE.md) for the full narrator protocol, examples exporter, recovery rules and compatibility.
+
+**Bring an existing adventurer to another campaign:** use the [versioned character passport workflow](docs/CHARACTER_PORTABILITY.md) for independent copies or explicit, recoverable transfers.
+
+**Optional Telegram multiplayer:** [one host, thin Convex relay](docs/TELEGRAM_MULTIPLAYER.md). Existing solo saves remain offline until explicitly enabled.
+
+[Direct agent pre-merge playthrough](docs/DIRECT_AGENT_WALKTHROUGH.md) records actual solo, portability, dungeon, and multiplayer acceptance observations.

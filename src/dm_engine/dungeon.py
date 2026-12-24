@@ -341,6 +341,9 @@ class DungeonDirector:
         return d,cursor,d["cells"][cursor["cell_id"]]
 
     def _alive(self,d):
+        active_ids = {r["character_id"] for r in self.d.campaign["characters"]["roster"]}
+        if not set(d["party_ids"]) <= active_ids:
+            raise ValueError("This frozen dungeon party includes a departed character; its map remains historical")
         if not any(self.d.actor(id).hp_current>0 for id in d["party_ids"]):
             raise ValueError("No living party member can explore")
 
@@ -547,7 +550,6 @@ class DungeonDirector:
         result=self.d.loot.roll_container_loot(box["type"],d["region_id"],"dungeon-v2:"+key,container_id,
                         strict_region=True,planned_rarity=box["rarity"])
         recipient=self.d._pc(recipient_id);summary=add_loot_to_character(recipient,result)
-        if "combat_state" in recipient: recipient["combat_state"]["inventory"]=deepcopy(recipient["inventory"])
         receipt={"dungeon_key":key,"cell_id":cell["id"],"container_id":container_id,"recipient_id":recipient_id,
                  "region_id":d["region_id"],"rarity":box["rarity"],"loot":result.to_dict(),"summary":summary,"already_claimed":False}
         box["receipt"]=receipt
@@ -560,7 +562,9 @@ class DungeonDirector:
         defeated=sum(c["status"]=="cleared" for c in encounters)
         opened=sum(b["receipt"] is not None for b in d["containers"].values())
         status="unexplored" if not seen else "cleared" if seen==d["cell_count"] and defeated==len(encounters) else "fully_explored" if seen==d["cell_count"] else "partially_explored"
-        return {"exploration_status":status,"visited_cells":seen,"total_cells":d["cell_count"],
+        active_ids = {r["character_id"] for r in self.d.campaign["characters"]["roster"]}
+        return {"exploration_status":status,"party_available":set(d["party_ids"]) <= active_ids,
+                "visited_cells":seen,"total_cells":d["cell_count"],
                 "cleared_encounters":defeated,"total_encounters":len(encounters),
                 "opened_containers":opened,"total_containers":len(d["containers"]),
                 "boss_defeated":d["cells"][d["boss_cell"]]["status"]=="cleared" if d["boss_cell"] else None}

@@ -75,11 +75,9 @@ campaign = manager.create_campaign(
 # Create a character
 character = manager.create_character(
     "Marcus Aemilius",
-    "Fighter",
-    "Human",
-    strength=16,
-    dexterity=12,
-    constitution=14
+    "miles",
+    "romani",
+    ability_scores={"method":"standard_array","base_scores":{"strength":15,"dexterity":14,"constitution":13,"intelligence":12,"wisdom":10,"charisma":8}}
 )
 
 # Add a session

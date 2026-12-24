@@ -281,6 +281,20 @@ def character_sheet_block(character: dict[str, Any]) -> str:
                        ("character_background", "Background")):
         if character.get(key):
             lines.append(f"{title}: {character[key]}")
+    if "hp_current" in character and "hp_max" in character:
+        lines.append(f"HP {character['hp_current']}/{character['hp_max']}; temporary HP {character.get('temp_hp',0)}")
+    if "ac" in character:lines.append(f"Armor class {character['ac']}")
+    if character.get("mechanical_status"):lines.append("Mechanical adapter requires attention: "+character["mechanical_status"])
+    if "spell_slots" in character:lines.append("Spell slots (current/max): "+json.dumps(character["spell_slots"],sort_keys=True))
+    if "hit_dice_current" in character:lines.append(f"Hit dice {character['hit_dice_current']}/{character.get('hit_dice_max','?')}")
+    if character.get("xp_tracker"):
+        xp=character["xp_tracker"];lines.append(f"XP {xp.get('xp_total',0)}; earned level {xp.get('level','?')}; pending level-up {xp.get('pending_level_up',False)}")
+    if character.get("portability"):
+        origin = character["portability"]["origin"]
+        source = character["portability"]["source"]
+        lines.append(f"Imported adventurer: origin {origin['campaign_id']} / {origin['character_id']}; "
+                     f"last source {source['campaign_id']} revision {source['revision']}. "
+                     "Prior campaign history is historical, not current world state; inspect character_sheet if needed.")
     culture_id = character.get("character_race")
     if culture_id:
         for kind in ("hybrid", "people"):
@@ -654,6 +668,17 @@ def campaign_state_block(campaign_state: dict[str, Any] | None = None) -> str:
     
     lines = ["## Campaign Narrative State"]
     
+    # Manager-owned narrative keys and roster state, not separate tracker-only keys.
+    story=campaign_state.get("story",{})
+    for title,key in (("Active hooks","active_plot_hooks"),("Completed hooks","completed_plot_hooks"),("Quests","quests"),("NPC relationships","npc_relationships"),("Faction reputation","faction_reputation")):
+        if story.get(key):
+            lines.append(f"### {title}: "+json.dumps(story[key][-12:],ensure_ascii=False))
+    if campaign_state.get("session_history"):
+        lines.append("### Recent sessions: "+json.dumps(campaign_state["session_history"][-5:],ensure_ascii=False))
+    if campaign_state.get("party"):
+        lines.append("### Party ground truth:")
+        for p in campaign_state["party"]:
+            lines.append(f"- {p.get('character_name')} ({p.get('character_id')}), level {p.get('character_level')}, HP {p.get('hp_current','?')}/{p.get('hp_max','?')}, slots {p.get('spell_slots',{})}, XP {p.get('xp_tracker',{}).get('xp_total','?')}")
     # NPC summary
     npc_registry = campaign_state.get('npc_registry', {})
     if npc_registry:
@@ -773,6 +798,16 @@ def get_turn_context(
 
     if dungeon_context:
         sections.append(ContextSection("dungeon", 11, dungeon_context))
+    if campaign_state or character_state:
+        essential=["## Authoritative current state"]
+        if character_state:
+            c=character_state;essential.append(f"Active PC {c.get('character_name','?')} [{c.get('character_id','?')}], level {c.get('character_level','?')}, HP {c.get('hp_current','?')}/{c.get('hp_max','?')}, slots {c.get('spell_slots',{})}, XP {c.get('xp_tracker',{}).get('xp_total','?')}")
+        if campaign_state:
+            story=campaign_state.get('story',{})
+            for h in story.get('active_plot_hooks',[])[-8:]:essential.append(f"Objective {h.get('hook_id','?')}: {str(h.get('title','?'))[:160]}")
+            for k,e in campaign_state.get('mechanical_encounters',{}).items():
+                state=e['state'];turn=state['combatants'][state['current_turn_index']]['character_id'];essential.append(f"Active encounter {k}, round {state['current_round']}, actor {turn}; inspect /combat {k}")
+        sections.append(ContextSection("authority",11,"\n".join(essential)))
     # 2. Campaign state block (priority 9 — NPCs, locations, story beats, relationships)
     if campaign_state:
         sections.append(ContextSection(
@@ -870,7 +905,7 @@ def get_turn_context(
     # 4. Low-priority sections (priority <= 3) may be summarized if they
     #    partially fit; everything else is dropped entirely.
 
-    fixed_ids = ("region","dungeon")
+    fixed_ids = ("region","dungeon","authority")
     fixed_sections = [s for s in sections if s.section_id in fixed_ids]
     variable_sections = [s for s in sections if s.section_id not in fixed_ids]
     variable_sections.sort(key=lambda s: s.priority, reverse=True)

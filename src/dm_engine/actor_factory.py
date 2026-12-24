@@ -343,9 +343,10 @@ class ActorFactory:
         explicit HP maximum gets its class hit-die calculation once.
         """
         cid=record["character_id"]
-        raw_class=record.get("character_class","miles")
+        raw_class=record.get("character_class","miles").lower()
         class_id=raw_class if raw_class in self.generation["classes"] else next(
-            (cid for cid in self.generation["classes"] if self.world.lookup("class",cid).get("base_id")==raw_class), "miles")
+            (cid for cid in self.generation["classes"] if self.world.lookup("class",cid).get("base_id")==raw_class), None)
+        if class_id is None:raise ValueError(f"No mechanical class adapter for {raw_class}")
         level=int(record.get("character_level",1))
         if not 1<=level<=20: raise ValueError("Player level must be 1–20")
         subclass_id=record.get("character_subclass")
@@ -372,7 +373,8 @@ class ActorFactory:
         ac+=shield
         hp=cfg["hit_die"]+modifier(scores["constitution"])+(level-1)*max(1,cfg["hit_die"]//2+1+modifier(scores["constitution"]))
         hp=max(1,hp)
-        old=record.get("combat_state",{})
+        # Player actor is a transient projection of the authoritative roster.
+        old={}
         # Existing top-level HP is authoritative if explicitly present; manager syncs it.
         hp_current=int(record.get("hp_current",old.get("hp_current",hp)))
         hp_max=int(record.get("hp_max",old.get("hp_max",hp)))
@@ -388,6 +390,8 @@ class ActorFactory:
         spell_ids=set(self.world.ids("spell"))
         for entry in record.get("spells",[]):
             sid=entry if isinstance(entry,str) else entry.get("spell_id") if isinstance(entry,dict) else None
+            if sid not in spell_ids:
+                sid=next((i for i in sorted(spell_ids) if self.world.lookup("spell",i).get("base_id")==sid),None)
             if sid in spell_ids:
                 spell=self.world.lookup("spell",sid)
                 if spell["level"]==0 or spell["level"] in slots: known.append(sid)
@@ -402,10 +406,14 @@ class ActorFactory:
             ability_scores=AbilityScores(**scores),proficiency_bonus=pb,
             hp_current=hp_current,hp_max=hp_max,temp_hp=int(record.get("temp_hp",old.get("temp_hp",0))),
             ac=int(record.get("ac",ac)),equipment=equipped,conditions=deepcopy(conditions),
-            spell_slots=slots,known_spells=known,actions=actions,
+            spell_slots=slots,known_spells=list(dict.fromkeys(known)),actions=actions,
+            languages=[x if isinstance(x,str) else x.get("language_id") for x in record.get("languages",[]) if isinstance(x,str) or isinstance(x,dict) and x.get("language_id")],
             inventory=deepcopy(record.get("inventory",[])),hit_dice_size=cfg["hit_die"],
-            hit_dice_max=level,hit_dice_current=old.get("hit_dice_current",level),
+            hit_dice_max=level,hit_dice_current=record.get("hit_dice_current",level),
+            location_id=record.get("location_id"),death_save_successes=record.get("death_save_successes",0),death_save_failures=record.get("death_save_failures",0),
+            is_dead=record.get("is_dead",False),is_stable=record.get("is_stable",False),
+            created_at=record.get("created_date") or "",updated_at=record.get("last_played_date") or "",
             attacks_per_turn=1+sum(level>=t for t in cfg["extra_attack"]),
             features=self._class_features(class_id,subclass_id,level),
-            profile={"kind":"player","critical_threshold":18 if subclass_id=="champion" and level>=15 else 19 if subclass_id=="champion" else 20,
+            profile={**deepcopy(record.get("combat_runtime",{})),"patron_id":record.get("patron_id"),"kind":"player","critical_threshold":18 if subclass_id=="champion" and level>=15 else 19 if subclass_id=="champion" else 20,
                      "healing_bonus":2 if subclass_id=="life_domain" else 0})
