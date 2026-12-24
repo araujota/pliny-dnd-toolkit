@@ -383,17 +383,31 @@
   "regional_loot_themes": {
     "italia": {
       "trade_goods": [
+        "wax_tablets",
+        "bronze_votive_blank",
+        "marble_offcut",
         "wine_amphora",
         "olive_oil_jar",
         "grain_sack",
         "marble_small"
       ],
       "magic_item_bias": "roman_religion",
-      "magic_item_ids": ["jupiter_iron_ring", "medusa_bronze_shield", "serpent_tooth_pouch", "caculus_brand", "ring_of_avidius_cursed"],
+      "magic_item_ids": [
+        "lararium_bronze",
+        "papyrus_witness",
+        "magnet_lodestone",
+        "crystal_starlens",
+        "jupiter_iron_ring",
+        "medusa_bronze_shield",
+        "serpent_tooth_pouch",
+        "caculus_brand",
+        "ring_of_avidius_cursed"
+      ],
       "price_modifier": 1.2
     },
     "gallia_lugdunensis": {
       "trade_goods": [
+        "honey_jar",
         "rope_hempen",
         "torch",
         "rations",
@@ -401,11 +415,22 @@
         "sling"
       ],
       "magic_item_bias": "gaulish_religion",
-      "magic_item_ids": ["swallow_stone", "druidic_mist_veil", "golden_sickle_of_gaul", "nemeton_acorn_pendant", "taranis_thunder_ring"],
+      "magic_item_ids": [
+        "oak_vow_torc",
+        "mistletoe_locket",
+        "swallow_stone",
+        "druidic_mist_veil",
+        "golden_sickle_of_gaul",
+        "nemeton_acorn_pendant",
+        "taranis_thunder_ring"
+      ],
       "price_modifier": 1.1
     },
     "aegyptus": {
       "trade_goods": [
+        "papyrus_roll",
+        "fine_linen",
+        "glass_bead_string",
         "rope_hempen",
         "torch",
         "rations",
@@ -413,23 +438,44 @@
         "waterskin"
       ],
       "magic_item_bias": "egyptian_necropolis",
-      "magic_item_ids": ["nile_sapphire_pendant", "eye_of_horus_amulet", "book_of_the_dead_papyrus", "isis_knot_bracelet"],
+      "magic_item_ids": [
+        "faience_ankh",
+        "papyrus_witness",
+        "coral_child_ward",
+        "pearl_of_tides",
+        "nile_sapphire_pendant",
+        "eye_of_horus_amulet",
+        "book_of_the_dead_papyrus",
+        "isis_knot_bracelet"
+      ],
       "price_modifier": 1.3
     },
     "syria": {
       "trade_goods": [
+        "incense",
+        "frankincense_resin",
+        "myrrh_resin",
         "rope_hempen",
         "torch",
         "rations",
-        "dagger",
-        "incense"
+        "dagger"
       ],
       "magic_item_bias": "syrian_temple",
-      "magic_item_ids": ["sacred_fish_scale", "dove_of_atargatis_statuette", "galli_eunuch_dagger"],
+      "magic_item_ids": [
+        "hierapolis_silver_fish",
+        "frankincense_censer",
+        "purple_standard",
+        "sacred_fish_scale",
+        "dove_of_atargatis_statuette",
+        "galli_eunuch_dagger"
+      ],
       "price_modifier": 1.2
     },
     "britannia": {
       "trade_goods": [
+        "lead_ingot",
+        "jet_bead",
+        "wool_cloth",
         "rope_hempen",
         "torch",
         "rations",
@@ -437,11 +483,20 @@
         "waterskin"
       ],
       "magic_item_bias": "brittonic_otherworld",
-      "magic_item_ids": ["otherworld_apple_branch", "mist_thread_spool"],
+      "magic_item_ids": [
+        "sulis_votive_leaf",
+        "gagates_seal",
+        "amber_oath_bead",
+        "otherworld_apple_branch",
+        "mist_thread_spool"
+      ],
       "price_modifier": 1.0
     },
     "hispania_tarraconensis": {
       "trade_goods": [
+        "gold_dust",
+        "cinnabar_pigment",
+        "lead_ingot",
         "rope_hempen",
         "torch",
         "rations",
@@ -449,11 +504,21 @@
         "sling"
       ],
       "magic_item_bias": "celtiberian_warrior",
-      "magic_item_ids": ["bandua_warrior_torC", "endovelicus_healing_spring_water", "celtiberian_oath_bracelet"],
+      "magic_item_ids": [
+        "asturian_gold_nugget",
+        "magnet_lodestone",
+        "gagates_seal",
+        "bandua_warrior_torC",
+        "endovelicus_healing_spring_water",
+        "celtiberian_oath_bracelet"
+      ],
       "price_modifier": 1.15
     },
     "asia_minor": {
       "trade_goods": [
+        "fine_linen",
+        "purple_dye_lot",
+        "bronze_votive_blank",
         "rope_hempen",
         "torch",
         "rations",
@@ -461,7 +526,14 @@
         "incense"
       ],
       "magic_item_bias": "anatolian_temple",
-      "magic_item_ids": ["artemis_epesia_statuette", "pergamon_altar_fragment", "golden_fleece_fragment"],
+      "magic_item_ids": [
+        "ephesian_bee_seal",
+        "purple_standard",
+        "magnet_lodestone",
+        "artemis_epesia_statuette",
+        "pergamon_altar_fragment",
+        "golden_fleece_fragment"
+      ],
       "price_modifier": 1.2
     },
     "germania_magna": {
@@ -472,11 +544,16 @@
         "honey_jar"
       ],
       "magic_item_bias": "germanic",
-      "magic_item_ids": [],
+      "magic_item_ids": [
+        "amber_oath_bead",
+        "mistletoe_locket",
+        "gagates_seal"
+      ],
       "price_modifier": 0.85
     },
     "achaea": {
       "trade_goods": [
+        "olive_oil_jar",
         "rope_hempen",
         "torch",
         "rations",
@@ -484,8 +561,333 @@
         "olive_oil"
       ],
       "magic_item_bias": "hellenic_oracle",
-      "magic_item_ids": ["sapphire_of_divine_favor", "laurel_of_delphi_crown", "eleusinian_mystery_key", "theophrastus_rock", "prometheus_fire_starter", "minotaur_labyrinth_key", "circe_cup_of_domination", "cerberus_tooth_talisman"],
+      "magic_item_ids": [
+        "asclepian_staff",
+        "torpedo_glass",
+        "amethyst_cup_token",
+        "sapphire_of_divine_favor",
+        "laurel_of_delphi_crown",
+        "eleusinian_mystery_key",
+        "theophrastus_rock",
+        "prometheus_fire_starter",
+        "minotaur_labyrinth_key",
+        "circe_cup_of_domination",
+        "cerberus_tooth_talisman"
+      ],
       "price_modifier": 1.25
+    },
+    "gallia_narbonensis": {
+      "trade_goods": [
+        "wine_amphora",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "massaliot_anchor",
+        "purple_standard",
+        "mistletoe_locket"
+      ],
+      "price_modifier": 1.0
+    },
+    "gallia_belgica": {
+      "trade_goods": [
+        "salt_cake",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "cavalry_votive",
+        "amber_oath_bead",
+        "mistletoe_locket"
+      ],
+      "price_modifier": 1.0
+    },
+    "gallia_aquitania": {
+      "trade_goods": [
+        "wool_cloth",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "spring_votive",
+        "mistletoe_locket",
+        "gagates_seal"
+      ],
+      "price_modifier": 1.0
+    },
+    "hispania_lusitania": {
+      "trade_goods": [
+        "iron_ingot",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "endovelicus_votive",
+        "gagates_seal",
+        "pearl_of_tides"
+      ],
+      "price_modifier": 1.0
+    },
+    "africa_proconsularis": {
+      "trade_goods": [
+        "grain_sack",
+        "fish_sauce_jar",
+        "glass_bead_string",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "caelestis_crescent",
+        "purple_standard",
+        "coral_child_ward"
+      ],
+      "price_modifier": 1.0
+    },
+    "iudaea": {
+      "trade_goods": [
+        "olive_oil_jar",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "sealed_memory_tablet",
+        "papyrus_witness",
+        "crystal_starlens"
+      ],
+      "price_modifier": 1.0
+    },
+    "germania_inferior": {
+      "trade_goods": [
+        "wool_cloth",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "rhine_river_offering",
+        "amber_oath_bead",
+        "mistletoe_locket"
+      ],
+      "price_modifier": 1.0
+    },
+    "mauretania_tingitana": {
+      "trade_goods": [
+        "olive_oil_jar",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "pillars_stone",
+        "coral_child_ward",
+        "pearl_of_tides"
+      ],
+      "price_modifier": 1.0
+    },
+    "numidia": {
+      "trade_goods": [
+        "furs",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "lion_votive_claw",
+        "amethyst_cup_token",
+        "gagates_seal"
+      ],
+      "price_modifier": 1.0
+    },
+    "africa_byzacium": {
+      "trade_goods": [
+        "olive_oil_jar",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "terracotta_harvest_lamp",
+        "purple_standard",
+        "coral_child_ward"
+      ],
+      "price_modifier": 1.0
+    },
+    "cyrenaica": {
+      "trade_goods": [
+        "olive_oil_jar",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "silphium_impression",
+        "amethyst_cup_token",
+        "crystal_starlens"
+      ],
+      "price_modifier": 1.0
+    },
+    "bithynia": {
+      "trade_goods": [
+        "timber_bundle",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "propontis_pilot_charm",
+        "remora_votive",
+        "torpedo_glass"
+      ],
+      "price_modifier": 1.0
+    },
+    "galatia": {
+      "trade_goods": [
+        "wool_cloth",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "pessinus_black_pebble",
+        "magnet_lodestone",
+        "mistletoe_locket"
+      ],
+      "price_modifier": 1.0
+    },
+    "cappadocia": {
+      "trade_goods": [
+        "salt_cake",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "comana_votive_disk",
+        "gagates_seal",
+        "crystal_starlens"
+      ],
+      "price_modifier": 1.0
+    },
+    "armenia_minor": {
+      "trade_goods": [
+        "horse_tack",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "anahit_silver_rosette",
+        "crystal_starlens",
+        "magnet_lodestone"
+      ],
+      "price_modifier": 1.0
+    },
+    "mesopotamia_rome": {
+      "trade_goods": [
+        "reed_mat",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "star_calendar_tablet",
+        "papyrus_witness",
+        "frankincense_censer"
+      ],
+      "price_modifier": 1.0
+    },
+    "parthia_core": {
+      "trade_goods": [
+        "horse_tack",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "mithra_oath_seal",
+        "crystal_starlens",
+        "frankincense_censer"
+      ],
+      "price_modifier": 1.0
+    },
+    "sarmatia": {
+      "trade_goods": [
+        "horse_tack",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "steppe_stag_plaque",
+        "amber_oath_bead",
+        "magnet_lodestone"
+      ],
+      "price_modifier": 1.0
+    },
+    "india_trade": {
+      "trade_goods": [
+        "pepper_pouch",
+        "myrrh_resin",
+        "rock_crystal",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "yaksha_votive",
+        "pearl_of_tides",
+        "frankincense_censer"
+      ],
+      "price_modifier": 1.0
+    },
+    "serica_trade": {
+      "trade_goods": [
+        "silk_bolt",
+        "glass_bead_string",
+        "rock_crystal",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "han_bronze_mirror",
+        "crystal_starlens",
+        "amber_oath_bead"
+      ],
+      "price_modifier": 1.0
+    },
+    "aethiopia_kush": {
+      "trade_goods": [
+        "sorghum_sack",
+        "glass_bead_string",
+        "frankincense_resin",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "meroitic_lion_plaque",
+        "coral_child_ward",
+        "frankincense_censer"
+      ],
+      "price_modifier": 1.0
+    },
+    "insularum_graeciae": {
+      "trade_goods": [
+        "wine_amphora",
+        "coral_bead",
+        "fish_sauce_jar",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "delian_votive_dolphin",
+        "remora_votive",
+        "torpedo_glass",
+        "pearl_of_tides"
+      ],
+      "price_modifier": 1.0
+    },
+    "magna_graecia": {
+      "trade_goods": [
+        "fish_sauce_jar",
+        "purple_dye_lot",
+        "coral_bead",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_item_ids": [
+        "locrian_votive_tablet",
+        "remora_votive",
+        "torpedo_glass",
+        "coral_child_ward"
+      ],
+      "price_modifier": 1.0
     }
   }
 }

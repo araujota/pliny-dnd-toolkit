@@ -92,23 +92,57 @@
   "leveling_rules": {
     "automatic_leveling": true,
     "prompt_on_long_rest": true,
-    "stat_increase_levels": [4, 8, 12, 16, 19],
+    "stat_increase_levels": [
+      4,
+      8,
+      12,
+      16,
+      19
+    ],
     "feat_levels": [],
     "subclass_selection_levels": {
-      "monachus": [3],
-      "miles": [3],
-      "rerum_investigator": [2],
-      "pontifex": [2],
-      "sagittarius": [3],
-      "custos": [3],
-      "artifex": [3],
-      "augeo": [2],
-      "auctor": [3],
-      "auctor_bardus": [3],
-      "mercator": [3],
-      "colonus": [3],
-      "alchemist": [3],
-      "augur": [3]
+      "monachus": [
+        3
+      ],
+      "miles": [
+        3
+      ],
+      "rerum_investigator": [
+        2
+      ],
+      "pontifex": [
+        2
+      ],
+      "sagittarius": [
+        3
+      ],
+      "custos": [
+        3
+      ],
+      "artifex": [
+        3
+      ],
+      "augeo": [
+        2
+      ],
+      "auctor": [
+        3
+      ],
+      "auctor_bardus": [
+        3
+      ],
+      "mercator": [
+        3
+      ],
+      "colonus": [
+        3
+      ],
+      "alchemist": [
+        3
+      ],
+      "augur": [
+        3
+      ]
     },
     "hit_dice_progression": {
       "monachus": "d8",
@@ -139,413 +173,934 @@
       "path_of_the_four_elements": {
         "display_name": "Path of the Four Elements",
         "description": "Monk who channels the elemental humors and cosmic forces",
-        "level_3_features": ["Elemental Attunement", "Transformative Body"],
-        "level_6_features": ["Elemental Strike", "Purify Humor"],
-        "level_11_features": ["Elemental Mastery", "Humoral Balance"],
-        "level_17_features": ["Avatar of the Elements", "Perfect Harmony"]
+        "level_3_features": [
+          "Elemental Attunement",
+          "Transformative Body"
+        ],
+        "level_6_features": [
+          "Elemental Strike",
+          "Purify Humor"
+        ],
+        "level_11_features": [
+          "Elemental Mastery",
+          "Humoral Balance"
+        ],
+        "level_17_features": [
+          "Avatar of the Elements",
+          "Perfect Harmony"
+        ]
       },
       "path_of_the_open_hand": {
         "display_name": "Path of the Open Hand",
         "description": "Monk focused on martial perfection and unarmed combat",
-        "level_3_features": ["Open Hand Technique", "Wholeness of Body"],
-        "level_6_features": ["Purity of Body", "Still Mind"],
-        "level_11_features": ["Diamond Soul", "Timeless Body"],
-        "level_17_features": ["Perfect Form", "Quivering Palm"]
+        "level_3_features": [
+          "Open Hand Technique",
+          "Wholeness of Body"
+        ],
+        "level_6_features": [
+          "Purity of Body",
+          "Still Mind"
+        ],
+        "level_11_features": [
+          "Diamond Soul",
+          "Timeless Body"
+        ],
+        "level_17_features": [
+          "Perfect Form",
+          "Quivering Palm"
+        ]
       },
       "path_of_the_drunken_master": {
         "display_name": "Path of the Drunken Master",
         "description": "Monk who uses erratic movement and humor imbalance to deceive opponents",
-        "level_3_features": ["Drunkard's Tactics", "Touch of the Madman"],
-        "level_6_features": ["Drunken Radiance", "Heightened Senses"],
-        "level_11_features": ["Control the Drunken Monkey", "Staggering Blow"],
-        "level_17_features": ["Drunken Freedom", "Empty Body"]
+        "level_3_features": [
+          "Drunkard's Tactics",
+          "Touch of the Madman"
+        ],
+        "level_6_features": [
+          "Drunken Radiance",
+          "Heightened Senses"
+        ],
+        "level_11_features": [
+          "Control the Drunken Monkey",
+          "Staggering Blow"
+        ],
+        "level_17_features": [
+          "Drunken Freedom",
+          "Empty Body"
+        ]
       }
     },
     "miles": {
       "champion": {
         "display_name": "Champion",
         "description": "Warrior focused on physical perfection and combat prowess",
-        "level_3_features": ["Improved Critical", "Remarkable Athlete"],
-        "level_7_features": ["Additional Fighting Style", "Survivor"],
-        "level_10_features": ["Superior Critical", "Ruthless"],
-        "level_15_features": ["Superior Critical", "Invigorating Presence"],
-        "level_18_features": ["Parry", "Living Weapon"]
+        "level_3_features": [
+          "Improved Critical",
+          "Remarkable Athlete"
+        ],
+        "level_7_features": [
+          "Additional Fighting Style",
+          "Survivor"
+        ],
+        "level_10_features": [
+          "Superior Critical",
+          "Ruthless"
+        ],
+        "level_15_features": [
+          "Superior Critical",
+          "Invigorating Presence"
+        ],
+        "level_18_features": [
+          "Parry",
+          "Living Weapon"
+        ]
       },
       "battle_master": {
         "display_name": "Battle Master",
         "description": "Warrior who uses tactical maneuvers and combat superiority",
-        "level_3_features": ["Combat Superiority", "Combat Survival"],
-        "level_7_features": ["Combat War Caster", "Student of War"],
-        "level_10_features": ["Improved Combat Superiority", "Know Your Enemy"],
-        "level_15_features": ["Relentless", "Combat Pioneer"],
-        "level_18_features": ["Combat Master", "War God"]
+        "level_3_features": [
+          "Combat Superiority",
+          "Combat Survival"
+        ],
+        "level_7_features": [
+          "Combat War Caster",
+          "Student of War"
+        ],
+        "level_10_features": [
+          "Improved Combat Superiority",
+          "Know Your Enemy"
+        ],
+        "level_15_features": [
+          "Relentless",
+          "Combat Pioneer"
+        ],
+        "level_18_features": [
+          "Combat Master",
+          "War God"
+        ]
       },
       "eldritch_knight": {
         "display_name": "Eldritch Knight",
         "description": "Warrior who blends martial combat with arcane magic",
-        "level_3_features": ["Spellcasting", "Weapon Bond"],
-        "level_7_features": ["War Magic", "Arcane Charge"],
-        "level_10_features": ["Eldritch Strike", "Arcane Sweep"],
-        "level_15_features": ["Arcane Thrust", "Warband"],
-        "level_18_features": ["Arcane Abjuration", "Improved War Magic"]
+        "level_3_features": [
+          "Spellcasting",
+          "Weapon Bond"
+        ],
+        "level_7_features": [
+          "War Magic",
+          "Arcane Charge"
+        ],
+        "level_10_features": [
+          "Eldritch Strike",
+          "Arcane Sweep"
+        ],
+        "level_15_features": [
+          "Arcane Thrust",
+          "Warband"
+        ],
+        "level_18_features": [
+          "Arcane Abjuration",
+          "Improved War Magic"
+        ]
       }
     },
     "rerum_investigator": {
       "school_of_evocation": {
         "display_name": "School of Evocation",
         "description": "Wizard who manipulates elemental forces and cosmic energies",
-        "level_2_features": ["Evocation Savant", "Protocol of the Evoker"],
-        "level_6_features": ["Sculpt Spells", "Potent Cantrip"],
-        "level_10_features": ["Empowered Evocation", "Overchannel"],
-        "level_14_features": ["Magic Momentum", "Storm of Vengeance"]
+        "level_2_features": [
+          "Evocation Savant",
+          "Protocol of the Evoker"
+        ],
+        "level_6_features": [
+          "Sculpt Spells",
+          "Potent Cantrip"
+        ],
+        "level_10_features": [
+          "Empowered Evocation",
+          "Overchannel"
+        ],
+        "level_14_features": [
+          "Magic Momentum",
+          "Storm of Vengeance"
+        ]
       },
       "school_of_divination": {
         "display_name": "School of Divination",
         "description": "Wizard who seeks knowledge of the future and hidden truths",
-        "level_2_features": ["Diviner Savant", "Portent"],
-        "level_6_features": ["The All-Seeer", "Expert Divination"],
-        "level_10_features": ["Third Eye", "Prescient Costumer"],
-        "level_14_features": ["The Spies of Fate", "Omniscience"]
+        "level_2_features": [
+          "Diviner Savant",
+          "Portent"
+        ],
+        "level_6_features": [
+          "The All-Seeer",
+          "Expert Divination"
+        ],
+        "level_10_features": [
+          "Third Eye",
+          "Prescient Costumer"
+        ],
+        "level_14_features": [
+          "The Spies of Fate",
+          "Omniscience"
+        ]
       },
       "school_of_abjuration": {
         "display_name": "School of Abjuration",
         "description": "Wizard who specializes in protective magic and banishment",
-        "level_2_features": ["Abjuration Savant", "Arcane Ward"],
-        "level_6_features": ["Projected Ward", "Nether Path"],
-        "level_10_features": ["Improved Arcane Ward", "Spell Resistance"],
-        "level_14_features": ["Storm of Retribution", "Dimensional Lock"]
+        "level_2_features": [
+          "Abjuration Savant",
+          "Arcane Ward"
+        ],
+        "level_6_features": [
+          "Projected Ward",
+          "Nether Path"
+        ],
+        "level_10_features": [
+          "Improved Arcane Ward",
+          "Spell Resistance"
+        ],
+        "level_14_features": [
+          "Storm of Retribution",
+          "Dimensional Lock"
+        ]
       }
     },
     "pontifex": {
       "life_domain": {
         "display_name": "Life Domain",
         "description": "Priest focused on healing and vitality",
-        "level_1_features": ["Bonus Proficiency", "Disciple of Life"],
-        "level_6_features": ["Blessed Healer", "Divine Strike"],
-        "level_8_features": ["Preserve Life", "Divine Strike Improvement"],
-        "level_17_features": ["Supreme Healing", "Divine Progression"]
+        "level_1_features": [
+          "Bonus Proficiency",
+          "Disciple of Life"
+        ],
+        "level_6_features": [
+          "Blessed Healer",
+          "Divine Strike"
+        ],
+        "level_8_features": [
+          "Preserve Life",
+          "Divine Strike Improvement"
+        ],
+        "level_17_features": [
+          "Supreme Healing",
+          "Divine Progression"
+        ]
       },
       "light_domain": {
         "display_name": "Light Domain",
         "description": "Priest who wields cosmic light and cosmic truth",
-        "level_1_features": ["Bonus Cantrip", "Bonus Proficiency"],
-        "level_6_features": ["Radiance of the Gods", "Penumbra"],
-        "level_8_features": ["Improved Flare", "Divine Strike"],
-        "level_17_features": ["Corona of Light", "Flaming Star"]
+        "level_1_features": [
+          "Bonus Cantrip",
+          "Bonus Proficiency"
+        ],
+        "level_6_features": [
+          "Radiance of the Gods",
+          "Penumbra"
+        ],
+        "level_8_features": [
+          "Improved Flare",
+          "Divine Strike"
+        ],
+        "level_17_features": [
+          "Corona of Light",
+          "Flaming Star"
+        ]
       },
       "trickery_domain": {
         "display_name": "Trickery Domain",
         "description": "Priest who uses deception and illusion",
-        "level_1_features": ["Blessing of the Trickster", "Invoke Duplicity"],
-        "level_6_features": ["Total Eclipse", "Divine Strike"],
-        "level_8_features": ["Divical Strike Improvement", "Cloak of Shadows"],
-        "level_17_features": ["Supreme Illusion", "Divine Progression"]
+        "level_1_features": [
+          "Blessing of the Trickster",
+          "Invoke Duplicity"
+        ],
+        "level_6_features": [
+          "Total Eclipse",
+          "Divine Strike"
+        ],
+        "level_8_features": [
+          "Divical Strike Improvement",
+          "Cloak of Shadows"
+        ],
+        "level_17_features": [
+          "Supreme Illusion",
+          "Divine Progression"
+        ]
       }
     },
     "sagittarius": {
       "hunter": {
         "display_name": "Hunter",
         "description": "Ranger focused on mastering specific prey and combat styles",
-        "level_3_features": ["Hunter's Lore", "Hunter's Mark"],
-        "level_7_features": ["Defensive Tactics", "Extra Attack"],
-        "level_11_features": ["Multiattack Defense", "Speed of the Wind"],
-        "level_15_features": ["Ferocious Senses", "Predator's Strike"]
+        "level_3_features": [
+          "Hunter's Lore",
+          "Hunter's Mark"
+        ],
+        "level_7_features": [
+          "Defensive Tactics",
+          "Extra Attack"
+        ],
+        "level_11_features": [
+          "Multiattack Defense",
+          "Speed of the Wind"
+        ],
+        "level_15_features": [
+          "Ferocious Senses",
+          "Predator's Strike"
+        ]
       },
       "beast_master": {
         "display_name": "Beast Master",
         "description": "Ranger who forms a bond with an animal companion",
-        "level_3_features": ["Ranger's Companion", "Handle Beast"],
-        "level_7_features": ["Exceptional Training", "Bestial Fury"],
-        "level_11_features": ["Bestial Share", "Share Spells"],
-        "level_15_features": ["Battle Ready", "Nature's Guardian"]
+        "level_3_features": [
+          "Ranger's Companion",
+          "Handle Beast"
+        ],
+        "level_7_features": [
+          "Exceptional Training",
+          "Bestial Fury"
+        ],
+        "level_11_features": [
+          "Bestial Share",
+          "Share Spells"
+        ],
+        "level_15_features": [
+          "Battle Ready",
+          "Nature's Guardian"
+        ]
       },
       "fm": {
         "display_name": "Feral Master",
         "description": "Ranger who embraces primal instincts and wild shape",
-        "level_3_features": ["Primal Awareness", "Feral Senses"],
-        "level_7_features": ["Beast Speech", "Wild Shape"],
-        "level_11_features": ["Beast Sense", "Elemental Fury"],
-        "level_15_features": ["Beast Shapes", "Nature's Avatar"]
+        "level_3_features": [
+          "Primal Awareness",
+          "Feral Senses"
+        ],
+        "level_7_features": [
+          "Beast Speech",
+          "Wild Shape"
+        ],
+        "level_11_features": [
+          "Beast Sense",
+          "Elemental Fury"
+        ],
+        "level_15_features": [
+          "Beast Shapes",
+          "Nature's Avatar"
+        ]
       }
     },
     "custos": {
       "thief": {
         "display_name": "Thief",
         "description": "Rogue focused on criminal expertise and quick hands",
-        "level_3_features": ["Fast Hands", "Second-Story Work"],
-        "level_9_features": ["Supreme Sneak", "Use Magic Device"],
-        "level_13_features": ["Thief's Reflexes", "Spurt"],
-        "level_17_features": ["Thief's Reflexes Improvement", "Reliable Talent"]
+        "level_3_features": [
+          "Fast Hands",
+          "Second-Story Work"
+        ],
+        "level_9_features": [
+          "Supreme Sneak",
+          "Use Magic Device"
+        ],
+        "level_13_features": [
+          "Thief's Reflexes",
+          "Spurt"
+        ],
+        "level_17_features": [
+          "Thief's Reflexes Improvement",
+          "Reliable Talent"
+        ]
       },
       "assassin": {
         "display_name": "Assassin",
         "description": "Rogue focused on deadly strikes and infiltration",
-        "level_3_features": ["Bonus Proficiencies", "Assassinate"],
-        "level_9_features": ["Infiltration Expertise", "Impostor"],
-        "level_13_features": ["Impostor Improvement", "Death Strike"],
-        "level_17_features": ["Death Strike Improvement", "Perfect Killer"]
+        "level_3_features": [
+          "Bonus Proficiencies",
+          "Assassinate"
+        ],
+        "level_9_features": [
+          "Infiltration Expertise",
+          "Impostor"
+        ],
+        "level_13_features": [
+          "Impostor Improvement",
+          "Death Strike"
+        ],
+        "level_17_features": [
+          "Death Strike Improvement",
+          "Perfect Killer"
+        ]
       },
       "arcane_trickster": {
         "display_name": "Arcane Trickster",
         "description": "Rogue who blends stealth with illusion and enchantment magic",
-        "level_3_features": ["Spellcasting", "Mage Hand Legerdemain"],
-        "level_9_features": ["Magical Ambush", "Versatile Trickster"],
-        "level_13_features": ["Spell Thievery", "Invisibility"],
-        "level_17_features": ["Spell Thievery Improvement", "Shadow Escape"]
+        "level_3_features": [
+          "Spellcasting",
+          "Mage Hand Legerdemain"
+        ],
+        "level_9_features": [
+          "Magical Ambush",
+          "Versatile Trickster"
+        ],
+        "level_13_features": [
+          "Spell Thievery",
+          "Invisibility"
+        ],
+        "level_17_features": [
+          "Spell Thievery Improvement",
+          "Shadow Escape"
+        ]
       }
     },
     "artifex": {
       "alchemist": {
         "display_name": "Alchemist",
         "description": "Artificer who specializes in alchemical creations and elixirs",
-        "level_3_features": ["Alchemical Savant", "Experimental Elixir"],
-        "level_6_features": ["Tool Deed", "Chemical Mastery"],
-        "level_11_features": ["Alchemical Adept", "Rightious Tool"],
-        "level_15_features": ["Alchemical Master", "Rightious Tool Improvement"]
+        "level_3_features": [
+          "Alchemical Savant",
+          "Experimental Elixir"
+        ],
+        "level_6_features": [
+          "Tool Deed",
+          "Chemical Mastery"
+        ],
+        "level_11_features": [
+          "Alchemical Adept",
+          "Rightious Tool"
+        ],
+        "level_15_features": [
+          "Alchemical Master",
+          "Rightious Tool Improvement"
+        ]
       },
       "battle_smith": {
         "display_name": "Battle Smith",
         "description": "Artificer who creates magical constructs and war machines",
-        "level_3_features": ["Steel Defender", "Battle Right"],
-        "level_6_features": ["Arcane Right", "Rightious Tool"],
-        "level_11_features": ["Rightious Tool Improvement", "Arcane Mastery"],
-        "level_15_features": ["Arcane Right Improvement", "Rightious Tool Mastery"]
+        "level_3_features": [
+          "Steel Defender",
+          "Battle Right"
+        ],
+        "level_6_features": [
+          "Arcane Right",
+          "Rightious Tool"
+        ],
+        "level_11_features": [
+          "Rightious Tool Improvement",
+          "Arcane Mastery"
+        ],
+        "level_15_features": [
+          "Arcane Right Improvement",
+          "Rightious Tool Mastery"
+        ]
       },
       "armorer": {
         "display_name": "Armorer",
         "description": "Artificer who specializes in magical armor and protection",
-        "level_3_features": ["Arcane Armorer", "Armor Module"],
-        "level_6_features": ["Rightious Tool", "Module Improvement"],
-        "level_11_features": ["Armor Mastery", "Rightious Tool Mastery"],
-        "level_15_features": ["Armor Right", "Rightious Tool Mastery"]
+        "level_3_features": [
+          "Arcane Armorer",
+          "Armor Module"
+        ],
+        "level_6_features": [
+          "Rightious Tool",
+          "Module Improvement"
+        ],
+        "level_11_features": [
+          "Armor Mastery",
+          "Rightious Tool Mastery"
+        ],
+        "level_15_features": [
+          "Armor Right",
+          "Rightious Tool Mastery"
+        ]
       }
     },
     "augeo": {
       "circle_of_the_lands": {
         "display_name": "Circle of the Lands",
         "description": "Druid who connects with the elemental forces of nature",
-        "level_2_features": ["Bonus Cantrip", "Druidic"],
-        "level_6_features": ["Land's Stride", "Nature's Veil"],
-        "level_10_features": ["Nature's Sanctuary", "Land's Aid"],
-        "level_14_features": ["Nature's Voice", "Land's Avatar"]
+        "level_2_features": [
+          "Bonus Cantrip",
+          "Druidic"
+        ],
+        "level_6_features": [
+          "Land's Stride",
+          "Nature's Veil"
+        ],
+        "level_10_features": [
+          "Nature's Sanctuary",
+          "Land's Aid"
+        ],
+        "level_14_features": [
+          "Nature's Voice",
+          "Land's Avatar"
+        ]
       },
       "circle_of_the_moon": {
         "display_name": "Circle of the Moon",
         "description": "Druid who specializes in wild shape and combat",
-        "level_2_features": ["Wild Shape", "Circle Forms"],
-        "level_6_features": ["Circle of the Moon", "Wild Shape Improvement"],
-        "level_10_features": ["Elemental Wild Shape", "Wild Shape Mastery"],
-        "level_14_features": ["Elemental Mastery", "Wild Shape Perfection"]
+        "level_2_features": [
+          "Wild Shape",
+          "Circle Forms"
+        ],
+        "level_6_features": [
+          "Circle of the Moon",
+          "Wild Shape Improvement"
+        ],
+        "level_10_features": [
+          "Elemental Wild Shape",
+          "Wild Shape Mastery"
+        ],
+        "level_14_features": [
+          "Elemental Mastery",
+          "Wild Shape Perfection"
+        ]
       },
       "circle_of_the_sea": {
         "display_name": "Circle of the Sea",
         "description": "Druid who connects with aquatic and coastal environments",
-        "level_2_features": ["Bonus Cantrip", "Sea Form"],
-        "level_6_features": ["Sea's Stride", "Nature's Veil"],
-        "level_10_features": ["Sea's Sanctuary", "Sea's Aid"],
-        "level_14_features": ["Sea's Voice", "Sea's Avatar"]
+        "level_2_features": [
+          "Bonus Cantrip",
+          "Sea Form"
+        ],
+        "level_6_features": [
+          "Sea's Stride",
+          "Nature's Veil"
+        ],
+        "level_10_features": [
+          "Sea's Sanctuary",
+          "Sea's Aid"
+        ],
+        "level_14_features": [
+          "Sea's Voice",
+          "Sea's Avatar"
+        ]
       }
     },
     "auctor": {
       "berserker": {
         "display_name": "Berserker",
         "description": "Barbarian who embraces primal rage and ferocity",
-        "level_3_features": ["Feral Instinct", "Brutal Critical"],
-        "level_6_features": ["Reckless Attack", "Danger Sense"],
-        "level_10_features": ["Feral Instinct Improvement", "Brutal Critical Improvement"],
-        "level_14_features": ["Relentless Rage", "Retribution"],
-        "level_15_features": ["Persistant Rage", "Improved Brutal Critical"]
+        "level_3_features": [
+          "Feral Instinct",
+          "Brutal Critical"
+        ],
+        "level_6_features": [
+          "Reckless Attack",
+          "Danger Sense"
+        ],
+        "level_10_features": [
+          "Feral Instinct Improvement",
+          "Brutal Critical Improvement"
+        ],
+        "level_14_features": [
+          "Relentless Rage",
+          "Retribution"
+        ],
+        "level_15_features": [
+          "Persistant Rage",
+          "Improved Brutal Critical"
+        ]
       },
       "totem_warrior": {
         "display_name": "Totem Warrior",
         "description": "Barbarian who channels animal spirits and tribal totems",
-        "level_3_features": ["Spirit Seeker", "Totem Spirit"],
-        "level_6_features": ["Aspect of the Beast", "Bestial Communication"],
-        "level_10_features": ["Spirit Walker", "Totem Ritual"],
-        "level_14_features": ["Totem Heart", "Bestial Fury"]
+        "level_3_features": [
+          "Spirit Seeker",
+          "Totem Spirit"
+        ],
+        "level_6_features": [
+          "Aspect of the Beast",
+          "Bestial Communication"
+        ],
+        "level_10_features": [
+          "Spirit Walker",
+          "Totem Ritual"
+        ],
+        "level_14_features": [
+          "Totem Heart",
+          "Bestial Fury"
+        ]
       },
       "elemental_warrior": {
         "display_name": "Elemental Warrior",
         "description": "Barbarian who channels elemental rage and cosmic forces",
-        "level_3_features": ["Elemental Rage", "Elemental Resistance"],
-        "level_6_features": ["Elemental Strike", "Elemental Burst"],
-        "level_10_features": ["Elemental Mastery", "Elemental Shield"],
-        "level_14_features": ["Elemental Avatar", "Elemental Storm"]
+        "level_3_features": [
+          "Elemental Rage",
+          "Elemental Resistance"
+        ],
+        "level_6_features": [
+          "Elemental Strike",
+          "Elemental Burst"
+        ],
+        "level_10_features": [
+          "Elemental Mastery",
+          "Elemental Shield"
+        ],
+        "level_14_features": [
+          "Elemental Avatar",
+          "Elemental Storm"
+        ]
       }
     },
     "auctor_bardus": {
       "college_of_lore": {
         "display_name": "College of Lore",
         "description": "Bard who values knowledge, skill, and versatility",
-        "level_3_features": ["Bonus Proficiencies", "Cutting Words"],
-        "level_6_features": ["Additional Magical Secrets", "Peers of Lore"],
-        "level_14_features": ["Magical Secrets", "Peerless Skill"]
+        "level_3_features": [
+          "Bonus Proficiencies",
+          "Cutting Words"
+        ],
+        "level_6_features": [
+          "Additional Magical Secrets",
+          "Peers of Lore"
+        ],
+        "level_14_features": [
+          "Magical Secrets",
+          "Peerless Skill"
+        ]
       },
       "college_of_valor": {
         "display_name": "College of Valor",
         "description": "Bard who combines martial combat with bardic magic",
-        "level_3_features": ["Combat Inspiration", "Martial Training"],
-        "level_6_features": ["Blending Strike", "Warrior's Gift"],
-        "level_14_features": ["Battle Inspiration", "Warrior's Resolve"]
+        "level_3_features": [
+          "Combat Inspiration",
+          "Martial Training"
+        ],
+        "level_6_features": [
+          "Blending Strike",
+          "Warrior's Gift"
+        ],
+        "level_14_features": [
+          "Battle Inspiration",
+          "Warrior's Resolve"
+        ]
       },
       "college_of_glory": {
         "display_name": "College of Glory",
         "description": "Bard who celebrates heroism and legendary deeds",
-        "level_3_features": ["Bonus Proficiencies", "Warrior's Inspiration"],
-        "level_6_features": ["Warrior's Blessing", "Inspiring Performance"],
-        "level_14_features": ["Heroic Inspiration", "Legend in Life"]
+        "level_3_features": [
+          "Bonus Proficiencies",
+          "Warrior's Inspiration"
+        ],
+        "level_6_features": [
+          "Warrior's Blessing",
+          "Inspiring Performance"
+        ],
+        "level_14_features": [
+          "Heroic Inspiration",
+          "Legend in Life"
+        ]
       }
     },
     "mercator": {
       "merchant": {
         "display_name": "Merchant",
         "description": "Expert focused on trade, negotiation, and commerce",
-        "level_3_features": ["Trade Route Knowledge", "Negotiation Expert"],
-        "level_7_features": ["Market Insight", "Negotiation Mastery"],
-        "level_15_features": ["Trade Mastery", "Negotiation Legend"]
+        "level_3_features": [
+          "Trade Route Knowledge",
+          "Negotiation Expert"
+        ],
+        "level_7_features": [
+          "Market Insight",
+          "Negotiation Mastery"
+        ],
+        "level_15_features": [
+          "Trade Mastery",
+          "Negotiation Legend"
+        ]
       },
       "explorer": {
         "display_name": "Explorer",
         "description": "Expert focused on survival, exploration, and discovery",
-        "level_3_features": ["Explorer's Knowledge", "Survival Expert"],
-        "level_7_features": ["Terrain Mastery", "Survival Mastery"],
-        "level_15_features": ["Explorer Mastery", "Survival Legend"]
+        "level_3_features": [
+          "Explorer's Knowledge",
+          "Survival Expert"
+        ],
+        "level_7_features": [
+          "Terrain Mastery",
+          "Survival Mastery"
+        ],
+        "level_15_features": [
+          "Explorer Mastery",
+          "Survival Legend"
+        ]
       },
       "scholar": {
         "display_name": "Scholar",
         "description": "Expert focused on knowledge, research, and academia",
-        "level_3_features": ["Scholar's Knowledge", "Research Expert"],
-        "level_7_features": ["Knowledge Mastery", "Research Mastery"],
-        "level_15_features": ["Scholar Mastery", "Research Legend"]
+        "level_3_features": [
+          "Scholar's Knowledge",
+          "Research Expert"
+        ],
+        "level_7_features": [
+          "Knowledge Mastery",
+          "Research Mastery"
+        ],
+        "level_15_features": [
+          "Scholar Mastery",
+          "Research Legend"
+        ]
       }
     },
     "colonus": {
       "farmer": {
         "display_name": "Farmer",
         "description": "Expert focused on agriculture, farming, and rural life",
-        "level_3_features": ["Agricultural Knowledge", "Farming Expert"],
-        "level_7_features": ["Crop Mastery", "Farming Mastery"],
-        "level_15_features": ["Agricultural Mastery", "Farming Legend"]
+        "level_3_features": [
+          "Agricultural Knowledge",
+          "Farming Expert"
+        ],
+        "level_7_features": [
+          "Crop Mastery",
+          "Farming Mastery"
+        ],
+        "level_15_features": [
+          "Agricultural Mastery",
+          "Farming Legend"
+        ]
       },
       "settler": {
         "display_name": "Settler",
         "description": "Expert focused on colonization, settlement, and frontier life",
-        "level_3_features": ["Settlement Knowledge", "Frontier Expert"],
-        "level_7_features": ["Colonization Mastery", "Frontier Mastery"],
-        "level_15_features": ["Settlement Mastery", "Frontier Legend"]
+        "level_3_features": [
+          "Settlement Knowledge",
+          "Frontier Expert"
+        ],
+        "level_7_features": [
+          "Colonization Mastery",
+          "Frontier Mastery"
+        ],
+        "level_15_features": [
+          "Settlement Mastery",
+          "Frontier Legend"
+        ]
       },
       "veteran": {
         "display_name": "Veteran",
         "description": "Expert focused on military experience and discipline",
-        "level_3_features": ["Military Knowledge", "Discipline Expert"],
-        "level_7_features": ["Combat Mastery", "Discipline Mastery"],
-        "level_15_features": ["Military Mastery", "Discipline Legend"]
+        "level_3_features": [
+          "Military Knowledge",
+          "Discipline Expert"
+        ],
+        "level_7_features": [
+          "Combat Mastery",
+          "Discipline Mastery"
+        ],
+        "level_15_features": [
+          "Military Mastery",
+          "Discipline Legend"
+        ]
       }
     },
     "alchemist": {
       "nigredo": {
         "display_name": "Path of Nigredo",
         "description": "Alchemist who embraces the blackening stage of transformation",
-        "level_3_features": ["Nigredo Mastery", "Prima Materia"],
-        "level_9_features": ["Blackening", "Corruption"],
-        "level_13_features": ["Nigredo Mastery", "Transformation"],
-        "level_17_features": ["Perfect Nigredo", "Black Perfection"]
+        "level_3_features": [
+          "Nigredo Mastery",
+          "Prima Materia"
+        ],
+        "level_9_features": [
+          "Blackening",
+          "Corruption"
+        ],
+        "level_13_features": [
+          "Nigredo Mastery",
+          "Transformation"
+        ],
+        "level_17_features": [
+          "Perfect Nigredo",
+          "Black Perfection"
+        ]
       },
       "albedo": {
         "display_name": "Path of Albedo",
         "description": "Alchemist who pursues purification and illumination",
-        "level_3_features": ["Albedo Mastery", "Purification"],
-        "level_9_features": ["Whitening", "Illumination"],
-        "level_13_features": ["Albedo Mastery", "Purification Mastery"],
-        "level_17_features": ["Perfect Albedo", "White Perfection"]
+        "level_3_features": [
+          "Albedo Mastery",
+          "Purification"
+        ],
+        "level_9_features": [
+          "Whitening",
+          "Illumination"
+        ],
+        "level_13_features": [
+          "Albedo Mastery",
+          "Purification Mastery"
+        ],
+        "level_17_features": [
+          "Perfect Albedo",
+          "White Perfection"
+        ]
       },
       "citrinitas": {
         "display_name": "Path of Citrinitas",
         "description": "Alchemist who seeks the yellowing stage of solar infusion",
-        "level_3_features": ["Citrinitas Mastery", "Solar Infusion"],
-        "level_9_features": ["Yellowing", "Illumination"],
-        "level_13_features": ["Citrinitas Mastery", "Solar Mastery"],
-        "level_17_features": ["Perfect Citrinitas", "Solar Perfection"]
+        "level_3_features": [
+          "Citrinitas Mastery",
+          "Solar Infusion"
+        ],
+        "level_9_features": [
+          "Yellowing",
+          "Illumination"
+        ],
+        "level_13_features": [
+          "Citrinitas Mastery",
+          "Solar Mastery"
+        ],
+        "level_17_features": [
+          "Perfect Citrinitas",
+          "Solar Perfection"
+        ]
       }
     },
     "augur": {
       "egyptian_decan": {
         "display_name": "Egyptian Decan Tradition",
         "description": "Augur who reads the decans and celestial influences",
-        "level_3_features": ["Decan Reading", "Celestial Knowledge"],
-        "level_9_features": ["Decan Mastery", "Celestial Influence"],
-        "level_13_features": ["Decan Perfection", "Celestial Control"],
-        "level_17_features": ["Perfect Decan Reading", "Celestial Mastery"]
+        "level_3_features": [
+          "Decan Reading",
+          "Celestial Knowledge"
+        ],
+        "level_9_features": [
+          "Decan Mastery",
+          "Celestial Influence"
+        ],
+        "level_13_features": [
+          "Decan Perfection",
+          "Celestial Control"
+        ],
+        "level_17_features": [
+          "Perfect Decan Reading",
+          "Celestial Mastery"
+        ]
       },
       "greek_hellenistic": {
         "display_name": "Greek Hellenistic Tradition",
         "description": "Augur who reads planetary hours and horoscopes",
-        "level_3_features": ["Planetary Reading", "Horoscope Knowledge"],
-        "level_9_features": ["Planetary Mastery", "Horoscope Influence"],
-        "level_13_features": ["Planetary Perfection", "Horoscope Control"],
-        "level_17_features": ["Perfect Planetary Reading", "Horoscope Mastery"]
+        "level_3_features": [
+          "Planetary Reading",
+          "Horoscope Knowledge"
+        ],
+        "level_9_features": [
+          "Planetary Mastery",
+          "Horoscope Influence"
+        ],
+        "level_13_features": [
+          "Planetary Perfection",
+          "Horoscope Control"
+        ],
+        "level_17_features": [
+          "Perfect Planetary Reading",
+          "Horoscope Mastery"
+        ]
       },
       "chaldean_omen": {
         "display_name": "Chaldean Omen Tradition",
         "description": "Augur who reads omens and portents in the natural world",
-        "level_3_features": ["Omen Reading", "Portent Knowledge"],
-        "level_9_features": ["Omen Mastery", "Portent Influence"],
-        "level_13_features": ["Omen Perfection", "Portent Control"],
-        "level_17_features": ["Perfect Omen Reading", "Portent Mastery"]
+        "level_3_features": [
+          "Omen Reading",
+          "Portent Knowledge"
+        ],
+        "level_9_features": [
+          "Omen Mastery",
+          "Portent Influence"
+        ],
+        "level_13_features": [
+          "Omen Perfection",
+          "Portent Control"
+        ],
+        "level_17_features": [
+          "Perfect Omen Reading",
+          "Portent Mastery"
+        ]
       }
     }
   },
   "class_features": {
     "monachus": {
       "level_1": {
-        "features": ["Unarmored Defense", "Martial Arts", "Ki"],
+        "features": [
+          "Unarmored Defense",
+          "Martial Arts",
+          "Ki"
+        ],
         "hit_die": "d8",
         "proficiency_bonus": 2
       },
       "level_2": {
-        "features": ["Ki-Empowered Strikes", "Unarmored Movement"],
+        "features": [
+          "Ki-Empowered Strikes",
+          "Unarmored Movement"
+        ],
         "hit_die": "d8",
         "proficiency_bonus": 2
       },
       "level_3": {
-        "features": ["Monastic Tradition", "Open Hand Technique"],
+        "features": [
+          "Monastic Tradition",
+          "Open Hand Technique"
+        ],
         "hit_die": "d8",
         "proficiency_bonus": 2
       },
       "level_4": {
-        "features": ["Ability Score Improvement", "Slow Fall"],
+        "features": [
+          "Ability Score Improvement",
+          "Slow Fall"
+        ],
         "hit_die": "d8",
         "proficiency_bonus": 2
       },
       "level_5": {
-        "features": ["Extra Attack", "Stunning Strike", "Ki-Empowered Strikes"],
+        "features": [
+          "Extra Attack",
+          "Stunning Strike",
+          "Ki-Empowered Strikes"
+        ],
         "hit_die": "d8",
         "proficiency_bonus": 3
       }
     },
     "miles": {
       "level_1": {
-        "features": ["Fighting Style", "Second Wind"],
+        "features": [
+          "Fighting Style",
+          "Second Wind"
+        ],
         "hit_die": "d10",
         "proficiency_bonus": 2
       },
       "level_2": {
-        "features": ["Action Surge", "Combat Superiority"],
+        "features": [
+          "Action Surge",
+          "Combat Superiority"
+        ],
         "hit_die": "d10",
         "proficiency_bonus": 2
       },
       "level_3": {
-        "features": ["Martial Archetype", "Additional Fighting Style"],
+        "features": [
+          "Martial Archetype",
+          "Additional Fighting Style"
+        ],
         "hit_die": "d10",
         "proficiency_bonus": 2
       },
       "level_4": {
-        "features": ["Ability Score Improvement", "Remarkable Athlete"],
+        "features": [
+          "Ability Score Improvement",
+          "Remarkable Athlete"
+        ],
         "hit_die": "d10",
         "proficiency_bonus": 2
       },
       "level_5": {
-        "features": ["Extra Attack", "Indomitable"],
+        "features": [
+          "Extra Attack",
+          "Indomitable"
+        ],
         "hit_die": "d10",
         "proficiency_bonus": 3
       }
@@ -598,6 +1153,226 @@
         "Desert Born: Resistance to heat damage, no penalties from hot climates",
         "Ancient Knowledge: +1 Religion or History checks related to Egypt",
         "Skill Proficiency: Choose one skill proficiency from the following: Religion, History, Medicine"
+      ]
+    },
+    "narbonenses": {
+      "description": "Mediterranean shipping, vineyards, city guilds and Roman colonial law; heritage and citizenship differ.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "aquitanes": {
+      "description": "Mountain and river valleys with local languages, names and practices; avoid treating them all as Gauls.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "celtiberi": {
+      "description": "Town councils, farms, mines and former hillfort landscapes; language shift and citizenship are uneven.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "lusitani": {
+      "description": "Western hill communities near veteran colonies, ranching and metal trade.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "punici": {
+      "description": "Urban, rural and coastal populations with Punic language and local religious continuity; not simply descendants of Carthaginian elites.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "mauri": {
+      "description": "Independent local lineages and citizens of towns, hill herders and ocean traders.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "cyrenaei": {
+      "description": "Greek-speaking cities in an African hinterland; trade and agricultural estates coexist with neighboring language traditions.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "libyes": {
+      "description": "Diverse inland and coastal communities; language label is approximate, not one unified culture.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "syriaci": {
+      "description": "Urban and caravan networks around Antioch and inland sanctuaries; local Aramaic varieties differ.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "palmyreni": {
+      "description": "Caravan families, civic elites, craftspeople and religious associations; not all are traders.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "iudaei": {
+      "description": "Family and community life after the destruction of the Temple; practices and languages vary; religious identity is not a game species.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "galatae": {
+      "description": "Celtic-derived traditions and Anatolian urban life in varying mixtures; civic status and cult vary.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "phryges": {
+      "description": "Rural estates, upland towns, sanctuaries and artisans; Greek is widespread but not exclusive.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "cappadoces": {
+      "description": "Highland towns and agricultural estates, temple institutions and imperial frontier trade; local languages poorly recovered.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "armenii": {
+      "description": "Mountain and valley communities linked to Greater Armenia and neighboring dynasts; spoken Armenian is not yet written in its later alphabet.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "bithyni": {
+      "description": "Port towns and upland settlements within Bithynia-Pontus; many identities and civic rivalries.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "bactri": {
+      "description": "Central Asian crossroads, varied political allegiance and languages; merchants, villagers and artisans.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "babylonii": {
+      "description": "River towns, scribes, merchants and agricultural households; scholarly cuneiform persists in some settings, not everyday universal use.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "indi_trade": {
+      "description": "Diverse western and southern ports; cargo and languages depend on route, not a single Indian nation.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "han_trade": {
+      "description": "Silk intermediaries, envoys and local merchants at separate nodes; Roman contact often indirect.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "kushitae": {
+      "description": "Independent Nile kingdom with its own script, temples, local officials and river trade.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "batavi": {
+      "description": "Lower Rhine kin networks, auxiliary soldiers, farms and trade; the recent revolt has different meanings to different families.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "achaici": {
+      "description": "Greek civic and religious identities coexist with Roman provincial systems.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "itali_graeci": {
+      "description": "Port populations descended from several waves of settlement with overlapping civic identities.",
+      "ability_scores": {},
+      "traits": []
+    },
+    "panotii": {
+      "description": "Great ear-like membranes can fold around the body; inspired by distant-island reports, not real communities.",
+      "ability_scores": {
+        "dexterity": 2,
+        "wisdom": 1
+      },
+      "traits": [
+        "Keen hearing; membrane cloak (narrative, not flight)."
+      ]
+    },
+    "astomi": {
+      "description": "Fictional luminous beings exchange breath and sensory impressions through a smooth mask-like face; not a claim about real Indians.",
+      "ability_scores": {
+        "wisdom": 2,
+        "intelligence": 1
+      },
+      "traits": [
+        "Scent sensitivity; communicate through gesture and a chosen language. Ordinary PC food rules remain."
+      ]
+    },
+    "arimaspi_wanderers": {
+      "description": "Fictional wanderers with one luminous eye, deliberately distinct from any historical Scythian or Central Asian population.",
+      "ability_scores": {
+        "wisdom": 2,
+        "constitution": 1
+      },
+      "traits": [
+        "Night watch tradition; normal PC vision unless rules explicitly implement another sense."
+      ]
+    },
+    "triton_kin": {
+      "description": "Amphibious-looking marine people with scaled shoulders and webbed fingers.",
+      "ability_scores": {
+        "constitution": 2,
+        "charisma": 1
+      },
+      "traits": [
+        "Water affinity; swimming adaptation is narrative until mechanically supported."
+      ]
+    },
+    "centaur_kin": {
+      "description": "Horse-bodied beings with human torso, inspired by Greek myth and Pliny's surprising reports.",
+      "ability_scores": {
+        "strength": 2,
+        "wisdom": 1
+      },
+      "traits": [
+        "Horse-bodied mobility; do not assume a free mount or extra attacks."
+      ]
+    },
+    "satyr_kin": {
+      "description": "Horned woodland people inspired by Greek and Roman art; differences in stature and appearance are individual.",
+      "ability_scores": {
+        "dexterity": 2,
+        "charisma": 1
+      },
+      "traits": [
+        "Sure-footed imagery, no automatic charm or poison resistance."
+      ]
+    },
+    "dryad_kin": {
+      "description": "Tree-associated people with bark-like patterns; mortal wanderers need not die if a particular tree falls.",
+      "ability_scores": {
+        "wisdom": 2,
+        "dexterity": 1
+      },
+      "traits": [
+        "Plant affinity narrative; no automatic spellcasting."
+      ]
+    },
+    "makara_kin": {
+      "description": "Invented water people inspired by early South Asian composite aquatic beings; not a real religious community.",
+      "ability_scores": {
+        "constitution": 2,
+        "wisdom": 1
+      },
+      "traits": [
+        "Aquatic motif, not automatic swimming or underwater breathing rules."
+      ]
+    },
+    "cloud_serpent_kin": {
+      "description": "Invented serpentine people inspired by Eastern Han cloud and immortal iconography; not a historical Han population.",
+      "ability_scores": {
+        "intelligence": 2,
+        "charisma": 1
+      },
+      "traits": [
+        "Cloud-reading narrative, not innate flight or divination."
+      ]
+    },
+    "lotus_lion_kin": {
+      "description": "Invented lion-featured people inspired by Kushite lion and lotus imagery; specifically not an ethnicity of Kush.",
+      "ability_scores": {
+        "constitution": 2,
+        "strength": 1
+      },
+      "traits": [
+        "Guardian imagery, no automatic roar or fear effects."
       ]
     }
   }

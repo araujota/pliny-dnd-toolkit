@@ -12,7 +12,10 @@
       "element": "fire",
       "metal": "gold",
       "day": "Sunday",
-      "pliny_refs": ["Book 2 (Sol, the sun god, celestial influences)", "Book 37 (gold, solar symbolism)"],
+      "pliny_refs": [
+        "Book 2 (Sol, the sun god, celestial influences)",
+        "Book 37 (gold, solar symbolism)"
+      ],
       "benefits": {
         "1st": "Detect magic (at will, tuned to fire/abjuration effects)",
         "3rd": "Identify (1/day, reveals magical properties of object)",
@@ -30,7 +33,8 @@
         "planetary_hour_bonus": "+1 fire damage on all spell damage during the hour of Sol (Sunday sunrise hour)",
         "gold_sympathy": "Gold items worth 100+ gp gain +10% value when carried by the warlock"
       },
-      "flavor": "The unconquered sun; a planetary intelligence of fire, gold, and kingship. Sol's favor grants leadership, clarity, and destructive solar power."
+      "flavor": "The unconquered sun; a planetary intelligence of fire, gold, and kingship. Sol's favor grants leadership, clarity, and destructive solar power.",
+      "evidence_note": "Solar cult is ancient; Sol Invictus is used as a game epithet. The later Aurelianic imperial cult is not established in 79."
     },
     "luna": {
       "display_name": "Luna",
@@ -38,7 +42,10 @@
       "element": "water",
       "metal": "silver",
       "day": "Monday",
-      "pliny_refs": ["Book 2 (Luna, the moon goddess, tides, growth)", "Book 37 (silver, lunar symbolism)"],
+      "pliny_refs": [
+        "Book 2 (Luna, the moon goddess, tides, growth)",
+        "Book 37 (silver, lunar symbolism)"
+      ],
       "benefits": {
         "1st": "Detect magic (at will, tuned to divination/illusion effects)",
         "3rd": "Sleep (1/day, moonlight induces slumber)",
@@ -64,7 +71,10 @@
       "element": "fire",
       "metal": "iron",
       "day": "Tuesday",
-      "pliny_refs": ["Book 2 (Mars, the war god)", "Book 34 (iron, martial metallurgy)"],
+      "pliny_refs": [
+        "Book 2 (Mars, the war god)",
+        "Book 34 (iron, martial metallurgy)"
+      ],
       "benefits": {
         "1st": "Detect magic (at will, tuned to evocation/enchantment effects)",
         "3rd": "Spiritual weapon (1/day, spectral shield or spear of iron)",
@@ -90,7 +100,10 @@
       "element": "air",
       "metal": "quicksilver",
       "day": "Wednesday",
-      "pliny_refs": ["Book 2 (Mercurius, the messenger god, trickster)", "Book 34 (quicksilver, alchemy)"],
+      "pliny_refs": [
+        "Book 2 (Mercurius, the messenger god, trickster)",
+        "Book 34 (quicksilver, alchemy)"
+      ],
       "benefits": {
         "1st": "Detect magic (at will, tuned to illusion/transmutation effects)",
         "3rd": "Mirror image (1/day, quicksilver duplicates)",
@@ -116,7 +129,10 @@
       "element": "air",
       "metal": "tin",
       "day": "Thursday",
-      "pliny_refs": ["Book 2 (Iuppiter, the king of gods, sky father)", "Book 34 (tin, celestial metal)"],
+      "pliny_refs": [
+        "Book 2 (Iuppiter, the king of gods, sky father)",
+        "Book 34 (tin, celestial metal)"
+      ],
       "benefits": {
         "1st": "Detect magic (at will, tuned to abjuration/evocation effects)",
         "3rd": "Dispel magic (1/day, divine authority breaks magic)",
@@ -142,7 +158,10 @@
       "element": "water",
       "metal": "copper",
       "day": "Friday",
-      "pliny_refs": ["Book 2 (Venus, the love goddess, beauty, genesis)", "Book 34 (copper, Venusian metal)"],
+      "pliny_refs": [
+        "Book 2 (Venus, the love goddess, beauty, genesis)",
+        "Book 34 (copper, Venusian metal)"
+      ],
       "benefits": {
         "1st": "Detect magic (at will, tuned to enchantment/illusion effects)",
         "3rd": "Calm emotions (1/day, peace or passion at your command)",
@@ -168,7 +187,10 @@
       "element": "earth",
       "metal": "lead",
       "day": "Saturday",
-      "pliny_refs": ["Book 2 (Saturnus, the god of time, bound melancholic)", "Book 34 (lead, Saturnian metal)"],
+      "pliny_refs": [
+        "Book 2 (Saturnus, the god of time, bound melancholic)",
+        "Book 34 (lead, Saturnian metal)"
+      ],
       "benefits": {
         "1st": "Detect magic (at will, tuned to necromancy/transmutation effects)",
         "3rd": "Blindness/deafness (1/day, Saturn's shadow blinds or silences)",
@@ -192,7 +214,10 @@
       "display_name": "Notus (South Wind)",
       "domain": "wind_spirit",
       "element": "air",
-      "pliny_refs": ["Book 2 (Notus, the south wind, heat, storms)", "Book 18 (wind effects on travel, agriculture)"],
+      "pliny_refs": [
+        "Book 2 (Notus, the south wind, heat, storms)",
+        "Book 18 (wind effects on travel, agriculture)"
+      ],
       "benefits": {
         "1st": "Find familiar (at will, summon wind spirit as familiar)",
         "3rd": "Wind walk (ride winds, fly speed 30 feet)",
@@ -216,7 +241,10 @@
       "display_name": "Zephyrus (West Wind)",
       "domain": "wind_spirit",
       "element": "air",
-      "pliny_refs": ["Book 2 (Zephyrus, the west wind, gentle breeze, spring)", "Book 16 (flowers, spring winds)"],
+      "pliny_refs": [
+        "Book 2 (Zephyrus, the west wind, gentle breeze, spring)",
+        "Book 16 (flowers, spring winds)"
+      ],
       "benefits": {
         "1st": "Charm personality (at will, gentle breeze calms hostility)",
         "3rd": "Wind walk (ride gentle winds, fly speed 40 feet, no hover required)",
@@ -239,7 +267,10 @@
     "cynocephali_patron": {
       "display_name": "Cynocephali (Dog-Headed Ones)",
       "domain": "hybrid_species",
-      "pliny_refs": ["Book 7 (Cynocephali, dog-headed tribes, India)", "Book 8 (exotic peoples, border tribes)"],
+      "pliny_refs": [
+        "Book 7 (Cynocephali, dog-headed tribes, India)",
+        "Book 8 (exotic peoples, border tribes)"
+      ],
       "benefits": {
         "1st": "Speak with dogs and canines (at will, understand dog language)",
         "3rd": "Pack tactics (advantage on attack rolls when ally is within 5 feet)",
@@ -262,7 +293,10 @@
     "lamia_patron": {
       "display_name": "Lamia (Child-Devourer)",
       "domain": "hybrid_species",
-      "pliny_refs": ["Book 7 (Lamiae, child-devouring serpentine women)", "Book 8 (monstrous races, Libya)"],
+      "pliny_refs": [
+        "Book 7 (Lamiae, child-devouring serpentine women)",
+        "Book 8 (monstrous races, Libya)"
+      ],
       "benefits": {
         "1st": "Detect emotion (at will, sense desires and fears)",
         "3rd": "Charm personality (1/day, serpentine beauty compels obedience)",
@@ -285,7 +319,10 @@
     "empusa_patron": {
       "display_name": "Empusae (Night-Haunting Spirits)",
       "domain": "hybrid_species",
-      "pliny_refs": ["Book 7 (Empusae, shapeshifting night spirits)", "Book 28 (night terrors, lamiae, empusae)"],
+      "pliny_refs": [
+        "Book 7 (Empusae, shapeshifting night spirits)",
+        "Book 28 (night terrors, lamiae, empusae)"
+      ],
       "benefits": {
         "1st": "Detect poison and disease (at will, sense corruption)",
         "3rd": "Night vision (120 feet, see in darkness as daylight)",
@@ -304,6 +341,961 @@
         "shapeshift": "Once per long rest, assume the shape of a Tiny beast (not a hybrid) for 1 hour"
       },
       "flavor": "The Empusae of night; shapeshifting spirits who haunt travelers and devour flesh. Empusa's favor grants night vision, dream-walking, and the terror of the dark."
+    },
+    "vesta": {
+      "display_name": "Vesta, Hearth Keeper",
+      "domain": "regional_cult_or_numen",
+      "element": "fire",
+      "region_ids": [
+        "italia"
+      ],
+      "pliny_refs": [
+        "Ovid Fasti 6"
+      ],
+      "source_refs": [
+        "Ovid Fasti 6"
+      ],
+      "spells": [
+        "ignis_domesticus",
+        "limen_memoria"
+      ],
+      "spell_list": [
+        "ignis_domesticus",
+        "limen_memoria"
+      ],
+      "bargain": "Protect the lawful guest and never betray the hearth that offered shelter.",
+      "flavor": "Household fire, public continuity and ordinary domestic obligations.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "rhodanus": {
+      "display_name": "Numen of the Rhone",
+      "domain": "regional_cult_or_numen",
+      "element": "water",
+      "region_ids": [
+        "gallia_narbonensis"
+      ],
+      "pliny_refs": [
+        "Strabo 4"
+      ],
+      "source_refs": [
+        "Strabo 4"
+      ],
+      "spells": [
+        "signum_aquae",
+        "iter_siderum"
+      ],
+      "spell_list": [
+        "signum_aquae",
+        "iter_siderum"
+      ],
+      "bargain": "Maintain fair passage and return what the river entrusts to you.",
+      "flavor": "Invented river personification framed by ancient local river cult patterns.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "nemeton": {
+      "display_name": "Voice of the Sacred Grove",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "gallia_lugdunensis"
+      ],
+      "pliny_refs": [
+        "NH 16.95"
+      ],
+      "source_refs": [
+        "NH 16.95"
+      ],
+      "spells": [
+        "vinculum_quercus",
+        "vestigia_secreta"
+      ],
+      "spell_list": [
+        "vinculum_quercus",
+        "vestigia_secreta"
+      ],
+      "bargain": "Keep the boundary intact and honor freely made promises.",
+      "flavor": "A fictional grove intelligence, not a historical Druidic creed.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "epona": {
+      "display_name": "Epona, Keeper of Mounts",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "gallia_belgica"
+      ],
+      "pliny_refs": [
+        "Roman-period votives"
+      ],
+      "source_refs": [
+        "Roman-period votives"
+      ],
+      "spells": [
+        "cura_iumenti",
+        "iter_siderum"
+      ],
+      "spell_list": [
+        "cura_iumenti",
+        "iter_siderum"
+      ],
+      "bargain": "Care for mounts and do not abandon an exhausted beast.",
+      "flavor": "Roman-era horse goddess, local origins debated.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "montanus": {
+      "display_name": "Mountain Boundary Keeper",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "gallia_aquitania"
+      ],
+      "pliny_refs": [
+        "Strabo 4.2"
+      ],
+      "source_refs": [
+        "Strabo 4.2"
+      ],
+      "spells": [
+        "vestigia_secreta",
+        "signum_aquae"
+      ],
+      "spell_list": [
+        "vestigia_secreta",
+        "signum_aquae"
+      ],
+      "bargain": "Give passage to travelers threatened by weather.",
+      "flavor": "Fictional Pyrenean spirit; exact local mythology uncertain.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "terra_mater": {
+      "display_name": "Terra Mater, Wounded Earth",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "hispania_tarraconensis"
+      ],
+      "pliny_refs": [
+        "NH 33.21"
+      ],
+      "source_refs": [
+        "NH 33.21"
+      ],
+      "spells": [
+        "saxum_audit",
+        "signum_aquae",
+        "quies_terrae"
+      ],
+      "spell_list": [
+        "saxum_audit",
+        "signum_aquae",
+        "quies_terrae"
+      ],
+      "bargain": "Repair damage after taking what the earth yields.",
+      "flavor": "Roman personification adapted through Pliny's critique of extraction.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "endovelicus": {
+      "display_name": "Endovelicus",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "hispania_lusitania"
+      ],
+      "pliny_refs": [
+        "Roman-period Lusitanian dedications"
+      ],
+      "source_refs": [
+        "Roman-period Lusitanian dedications"
+      ],
+      "spells": [
+        "somnium_votivum",
+        "salus_vulnerantis"
+      ],
+      "spell_list": [
+        "somnium_votivum",
+        "salus_vulnerantis"
+      ],
+      "bargain": "Visit the sick and honor healing sanctuary boundaries.",
+      "flavor": "Local western Iberian deity known in Roman inscription record; precise functions uncertain.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "caelestis": {
+      "display_name": "Caelestis",
+      "domain": "regional_cult_or_numen",
+      "element": "air",
+      "region_ids": [
+        "africa_proconsularis"
+      ],
+      "pliny_refs": [
+        "Punic/Roman cult traditions"
+      ],
+      "source_refs": [
+        "Punic/Roman cult traditions"
+      ],
+      "spells": [
+        "signum_tempestatis",
+        "limen_memoria"
+      ],
+      "spell_list": [
+        "signum_tempestatis",
+        "limen_memoria"
+      ],
+      "bargain": "Hear a petitioner before judging their debt.",
+      "flavor": "North African celestial cult in Roman/Punic context; later evidence must not be projected wholesale.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "sarapis": {
+      "display_name": "Sarapis, Dream Healer",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "aegyptus"
+      ],
+      "pliny_refs": [
+        "Strabo 17.1"
+      ],
+      "source_refs": [
+        "Strabo 17.1"
+      ],
+      "spells": [
+        "somnium_votivum",
+        "humorum_restitutio"
+      ],
+      "spell_list": [
+        "somnium_votivum",
+        "humorum_restitutio"
+      ],
+      "bargain": "Provide truthful petition and never sell a promised cure.",
+      "flavor": "Hellenistic Egyptian deity with continuing Roman-era worship.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "atargatis": {
+      "display_name": "Atargatis of Hierapolis",
+      "domain": "regional_cult_or_numen",
+      "element": "water",
+      "region_ids": [
+        "syria"
+      ],
+      "pliny_refs": [
+        "Strabo 16.1; Lucian De Dea Syria later"
+      ],
+      "source_refs": [
+        "Strabo 16.1; Lucian De Dea Syria later"
+      ],
+      "spells": [
+        "signum_aquae",
+        "unda_quies",
+        "oraculum_piscis"
+      ],
+      "spell_list": [
+        "signum_aquae",
+        "unda_quies",
+        "oraculum_piscis"
+      ],
+      "bargain": "Protect water rights and do not take offerings intended for others.",
+      "flavor": "Syrian goddess associated with sacred fish; avoid treating all Syrian cults as hers.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "wilderness_keeper": {
+      "display_name": "Keeper of the Wadi",
+      "domain": "regional_cult_or_numen",
+      "element": "air",
+      "region_ids": [
+        "iudaea"
+      ],
+      "pliny_refs": [
+        "Setting invention"
+      ],
+      "source_refs": [
+        "Setting invention"
+      ],
+      "spells": [
+        "limen_memoria",
+        "vestigia_secreta"
+      ],
+      "spell_list": [
+        "limen_memoria",
+        "vestigia_secreta"
+      ],
+      "bargain": "Return forgotten names and protect travelers' wells.",
+      "flavor": "Fictional wilderness intelligence, explicitly not a deity of Judaism.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "artemis_ephesia": {
+      "display_name": "Artemis of Ephesus",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "asia_minor"
+      ],
+      "pliny_refs": [
+        "Strabo 14.1"
+      ],
+      "source_refs": [
+        "Strabo 14.1"
+      ],
+      "spells": [
+        "vinculum_quercus",
+        "signum_apis"
+      ],
+      "spell_list": [
+        "vinculum_quercus",
+        "signum_apis"
+      ],
+      "bargain": "Guard the threshold and keep a civic promise.",
+      "flavor": "Anatolian Greek cult whose temple and iconography are local and distinctive.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "asclepius": {
+      "display_name": "Asclepius",
+      "domain": "regional_cult_or_numen",
+      "element": "water",
+      "region_ids": [
+        "achaea"
+      ],
+      "pliny_refs": [
+        "Greek sanctuary tradition; NH 25"
+      ],
+      "source_refs": [
+        "Greek sanctuary tradition; NH 25"
+      ],
+      "spells": [
+        "somnium_votivum",
+        "salus_vulnerantis"
+      ],
+      "spell_list": [
+        "somnium_votivum",
+        "salus_vulnerantis"
+      ],
+      "bargain": "Attend suffering without exploiting the sufferer.",
+      "flavor": "Greek healer cult; game bargains and powers are inventions.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "sulis": {
+      "display_name": "Sulis of the Hot Spring",
+      "domain": "regional_cult_or_numen",
+      "element": "water",
+      "region_ids": [
+        "britannia"
+      ],
+      "pliny_refs": [
+        "RIB Bath"
+      ],
+      "source_refs": [
+        "RIB Bath"
+      ],
+      "spells": [
+        "signum_aquae",
+        "memoria_laminae",
+        "aqua_memoriae"
+      ],
+      "spell_list": [
+        "signum_aquae",
+        "memoria_laminae",
+        "aqua_memoriae"
+      ],
+      "bargain": "Return entrusted property and honor a sincere petition.",
+      "flavor": "Local deity identified with Minerva in Roman Bath; particular 79 practices uncertain.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "grove_keeper": {
+      "display_name": "Voice Beyond the Rhine",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "germania_magna"
+      ],
+      "pliny_refs": [
+        "Tacitus Germania 9-10 (later)"
+      ],
+      "source_refs": [
+        "Tacitus Germania 9-10 (later)"
+      ],
+      "spells": [
+        "vinculum_quercus",
+        "signum_tempestatis"
+      ],
+      "spell_list": [
+        "vinculum_quercus",
+        "signum_tempestatis"
+      ],
+      "bargain": "Do not spill blood at a negotiated sanctuary meeting.",
+      "flavor": "Fictional intelligence inspired by cautious use of Tacitus' later sacred-grove reports.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "rhenus": {
+      "display_name": "Rhenus, River Witness",
+      "domain": "regional_cult_or_numen",
+      "element": "water",
+      "region_ids": [
+        "germania_inferior"
+      ],
+      "pliny_refs": [
+        "NH 4"
+      ],
+      "source_refs": [
+        "NH 4"
+      ],
+      "spells": [
+        "unda_quies",
+        "memoria_laminae"
+      ],
+      "spell_list": [
+        "unda_quies",
+        "memoria_laminae"
+      ],
+      "bargain": "Carry strangers safely and protect ferrymen's agreements.",
+      "flavor": "River personification; specific patron compact invented.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "atlas": {
+      "display_name": "Atlas of the Western Edge",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "mauretania_tingitana"
+      ],
+      "pliny_refs": [
+        "NH 5; Greek myth"
+      ],
+      "source_refs": [
+        "NH 5; Greek myth"
+      ],
+      "spells": [
+        "saxum_audit",
+        "iter_siderum"
+      ],
+      "spell_list": [
+        "saxum_audit",
+        "iter_siderum"
+      ],
+      "bargain": "Guide those stranded between sea and mountain.",
+      "flavor": "Greek legendary Atlas adapted for the game's Mauritanian mountain landscape.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "saturnus_africanus": {
+      "display_name": "Saturn of the Harvest",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "numidia"
+      ],
+      "pliny_refs": [
+        "Punic/Roman dedications"
+      ],
+      "source_refs": [
+        "Punic/Roman dedications"
+      ],
+      "spells": [
+        "fructus_servare",
+        "limen_memoria"
+      ],
+      "spell_list": [
+        "fructus_servare",
+        "limen_memoria"
+      ],
+      "bargain": "Pay the agreed share before making a lavish offering.",
+      "flavor": "Roman North African Saturn cult, locally inflected.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "ceres": {
+      "display_name": "Ceres, Keeper of Grain",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "africa_byzacium"
+      ],
+      "pliny_refs": [
+        "Ovid Fasti 4; NH 18"
+      ],
+      "source_refs": [
+        "Ovid Fasti 4; NH 18"
+      ],
+      "spells": [
+        "fructus_servare",
+        "ignis_domesticus"
+      ],
+      "spell_list": [
+        "fructus_servare",
+        "ignis_domesticus"
+      ],
+      "bargain": "Keep the hungry alive through winter and never falsify a grain measure.",
+      "flavor": "Roman agricultural deity; regional supernatural bargain invented.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "apollo_cyrene": {
+      "display_name": "Apollo of Cyrene",
+      "domain": "regional_cult_or_numen",
+      "element": "fire",
+      "region_ids": [
+        "cyrenaica"
+      ],
+      "pliny_refs": [
+        "Strabo 17.3"
+      ],
+      "source_refs": [
+        "Strabo 17.3"
+      ],
+      "spells": [
+        "somnium_votivum",
+        "lux_solis",
+        "avis_renascens",
+        "lapis_ignis"
+      ],
+      "spell_list": [
+        "somnium_votivum",
+        "lux_solis",
+        "avis_renascens",
+        "lapis_ignis"
+      ],
+      "bargain": "Preserve a true observation even when an oracle is ambiguous.",
+      "flavor": "Greek civic and healing cult in Cyrene.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "poseidon": {
+      "display_name": "Poseidon, Lord of Crossings",
+      "domain": "regional_cult_or_numen",
+      "element": "water",
+      "region_ids": [
+        "bithynia",
+        "insularum_graeciae"
+      ],
+      "pliny_refs": [
+        "Greek myth; NH 2"
+      ],
+      "source_refs": [
+        "Greek myth; NH 2"
+      ],
+      "spells": [
+        "unda_quies",
+        "signum_tempestatis",
+        "incantatio_echeneidis",
+        "caelum_geminum"
+      ],
+      "spell_list": [
+        "unda_quies",
+        "signum_tempestatis",
+        "incantatio_echeneidis",
+        "caelum_geminum"
+      ],
+      "bargain": "Do not promise a crossing you know to be unsafe.",
+      "flavor": "Greek maritime and earthquake deity, not a generic water elemental.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "mater_deum": {
+      "display_name": "Mother of the Gods at Pessinus",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "galatia"
+      ],
+      "pliny_refs": [
+        "Strabo 12.5"
+      ],
+      "source_refs": [
+        "Strabo 12.5"
+      ],
+      "spells": [
+        "saxum_audit",
+        "vinculum_quercus"
+      ],
+      "spell_list": [
+        "saxum_audit",
+        "vinculum_quercus"
+      ],
+      "bargain": "Return an appropriated votive and respect its custodians.",
+      "flavor": "Anatolian Mother cult under diverse Greek and Roman interpretations.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "ma_comana": {
+      "display_name": "Ma of Comana",
+      "domain": "regional_cult_or_numen",
+      "element": "fire",
+      "region_ids": [
+        "cappadocia"
+      ],
+      "pliny_refs": [
+        "Strabo 12.2"
+      ],
+      "source_refs": [
+        "Strabo 12.2"
+      ],
+      "spells": [
+        "scutum_aegis",
+        "lux_solis"
+      ],
+      "spell_list": [
+        "scutum_aegis",
+        "lux_solis"
+      ],
+      "bargain": "Protect a sworn traveler without confusing force with authority.",
+      "flavor": "Local Cappadocian goddess interpreted as martial by Greek observers.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "anahit": {
+      "display_name": "Anahit, Lady of Waters",
+      "domain": "regional_cult_or_numen",
+      "element": "water",
+      "region_ids": [
+        "armenia_minor"
+      ],
+      "pliny_refs": [
+        "Iranica Anahita; Armenian/Iranian traditions"
+      ],
+      "source_refs": [
+        "Iranica Anahita; Armenian/Iranian traditions"
+      ],
+      "spells": [
+        "signum_aquae",
+        "unda_quies"
+      ],
+      "spell_list": [
+        "signum_aquae",
+        "unda_quies"
+      ],
+      "bargain": "Defend shared waters and refuse to falsify an offering.",
+      "flavor": "Iranian-Armenian cult traditions; exact local first-century practice not reconstructed.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "sin_harran": {
+      "display_name": "Sin of Harran",
+      "domain": "regional_cult_or_numen",
+      "element": "water",
+      "region_ids": [
+        "mesopotamia_rome"
+      ],
+      "pliny_refs": [
+        "Mesopotamian astral traditions"
+      ],
+      "source_refs": [
+        "Mesopotamian astral traditions"
+      ],
+      "spells": [
+        "iter_siderum",
+        "somnium_votivum",
+        "corona_siderum"
+      ],
+      "spell_list": [
+        "iter_siderum",
+        "somnium_votivum",
+        "corona_siderum"
+      ],
+      "bargain": "Keep the calendar honestly and respect the night traveler.",
+      "flavor": "Long-lived Mesopotamian moon cult; local ritual details are not asserted.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "mithra_iranian": {
+      "display_name": "Mithra, Witness of Agreements",
+      "domain": "regional_cult_or_numen",
+      "element": "fire",
+      "region_ids": [
+        "parthia_core"
+      ],
+      "pliny_refs": [
+        "Iranica Zoroastrianism"
+      ],
+      "source_refs": [
+        "Iranica Zoroastrianism"
+      ],
+      "spells": [
+        "memoria_laminae",
+        "lux_solis"
+      ],
+      "spell_list": [
+        "memoria_laminae",
+        "lux_solis"
+      ],
+      "bargain": "Keep sworn agreements, and hear a witness before passing judgment.",
+      "flavor": "Iranian oath-associated deity, distinguished from Roman Mithras.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "steppe_ancestor": {
+      "display_name": "Voice of the Ancestors' Mound",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "sarmatia"
+      ],
+      "pliny_refs": [
+        "Steppe funerary material culture"
+      ],
+      "source_refs": [
+        "Steppe funerary material culture"
+      ],
+      "spells": [
+        "limen_memoria",
+        "cura_iumenti"
+      ],
+      "spell_list": [
+        "limen_memoria",
+        "cura_iumenti"
+      ],
+      "bargain": "Honor the living family's wishes about their ancestors.",
+      "flavor": "Fictional spirit, not a claim about a uniform Sarmatian religion.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "yaksha": {
+      "display_name": "Yaksha of the Water Grove",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "india_trade"
+      ],
+      "pliny_refs": [
+        "Met Tree and Serpent"
+      ],
+      "source_refs": [
+        "Met Tree and Serpent"
+      ],
+      "spells": [
+        "vinculum_quercus",
+        "signum_aquae"
+      ],
+      "spell_list": [
+        "vinculum_quercus",
+        "signum_aquae"
+      ],
+      "bargain": "Give back what was taken from a tree, spring or shrine.",
+      "flavor": "Nature guardians in early Indian evidence; this particular compact is invented.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "xiwangmu": {
+      "display_name": "Xiwangmu, Queen Mother of the West",
+      "domain": "regional_cult_or_numen",
+      "element": "air",
+      "region_ids": [
+        "serica_trade"
+      ],
+      "pliny_refs": [
+        "Met Age of Empires; Han tomb panel"
+      ],
+      "source_refs": [
+        "Met Age of Empires; Han tomb panel"
+      ],
+      "spells": [
+        "somnium_votivum",
+        "speculum_imaginis",
+        "nubes_han"
+      ],
+      "spell_list": [
+        "somnium_votivum",
+        "speculum_imaginis",
+        "nubes_han"
+      ],
+      "bargain": "Protect a promised memorial and refuse false immortality.",
+      "flavor": "Han-era celestial and immortality imagery. Pact mechanics are invented.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "apedemak": {
+      "display_name": "Apedemak, Lion Protector",
+      "domain": "regional_cult_or_numen",
+      "element": "fire",
+      "region_ids": [
+        "aethiopia_kush"
+      ],
+      "pliny_refs": [
+        "Walters Tanyidamani plaque"
+      ],
+      "source_refs": [
+        "Walters Tanyidamani plaque"
+      ],
+      "spells": [
+        "scutum_aegis",
+        "fructus_servare",
+        "custos_lotus",
+        "cornu_mutabile"
+      ],
+      "spell_list": [
+        "scutum_aegis",
+        "fructus_servare",
+        "custos_lotus",
+        "cornu_mutabile"
+      ],
+      "bargain": "Protect dependents and defend temple offerings against theft.",
+      "flavor": "Kushite lion-associated deity of protection and fertility; avoid collapsing into Egyptian cult.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
+    },
+    "persephone": {
+      "display_name": "Persephone of the Threshold",
+      "domain": "regional_cult_or_numen",
+      "element": "earth",
+      "region_ids": [
+        "magna_graecia"
+      ],
+      "pliny_refs": [
+        "Greek myth and Locrian votives"
+      ],
+      "source_refs": [
+        "Greek myth and Locrian votives"
+      ],
+      "spells": [
+        "limen_memoria",
+        "somnium_votivum",
+        "foedus_umbrae"
+      ],
+      "spell_list": [
+        "limen_memoria",
+        "somnium_votivum",
+        "foedus_umbrae"
+      ],
+      "bargain": "Protect a memorial and return what the living entrusted to the dead.",
+      "flavor": "Greek underworld and seasonal deity; southern Italian cults have local traditions.",
+      "benefits": {
+        "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
+      },
+      "feature_hooks": {},
+      "evidence_status": "historically inspired fictional supernatural pact",
+      "effect_status": "narrator_adjudicated; no automatic planetary bonuses"
     }
   }
 }

@@ -512,6 +512,17 @@ class CampaignModeManager:
             starting_languages = self.language_roster.languages_for_culture(character_race)
             character["languages"] = starting_languages
         
+        # An optional narrative pact can be saved for any character. Class
+        # eligibility, spell acquisition and feature activation remain separate.
+        if kwargs.get("patron_id"):
+            if rules_version != DEFAULT_RULES_VERSION:
+                raise ValueError("Regional patrons require the Pliny rules version")
+            try:
+                self.get_world_catalog().lookup("patron", kwargs["patron_id"])
+            except KeyError:
+                raise ValueError(f"Unknown patron: {kwargs['patron_id']}") from None
+            character["patron_id"] = kwargs["patron_id"]
+
         # Apply kwargs
         for key, value in kwargs.items():
             if key in character:

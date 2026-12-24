@@ -573,7 +573,7 @@
     },
     "annwn_hound": {
       "id": "annwn_hound",
-      "name": "C\u0175n Annwn",
+      "name": "Cŵn Annwn",
       "name_en": "Hound of Annwn (Otherworld Hound)",
       "type": "fey",
       "category": "land_animal",
@@ -603,7 +603,7 @@
       "combat_tactics": "Hits and runs, using mist and speed to avoid retaliation. Howls to frighten prey, then closes for the kill.",
       "encounter_hooks": [
         "Hounds hunt across a mist-shrouded barrow field at night.",
-        "A druid summons C\u0175n Annwn to guard a sacred site from Roman invaders.",
+        "A druid summons Cŵn Annwn to guard a sacred site from Roman invaders.",
         "Hounds chase a party through the hills, testing their courage."
       ],
       "action_profile": {
@@ -615,7 +615,10 @@
         "lair_actions": [],
         "regional_effects": "Within 6 miles of a barrow field dedicated to Annwn: mist appears at dusk (heavily obscuring); undead are drawn to the area; disadvantage on WIS saves against fear.",
         "recharge_abilities": {}
-      }
+      },
+      "evidence_status": "speculative_legacy_adaptation",
+      "evidence_note": "Later Welsh otherworld literature is not evidence of first-century belief; this entry is a deliberately speculative fantasy import.",
+      "default_candidate": false
     },
     "sea_serpent_of_st_goes": {
       "id": "sea_serpent_of_st_goes",
@@ -667,7 +670,10 @@
         "recharge_abilities": {
           "tsunami surge": "long rest"
         }
-      }
+      },
+      "evidence_status": "speculative_legacy_adaptation",
+      "evidence_note": "Name invokes later tradition; this is a fantasy coastal serpent, not an attested first-century cult.",
+      "default_candidate": false
     },
     "mist_spirit_of_britannia": {
       "id": "mist_spirit_of_britannia",
@@ -991,7 +997,9 @@
         "recharge_abilities": {
           "prophecy": "long rest"
         }
-      }
+      },
+      "evidence_status": "speculative_legacy_adaptation",
+      "evidence_note": "The sanctuary is historical; stats are hypothetical NPC adaptation, oracle is not inherently hostile."
     },
     "lusitanian_warrior_spirit": {
       "id": "lusitanian_warrior_spirit",
@@ -1240,7 +1248,9 @@
         "recharge_abilities": {
           "divine command": "long rest"
         }
-      }
+      },
+      "evidence_status": "speculative_legacy_adaptation",
+      "evidence_note": "A fictional individual cult official, not a hostile species."
     },
     "gorgon_of_the_anatolia": {
       "id": "gorgon_of_the_anatolia",
@@ -1338,7 +1348,9 @@
           "ecstatic trance": "short rest",
           "sacred fish blessing": "long rest"
         }
-      }
+      },
+      "evidence_status": "speculative_legacy_adaptation",
+      "evidence_note": "Fictional official attached to an ancient local cult, not an inherently hostile type."
     },
     "desert_djinn_of_syria": {
       "id": "desert_djinn_of_syria",
@@ -1393,7 +1405,9 @@
           "winds of fate": "short rest",
           "wish fragment": "long rest"
         }
-      }
+      },
+      "evidence_status": "speculative_legacy_adaptation",
+      "evidence_note": "Spirit folklore is adapted fiction; the precise form cannot be asserted for Syria circa 79."
     },
     "serpent_of_tiamat": {
       "id": "serpent_of_tiamat",
@@ -1501,7 +1515,3440 @@
         "recharge_abilities": {
           "wild speech": "5-6"
         }
+      },
+      "evidence_status": "speculative_legacy_adaptation",
+      "evidence_note": "Cernunnos has ancient iconographic/name evidence but the Wild Hunt is a later motif, not a demonstrated 79 CE cult.",
+      "default_candidate": false
+    },
+    "lar_familiaris": {
+      "id": "lar_familiaris",
+      "name": "Household Lar",
+      "name_en": "Household Lar",
+      "type": "spirit",
+      "category": "regional_marvel",
+      "region_ids": [
+        "italia"
+      ],
+      "habitat": "See regional bible: italia",
+      "pliny_description": "A warm ember outlines a guardian carrying a drinking horn; it defends a threshold rather than hunting mortals.",
+      "source_refs": [
+        "Ovid Fasti 5"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 8,
+        "dexterity": 14,
+        "constitution": 12,
+        "intelligence": 11,
+        "wisdom": 14,
+        "charisma": 12,
+        "challenge_rating": "1/4",
+        "armor_class": 12,
+        "hit_points": "13",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1/4"
+      },
+      "abilities": {},
+      "combat_tactics": "Flickering touch; ward against intruders.",
+      "noncombat_approach": "Speak the names of household members and offer a token; it defaults to observation or warning.",
+      "encounter_hooks": [
+        "A warm ember outlines a guardian carrying a drinking horn; it defends a threshold rather than hunting mortals.",
+        "Speak the names of household members and offer a token; it defaults to observation or warning."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "ember_touch": {
+          "name": "Ember touch",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d4",
+          "damage_ability": "dexterity",
+          "damage_type": "fire",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
       }
+    },
+    "rhodanus_nymph": {
+      "id": "rhodanus_nymph",
+      "name": "Nymph of the Rhone",
+      "name_en": "Nymph of the Rhone",
+      "type": "fey",
+      "category": "regional_marvel",
+      "region_ids": [
+        "gallia_narbonensis"
+      ],
+      "habitat": "See regional bible: gallia_narbonensis",
+      "pliny_description": "A river spirit with silt-streaked hair appears among disputed mooring stones.",
+      "source_refs": [
+        "Strabo 4.1; regional game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 10,
+        "dexterity": 16,
+        "constitution": 12,
+        "intelligence": 12,
+        "wisdom": 16,
+        "charisma": 15,
+        "challenge_rating": "2",
+        "armor_class": 13,
+        "hit_points": "35",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "River grasp; slippery retreat.",
+      "noncombat_approach": "Return a lost household offering or negotiate safe ferry passage.",
+      "encounter_hooks": [
+        "A river spirit with silt-streaked hair appears among disputed mooring stones.",
+        "Return a lost household offering or negotiate safe ferry passage."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "river_grasp": {
+          "name": "River grasp",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "dexterity",
+          "damage_type": "bludgeoning",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "mistletoe_warden": {
+      "id": "mistletoe_warden",
+      "name": "Mistletoe Warden",
+      "name_en": "Mistletoe Warden",
+      "type": "plant",
+      "category": "regional_marvel",
+      "region_ids": [
+        "gallia_lugdunensis"
+      ],
+      "habitat": "See regional bible: gallia_lugdunensis",
+      "pliny_description": "An animated oak carrying a pale crown grows motionless during the day.",
+      "source_refs": [
+        "NH 16.95"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 16,
+        "dexterity": 8,
+        "constitution": 16,
+        "intelligence": 6,
+        "wisdom": 14,
+        "charisma": 8,
+        "challenge_rating": "2",
+        "armor_class": 14,
+        "hit_points": "39",
+        "speed": "20 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Root snare; branch strike.",
+      "noncombat_approach": "Show respect for the grove's boundary; avoid harvesting without permission.",
+      "encounter_hooks": [
+        "An animated oak carrying a pale crown grows motionless during the day.",
+        "Show respect for the grove's boundary; avoid harvesting without permission."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "branch_strike": {
+          "name": "Branch strike",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "epona_mare": {
+      "id": "epona_mare",
+      "name": "Votive Mare",
+      "name_en": "Votive Mare",
+      "type": "celestial",
+      "category": "regional_marvel",
+      "region_ids": [
+        "gallia_belgica"
+      ],
+      "habitat": "See regional bible: gallia_belgica",
+      "pliny_description": "An unbridled pale mare carries a votive horse's bronze bells.",
+      "source_refs": [
+        "Roman-era Epona cult; regional game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 16,
+        "dexterity": 14,
+        "constitution": 12,
+        "intelligence": 6,
+        "wisdom": 14,
+        "charisma": 13,
+        "challenge_rating": "1",
+        "armor_class": 13,
+        "hit_points": "23",
+        "speed": "60 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Hoof strike; startling gallop.",
+      "noncombat_approach": "Treat injured mounts and it may escort the travelers.",
+      "encounter_hooks": [
+        "An unbridled pale mare carries a votive horse's bronze bells.",
+        "Treat injured mounts and it may escort the travelers."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "hoof": {
+          "name": "Hoof",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d6",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "pyrenean_ibex_spirit": {
+      "id": "pyrenean_ibex_spirit",
+      "name": "Pyrenean Horn Keeper",
+      "name_en": "Pyrenean Horn Keeper",
+      "type": "fey",
+      "category": "regional_marvel",
+      "region_ids": [
+        "gallia_aquitania"
+      ],
+      "habitat": "See regional bible: gallia_aquitania",
+      "pliny_description": "A mountain-bound ibex spirit leaves footprints in fresh ash on wet cliffs.",
+      "source_refs": [
+        "Strabo 4.2; regional game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 14,
+        "dexterity": 16,
+        "constitution": 13,
+        "intelligence": 8,
+        "wisdom": 14,
+        "charisma": 10,
+        "challenge_rating": "1",
+        "armor_class": 13,
+        "hit_points": "26",
+        "speed": "40 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Horn shove; cliff scramble.",
+      "noncombat_approach": "Offer a safe crossing to another traveler; it yields stony ledges.",
+      "encounter_hooks": [
+        "A mountain-bound ibex spirit leaves footprints in fresh ash on wet cliffs.",
+        "Offer a safe crossing to another traveler; it yields stony ledges."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "horn": {
+          "name": "Horn",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d8",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "mine_genius": {
+      "id": "mine_genius",
+      "name": "Genius of a Gold Seam",
+      "name_en": "Genius of a Gold Seam",
+      "type": "elemental",
+      "category": "regional_marvel",
+      "region_ids": [
+        "hispania_tarraconensis"
+      ],
+      "habitat": "See regional bible: hispania_tarraconensis",
+      "pliny_description": "A spirit of crushed rock whose gold flecks migrate across its body.",
+      "source_refs": [
+        "NH 33.21; game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 18,
+        "dexterity": 8,
+        "constitution": 16,
+        "intelligence": 8,
+        "wisdom": 13,
+        "charisma": 10,
+        "challenge_rating": "3",
+        "armor_class": 15,
+        "hit_points": "52",
+        "speed": "20 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {},
+      "combat_tactics": "Stone slam; cave-rumbling warning.",
+      "noncombat_approach": "Ask what water or stone the miners took; a just restitution may pacify it.",
+      "encounter_hooks": [
+        "A spirit of crushed rock whose gold flecks migrate across its body.",
+        "Ask what water or stone the miners took; a just restitution may pacify it."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "stone_slam": {
+          "name": "Stone slam",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "tagus_water_horse": {
+      "id": "tagus_water_horse",
+      "name": "Tagus Water Horse",
+      "name_en": "Tagus Water Horse",
+      "type": "fey",
+      "category": "regional_marvel",
+      "region_ids": [
+        "hispania_lusitania"
+      ],
+      "habitat": "See regional bible: hispania_lusitania",
+      "pliny_description": "An opaque horse rises from a ford, with reed strands instead of mane.",
+      "source_refs": [
+        "Strabo 3; game invention, not attested Celtic kelpie"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 16,
+        "dexterity": 14,
+        "constitution": 14,
+        "intelligence": 8,
+        "wisdom": 13,
+        "charisma": 10,
+        "challenge_rating": "2",
+        "armor_class": 13,
+        "hit_points": "37",
+        "speed": "40 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Water shove; sudden dive.",
+      "noncombat_approach": "Lead livestock to a different ford or honor the spring boundary.",
+      "encounter_hooks": [
+        "An opaque horse rises from a ford, with reed strands instead of mane.",
+        "Lead livestock to a different ford or honor the spring boundary."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "water_shove": {
+          "name": "Water shove",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "punic_granary_spirit": {
+      "id": "punic_granary_spirit",
+      "name": "Granary Watcher",
+      "name_en": "Granary Watcher",
+      "type": "construct",
+      "category": "regional_marvel",
+      "region_ids": [
+        "africa_proconsularis"
+      ],
+      "habitat": "See regional bible: africa_proconsularis",
+      "pliny_description": "A clay jar guardian leaks a faint glow through stamped grain measures.",
+      "source_refs": [
+        "NH 18; game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 14,
+        "dexterity": 12,
+        "constitution": 15,
+        "intelligence": 7,
+        "wisdom": 13,
+        "charisma": 8,
+        "challenge_rating": "1",
+        "armor_class": 13,
+        "hit_points": "28",
+        "speed": "25 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Jar shard; barricade threshold.",
+      "noncombat_approach": "Account for missing measures and pay the agreed share.",
+      "encounter_hooks": [
+        "A clay jar guardian leaks a faint glow through stamped grain measures.",
+        "Account for missing measures and pay the agreed share."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "jar_shard": {
+          "name": "Jar shard",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d8",
+          "damage_ability": "strength",
+          "damage_type": "slashing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "ichneumon_guardian": {
+      "id": "ichneumon_guardian",
+      "name": "Sacred Ichneumon",
+      "name_en": "Sacred Ichneumon",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "aegyptus"
+      ],
+      "habitat": "See regional bible: aegyptus",
+      "pliny_description": "A mongoose-like beast guards a nest near a canal; Pliny celebrates its rivalry with snakes and crocodiles.",
+      "source_refs": [
+        "NH 8.36-38"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 9,
+        "dexterity": 17,
+        "constitution": 12,
+        "intelligence": 4,
+        "wisdom": 14,
+        "charisma": 9,
+        "challenge_rating": "1/2",
+        "armor_class": 13,
+        "hit_points": "16",
+        "speed": "35 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1/2"
+      },
+      "abilities": {},
+      "combat_tactics": "Quick bite; snake-tracking.",
+      "noncombat_approach": "Use patience and give it a path away from the boats.",
+      "encounter_hooks": [
+        "A mongoose-like beast guards a nest near a canal; Pliny celebrates its rivalry with snakes and crocodiles.",
+        "Use patience and give it a path away from the boats."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "bite": {
+          "name": "Bite",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d4",
+          "damage_ability": "dexterity",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "hadad_storm_spirit": {
+      "id": "hadad_storm_spirit",
+      "name": "Storm Courier of Hadad",
+      "name_en": "Storm Courier of Hadad",
+      "type": "elemental",
+      "category": "regional_marvel",
+      "region_ids": [
+        "syria"
+      ],
+      "habitat": "See regional bible: syria",
+      "pliny_description": "A wind-shaped messenger carries the scent of wet earth above a cistern.",
+      "source_refs": [
+        "Ancient Near Eastern storm cult; game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 14,
+        "dexterity": 14,
+        "constitution": 15,
+        "intelligence": 10,
+        "wisdom": 14,
+        "charisma": 13,
+        "challenge_rating": "3",
+        "armor_class": 14,
+        "hit_points": "48",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {},
+      "combat_tactics": "Thunderclap; gust.",
+      "noncombat_approach": "Make a fair water compact; its task is to enforce a pledge.",
+      "encounter_hooks": [
+        "A wind-shaped messenger carries the scent of wet earth above a cistern.",
+        "Make a fair water compact; its task is to enforce a pledge."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "thunderclap": {
+          "name": "Thunderclap",
+          "attack_ability": "wisdom",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "wisdom",
+          "damage_type": "thunder",
+          "range_ft": 30,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "wadi_shade": {
+      "id": "wadi_shade",
+      "name": "Wadi Shade",
+      "name_en": "Wadi Shade",
+      "type": "undead",
+      "category": "regional_marvel",
+      "region_ids": [
+        "iudaea"
+      ],
+      "habitat": "See regional bible: iudaea",
+      "pliny_description": "A formless shadow clings to abandoned stone at twilight.",
+      "source_refs": [
+        "Regional game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 10,
+        "dexterity": 15,
+        "constitution": 12,
+        "intelligence": 10,
+        "wisdom": 13,
+        "charisma": 10,
+        "challenge_rating": "1",
+        "armor_class": 12,
+        "hit_points": "22",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Chilling reach; flee sunlight.",
+      "noncombat_approach": "Restore a lost name to the memorial; it is not a human culture or religion.",
+      "encounter_hooks": [
+        "A formless shadow clings to abandoned stone at twilight.",
+        "Restore a lost name to the memorial; it is not a human culture or religion."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "chilling_reach": {
+          "name": "Chilling reach",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d6",
+          "damage_ability": "dexterity",
+          "damage_type": "cold",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "ephesian_bee_swarm": {
+      "id": "ephesian_bee_swarm",
+      "name": "Sanctuary Bee Swarm",
+      "name_en": "Sanctuary Bee Swarm",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "asia_minor"
+      ],
+      "habitat": "See regional bible: asia_minor",
+      "pliny_description": "Bees circle a votive image before a festival; their movement seems to form letters.",
+      "source_refs": [
+        "Ephesian Artemis iconography; game adaptation"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 3,
+        "dexterity": 16,
+        "constitution": 14,
+        "intelligence": 2,
+        "wisdom": 12,
+        "charisma": 4,
+        "challenge_rating": "1",
+        "armor_class": 13,
+        "hit_points": "22",
+        "speed": "10 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Swarming sting; retreat into cracks.",
+      "noncombat_approach": "Avoid smoke near their hive and uncover the damaged offering.",
+      "encounter_hooks": [
+        "Bees circle a votive image before a festival; their movement seems to form letters.",
+        "Avoid smoke near their hive and uncover the damaged offering."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "swarming_sting": {
+          "name": "Swarming sting",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d4",
+          "damage_ability": "dexterity",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "stymphalian_bird": {
+      "id": "stymphalian_bird",
+      "name": "Stymphalian Bronze Bird",
+      "name_en": "Stymphalian Bronze Bird",
+      "type": "monstrosity",
+      "category": "regional_marvel",
+      "region_ids": [
+        "achaea"
+      ],
+      "habitat": "See regional bible: achaea",
+      "pliny_description": "A marsh bird with hard metallic feathers scatters reeds at takeoff.",
+      "source_refs": [
+        "Apollonius Argonautica 2; Heracles myth"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 11,
+        "dexterity": 16,
+        "constitution": 14,
+        "intelligence": 4,
+        "wisdom": 12,
+        "charisma": 7,
+        "challenge_rating": "2",
+        "armor_class": 14,
+        "hit_points": "33",
+        "speed": "20 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Beak strike; flying feather volley (narrative until resolved by combat rules).",
+      "noncombat_approach": "Drive it away without pursuing it into neighboring farms.",
+      "encounter_hooks": [
+        "A marsh bird with hard metallic feathers scatters reeds at takeoff.",
+        "Drive it away without pursuing it into neighboring farms."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "metallic_beak": {
+          "name": "Metallic beak",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "dexterity",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "sulis_spring_wight": {
+      "id": "sulis_spring_wight",
+      "name": "Hot Spring Keeper",
+      "name_en": "Hot Spring Keeper",
+      "type": "elemental",
+      "category": "regional_marvel",
+      "region_ids": [
+        "britannia"
+      ],
+      "habitat": "See regional bible: britannia",
+      "pliny_description": "A figure of warm mist keeps watch over thrown votives.",
+      "source_refs": [
+        "Roman Inscriptions of Britain Bath; game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 12,
+        "dexterity": 12,
+        "constitution": 16,
+        "intelligence": 10,
+        "wisdom": 15,
+        "charisma": 12,
+        "challenge_rating": "2",
+        "armor_class": 13,
+        "hit_points": "38",
+        "speed": "25 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Scalding touch; fog retreat.",
+      "noncombat_approach": "Return a stolen object, petition honestly, do not loot an active shrine.",
+      "encounter_hooks": [
+        "A figure of warm mist keeps watch over thrown votives.",
+        "Return a stolen object, petition honestly, do not loot an active shrine."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "scalding_touch": {
+          "name": "Scalding touch",
+          "attack_ability": "wisdom",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "wisdom",
+          "damage_type": "fire",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "aurochs_of_the_grove": {
+      "id": "aurochs_of_the_grove",
+      "name": "Grove Aurochs",
+      "name_en": "Grove Aurochs",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "germania_magna"
+      ],
+      "habitat": "See regional bible: germania_magna",
+      "pliny_description": "A huge wild ox stands motionless beneath the grove's oldest trees.",
+      "source_refs": [
+        "Caesar Gallic War 6.28; NH 8"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 19,
+        "dexterity": 11,
+        "constitution": 16,
+        "intelligence": 3,
+        "wisdom": 12,
+        "charisma": 6,
+        "challenge_rating": "2",
+        "armor_class": 13,
+        "hit_points": "45",
+        "speed": "45 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Gore; charge.",
+      "noncombat_approach": "Turn aside slowly; it need not be killed to cross the forest.",
+      "encounter_hooks": [
+        "A huge wild ox stands motionless beneath the grove's oldest trees.",
+        "Turn aside slowly; it need not be killed to cross the forest."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "gore": {
+          "name": "Gore",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "rhenus_ferryman": {
+      "id": "rhenus_ferryman",
+      "name": "Rhine Ferryman Spirit",
+      "name_en": "Rhine Ferryman Spirit",
+      "type": "spirit",
+      "category": "regional_marvel",
+      "region_ids": [
+        "germania_inferior"
+      ],
+      "habitat": "See regional bible: germania_inferior",
+      "pliny_description": "A figure of river silt poles an empty vessel against the current.",
+      "source_refs": [
+        "NH 4; regional game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 12,
+        "dexterity": 14,
+        "constitution": 13,
+        "intelligence": 13,
+        "wisdom": 15,
+        "charisma": 12,
+        "challenge_rating": "2",
+        "armor_class": 14,
+        "hit_points": "34",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Oar strike; wave shove.",
+      "noncombat_approach": "Name the crew and settle the missing toll; it accepts witnesses.",
+      "encounter_hooks": [
+        "A figure of river silt poles an empty vessel against the current.",
+        "Name the crew and settle the missing toll; it accepts witnesses."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "oar_strike": {
+          "name": "Oar strike",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "antaeus_echo": {
+      "id": "antaeus_echo",
+      "name": "Echo of Antaeus",
+      "name_en": "Echo of Antaeus",
+      "type": "giant",
+      "category": "regional_marvel",
+      "region_ids": [
+        "mauretania_tingitana"
+      ],
+      "habitat": "See regional bible: mauretania_tingitana",
+      "pliny_description": "A clay-bodied giant grows taller whenever it kneels on bare earth.",
+      "source_refs": [
+        "Pindar Isthmian 4; Strabo 17.3"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 20,
+        "dexterity": 10,
+        "constitution": 18,
+        "intelligence": 8,
+        "wisdom": 13,
+        "charisma": 10,
+        "challenge_rating": "4",
+        "armor_class": 15,
+        "hit_points": "70",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "4"
+      },
+      "abilities": {},
+      "combat_tactics": "Stone fist; earth renewal as described, not automatic.",
+      "noncombat_approach": "Lure it away from its sacred boundary; it may speak of broken oaths.",
+      "encounter_hooks": [
+        "A clay-bodied giant grows taller whenever it kneels on bare earth.",
+        "Lure it away from its sacred boundary; it may speak of broken oaths."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "stone_fist": {
+          "name": "Stone fist",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "3d6",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "numidian_lion_spirit": {
+      "id": "numidian_lion_spirit",
+      "name": "Lion of the Watering Oath",
+      "name_en": "Lion of the Watering Oath",
+      "type": "celestial",
+      "category": "regional_marvel",
+      "region_ids": [
+        "numidia"
+      ],
+      "habitat": "See regional bible: numidia",
+      "pliny_description": "A lion with a bronze-colored mane guards a well from waste and theft.",
+      "source_refs": [
+        "NH 8; regional game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 17,
+        "dexterity": 14,
+        "constitution": 14,
+        "intelligence": 6,
+        "wisdom": 15,
+        "charisma": 11,
+        "challenge_rating": "2",
+        "armor_class": 14,
+        "hit_points": "38",
+        "speed": "40 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Claw; roar.",
+      "noncombat_approach": "Bring evidence of a fair agreement; it protects travelers who keep it.",
+      "encounter_hooks": [
+        "A lion with a bronze-colored mane guards a well from waste and theft.",
+        "Bring evidence of a fair agreement; it protects travelers who keep it."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "claw": {
+          "name": "Claw",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "strength",
+          "damage_type": "slashing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "olive_mill_genius": {
+      "id": "olive_mill_genius",
+      "name": "Genius of the Olive Mill",
+      "name_en": "Genius of the Olive Mill",
+      "type": "construct",
+      "category": "regional_marvel",
+      "region_ids": [
+        "africa_byzacium"
+      ],
+      "habitat": "See regional bible: africa_byzacium",
+      "pliny_description": "A clay-and-wood labor spirit appears when an old press turns without a worker.",
+      "source_refs": [
+        "NH 15; regional game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 14,
+        "dexterity": 8,
+        "constitution": 14,
+        "intelligence": 7,
+        "wisdom": 13,
+        "charisma": 9,
+        "challenge_rating": "1/2",
+        "armor_class": 12,
+        "hit_points": "18",
+        "speed": "20 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1/2"
+      },
+      "abilities": {},
+      "combat_tactics": "Grinding arm; heavy shove.",
+      "noncombat_approach": "Restore a lost share of oil or repair neglected equipment.",
+      "encounter_hooks": [
+        "A clay-and-wood labor spirit appears when an old press turns without a worker.",
+        "Restore a lost share of oil or repair neglected equipment."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "grinding_arm": {
+          "name": "Grinding arm",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d6",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "silphium_guardian": {
+      "id": "silphium_guardian",
+      "name": "Silphium Root Guardian",
+      "name_en": "Silphium Root Guardian",
+      "type": "plant",
+      "category": "regional_marvel",
+      "region_ids": [
+        "cyrenaica"
+      ],
+      "habitat": "See regional bible: cyrenaica",
+      "pliny_description": "A strange thorny plant creature tends a root that may not be true silphium.",
+      "source_refs": [
+        "NH 19; 22.48"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 12,
+        "dexterity": 14,
+        "constitution": 14,
+        "intelligence": 6,
+        "wisdom": 13,
+        "charisma": 8,
+        "challenge_rating": "1",
+        "armor_class": 13,
+        "hit_points": "25",
+        "speed": "25 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Thorn lash; rooting.",
+      "noncombat_approach": "Seek evidence of the plant's identity; transplant only with consent.",
+      "encounter_hooks": [
+        "A strange thorny plant creature tends a root that may not be true silphium.",
+        "Seek evidence of the plant's identity; transplant only with consent."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "thorn_lash": {
+          "name": "Thorn lash",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d8",
+          "damage_ability": "dexterity",
+          "damage_type": "piercing",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "pontic_echeneis": {
+      "id": "pontic_echeneis",
+      "name": "Pontic Ship Holder",
+      "name_en": "Pontic Ship Holder",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "bithynia"
+      ],
+      "habitat": "See regional bible: bithynia",
+      "pliny_description": "A small uncanny remora is reputed to stop ships; its actual ability in the game is bounded.",
+      "source_refs": [
+        "NH 9.41; 32.1"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 8,
+        "dexterity": 14,
+        "constitution": 14,
+        "intelligence": 2,
+        "wisdom": 12,
+        "charisma": 5,
+        "challenge_rating": "1/2",
+        "armor_class": 12,
+        "hit_points": "18",
+        "speed": "5 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1/2"
+      },
+      "abilities": {},
+      "combat_tactics": "Cling; nip; drag.",
+      "noncombat_approach": "Remove by nonlethal handling or offer a decoy beneath the hull.",
+      "encounter_hooks": [
+        "A small uncanny remora is reputed to stop ships; its actual ability in the game is bounded.",
+        "Remove by nonlethal handling or offer a decoy beneath the hull."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "nip": {
+          "name": "Nip",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d4",
+          "damage_ability": "dexterity",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "pessinus_stone_guard": {
+      "id": "pessinus_stone_guard",
+      "name": "Pessinus Stone Servant",
+      "name_en": "Pessinus Stone Servant",
+      "type": "construct",
+      "category": "regional_marvel",
+      "region_ids": [
+        "galatia"
+      ],
+      "habitat": "See regional bible: galatia",
+      "pliny_description": "An attendant of carved dark stone carries empty offering bowls.",
+      "source_refs": [
+        "Strabo 12.5; game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 18,
+        "dexterity": 8,
+        "constitution": 16,
+        "intelligence": 7,
+        "wisdom": 14,
+        "charisma": 8,
+        "challenge_rating": "3",
+        "armor_class": 16,
+        "hit_points": "52",
+        "speed": "25 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {},
+      "combat_tactics": "Stone strike; stand guard.",
+      "noncombat_approach": "Return an improperly appropriated votive, not a real historic cult object.",
+      "encounter_hooks": [
+        "An attendant of carved dark stone carries empty offering bowls.",
+        "Return an improperly appropriated votive, not a real historic cult object."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "stone_strike": {
+          "name": "Stone strike",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "argaeus_snow_spirit": {
+      "id": "argaeus_snow_spirit",
+      "name": "Argaeus Snow Spirit",
+      "name_en": "Argaeus Snow Spirit",
+      "type": "elemental",
+      "category": "regional_marvel",
+      "region_ids": [
+        "cappadocia"
+      ],
+      "habitat": "See regional bible: cappadocia",
+      "pliny_description": "Snow whirls under its feet while it follows a lost path.",
+      "source_refs": [
+        "Strabo 12.2; game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 12,
+        "dexterity": 14,
+        "constitution": 16,
+        "intelligence": 9,
+        "wisdom": 14,
+        "charisma": 9,
+        "challenge_rating": "2",
+        "armor_class": 13,
+        "hit_points": "38",
+        "speed": "35 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Icy blow; drifting cover.",
+      "noncombat_approach": "Help the spirit complete its journey; shelter travelers from cold.",
+      "encounter_hooks": [
+        "Snow whirls under its feet while it follows a lost path.",
+        "Help the spirit complete its journey; shelter travelers from cold."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "icy_blow": {
+          "name": "Icy blow",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "dexterity",
+          "damage_type": "cold",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "armenian_pass_guard": {
+      "id": "armenian_pass_guard",
+      "name": "Pass Guardian",
+      "name_en": "Pass Guardian",
+      "type": "construct",
+      "category": "regional_marvel",
+      "region_ids": [
+        "armenia_minor"
+      ],
+      "habitat": "See regional bible: armenia_minor",
+      "pliny_description": "A carved horse-and-eagle sentinel emerges from a mountain cairn.",
+      "source_refs": [
+        "NH 6.9; game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 17,
+        "dexterity": 10,
+        "constitution": 15,
+        "intelligence": 8,
+        "wisdom": 13,
+        "charisma": 10,
+        "challenge_rating": "2",
+        "armor_class": 15,
+        "hit_points": "39",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Stone hoof; watchful stance.",
+      "noncombat_approach": "Present a true safe-conduct or negotiate with local guides.",
+      "encounter_hooks": [
+        "A carved horse-and-eagle sentinel emerges from a mountain cairn.",
+        "Present a true safe-conduct or negotiate with local guides."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "stone_hoof": {
+          "name": "Stone hoof",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "euphrates_lamassu": {
+      "id": "euphrates_lamassu",
+      "name": "Reed-Bank Lamassu",
+      "name_en": "Reed-Bank Lamassu",
+      "type": "celestial",
+      "category": "regional_marvel",
+      "region_ids": [
+        "mesopotamia_rome"
+      ],
+      "habitat": "See regional bible: mesopotamia_rome",
+      "pliny_description": "A winged bull-like figure remembers ancient doorways; this remnant is a fictional survival of older Mesopotamian imagery.",
+      "source_refs": [
+        "Ancient Mesopotamian guardian imagery; game adaptation"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 18,
+        "dexterity": 12,
+        "constitution": 17,
+        "intelligence": 13,
+        "wisdom": 16,
+        "charisma": 13,
+        "challenge_rating": "4",
+        "armor_class": 16,
+        "hit_points": "68",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "4"
+      },
+      "abilities": {},
+      "combat_tactics": "Horn strike; warning roar.",
+      "noncombat_approach": "Honor the boundary and resolve the canal dispute.",
+      "encounter_hooks": [
+        "A winged bull-like figure remembers ancient doorways; this remnant is a fictional survival of older Mesopotamian imagery.",
+        "Honor the boundary and resolve the canal dispute."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "horn_strike": {
+          "name": "Horn strike",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "3d6",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "oath_flame_spirit": {
+      "id": "oath_flame_spirit",
+      "name": "Oath Flame",
+      "name_en": "Oath Flame",
+      "type": "elemental",
+      "category": "regional_marvel",
+      "region_ids": [
+        "parthia_core"
+      ],
+      "habitat": "See regional bible: parthia_core",
+      "pliny_description": "A self-contained flame reacts to promises without consuming its brazier.",
+      "source_refs": [
+        "Iranian oath and fire traditions; game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 10,
+        "dexterity": 16,
+        "constitution": 14,
+        "intelligence": 12,
+        "wisdom": 15,
+        "charisma": 14,
+        "challenge_rating": "2",
+        "armor_class": 14,
+        "hit_points": "34",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Flame lash; flicker.",
+      "noncombat_approach": "Clarify the wording of a disputed agreement; it cannot establish universal truth.",
+      "encounter_hooks": [
+        "A self-contained flame reacts to promises without consuming its brazier.",
+        "Clarify the wording of a disputed agreement; it cannot establish universal truth."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "flame_lash": {
+          "name": "Flame lash",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "dexterity",
+          "damage_type": "fire",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "kurgan_guardian": {
+      "id": "kurgan_guardian",
+      "name": "Mound Ancestor's Guardian",
+      "name_en": "Mound Ancestor's Guardian",
+      "type": "spirit",
+      "category": "regional_marvel",
+      "region_ids": [
+        "sarmatia"
+      ],
+      "habitat": "See regional bible: sarmatia",
+      "pliny_description": "A spectral rider circles an ancestral mound, never leaving its valley.",
+      "source_refs": [
+        "Steppe funerary and animal art; game invention"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 16,
+        "dexterity": 14,
+        "constitution": 15,
+        "intelligence": 10,
+        "wisdom": 14,
+        "charisma": 12,
+        "challenge_rating": "3",
+        "armor_class": 14,
+        "hit_points": "49",
+        "speed": "35 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {},
+      "combat_tactics": "Spectral charge; spear-like gesture.",
+      "noncombat_approach": "Return grave goods or obtain the family's permission.",
+      "encounter_hooks": [
+        "A spectral rider circles an ancestral mound, never leaving its valley.",
+        "Return grave goods or obtain the family's permission."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "spectral_charge": {
+          "name": "Spectral charge",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "strength",
+          "damage_type": "force",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "naga_pool_guardian": {
+      "id": "naga_pool_guardian",
+      "name": "Naga Pool Guardian",
+      "name_en": "Naga Pool Guardian",
+      "type": "celestial",
+      "category": "regional_marvel",
+      "region_ids": [
+        "india_trade"
+      ],
+      "habitat": "See regional bible: india_trade",
+      "pliny_description": "A cobra-hooded guardian of water may speak in a human-like form.",
+      "source_refs": [
+        "Met Tree and Serpent; early South Asian imagery"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 14,
+        "dexterity": 16,
+        "constitution": 15,
+        "intelligence": 13,
+        "wisdom": 16,
+        "charisma": 14,
+        "challenge_rating": "3",
+        "armor_class": 15,
+        "hit_points": "52",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {},
+      "combat_tactics": "Coil defense; water surge.",
+      "noncombat_approach": "Negotiate water rights and offerings; never assume hostile.",
+      "encounter_hooks": [
+        "A cobra-hooded guardian of water may speak in a human-like form.",
+        "Negotiate water rights and offerings; never assume hostile."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "water_surge": {
+          "name": "Water surge",
+          "attack_ability": "wisdom",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "wisdom",
+          "damage_type": "bludgeoning",
+          "range_ft": 20,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "han_cloud_dragon": {
+      "id": "han_cloud_dragon",
+      "name": "Cloud Dragon",
+      "name_en": "Cloud Dragon",
+      "type": "celestial",
+      "category": "regional_marvel",
+      "region_ids": [
+        "serica_trade"
+      ],
+      "habitat": "See regional bible: serica_trade",
+      "pliny_description": "A cloud-patterned long serpentine being coils above a bronze mirror.",
+      "source_refs": [
+        "Met Age of Empires; game adaptation"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 17,
+        "dexterity": 16,
+        "constitution": 16,
+        "intelligence": 13,
+        "wisdom": 15,
+        "charisma": 14,
+        "challenge_rating": "4",
+        "armor_class": 15,
+        "hit_points": "68",
+        "speed": "35 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "4"
+      },
+      "abilities": {},
+      "combat_tactics": "Cloud sweep; gust.",
+      "noncombat_approach": "Return a funerary object or learn its owner's name; it is not a western fire-breathing dragon.",
+      "encounter_hooks": [
+        "A cloud-patterned long serpentine being coils above a bronze mirror.",
+        "Return a funerary object or learn its owner's name; it is not a western fire-breathing dragon."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "cloud_sweep": {
+          "name": "Cloud sweep",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "3d6",
+          "damage_ability": "strength",
+          "damage_type": "thunder",
+          "range_ft": 15,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "apedemak_lion_guard": {
+      "id": "apedemak_lion_guard",
+      "name": "Lion Temple Guardian",
+      "name_en": "Lion Temple Guardian",
+      "type": "celestial",
+      "category": "regional_marvel",
+      "region_ids": [
+        "aethiopia_kush"
+      ],
+      "habitat": "See regional bible: aethiopia_kush",
+      "pliny_description": "A lion-headed temple sentinel is an invented servant, not the god himself.",
+      "source_refs": [
+        "Walters Tanyidamani plaque; Apedemak iconography"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 18,
+        "dexterity": 13,
+        "constitution": 16,
+        "intelligence": 10,
+        "wisdom": 15,
+        "charisma": 12,
+        "challenge_rating": "3",
+        "armor_class": 15,
+        "hit_points": "52",
+        "speed": "40 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {},
+      "combat_tactics": "Claw strike; guardian roar.",
+      "noncombat_approach": "Respect temple access; it may protect petitioners.",
+      "encounter_hooks": [
+        "A lion-headed temple sentinel is an invented servant, not the god himself.",
+        "Respect temple access; it may protect petitioners."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "guardian_claw": {
+          "name": "Guardian claw",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "strength",
+          "damage_type": "slashing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "aegean_triton": {
+      "id": "aegean_triton",
+      "name": "Aegean Triton",
+      "name_en": "Aegean Triton",
+      "type": "monstrosity",
+      "category": "regional_marvel",
+      "region_ids": [
+        "insularum_graeciae"
+      ],
+      "habitat": "See regional bible: insularum_graeciae",
+      "pliny_description": "A marine messenger whose conch calls unfamiliar winds.",
+      "source_refs": [
+        "NH 9.4"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 15,
+        "dexterity": 14,
+        "constitution": 14,
+        "intelligence": 10,
+        "wisdom": 13,
+        "charisma": 12,
+        "challenge_rating": "2",
+        "armor_class": 13,
+        "hit_points": "38",
+        "speed": "15 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Conch blast; trident strike.",
+      "noncombat_approach": "Return fishing gear and respect its route; it may warn about a reef.",
+      "encounter_hooks": [
+        "A marine messenger whose conch calls unfamiliar winds.",
+        "Return fishing gear and respect its route; it may warn about a reef."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "trident": {
+          "name": "Trident strike",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "scylla_reef_spawn": {
+      "id": "scylla_reef_spawn",
+      "name": "Scylla Reef Spawn",
+      "name_en": "Scylla Reef Spawn",
+      "type": "monstrosity",
+      "category": "regional_marvel",
+      "region_ids": [
+        "magna_graecia"
+      ],
+      "habitat": "See regional bible: magna_graecia",
+      "pliny_description": "A fictional offspring of the poetic strait monster, its many mouths resemble barnacled dogs.",
+      "source_refs": [
+        "Homer Odyssey 12; Ovid Metamorphoses 13-14"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 18,
+        "dexterity": 14,
+        "constitution": 16,
+        "intelligence": 5,
+        "wisdom": 13,
+        "charisma": 8,
+        "challenge_rating": "3",
+        "armor_class": 15,
+        "hit_points": "52",
+        "speed": "20 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {},
+      "combat_tactics": "Multiple snapping jaws; grapple.",
+      "noncombat_approach": "Divert or distract it with abandoned cargo; avoid its rocky den.",
+      "encounter_hooks": [
+        "A fictional offspring of the poetic strait monster, its many mouths resemble barnacled dogs.",
+        "Divert or distract it with abandoned cargo; avoid its rocky den."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "snapping_jaws": {
+          "name": "Snapping jaws",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "catoblepas": {
+      "id": "catoblepas",
+      "name": "Catoblepas",
+      "name_en": "Catoblepas",
+      "type": "monstrosity",
+      "category": "regional_marvel",
+      "region_ids": [
+        "aethiopia_kush"
+      ],
+      "habitat": "See regional bible: aethiopia_kush",
+      "pliny_description": "Heavy-headed beast of the Nile headwater report; its deadly gaze is intentionally toned down and is not instant death in the engine.",
+      "source_refs": [
+        "NH 8.32"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 18,
+        "dexterity": 8,
+        "constitution": 19,
+        "intelligence": 3,
+        "wisdom": 12,
+        "charisma": 6,
+        "challenge_rating": "5",
+        "armor_class": 15,
+        "hit_points": "85",
+        "speed": "20 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "5"
+      },
+      "abilities": {},
+      "combat_tactics": "Heavy horn; gaze as an adjudicated hazard.",
+      "noncombat_approach": "Prevent eye contact, leave it alone if possible.",
+      "encounter_hooks": [
+        "Heavy-headed beast of the Nile headwater report; its deadly gaze is intentionally toned down and is not instant death in the engine.",
+        "Prevent eye contact, leave it alone if possible."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "heavy_horn": {
+          "name": "Heavy horn",
+          "attack_ability": "strength",
+          "proficiency_bonus": 3,
+          "damage_dice": "3d8",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "basiliscus": {
+      "id": "basiliscus",
+      "name": "Basilisk of Cyrenaica",
+      "name_en": "Basilisk of Cyrenaica",
+      "type": "monstrosity",
+      "category": "regional_marvel",
+      "region_ids": [
+        "cyrenaica",
+        "africa_byzacium"
+      ],
+      "habitat": "See regional bible: cyrenaica, africa_byzacium",
+      "pliny_description": "Small crowned serpent of Cyrenaican reports, destructive to vegetation; a weasel is said to oppose it.",
+      "source_refs": [
+        "NH 8.33"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 12,
+        "dexterity": 14,
+        "constitution": 16,
+        "intelligence": 3,
+        "wisdom": 12,
+        "charisma": 7,
+        "challenge_rating": "3",
+        "armor_class": 14,
+        "hit_points": "50",
+        "speed": "25 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {},
+      "combat_tactics": "Bite; toxic aura as a narrative hazard.",
+      "noncombat_approach": "Avoid its burrow or use the ancient weasel story as a clue.",
+      "encounter_hooks": [
+        "Small crowned serpent of Cyrenaican reports, destructive to vegetation; a weasel is said to oppose it.",
+        "Avoid its burrow or use the ancient weasel story as a clue."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "bite": {
+          "name": "Bite",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "dexterity",
+          "damage_type": "poison",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "leucrocotta": {
+      "id": "leucrocotta",
+      "name": "Leucrocotta",
+      "name_en": "Leucrocotta",
+      "type": "monstrosity",
+      "category": "regional_marvel",
+      "region_ids": [
+        "aethiopia_kush",
+        "india_trade"
+      ],
+      "habitat": "See regional bible: aethiopia_kush, india_trade",
+      "pliny_description": "Swift composite beast with a wide jaw and a human-like call; no need to portray it as a person.",
+      "source_refs": [
+        "NH 8.30"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 16,
+        "dexterity": 16,
+        "constitution": 15,
+        "intelligence": 6,
+        "wisdom": 13,
+        "charisma": 8,
+        "challenge_rating": "3",
+        "armor_class": 14,
+        "hit_points": "49",
+        "speed": "50 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {},
+      "combat_tactics": "Jaw strike; voice mimicry.",
+      "noncombat_approach": "Verify calls before approaching; its den may contain harmless stolen objects.",
+      "encounter_hooks": [
+        "Swift composite beast with a wide jaw and a human-like call; no need to portray it as a person.",
+        "Verify calls before approaching; its den may contain harmless stolen objects."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "jaw_strike": {
+          "name": "Jaw strike",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "crocotta": {
+      "id": "crocotta",
+      "name": "Crocotta",
+      "name_en": "Crocotta",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "aethiopia_kush",
+        "numidia",
+        "mauretania_tingitana"
+      ],
+      "habitat": "See regional bible: aethiopia_kush, numidia, mauretania_tingitana",
+      "pliny_description": "A wolf-dog-like beast said to digest nearly anything.",
+      "source_refs": [
+        "NH 8.30,45"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 14,
+        "dexterity": 15,
+        "constitution": 13,
+        "intelligence": 4,
+        "wisdom": 13,
+        "charisma": 7,
+        "challenge_rating": "1",
+        "armor_class": 12,
+        "hit_points": "26",
+        "speed": "40 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Crushing bite.",
+      "noncombat_approach": "Guard food and travel quietly; it can be driven away.",
+      "encounter_hooks": [
+        "A wolf-dog-like beast said to digest nearly anything.",
+        "Guard food and travel quietly; it can be driven away."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "crushing_bite": {
+          "name": "Crushing bite",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d8",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "amphisbaena": {
+      "id": "amphisbaena",
+      "name": "Amphisbaena",
+      "name_en": "Amphisbaena",
+      "type": "monstrosity",
+      "category": "regional_marvel",
+      "region_ids": [
+        "aegyptus",
+        "cyrenaica",
+        "africa_proconsularis"
+      ],
+      "habitat": "See regional bible: aegyptus, cyrenaica, africa_proconsularis",
+      "pliny_description": "Serpent with a head at both ends; the name describes its two directions of movement.",
+      "source_refs": [
+        "NH 8.35"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 10,
+        "dexterity": 16,
+        "constitution": 13,
+        "intelligence": 2,
+        "wisdom": 13,
+        "charisma": 5,
+        "challenge_rating": "1",
+        "armor_class": 13,
+        "hit_points": "25",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Twin bites.",
+      "noncombat_approach": "Do not corner it; follow tracks carefully.",
+      "encounter_hooks": [
+        "Serpent with a head at both ends; the name describes its two directions of movement.",
+        "Do not corner it; follow tracks carefully."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "twin_bites": {
+          "name": "Twin bites",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d4",
+          "damage_ability": "dexterity",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "cerastes": {
+      "id": "cerastes",
+      "name": "Horned Serpent",
+      "name_en": "Horned Serpent",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "aegyptus",
+        "syria",
+        "cyrenaica"
+      ],
+      "habitat": "See regional bible: aegyptus, syria, cyrenaica",
+      "pliny_description": "A horned snake reported to use its horns to lure birds.",
+      "source_refs": [
+        "NH 8.35"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 6,
+        "dexterity": 16,
+        "constitution": 12,
+        "intelligence": 2,
+        "wisdom": 12,
+        "charisma": 4,
+        "challenge_rating": "1/4",
+        "armor_class": 12,
+        "hit_points": "11",
+        "speed": "25 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1/4"
+      },
+      "abilities": {},
+      "combat_tactics": "Venomous bite, adjudicate through combat.",
+      "noncombat_approach": "Look for a disturbance in sand before walking over it.",
+      "encounter_hooks": [
+        "A horned snake reported to use its horns to lure birds.",
+        "Look for a disturbance in sand before walking over it."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "bite": {
+          "name": "Bite",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d4",
+          "damage_ability": "dexterity",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "iaculus": {
+      "id": "iaculus",
+      "name": "Tree-Dart Serpent",
+      "name_en": "Tree-Dart Serpent",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "numidia",
+        "aethiopia_kush",
+        "india_trade"
+      ],
+      "habitat": "See regional bible: numidia, aethiopia_kush, india_trade",
+      "pliny_description": "A snake said to spring from branches at its prey.",
+      "source_refs": [
+        "NH 8.35"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 8,
+        "dexterity": 16,
+        "constitution": 12,
+        "intelligence": 2,
+        "wisdom": 12,
+        "charisma": 5,
+        "challenge_rating": "1/2",
+        "armor_class": 13,
+        "hit_points": "16",
+        "speed": "35 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1/2"
+      },
+      "abilities": {},
+      "combat_tactics": "Lunging bite.",
+      "noncombat_approach": "Watch for motion overhead, avoid cutting its nesting trees.",
+      "encounter_hooks": [
+        "A snake said to spring from branches at its prey.",
+        "Watch for motion overhead, avoid cutting its nesting trees."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "lunging_bite": {
+          "name": "Lunging bite",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d6",
+          "damage_ability": "dexterity",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "tarandus": {
+      "id": "tarandus",
+      "name": "Color-Changing Tarandus",
+      "name_en": "Color-Changing Tarandus",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "germania_magna",
+        "sarmatia"
+      ],
+      "habitat": "See regional bible: germania_magna, sarmatia",
+      "pliny_description": "A northern animal reported to alter its appearance to match surroundings.",
+      "source_refs": [
+        "NH 8.52"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 15,
+        "dexterity": 14,
+        "constitution": 13,
+        "intelligence": 3,
+        "wisdom": 13,
+        "charisma": 6,
+        "challenge_rating": "1",
+        "armor_class": 13,
+        "hit_points": "26",
+        "speed": "50 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Horn strike; camouflage.",
+      "noncombat_approach": "Observe tracks without chasing.",
+      "encounter_hooks": [
+        "A northern animal reported to alter its appearance to match surroundings.",
+        "Observe tracks without chasing."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "horn_strike": {
+          "name": "Horn strike",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d8",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "salamandra": {
+      "id": "salamandra",
+      "name": "Salamander of the Hearth",
+      "name_en": "Salamander of the Hearth",
+      "type": "monstrosity",
+      "category": "regional_marvel",
+      "region_ids": [
+        "italia",
+        "gallia_narbonensis",
+        "asia_minor"
+      ],
+      "habitat": "See regional bible: italia, gallia_narbonensis, asia_minor",
+      "pliny_description": "An amphibian credited with smothering fire, treated in the game as a rare supernatural creature distinct from real salamanders.",
+      "source_refs": [
+        "NH 10.86; 29.23"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 8,
+        "dexterity": 14,
+        "constitution": 15,
+        "intelligence": 3,
+        "wisdom": 12,
+        "charisma": 6,
+        "challenge_rating": "1",
+        "armor_class": 12,
+        "hit_points": "24",
+        "speed": "25 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Chilling spit; cold touch.",
+      "noncombat_approach": "Protect it from collectors; use its appearance as a fire omen.",
+      "encounter_hooks": [
+        "An amphibian credited with smothering fire, treated in the game as a rare supernatural creature distinct from real salamanders.",
+        "Protect it from collectors; use its appearance as a fire omen."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "chilling_spit": {
+          "name": "Chilling spit",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d8",
+          "damage_ability": "dexterity",
+          "damage_type": "cold",
+          "range_ft": 20,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "hippopotamus": {
+      "id": "hippopotamus",
+      "name": "River Horse",
+      "name_en": "River Horse",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "aegyptus",
+        "aethiopia_kush"
+      ],
+      "habitat": "See regional bible: aegyptus, aethiopia_kush",
+      "pliny_description": "A huge Nile animal with a territorial river habitat.",
+      "source_refs": [
+        "NH 8.39"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 19,
+        "dexterity": 9,
+        "constitution": 17,
+        "intelligence": 2,
+        "wisdom": 12,
+        "charisma": 4,
+        "challenge_rating": "3",
+        "armor_class": 14,
+        "hit_points": "54",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {},
+      "combat_tactics": "Jaw and body shove.",
+      "noncombat_approach": "Give it room; no reason to fight ordinary wildlife.",
+      "encounter_hooks": [
+        "A huge Nile animal with a territorial river habitat.",
+        "Give it room; no reason to fight ordinary wildlife."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "jaw": {
+          "name": "Jaw",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "torpedo_ray": {
+      "id": "torpedo_ray",
+      "name": "Numbing Ray",
+      "name_en": "Numbing Ray",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "insularum_graeciae",
+        "magna_graecia",
+        "africa_proconsularis"
+      ],
+      "habitat": "See regional bible: insularum_graeciae, magna_graecia, africa_proconsularis",
+      "pliny_description": "The torpedo fish is credited with numbing a fisher through contact; supernatural variants may amplify that effect.",
+      "source_refs": [
+        "NH 9.67; 32.2"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 7,
+        "dexterity": 13,
+        "constitution": 13,
+        "intelligence": 2,
+        "wisdom": 12,
+        "charisma": 4,
+        "challenge_rating": "1/2",
+        "armor_class": 12,
+        "hit_points": "16",
+        "speed": "5 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1/2"
+      },
+      "abilities": {},
+      "combat_tactics": "Numbing contact.",
+      "noncombat_approach": "Avoid touching while fishing; scholars may seek reports.",
+      "encounter_hooks": [
+        "The torpedo fish is credited with numbing a fisher through contact; supernatural variants may amplify that effect.",
+        "Avoid touching while fishing; scholars may seek reports."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "numbing_contact": {
+          "name": "Numbing contact",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d6",
+          "damage_ability": "dexterity",
+          "damage_type": "lightning",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "giant_polypus": {
+      "id": "giant_polypus",
+      "name": "Giant Polypus",
+      "name_en": "Giant Polypus",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "hispania_tarraconensis",
+        "hispania_lusitania",
+        "italia"
+      ],
+      "habitat": "See regional bible: hispania_tarraconensis, hispania_lusitania, italia",
+      "pliny_description": "A giant octopus inspired by Pliny's account of one raiding coastal fish stores.",
+      "source_refs": [
+        "NH 9"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 17,
+        "dexterity": 14,
+        "constitution": 15,
+        "intelligence": 5,
+        "wisdom": 13,
+        "charisma": 6,
+        "challenge_rating": "3",
+        "armor_class": 14,
+        "hit_points": "51",
+        "speed": "10 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "3"
+      },
+      "abilities": {},
+      "combat_tactics": "Tentacle grapple.",
+      "noncombat_approach": "Track fish theft; move supplies rather than destroying the animal if possible.",
+      "encounter_hooks": [
+        "A giant octopus inspired by Pliny's account of one raiding coastal fish stores.",
+        "Track fish theft; move supplies rather than destroying the animal if possible."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "tentacle": {
+          "name": "Tentacle",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "sea_nereid": {
+      "id": "sea_nereid",
+      "name": "Nereid of the Coast",
+      "name_en": "Nereid of the Coast",
+      "type": "fey",
+      "category": "regional_marvel",
+      "region_ids": [
+        "gallia_narbonensis",
+        "insularum_graeciae",
+        "magna_graecia",
+        "bithynia"
+      ],
+      "habitat": "See regional bible: gallia_narbonensis, insularum_graeciae, magna_graecia, bithynia",
+      "pliny_description": "A sea figure based on ancient testimony of nereids seen at coasts.",
+      "source_refs": [
+        "NH 9.4"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 10,
+        "dexterity": 16,
+        "constitution": 14,
+        "intelligence": 12,
+        "wisdom": 14,
+        "charisma": 16,
+        "challenge_rating": "2",
+        "armor_class": 13,
+        "hit_points": "35",
+        "speed": "15 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "2"
+      },
+      "abilities": {},
+      "combat_tactics": "Water push; retreat.",
+      "noncombat_approach": "Exchange songs and tide observations; nature spirit not a default enemy.",
+      "encounter_hooks": [
+        "A sea figure based on ancient testimony of nereids seen at coasts.",
+        "Exchange songs and tide observations; nature spirit not a default enemy."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "water_push": {
+          "name": "Water push",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "dexterity",
+          "damage_type": "bludgeoning",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "cinnamon_bird": {
+      "id": "cinnamon_bird",
+      "name": "Cinnamon Bird",
+      "name_en": "Cinnamon Bird",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "india_trade",
+        "syria"
+      ],
+      "habitat": "See regional bible: india_trade, syria",
+      "pliny_description": "A rare bird reported in stories about costly aromatics; Mediterranean traders repeat conflicting versions.",
+      "source_refs": [
+        "NH 10; NH 12.63"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 11,
+        "dexterity": 16,
+        "constitution": 13,
+        "intelligence": 3,
+        "wisdom": 14,
+        "charisma": 7,
+        "challenge_rating": "1",
+        "armor_class": 13,
+        "hit_points": "24",
+        "speed": "10 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Beak; dive.",
+      "noncombat_approach": "Watch its nesting behavior without plundering eggs.",
+      "encounter_hooks": [
+        "A rare bird reported in stories about costly aromatics; Mediterranean traders repeat conflicting versions.",
+        "Watch its nesting behavior without plundering eggs."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "beak": {
+          "name": "Beak",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d8",
+          "damage_ability": "dexterity",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "grypus": {
+      "id": "grypus",
+      "name": "Gold Guardian Gryphon",
+      "name_en": "Gold Guardian Gryphon",
+      "type": "monstrosity",
+      "category": "regional_marvel",
+      "region_ids": [
+        "sarmatia",
+        "serica_trade",
+        "parthia_core"
+      ],
+      "habitat": "See regional bible: sarmatia, serica_trade, parthia_core",
+      "pliny_description": "A fabulous eagle-lion guardian drawn from reports of northern gold, not an actual people's identity.",
+      "source_refs": [
+        "NH 7.2; Herodotus 4"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 18,
+        "dexterity": 16,
+        "constitution": 16,
+        "intelligence": 6,
+        "wisdom": 15,
+        "charisma": 9,
+        "challenge_rating": "4",
+        "armor_class": 15,
+        "hit_points": "72",
+        "speed": "30 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "4"
+      },
+      "abilities": {},
+      "combat_tactics": "Claw and beak.",
+      "noncombat_approach": "Negotiate a route away from the nest; a broken mining oath draws its attention.",
+      "encounter_hooks": [
+        "A fabulous eagle-lion guardian drawn from reports of northern gold, not an actual people's identity.",
+        "Negotiate a route away from the nest; a broken mining oath draws its attention."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "claw": {
+          "name": "Claw",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "3d6",
+          "damage_ability": "strength",
+          "damage_type": "slashing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "hyperborean_swan": {
+      "id": "hyperborean_swan",
+      "name": "Hyperborean Swan",
+      "name_en": "Hyperborean Swan",
+      "type": "celestial",
+      "category": "regional_marvel",
+      "region_ids": [
+        "germania_magna",
+        "sarmatia"
+      ],
+      "habitat": "See regional bible: germania_magna, sarmatia",
+      "pliny_description": "A luminous migrant follows the season of the legendary blessed northern land.",
+      "source_refs": [
+        "NH 4; Greek Hyperborean legends"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 10,
+        "dexterity": 15,
+        "constitution": 13,
+        "intelligence": 8,
+        "wisdom": 14,
+        "charisma": 12,
+        "challenge_rating": "1",
+        "armor_class": 13,
+        "hit_points": "24",
+        "speed": "15 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1"
+      },
+      "abilities": {},
+      "combat_tactics": "Wing buffet.",
+      "noncombat_approach": "Observe its flight rather than capturing it.",
+      "encounter_hooks": [
+        "A luminous migrant follows the season of the legendary blessed northern land.",
+        "Observe its flight rather than capturing it."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "wing_buffet": {
+          "name": "Wing buffet",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d8",
+          "damage_ability": "dexterity",
+          "damage_type": "bludgeoning",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "ibis_warder": {
+      "id": "ibis_warder",
+      "name": "Ibis Warder",
+      "name_en": "Ibis Warder",
+      "type": "beast",
+      "category": "regional_marvel",
+      "region_ids": [
+        "aegyptus",
+        "aethiopia_kush"
+      ],
+      "habitat": "See regional bible: aegyptus, aethiopia_kush",
+      "pliny_description": "A sacred-looking ibis patrols river margins and eats small creatures.",
+      "source_refs": [
+        "NH 8; NH 10"
+      ],
+      "evidence_status": "game_adaptation",
+      "mechanical_stats": {
+        "strength": 6,
+        "dexterity": 15,
+        "constitution": 10,
+        "intelligence": 3,
+        "wisdom": 14,
+        "charisma": 7,
+        "challenge_rating": "1/4",
+        "armor_class": 12,
+        "hit_points": "12",
+        "speed": "20 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null,
+        "cr": "1/4"
+      },
+      "abilities": {},
+      "combat_tactics": "Beak jab.",
+      "noncombat_approach": "Ask the local keeper how to pass; it is living wildlife.",
+      "encounter_hooks": [
+        "A sacred-looking ibis patrols river margins and eats small creatures.",
+        "Ask the local keeper how to pass; it is living wildlife."
+      ],
+      "loot": [],
+      "rarity": "Uncommon",
+      "danger_level": "Varies",
+      "mechanics_note": "AC, HP, movement and ability scores load into an NPC. Authored basic attacks resolve through WorldCatalog.resolve_creature_attack; special actions and tactics are narrator-adjudicated. No automatic hostile disposition.",
+      "actions": {
+        "beak": {
+          "name": "Beak jab",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d4",
+          "damage_ability": "dexterity",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      }
+    },
+    "achlis": {
+      "id": "achlis",
+      "name": "Achlis",
+      "name_en": "Achlis",
+      "type": "beast",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "germania_magna"
+      ],
+      "pliny_description": "Pliny repeats a northern report of an elk-like creature that sleeps leaning on trees and grazes backward. It has not been seen at Rome.",
+      "source_refs": [
+        "NH 8.16"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 16,
+        "dexterity": 12,
+        "constitution": 14,
+        "intelligence": 3,
+        "wisdom": 13,
+        "charisma": 5,
+        "challenge_rating": "1",
+        "armor_class": 12,
+        "hit_points": "30",
+        "speed": "50 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "Follow its unusual tracks to find a safe glade; forest workers worry that a sacred resting tree was felled.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "hoof": {
+          "name": "Hoof",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d8",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "Follow its unusual tracks to find a safe glade; forest workers worry that a sacred resting tree was felled."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
+    },
+    "bonasus": {
+      "id": "bonasus",
+      "name": "Bonasus",
+      "name_en": "Bonasus",
+      "type": "monstrosity",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "achaea",
+        "galatia"
+      ],
+      "pliny_description": "A Paeonian bull-like beast with a horse's mane and inward curving horns. Its fiery defense is reported as a marvel; this game variant has bounded flame damage.",
+      "source_refs": [
+        "NH 8.16"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 17,
+        "dexterity": 12,
+        "constitution": 16,
+        "intelligence": 3,
+        "wisdom": 12,
+        "charisma": 5,
+        "challenge_rating": "2",
+        "armor_class": 13,
+        "hit_points": "42",
+        "speed": "40 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "Avoid pursuit; in the setting, an escaped specimen from farther north may enter these neighboring trade areas.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "scorching_retreat": {
+          "name": "Scorching Retreat",
+          "attack_ability": "constitution",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d6",
+          "damage_ability": "constitution",
+          "damage_type": "fire",
+          "range_ft": 15,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "Avoid pursuit; in the setting, an escaped specimen from farther north may enter these neighboring trade areas."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
+    },
+    "eale": {
+      "id": "eale",
+      "name": "Eale, the Turning-Horn Beast",
+      "name_en": "Eale, the Turning-Horn Beast",
+      "type": "monstrosity",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "aethiopia_kush"
+      ],
+      "pliny_description": "Pliny describes a dark river-horse-sized creature, with elephantine tail, boar jaws and mobile horns. It turns its horns according to the opponent.",
+      "source_refs": [
+        "NH 8.30"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 18,
+        "dexterity": 14,
+        "constitution": 16,
+        "intelligence": 4,
+        "wisdom": 13,
+        "charisma": 6,
+        "challenge_rating": "3",
+        "armor_class": 15,
+        "hit_points": "57",
+        "speed": "40 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "A herder seeks to recover an animal lost beyond its territorial markings; observe its horn signals rather than cornering it.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "turning_horn": {
+          "name": "Turning Horn",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "A herder seeks to recover an animal lost beyond its territorial markings; observe its horn signals rather than cornering it."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
+    },
+    "flint_hide_bull": {
+      "id": "flint_hide_bull",
+      "name": "Flint-Hide Wild Bull",
+      "name_en": "Flint-Hide Wild Bull",
+      "type": "monstrosity",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "aethiopia_kush"
+      ],
+      "pliny_description": "Pliny's extraordinary bull has tawny reversed hair, blue eyes, mobile horns and hide likened to flint. Game AC is high, not invulnerability.",
+      "source_refs": [
+        "NH 8.30"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 19,
+        "dexterity": 14,
+        "constitution": 18,
+        "intelligence": 3,
+        "wisdom": 12,
+        "charisma": 5,
+        "challenge_rating": "4",
+        "armor_class": 17,
+        "hit_points": "68",
+        "speed": "45 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "A guide refuses to lead hunters into its territory; locate an alternate route.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "flint_horn": {
+          "name": "Flint Horn",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "3d6",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "A guide refuses to lead hunters into its territory; locate an alternate route."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
+    },
+    "horned_pegasus": {
+      "id": "horned_pegasus",
+      "name": "Horned Pegasos",
+      "name_en": "Horned Pegasos",
+      "type": "monstrosity",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "aethiopia_kush",
+        "cyrenaica"
+      ],
+      "pliny_description": "Pliny repeats the account of horned winged horses in Aethiopia; the game variant can be observed on high ridges.",
+      "source_refs": [
+        "NH 8.30"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 17,
+        "dexterity": 16,
+        "constitution": 15,
+        "intelligence": 6,
+        "wisdom": 14,
+        "charisma": 9,
+        "challenge_rating": "3",
+        "armor_class": 14,
+        "hit_points": "52",
+        "speed": "50 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "Track an escaped sacred animal from a trader's convoy; return it without injury if possible.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "horn": {
+          "name": "Horn",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "2d8",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "Track an escaped sacred animal from a trader's convoy; return it without injury if possible."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
+    },
+    "axis_deer": {
+      "id": "axis_deer",
+      "name": "Axis Deer",
+      "name_en": "Axis Deer",
+      "type": "beast",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "india_trade"
+      ],
+      "pliny_description": "A spotted deer described by Pliny, supposedly associated with Bacchus in Greek interpretation; local meanings are not automatically the same.",
+      "source_refs": [
+        "NH 8.31"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 12,
+        "dexterity": 16,
+        "constitution": 12,
+        "intelligence": 3,
+        "wisdom": 13,
+        "charisma": 6,
+        "challenge_rating": "1/2",
+        "armor_class": 12,
+        "hit_points": "19",
+        "speed": "50 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "A grove keeper asks the player to keep trading dogs away from a herd.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "kick": {
+          "name": "Kick",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d6",
+          "damage_ability": "dexterity",
+          "damage_type": "bludgeoning",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "A grove keeper asks the player to keep trading dogs away from a herd."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
+    },
+    "lycaon": {
+      "id": "lycaon",
+      "name": "Lycaon, Many-Colored Wolf",
+      "name_en": "Lycaon, Many-Colored Wolf",
+      "type": "beast",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "aethiopia_kush",
+        "numidia"
+      ],
+      "pliny_description": "A changing-color animal in Pliny's animal reports. In the game its coat shifts subtly according to grass and shade.",
+      "source_refs": [
+        "NH 8.52"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 14,
+        "dexterity": 16,
+        "constitution": 13,
+        "intelligence": 4,
+        "wisdom": 13,
+        "charisma": 6,
+        "challenge_rating": "1",
+        "armor_class": 13,
+        "hit_points": "28",
+        "speed": "45 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "A hunter mistakes one for another animal; locate its pups and lead the herd away.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "bite": {
+          "name": "Bite",
+          "attack_ability": "strength",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d8",
+          "damage_ability": "strength",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "A hunter mistakes one for another animal; locate its pups and lead the herd away."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
+    },
+    "dragon_elephant_rival": {
+      "id": "dragon_elephant_rival",
+      "name": "Elephant-Rival Dragon",
+      "name_en": "Elephant-Rival Dragon",
+      "type": "monstrosity",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "india_trade",
+        "aethiopia_kush"
+      ],
+      "pliny_description": "The ancient account pits enormous serpents against elephants; the game creature is an exaggerated constricting serpent, not a medieval fire dragon.",
+      "source_refs": [
+        "NH 8.11-14"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 20,
+        "dexterity": 13,
+        "constitution": 19,
+        "intelligence": 7,
+        "wisdom": 14,
+        "charisma": 9,
+        "challenge_rating": "6",
+        "armor_class": 16,
+        "hit_points": "104",
+        "speed": "35 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "An elephant keeper needs a safe route past a nesting place. The legendary rivalry need not become combat.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "crushing_strike": {
+          "name": "Crushing Strike",
+          "attack_ability": "strength",
+          "proficiency_bonus": 3,
+          "damage_dice": "4d8",
+          "damage_ability": "strength",
+          "damage_type": "bludgeoning",
+          "range_ft": 10,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "An elephant keeper needs a safe route past a nesting place. The legendary rivalry need not become combat."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
+    },
+    "oracular_fish": {
+      "id": "oracular_fish",
+      "name": "Oracular Fish",
+      "name_en": "Oracular Fish",
+      "type": "beast",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "asia_minor",
+        "syria",
+        "insularum_graeciae"
+      ],
+      "pliny_description": "Pliny lists places where fish reportedly recognize human voices and function in divination. This game creature approaches familiar callers.",
+      "source_refs": [
+        "NH 32.8"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 6,
+        "dexterity": 14,
+        "constitution": 11,
+        "intelligence": 3,
+        "wisdom": 15,
+        "charisma": 8,
+        "challenge_rating": "1/4",
+        "armor_class": 12,
+        "hit_points": "13",
+        "speed": "5 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "Compare different fish responses to a petition; a dishonest keeper may be training them to favor certain offerings.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "nip": {
+          "name": "Nip",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d4",
+          "damage_ability": "dexterity",
+          "damage_type": "piercing",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "Compare different fish responses to a petition; a dishonest keeper may be training them to favor certain offerings."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
+    },
+    "dactylus_marvel": {
+      "id": "dactylus_marvel",
+      "name": "Dactylus of the Shore",
+      "name_en": "Dactylus of the Shore",
+      "type": "monstrosity",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "insularum_graeciae",
+        "magna_graecia",
+        "africa_proconsularis"
+      ],
+      "pliny_description": "Pliny's marine marvel called dactylus has an associated luminous report; this game shell-creature gives off a brief blue-green light.",
+      "source_refs": [
+        "NH 9.87"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 8,
+        "dexterity": 14,
+        "constitution": 14,
+        "intelligence": 2,
+        "wisdom": 12,
+        "charisma": 5,
+        "challenge_rating": "1/2",
+        "armor_class": 13,
+        "hit_points": "16",
+        "speed": "5 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "A fisherman detects light beneath a wreck without knowing its origin; it can be studied alive.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "shell_snap": {
+          "name": "Shell Snap",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d6",
+          "damage_ability": "dexterity",
+          "damage_type": "bludgeoning",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "A fisherman detects light beneath a wreck without knowing its origin; it can be studied alive."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
+    },
+    "sea_hare_marvel": {
+      "id": "sea_hare_marvel",
+      "name": "Sea Hare Marvel",
+      "name_en": "Sea Hare Marvel",
+      "type": "beast",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "insularum_graeciae",
+        "africa_proconsularis",
+        "aegyptus"
+      ],
+      "pliny_description": "Pliny attributes alarming properties to sea hares; the game variant is a magical marine animal and not real toxicology.",
+      "source_refs": [
+        "NH 32.3"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 8,
+        "dexterity": 13,
+        "constitution": 15,
+        "intelligence": 2,
+        "wisdom": 12,
+        "charisma": 4,
+        "challenge_rating": "1/2",
+        "armor_class": 12,
+        "hit_points": "18",
+        "speed": "5 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "Warn collectors away from handling it and find a safe means to return it to water.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "ink_touch": {
+          "name": "Ink Touch",
+          "attack_ability": "constitution",
+          "proficiency_bonus": 2,
+          "damage_dice": "1d6",
+          "damage_ability": "constitution",
+          "damage_type": "poison",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "Warn collectors away from handling it and find a safe means to return it to water."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
+    },
+    "phoenix_ash_hatchling": {
+      "id": "phoenix_ash_hatchling",
+      "name": "Ash-Born Phoenix Hatchling",
+      "name_en": "Ash-Born Phoenix Hatchling",
+      "type": "celestial",
+      "category": "plinian_marvel",
+      "habitat": "See regional bible; the playable distribution is an adaptation, not precise ancient zoology.",
+      "region_ids": [
+        "aegyptus",
+        "syria",
+        "aethiopia_kush"
+      ],
+      "pliny_description": "Pliny recounts the phoenix as a rare Arabian-associated bird and discusses competing accounts; this is a fictional young manifestation, not necessarily a true phoenix.",
+      "source_refs": [
+        "NH 10.2"
+      ],
+      "evidence_status": "ancient report; game adaptation",
+      "mechanical_stats": {
+        "strength": 12,
+        "dexterity": 18,
+        "constitution": 16,
+        "intelligence": 8,
+        "wisdom": 15,
+        "charisma": 12,
+        "challenge_rating": "4",
+        "armor_class": 15,
+        "hit_points": "64",
+        "speed": "20 ft",
+        "skills": [],
+        "senses": [],
+        "languages": null
+      },
+      "abilities": {},
+      "noncombat_approach": "The ash bird cannot be purchased as a mere pet. A keeper asks whether the apparent hatching is genuine or staged.",
+      "combat_tactics": "Defensive basic attack only when combat is established.",
+      "actions": {
+        "radiant_beak": {
+          "name": "Radiant Beak",
+          "attack_ability": "dexterity",
+          "proficiency_bonus": 2,
+          "damage_dice": "3d6",
+          "damage_ability": "dexterity",
+          "damage_type": "radiant",
+          "range_ft": 5,
+          "target_count": 1,
+          "resolution": "single_attack_roll"
+        }
+      },
+      "encounter_hooks": [
+        "The ash bird cannot be purchased as a mere pet. A keeper asks whether the apparent hatching is genuine or staged."
+      ],
+      "loot": [],
+      "rarity": "Rare",
+      "danger_level": "Varies",
+      "mechanics_note": "Basic typed attack and stat block implemented. Special mythic features remain narrator-adjudicated."
     }
   },
   "resources": {
@@ -1668,6 +5115,649 @@
         "Pearl as magical component (purity, healing)"
       ],
       "pliny_notes": "Pliny (Book 9, 32): discusses pearl diving, pearl origins (oysters), how Romans get pearls (Red Sea, Parthian trade). Notes pearls dissolve in vinegar (natural antipathy). Parthia controls pearl trade, profits hugely."
+    },
+    "wax_tablets": {
+      "id": "wax_tablets",
+      "name": "Wax writing tablets",
+      "name_en": "Wax writing tablets",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "italia"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Wooden paired writing boards; records can be erased and reused."
+        }
+      },
+      "item_id": "wax_tablets",
+      "market_value": "30 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 13; Roman documentary culture"
+      ],
+      "pliny_notes": "NH 13; Roman documentary culture"
+    },
+    "salt_cake": {
+      "id": "salt_cake",
+      "name": "Salt cake",
+      "name_en": "Salt cake",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "gallia_belgica",
+            "cappadocia"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Pressed trade salt for exchange."
+        }
+      },
+      "item_id": "salt_cake",
+      "market_value": "12 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 31"
+      ],
+      "pliny_notes": "NH 31"
+    },
+    "wool_cloth": {
+      "id": "wool_cloth",
+      "name": "Unfinished wool cloth",
+      "name_en": "Unfinished wool cloth",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "gallia_aquitania",
+            "britannia",
+            "germania_inferior",
+            "galatia"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Woven fabric ready for finishing."
+        }
+      },
+      "item_id": "wool_cloth",
+      "market_value": "90 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 8; NH 11"
+      ],
+      "pliny_notes": "NH 8; NH 11"
+    },
+    "gold_dust": {
+      "id": "gold_dust",
+      "name": "Sealed pouch of gold dust",
+      "name_en": "Sealed pouch of gold dust",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "hispania_tarraconensis"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. A small measured quantity of precious metal with a seal."
+        }
+      },
+      "item_id": "gold_dust",
+      "market_value": "900 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 33.21"
+      ],
+      "pliny_notes": "NH 33.21"
+    },
+    "papyrus_roll": {
+      "id": "papyrus_roll",
+      "name": "Papyrus roll",
+      "name_en": "Papyrus roll",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "aegyptus"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Blank sheets joined into a small roll for contracts or letters."
+        }
+      },
+      "item_id": "papyrus_roll",
+      "market_value": "100 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 13.21-26"
+      ],
+      "pliny_notes": "NH 13.21-26"
+    },
+    "fine_linen": {
+      "id": "fine_linen",
+      "name": "Fine linen bolt",
+      "name_en": "Fine linen bolt",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "aegyptus",
+            "asia_minor"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Textile for temple and household use."
+        }
+      },
+      "item_id": "fine_linen",
+      "market_value": "250 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 19"
+      ],
+      "pliny_notes": "NH 19"
+    },
+    "lead_ingot": {
+      "id": "lead_ingot",
+      "name": "Lead ingot",
+      "name_en": "Lead ingot",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "hispania_tarraconensis",
+            "britannia"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Stamped soft-metal trade bar."
+        }
+      },
+      "item_id": "lead_ingot",
+      "market_value": "100 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 34"
+      ],
+      "pliny_notes": "NH 34"
+    },
+    "timber_bundle": {
+      "id": "timber_bundle",
+      "name": "Seasoned timber bundle",
+      "name_en": "Seasoned timber bundle",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "bithynia"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Small lengths of wood for repair and craft."
+        }
+      },
+      "item_id": "timber_bundle",
+      "market_value": "120 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 16"
+      ],
+      "pliny_notes": "NH 16"
+    },
+    "horse_tack": {
+      "id": "horse_tack",
+      "name": "Leather horse tack",
+      "name_en": "Leather horse tack",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "armenia_minor",
+            "parthia_core",
+            "sarmatia"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Reins and straps for maintaining a mount."
+        }
+      },
+      "item_id": "horse_tack",
+      "market_value": "170 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 8; equestrian material culture"
+      ],
+      "pliny_notes": "NH 8; equestrian material culture"
+    },
+    "reed_mat": {
+      "id": "reed_mat",
+      "name": "Reed mat",
+      "name_en": "Reed mat",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "mesopotamia_rome"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Woven mat for shade and cargo packing."
+        }
+      },
+      "item_id": "reed_mat",
+      "market_value": "25 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 16"
+      ],
+      "pliny_notes": "NH 16"
+    },
+    "pepper_pouch": {
+      "id": "pepper_pouch",
+      "name": "Pepper pouch",
+      "name_en": "Pepper pouch",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "india_trade"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Valuable spice traded through Indian Ocean ports."
+        }
+      },
+      "item_id": "pepper_pouch",
+      "market_value": "300 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 12; Periplus"
+      ],
+      "pliny_notes": "NH 12; Periplus"
+    },
+    "silk_bolt": {
+      "id": "silk_bolt",
+      "name": "Silk bolt",
+      "name_en": "Silk bolt",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "serica_trade"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Imported fine textile passing through intermediaries."
+        }
+      },
+      "item_id": "silk_bolt",
+      "market_value": "1400 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 6.20"
+      ],
+      "pliny_notes": "NH 6.20"
+    },
+    "sorghum_sack": {
+      "id": "sorghum_sack",
+      "name": "Sorghum sack",
+      "name_en": "Sorghum sack",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "aethiopia_kush"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Dried grain for trade and cooking."
+        }
+      },
+      "item_id": "sorghum_sack",
+      "market_value": "40 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "Kushite agricultural context; Walters Tanyidamani plaque"
+      ],
+      "pliny_notes": "Kushite agricultural context; Walters Tanyidamani plaque"
+    },
+    "fish_sauce_jar": {
+      "id": "fish_sauce_jar",
+      "name": "Sealed fish sauce jar",
+      "name_en": "Sealed fish sauce jar",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "africa_proconsularis",
+            "insularum_graeciae",
+            "magna_graecia"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Trade ceramic with preserved condiment."
+        }
+      },
+      "item_id": "fish_sauce_jar",
+      "market_value": "75 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 31"
+      ],
+      "pliny_notes": "NH 31"
+    },
+    "myrrh_resin": {
+      "id": "myrrh_resin",
+      "name": "Myrrh resin",
+      "name_en": "Myrrh resin",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "syria",
+            "india_trade"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Fragrant imported resin used as a commercial and ceremonial commodity."
+        }
+      },
+      "item_id": "myrrh_resin",
+      "market_value": "180 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 12"
+      ],
+      "pliny_notes": "NH 12"
+    },
+    "frankincense_resin": {
+      "id": "frankincense_resin",
+      "name": "Frankincense resin",
+      "name_en": "Frankincense resin",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "syria",
+            "aethiopia_kush"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Sealed aromatic trade packet; not proof of origin."
+        }
+      },
+      "item_id": "frankincense_resin",
+      "market_value": "170 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 12.30-32"
+      ],
+      "pliny_notes": "NH 12.30-32"
+    },
+    "purple_dye_lot": {
+      "id": "purple_dye_lot",
+      "name": "Purple-dyed wool sample",
+      "name_en": "Purple-dyed wool sample",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "asia_minor",
+            "magna_graecia"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Expensive small dyer's sample; its color can be imitated."
+        }
+      },
+      "item_id": "purple_dye_lot",
+      "market_value": "600 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 9.60"
+      ],
+      "pliny_notes": "NH 9.60"
+    },
+    "glass_bead_string": {
+      "id": "glass_bead_string",
+      "name": "Glass bead string",
+      "name_en": "Glass bead string",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "africa_proconsularis",
+            "aegyptus",
+            "serica_trade",
+            "aethiopia_kush"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Common trade beads in varied colors."
+        }
+      },
+      "item_id": "glass_bead_string",
+      "market_value": "50 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 36"
+      ],
+      "pliny_notes": "NH 36"
+    },
+    "cinnabar_pigment": {
+      "id": "cinnabar_pigment",
+      "name": "Sealed red mineral pigment lot",
+      "name_en": "Sealed red mineral pigment lot",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "hispania_tarraconensis"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Sealed workshop material; hazardous, not a medicine."
+        }
+      },
+      "item_id": "cinnabar_pigment",
+      "market_value": "220 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 33.38-39"
+      ],
+      "pliny_notes": "NH 33.38-39"
+    },
+    "marble_offcut": {
+      "id": "marble_offcut",
+      "name": "Worked marble offcut",
+      "name_en": "Worked marble offcut",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "italia"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Stone for a mason's sample or miniature votive."
+        }
+      },
+      "item_id": "marble_offcut",
+      "market_value": "80 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 36"
+      ],
+      "pliny_notes": "NH 36"
+    },
+    "bronze_votive_blank": {
+      "id": "bronze_votive_blank",
+      "name": "Bronze votive blank",
+      "name_en": "Bronze votive blank",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "italia",
+            "asia_minor"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Cast but uninscribed small offering plaque."
+        }
+      },
+      "item_id": "bronze_votive_blank",
+      "market_value": "75 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 34"
+      ],
+      "pliny_notes": "NH 34"
+    },
+    "coral_bead": {
+      "id": "coral_bead",
+      "name": "Coral bead",
+      "name_en": "Coral bead",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "insularum_graeciae",
+            "magna_graecia"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. A polished coral-like red bead of uncertain origin."
+        }
+      },
+      "item_id": "coral_bead",
+      "market_value": "160 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 32.11"
+      ],
+      "pliny_notes": "NH 32.11"
+    },
+    "rock_crystal": {
+      "id": "rock_crystal",
+      "name": "Rock crystal fragment",
+      "name_en": "Rock crystal fragment",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "india_trade",
+            "serica_trade"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Transparent stone, valued for craft and ornament."
+        }
+      },
+      "item_id": "rock_crystal",
+      "market_value": "250 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 37"
+      ],
+      "pliny_notes": "NH 37"
+    },
+    "jet_bead": {
+      "id": "jet_bead",
+      "name": "Jet bead",
+      "name_en": "Jet bead",
+      "type": "resource",
+      "category": "trade_good",
+      "sources": {
+        "trade_network": {
+          "region_ids": [
+            "britannia"
+          ],
+          "description": "Available through these trade networks, not necessarily produced locally. Black polished fossil material, sometimes sold under other names."
+        }
+      },
+      "item_id": "jet_bead",
+      "market_value": "80 cp per game unit",
+      "rarity": "Varies by route",
+      "mechanical_hooks": [
+        "Locate a merchant or artisan through regional context",
+        "Check seals and provenance before paying a premium"
+      ],
+      "source_refs": [
+        "NH 36.34"
+      ],
+      "pliny_notes": "NH 36.34"
     }
   },
   "phenomena": {
@@ -1748,7 +5838,235 @@
         "Nilometer politics (measuring flood height)",
         "Ancient temple construction (flood-dependent)"
       ],
-      "pliny_notes": "Pliny (Book 2): discusses Nile flooding, causes (seasonal rains in Ethiopia - incorrect, but his view). Nilometer described."
+      "pliny_notes": "Pliny discusses ancient explanations of Nile flooding. Seasonal rainfall in the Ethiopian Highlands is a major actual cause; exact flood levels are not a universal harvest guarantee."
+    },
+    "st_elmos_fire": {
+      "id": "st_elmos_fire",
+      "name": "Twin and single mast lights",
+      "name_en": "Twin and single mast lights",
+      "type": "phenomenon",
+      "category": "natural_or_mythic_event",
+      "region_ids": [
+        "insularum_graeciae",
+        "bithynia",
+        "magna_graecia",
+        "italia"
+      ],
+      "description": "Ancient sailors describe mysterious lights on masts; interpretations vary with observers and weather.",
+      "campaign_hooks": [
+        "The pilot sees paired flames while a merchant claims one means disaster. An ordinary weather explanation remains possible."
+      ],
+      "source_refs": [
+        "NH 2"
+      ],
+      "pliny_notes": "NH 2",
+      "evidence_status": "ancient report or observation; fictional hooks",
+      "mechanical_effects": {}
+    },
+    "cappadocian_hot_spring": {
+      "id": "cappadocian_hot_spring",
+      "name": "Highland mineral spring",
+      "name_en": "Highland mineral spring",
+      "type": "phenomenon",
+      "category": "natural_or_mythic_event",
+      "region_ids": [
+        "cappadocia",
+        "armenia_minor",
+        "asia_minor",
+        "britannia"
+      ],
+      "description": "Springs vary in temperature, taste and mineral deposits; Pliny collects extraordinary claims.",
+      "campaign_hooks": [
+        "A disputed spring has stopped warming the laundry; a family wants an honest investigation, not a guaranteed cure."
+      ],
+      "source_refs": [
+        "NH 31.1-30"
+      ],
+      "pliny_notes": "NH 31.1-30",
+      "evidence_status": "ancient report or observation; fictional hooks",
+      "mechanical_effects": {}
+    },
+    "earth_breath": {
+      "id": "earth_breath",
+      "name": "Vents of the Earth",
+      "name_en": "Vents of the Earth",
+      "type": "phenomenon",
+      "category": "natural_or_mythic_event",
+      "region_ids": [
+        "italia",
+        "magna_graecia",
+        "asia_minor"
+      ],
+      "description": "Ancient authors record subterranean fire, gases and strange springs; approach unknown hazards cautiously.",
+      "campaign_hooks": [
+        "A stonemason notices a patch of grass fading near a fissure; an official demands a report before rebuilding a road."
+      ],
+      "source_refs": [
+        "NH 2"
+      ],
+      "pliny_notes": "NH 2",
+      "evidence_status": "ancient report or observation; fictional hooks",
+      "mechanical_effects": {}
+    },
+    "amber_shore": {
+      "id": "amber_shore",
+      "name": "Amber on the strand",
+      "name_en": "Amber on the strand",
+      "type": "phenomenon",
+      "category": "natural_or_mythic_event",
+      "region_ids": [
+        "germania_magna",
+        "germania_inferior",
+        "sarmatia"
+      ],
+      "description": "Amber gathering and long-distance trade inspire competing ancient explanations of its origin.",
+      "campaign_hooks": [
+        "A storm washes up amber threaded with a foreign fiber; two trading families claim the find."
+      ],
+      "source_refs": [
+        "NH 37.11-12"
+      ],
+      "pliny_notes": "NH 37.11-12",
+      "evidence_status": "ancient report or observation; fictional hooks",
+      "mechanical_effects": {}
+    },
+    "monsoon_turn": {
+      "id": "monsoon_turn",
+      "name": "Indian Ocean sailing season",
+      "name_en": "Indian Ocean sailing season",
+      "type": "phenomenon",
+      "category": "natural_or_mythic_event",
+      "region_ids": [
+        "india_trade",
+        "aegyptus",
+        "syria",
+        "aethiopia_kush"
+      ],
+      "description": "The sailing season changes the risk and timing of long voyages; routes and ship readiness matter.",
+      "campaign_hooks": [
+        "A captain has only a narrow window to sail; a merchant must decide whether to wait for one more cargo."
+      ],
+      "source_refs": [
+        "NH 6.26; Periplus"
+      ],
+      "pliny_notes": "NH 6.26; Periplus",
+      "evidence_status": "ancient report or observation; fictional hooks",
+      "mechanical_effects": {}
+    },
+    "strange_tide": {
+      "id": "strange_tide",
+      "name": "Uncanny tide",
+      "name_en": "Uncanny tide",
+      "type": "phenomenon",
+      "category": "natural_or_mythic_event",
+      "region_ids": [
+        "hispania_lusitania",
+        "mauretania_tingitana",
+        "gallia_narbonensis",
+        "insularum_graeciae"
+      ],
+      "description": "Ancient natural philosophers discuss tides and the moon; unusual currents can inspire rumors.",
+      "campaign_hooks": [
+        "A tide leaves a stamped cargo seal on dry ground, with no ship in sight."
+      ],
+      "source_refs": [
+        "NH 2"
+      ],
+      "pliny_notes": "NH 2",
+      "evidence_status": "ancient report or observation; fictional hooks",
+      "mechanical_effects": {}
+    },
+    "bee_portent": {
+      "id": "bee_portent",
+      "name": "Hive procession",
+      "name_en": "Hive procession",
+      "type": "phenomenon",
+      "category": "natural_or_mythic_event",
+      "region_ids": [
+        "asia_minor",
+        "achaea",
+        "italia",
+        "gallia_lugdunensis"
+      ],
+      "description": "Bee society and swarms attract observation and myth; a swarm is not evidence of divine judgment.",
+      "campaign_hooks": [
+        "Bees leave a religious procession and settle on a tax notice; the parties interpret it differently."
+      ],
+      "source_refs": [
+        "NH 11"
+      ],
+      "pliny_notes": "NH 11",
+      "evidence_status": "ancient report or observation; fictional hooks",
+      "mechanical_effects": {}
+    },
+    "aromatic_counterfeit": {
+      "id": "aromatic_counterfeit",
+      "name": "Aromatics of uncertain origin",
+      "name_en": "Aromatics of uncertain origin",
+      "type": "phenomenon",
+      "category": "natural_or_mythic_event",
+      "region_ids": [
+        "syria",
+        "india_trade",
+        "aegyptus",
+        "parthia_core"
+      ],
+      "description": "Long chains of trade obscure the origin and quality of aromatic commodities.",
+      "campaign_hooks": [
+        "Two samples bear the same maker's seal but smell very different; the guild needs expert identification."
+      ],
+      "source_refs": [
+        "NH 12"
+      ],
+      "pliny_notes": "NH 12",
+      "evidence_status": "ancient report or observation; fictional hooks",
+      "mechanical_effects": {}
+    },
+    "petrifying_spring": {
+      "id": "petrifying_spring",
+      "name": "Stone-crusting water",
+      "name_en": "Stone-crusting water",
+      "type": "phenomenon",
+      "category": "natural_or_mythic_event",
+      "region_ids": [
+        "asia_minor",
+        "gallia_aquitania",
+        "cappadocia",
+        "hispania_lusitania"
+      ],
+      "description": "Mineral deposits in water inspire accounts of petrification; game magic may exaggerate the phenomenon.",
+      "campaign_hooks": [
+        "A watercourse encrusts an abandoned sandal with pale stone; villagers disagree whether it is sacred."
+      ],
+      "source_refs": [
+        "NH 31.20"
+      ],
+      "pliny_notes": "NH 31.20",
+      "evidence_status": "ancient report or observation; fictional hooks",
+      "mechanical_effects": {}
+    },
+    "unseasonal_rain": {
+      "id": "unseasonal_rain",
+      "name": "Disputed weather omen",
+      "name_en": "Disputed weather omen",
+      "type": "phenomenon",
+      "category": "natural_or_mythic_event",
+      "region_ids": [
+        "numidia",
+        "africa_byzacium",
+        "galatia",
+        "cyrenaica"
+      ],
+      "description": "Agricultural communities rely on seasonal cues and stored supplies.",
+      "campaign_hooks": [
+        "A late rain saves one field and destroys another; a collector claims it excuses a debt, the farmer disputes it."
+      ],
+      "source_refs": [
+        "NH 18.85"
+      ],
+      "pliny_notes": "NH 18.85",
+      "evidence_status": "ancient report or observation; fictional hooks",
+      "mechanical_effects": {}
     }
   }
 }

@@ -39,6 +39,8 @@ Available Commands:
   /context                 - Render the current agent turn context
   /region <id>             - Record current region (no travel simulation)
   /catalog <kind> [id]     - List or inspect exact authored lore entries
+  /search <kind> <terms>   - Search the bible, books, sources or catalog IDs
+  /regional <kind>        - Resolve current region’s content for a catalog kind
   /rule <spell|item> <id>  - Look up a campaign-versioned rule
   /candidate <seed> <key> [max_cr] - Deterministic regional creature candidate
   /loot <container_id> <type> - Claim an accessible container once
@@ -283,6 +285,22 @@ def cmd_catalog(manager, args):
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
+def cmd_search(manager, args):
+    if len(args) < 2:
+        raise ValueError("Usage: /search <kind> <terms>")
+    result = manager.get_world_catalog().search(args[0], " ".join(args[1:]))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+def cmd_regional(manager, args):
+    if len(args) != 1 or not manager.active_campaign:
+        raise ValueError("Usage in campaign: /regional <creature|patron|spell|magic_item|item|people|hybrid|location|faction>")
+    campaign = manager.active_campaign
+    region = campaign["game_state"].get("current_region") or campaign["settings"]["starting_region"]
+    result = manager.get_world_catalog().regional_content(region, args[0])
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
 def cmd_rule(manager, args):
     from dataclasses import asdict
     if len(args) != 2 or args[0] not in ("spell", "item"):
@@ -374,10 +392,10 @@ def main():
                     cmd_session(manager, args)
                 elif command == 'hooks':
                     cmd_hooks(manager, args)
-                elif command in {"context", "region", "catalog", "rule", "candidate", "loot"}:
+                elif command in {"context", "region", "catalog", "rule", "candidate", "loot", "search", "regional"}:
                     handlers = {"context": cmd_context, "region": cmd_region,
                                 "catalog": cmd_catalog, "rule": cmd_rule,
-                                "candidate": cmd_candidate, "loot": cmd_loot}
+                                "candidate": cmd_candidate, "loot": cmd_loot, "search": cmd_search, "regional": cmd_regional}
                     try:
                         handlers[command](manager, args)
                     except (KeyError, ValueError) as error:

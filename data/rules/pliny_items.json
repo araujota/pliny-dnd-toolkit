@@ -342,6 +342,270 @@
       "value_cp": 100,
       "weight": 25,
       "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "wax_tablets": {
+      "display_name": "Wax writing tablets",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1.0,
+      "description": "Wooden paired writing boards; records can be erased and reused.",
+      "source_refs": [
+        "NH 13; Roman documentary culture"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "salt_cake": {
+      "display_name": "Salt cake",
+      "category": "trade_good",
+      "value_cp": 12,
+      "weight": 1.0,
+      "description": "Pressed trade salt for exchange.",
+      "source_refs": [
+        "NH 31"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "wool_cloth": {
+      "display_name": "Unfinished wool cloth",
+      "category": "trade_good",
+      "value_cp": 90,
+      "weight": 2.0,
+      "description": "Woven fabric ready for finishing.",
+      "source_refs": [
+        "NH 8; NH 11"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "gold_dust": {
+      "display_name": "Sealed pouch of gold dust",
+      "category": "trade_good",
+      "value_cp": 900,
+      "weight": 0.1,
+      "description": "A small measured quantity of precious metal with a seal.",
+      "source_refs": [
+        "NH 33.21"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "papyrus_roll": {
+      "display_name": "Papyrus roll",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 0.25,
+      "description": "Blank sheets joined into a small roll for contracts or letters.",
+      "source_refs": [
+        "NH 13.21-26"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "fine_linen": {
+      "display_name": "Fine linen bolt",
+      "category": "trade_good",
+      "value_cp": 250,
+      "weight": 3.0,
+      "description": "Textile for temple and household use.",
+      "source_refs": [
+        "NH 19"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "lead_ingot": {
+      "display_name": "Lead ingot",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 4.0,
+      "description": "Stamped soft-metal trade bar.",
+      "source_refs": [
+        "NH 34"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "timber_bundle": {
+      "display_name": "Seasoned timber bundle",
+      "category": "trade_good",
+      "value_cp": 120,
+      "weight": 8.0,
+      "description": "Small lengths of wood for repair and craft.",
+      "source_refs": [
+        "NH 16"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "horse_tack": {
+      "display_name": "Leather horse tack",
+      "category": "trade_good",
+      "value_cp": 170,
+      "weight": 3.0,
+      "description": "Reins and straps for maintaining a mount.",
+      "source_refs": [
+        "NH 8; equestrian material culture"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "reed_mat": {
+      "display_name": "Reed mat",
+      "category": "trade_good",
+      "value_cp": 25,
+      "weight": 2.0,
+      "description": "Woven mat for shade and cargo packing.",
+      "source_refs": [
+        "NH 16"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "pepper_pouch": {
+      "display_name": "Pepper pouch",
+      "category": "trade_good",
+      "value_cp": 300,
+      "weight": 0.5,
+      "description": "Valuable spice traded through Indian Ocean ports.",
+      "source_refs": [
+        "NH 12; Periplus"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "silk_bolt": {
+      "display_name": "Silk bolt",
+      "category": "trade_good",
+      "value_cp": 1400,
+      "weight": 2.0,
+      "description": "Imported fine textile passing through intermediaries.",
+      "source_refs": [
+        "NH 6.20"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "sorghum_sack": {
+      "display_name": "Sorghum sack",
+      "category": "trade_good",
+      "value_cp": 40,
+      "weight": 5.0,
+      "description": "Dried grain for trade and cooking.",
+      "source_refs": [
+        "Kushite agricultural context; Walters Tanyidamani plaque"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "fish_sauce_jar": {
+      "display_name": "Sealed fish sauce jar",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 3.0,
+      "description": "Trade ceramic with preserved condiment.",
+      "source_refs": [
+        "NH 31"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "myrrh_resin": {
+      "display_name": "Myrrh resin",
+      "category": "trade_good",
+      "value_cp": 180,
+      "weight": 0.5,
+      "description": "Fragrant imported resin used as a commercial and ceremonial commodity.",
+      "source_refs": [
+        "NH 12"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "frankincense_resin": {
+      "display_name": "Frankincense resin",
+      "category": "trade_good",
+      "value_cp": 170,
+      "weight": 0.5,
+      "description": "Sealed aromatic trade packet; not proof of origin.",
+      "source_refs": [
+        "NH 12.30-32"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "purple_dye_lot": {
+      "display_name": "Purple-dyed wool sample",
+      "category": "trade_good",
+      "value_cp": 600,
+      "weight": 0.25,
+      "description": "Expensive small dyer's sample; its color can be imitated.",
+      "source_refs": [
+        "NH 9.60"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "glass_bead_string": {
+      "display_name": "Glass bead string",
+      "category": "trade_good",
+      "value_cp": 50,
+      "weight": 0.2,
+      "description": "Common trade beads in varied colors.",
+      "source_refs": [
+        "NH 36"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "cinnabar_pigment": {
+      "display_name": "Sealed red mineral pigment lot",
+      "category": "trade_good",
+      "value_cp": 220,
+      "weight": 0.25,
+      "description": "Sealed workshop material; hazardous, not a medicine.",
+      "source_refs": [
+        "NH 33.38-39"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "marble_offcut": {
+      "display_name": "Worked marble offcut",
+      "category": "trade_good",
+      "value_cp": 80,
+      "weight": 4.0,
+      "description": "Stone for a mason's sample or miniature votive.",
+      "source_refs": [
+        "NH 36"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "bronze_votive_blank": {
+      "display_name": "Bronze votive blank",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 0.3,
+      "description": "Cast but uninscribed small offering plaque.",
+      "source_refs": [
+        "NH 34"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "coral_bead": {
+      "display_name": "Coral bead",
+      "category": "trade_good",
+      "value_cp": 160,
+      "weight": 0.05,
+      "description": "A polished coral-like red bead of uncertain origin.",
+      "source_refs": [
+        "NH 32.11"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "rock_crystal": {
+      "display_name": "Rock crystal fragment",
+      "category": "trade_good",
+      "value_cp": 250,
+      "weight": 0.1,
+      "description": "Transparent stone, valued for craft and ornament.",
+      "source_refs": [
+        "NH 37"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "jet_bead": {
+      "display_name": "Jet bead",
+      "category": "trade_good",
+      "value_cp": 80,
+      "weight": 0.05,
+      "description": "Black polished fossil material, sometimes sold under other names.",
+      "source_refs": [
+        "NH 36.34"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
     }
   }
 }

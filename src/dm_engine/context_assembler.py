@@ -181,6 +181,8 @@ def creature_block(region_id: str) -> str:
     creatures = _load_natural_history()
     creature_names = []
     for cid, cdef in creatures.items():
+        if cdef.get("default_candidate") is False:
+            continue
         if region_id in cdef.get("region_ids", []) or (
             region_id in _load_regions() and "all" in cdef.get("region_ids", [])
         ):
@@ -201,10 +203,10 @@ def creature_block(region_id: str) -> str:
         secondary = hab.get("secondary_regions", [])
         if region_id in primary:
             name = sdef.get("name_en", sdef.get("name", sid))
-            hybrid_names.append(f"{name} (primary habitat)")
+            hybrid_names.append(f"{name} (primary habitat; ID: {sid})")
         elif region_id in secondary:
             name = sdef.get("name_en", sdef.get("name", sid))
-            hybrid_names.append(f"{name} (secondary habitat)")
+            hybrid_names.append(f"{name} (secondary habitat; ID: {sid})")
 
     if hybrid_names:
         found_any = True
@@ -222,7 +224,7 @@ def _catalog():
     return WorldCatalog(_WORLD_DIR.parent)
 
 
-def regional_lore_block(region_id: str) -> str:
+def regional_lore_block(region_id: str, *, use_79_bible: bool = False) -> str:
     """Narrative grounding, not an assertion that prose effects execute."""
     if region_id not in _load_regions():
         return ""
@@ -233,7 +235,7 @@ def regional_lore_block(region_id: str) -> str:
                        ("peoples", "Local peoples"), ("campaign_hooks", "Story hooks")):
         if region.get(key):
             lines.append(f"{label}: " + "; ".join(region[key]))
-    if region.get("historical_notes"):
+    if not use_79_bible and region.get("historical_notes"):
         lines.append("Regional background: " + region["historical_notes"])
     for people in lore["peoples"]:
         lines.append(f"Culture {people['name_en']} ({people['id']}): "
@@ -242,6 +244,29 @@ def regional_lore_block(region_id: str) -> str:
         lines.append("Resource: " + resource["name"])
     for phenomenon in lore["phenomena"]:
         lines.append(f"Possible phenomenon: {phenomenon['name_en']} ({phenomenon['id']})")
+    return "\n".join(lines)
+
+
+def regional_bible_block(region_id: str) -> str:
+    """Compact period dossier; full source-text references are catalog lookups."""
+    if region_id not in _load_regions():
+        return ""
+    pack = _catalog().region_bible(region_id)
+    if not pack:
+        return ""
+    lines = ["## Regional Bible (79 CE historical baseline; not campaign facts)",
+             "Period: " + pack["historical_baseline"],
+             "Daily life: " + pack["daily_life"],
+             "Cult and myth (attestation varies): " + pack["religion_and_myth"],
+             "Fictional adventure seeds: " + pack["adventure_seeds"],
+             "Places: " + "; ".join(f"{entry['definition']['name']} ({entry['id']})" for entry in _catalog().regional_content(region_id, "location")),
+             "Local association: " + "; ".join(f"{entry['definition']['name']} ({entry['id']}): {entry['definition']['goal']}" for entry in _catalog().regional_content(region_id, "faction")),
+             "Region-specific patron IDs: " + ", ".join(pack["patron_ids"]),
+             "Associated spell IDs: " + ", ".join(pack["spell_ids"]),
+             "Regional treasure IDs: " + ", ".join(pack["magic_item_ids"]),
+             "Sources: " + "; ".join(pack["source_refs"]),
+             "Do not treat later or remote reports as eyewitness fact. All supernatural game effects are adaptations.",
+             "Inspect full dossier via /catalog bible " + region_id]
     return "\n".join(lines)
 
 
@@ -256,6 +281,31 @@ def character_sheet_block(character: dict[str, Any]) -> str:
                        ("character_background", "Background")):
         if character.get(key):
             lines.append(f"{title}: {character[key]}")
+    culture_id = character.get("character_race")
+    if culture_id:
+        for kind in ("hybrid", "people"):
+            try:
+                origin = _catalog().lookup(kind, culture_id)
+            except KeyError:
+                continue
+            if kind == "hybrid":
+                lines.append("Ancestry (fictional): " + origin.get("appearance", {}).get("description", ""))
+                traits = origin.get("player_traits", {}).get("traits", [])
+                if traits:
+                    lines.append("Ancestry traits (narrative unless explicitly implemented): " + "; ".join(traits))
+            else:
+                lines.append("Cultural context (individuals vary): " + origin.get("economy", ""))
+            break
+    patron_id = character.get("patron_id")
+    if patron_id:
+        try:
+            patron = _catalog().lookup("patron", patron_id)
+        except KeyError:
+            patron = {}
+        if patron:
+            lines.append("Patron: " + patron["display_name"])
+            if patron.get("bargain"):
+                lines.append("Fictional bargain: " + patron["bargain"])
     scores = character.get("ability_scores") or {}
     if scores:
         lines.append("Ability scores: " + ", ".join(f"{k} {v}" for k, v in scores.items()))
@@ -734,7 +784,14 @@ def get_turn_context(
         ))
 
     # Ground local narration in authored cities, resources, peoples and hooks.
-    regional_lore = regional_lore_block(region_id)
+    # Do not inject the 79 CE snapshot in earlier/later campaigns.
+    import re
+    is_79 = starting_date is None or bool(re.search(r"\b79\s*(?:CE|AD)\b", starting_date, re.I))
+    if is_79:
+        bible = regional_bible_block(region_id)
+        if bible:
+            sections.append(ContextSection("regional_bible", 8, bible))
+    regional_lore = regional_lore_block(region_id, use_79_bible=is_79)
     if regional_lore:
         sections.append(ContextSection("regional_lore", 5, regional_lore))
     if era_id:

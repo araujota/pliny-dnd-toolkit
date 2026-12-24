@@ -61,3 +61,11 @@ executed by these queries.
 See [the first-pass integration audit](docs/ENGINE_AUDIT.md) for implementation
 coverage and the next priorities. The narrator is still responsible for effects
 and actions that have only prose definitions.
+
+### Historical-fantasy world bible (79 CE)
+
+See [Research Bible](docs/RESEARCH_BIBLE.md) for the 37-book Pliny research
+guide, all 32 regional dossiers, native traditions, searchable source registry,
+and API/CLI examples. New content is in the regular rules and world data
+rather than a separate narration-only document. Use `/catalog bible <region_id>`,
+`/search book <terms>`, and `/regional <kind>` to query it.

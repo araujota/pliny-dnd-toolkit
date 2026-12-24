@@ -105,12 +105,12 @@ def test_all_mundane_loot_ids_resolve():
 
 def test_regional_bias_preserves_rarity_and_uses_ids():
     gen = LootGenerator(RNGService(42))
-    assert set(gen._magic_candidates("rare", "aegyptus")) == {"eye_of_horus_amulet"}
+    assert set(gen._magic_candidates("rare", "aegyptus")) == {"eye_of_horus_amulet", "pearl_of_tides"}
     assert "golden_sickle_of_gaul" in gen._magic_candidates("rare", "gallia_lugdunensis")
     assert gen._magic_candidates("legendary", "aegyptus")  # Global fallback
     assert all(gen._magic_items[i]["rarity"] == "rare" for i in gen._magic_candidates("rare", "aegyptus"))
     loot = gen.roll_container_loot("small_chest", "numidia", "enc", "box")
-    assert loot.items  # Even regions without a bespoke trade table have goods
+    assert loot.items  # Expanded regions use bespoke trade goods
 
 
 def test_container_claim_persists_and_cannot_double_collect(manager):

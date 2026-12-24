@@ -12,7 +12,16 @@
       "difficulty": "common",
       "cultures": [
         "romani",
-        "latini"
+        "latini",
+        "narbonenses",
+        "aquitanes",
+        "celtiberi",
+        "lusitani",
+        "punici",
+        "cyrenaei",
+        "batavi",
+        "achaici",
+        "itali_graeci"
       ],
       "regions": [
         "italia",
@@ -20,7 +29,15 @@
         "hispania_tarraconensis",
         "achaea",
         "asia_minor",
-        "gallia_narbonensis"
+        "gallia_narbonensis",
+        "gallia_aquitania",
+        "hispania_lusitania",
+        "africa_byzacium",
+        "numidia",
+        "cyrenaica",
+        "germania_inferior",
+        "insularum_graeciae",
+        "magna_graecia"
       ],
       "register_examples": {
         "formal": "Gaius Caesar, imperator, legiones suas adortus est. (formal oratory register)",
@@ -35,7 +52,19 @@
       "script": "Greek alphabet (polytonic)",
       "difficulty": "common",
       "cultures": [
-        "graeci"
+        "graeci",
+        "narbonenses",
+        "cyrenaei",
+        "syriaci",
+        "palmyreni",
+        "galatae",
+        "phryges",
+        "cappadoces",
+        "bithyni",
+        "bactri",
+        "babylonii",
+        "achaici",
+        "itali_graeci"
       ],
       "regions": [
         "achaea",
@@ -44,7 +73,16 @@
         "magna_graecia",
         "insularum_graeciae",
         "bithynia",
-        "cyrenaica"
+        "cyrenaica",
+        "gallia_narbonensis",
+        "syria",
+        "mesopotamia_rome",
+        "galatia",
+        "cappadocia",
+        "armenia_minor",
+        "parthia_core",
+        "india_trade",
+        "serica_trade"
       ],
       "sample_text": "Γῆς ὄρη尼 καὶ ποντίου Poseidonos κλειτά ἔργα. (Homer, Odyssey 1.1 — scholarly register)",
       "flavor": "The language of philosophy, science, and eastern commerce; lingua franca of the Eastern Mediterranean.",
@@ -56,7 +94,8 @@
       "difficulty": "rare",
       "cultures": [
         "galli",
-        "belgae"
+        "belgae",
+        "narbonenses"
       ],
       "regions": [
         "gallia_lugdunensis",
@@ -73,7 +112,8 @@
       "script": "Runes (Elder Futhark, limited attestation)",
       "difficulty": "rare",
       "cultures": [
-        "germani"
+        "germani",
+        "batavi"
       ],
       "regions": [
         "germania_magna",
@@ -102,10 +142,12 @@
       "script": "Hieroglyphic (𓂾𓈖𓆑), Demotic (ⴰⵢⵓⵔ), Coptic (ⲁⲃⲃⲁ)",
       "difficulty": "exotic",
       "cultures": [
-        "aegyptii"
+        "aegyptii",
+        "kushitae"
       ],
       "regions": [
-        "aegyptus"
+        "aegyptus",
+        "aethiopia_kush"
       ],
       "sample_text": "𓂾𓈖𓆑 (nfr — 'good/beautiful'), 𓉔𓅱𓃭 (pr-ꜥꜣ 'great house/pharaoh')",
       "flavor": "The ancient language of Egypt; hieroglyphic for religious texts, Demotic for administration, Coptic (ancestor) for late period.",
@@ -116,12 +158,21 @@
       "script": "Aramaic script (Hebrew square script ancestor)",
       "difficulty": "rare",
       "cultures": [
-        "parthi"
+        "parthi",
+        "syriaci",
+        "palmyreni",
+        "iudaei",
+        "cappadoces",
+        "babylonii"
       ],
       "regions": [
         "syria",
         "mesopotamia_rome",
-        "iudaea"
+        "iudaea",
+        "aegyptus",
+        "cappadocia",
+        "armenia_minor",
+        "parthia_core"
       ],
       "sample_text": "שלם (shalom — peace), מלכא (malka — king)",
       "flavor": "The lingua franca of the Near East; administration language of Parthia and trade across the Silk Road.",
@@ -132,7 +183,8 @@
       "script": "Pahlavi script (Book Pahlavi)",
       "difficulty": "exotic",
       "cultures": [
-        "parthi"
+        "parthi",
+        "armenii"
       ],
       "regions": [
         "parthia_core",
@@ -189,16 +241,200 @@
       "display_name": "Punic (פוני)",
       "script": "Punic alphabet (Phoenician-derived)",
       "difficulty": "rare",
-      "cultures": [],
+      "cultures": [
+        "punici",
+        "mauri"
+      ],
       "regions": [
         "africa_byzacium",
         "hispania_tarraconensis",
-        "africa_proconsularis"
+        "africa_proconsularis",
+        "numidia",
+        "mauretania_tingitana"
       ],
       "sample_text": "Punic inscriptions attested (e.g., 'bdʿšmn' 'Eshmunbaal', 'mlqrt' 'Tanit queen')",
       "flavor": "The Phoenician-derived language of Carthage; Rome's great rival for Mediterranean supremacy, now suppressed.",
       "historical_note": "Language of Carthage (destroyed 146 BCE); survived as a rural vernacular in Africa Proconsularis into the Roman period. Not a language of Roman citizens.",
       "historical_context": "Spoken along trade networks: mediterranean_sealanes, western_mediterranean_routes."
+    },
+    "aquitanic": {
+      "display_name": "Aquitanian",
+      "script": "Oral; personal names in Latin inscriptions",
+      "difficulty": "rare",
+      "cultures": [
+        "aquitanes"
+      ],
+      "regions": [
+        "gallia_aquitania"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "celtiberic": {
+      "display_name": "Celtiberian",
+      "script": "Paleohispanic and Latin scripts; survival varies",
+      "difficulty": "rare",
+      "cultures": [
+        "celtiberi"
+      ],
+      "regions": [
+        "hispania_tarraconensis"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "lusitanic": {
+      "display_name": "Lusitanian",
+      "script": "Latin-letter inscriptions",
+      "difficulty": "rare",
+      "cultures": [
+        "lusitani"
+      ],
+      "regions": [
+        "hispania_lusitania"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "libyco_berber": {
+      "display_name": "Libyco-Berber speech varieties",
+      "script": "Libyco-Berber inscription traditions; spoken reconstruction uncertain",
+      "difficulty": "rare",
+      "cultures": [
+        "mauri",
+        "libyes"
+      ],
+      "regions": [
+        "mauretania_tingitana",
+        "numidia",
+        "cyrenaica",
+        "africa_byzacium"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "hebraica": {
+      "display_name": "Hebrew",
+      "script": "Hebrew script; literary/liturgical and varying spoken use",
+      "difficulty": "rare",
+      "cultures": [
+        "iudaei"
+      ],
+      "regions": [
+        "iudaea",
+        "aegyptus",
+        "syria"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "galatic": {
+      "display_name": "Galatian Celtic",
+      "script": "Oral; names and later testimony",
+      "difficulty": "rare",
+      "cultures": [
+        "galatae"
+      ],
+      "regions": [
+        "galatia"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "phrygian": {
+      "display_name": "Phrygian",
+      "script": "Greek-letter inscriptions; local survival varies",
+      "difficulty": "rare",
+      "cultures": [
+        "phryges"
+      ],
+      "regions": [
+        "galatia",
+        "asia_minor"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "armenian": {
+      "display_name": "Early Armenian",
+      "script": "Oral; distinct Armenian alphabet is later",
+      "difficulty": "rare",
+      "cultures": [
+        "armenii"
+      ],
+      "regions": [
+        "armenia_minor"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "bactrian": {
+      "display_name": "Bactrian",
+      "script": "Greek-derived script; chronology varies",
+      "difficulty": "rare",
+      "cultures": [
+        "bactri",
+        "han_trade"
+      ],
+      "regions": [
+        "parthia_core",
+        "india_trade",
+        "serica_trade"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "prakrit": {
+      "display_name": "Middle Indo-Aryan varieties",
+      "script": "Brahmi or Kharoshthi, depending on place",
+      "difficulty": "rare",
+      "cultures": [
+        "indi_trade"
+      ],
+      "regions": [
+        "india_trade"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "dravida": {
+      "display_name": "Early Dravidian varieties",
+      "script": "Regional oral languages; Tamil-Brahmi in evidenced contexts",
+      "difficulty": "rare",
+      "cultures": [
+        "indi_trade"
+      ],
+      "regions": [
+        "india_trade"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "han_chinese": {
+      "display_name": "Han-era Chinese",
+      "script": "Clerical and related scripts",
+      "difficulty": "rare",
+      "cultures": [
+        "han_trade"
+      ],
+      "regions": [
+        "serica_trade"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
+    },
+    "meroitic": {
+      "display_name": "Meroitic",
+      "script": "Meroitic cursive and hieroglyphic scripts; language incompletely understood",
+      "difficulty": "rare",
+      "cultures": [
+        "kushitae"
+      ],
+      "regions": [
+        "aethiopia_kush"
+      ],
+      "register_examples": {},
+      "historical_context": "Game language grouping, not a claim of mutually intelligible standardized modern speech."
     }
   }
 }
