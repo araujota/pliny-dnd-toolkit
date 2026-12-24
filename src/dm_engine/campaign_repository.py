@@ -166,7 +166,7 @@ class CampaignRepository:
             self._write(data);return json_copy(data)
     def _write(self,data):
         _atomic_bytes(self.path,json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False).encode("utf-8"))
-    def transact(self, mutation, *, baseline=None, draft=None):
+    def transact(self, mutation, *, baseline=None, draft=None, multiplayer=False):
         """mutation receives the fresh draft, may return a detached result.
 
         When old callers explicitly modify a manager's local snapshot, compare
@@ -175,6 +175,10 @@ class CampaignRepository:
         """
         with _lock(self.lock_path):
             contents,raw,current=self._read()
+            if current.get("multiplayer",{}).get("enabled") and not multiplayer:
+                raise StateConflict("Multiplayer is active; use the host connector and sealed decision windows")
+            if draft is not None and multiplayer:
+                raise StateConflict("Multiplayer requires explicit committed operations")
             if draft is not None:
                 if baseline is None or json_copy(baseline)!=current:
                     raise StateConflict("Campaign changed since local edits; reload and retry the intended mutation")

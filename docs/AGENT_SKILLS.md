@@ -52,6 +52,8 @@ Use `status` for revision metadata; `context` for narrator state and today's act
 
 For an existing PC in a different campaign, follow the [character passport guide](CHARACTER_PORTABILITY.md). Copy is non-destructive; an explicitly requested transfer commits source retirement and destination arrival separately, with durable recovery. Do not use fresh character creation to approximate a saved build.
 
+For explicitly invited Telegram multiplayer, follow the [thin multiplayer relay guide](TELEGRAM_MULTIPLAYER.md). Ordinary solo play uses no relay. Once enabled, only the hosted decision API can commit progress.
+
 ## Maintainers
 
 Run `uv run python scripts/sync_agent_skills.py` to check native mirrors; only `--write` refreshes them. Run `uv run python -m pytest -q tests/test_agent_skill_contract.py` for the actual shell protocol, explicit campaign selection, replay and rollback tests. The broader live gameplay battery is in `scripts/agent_playtest/`. Never run it against an actual player's save. Skill guidance cannot force a model to use its tools; the revision/receipt protocol and actual transaction lock enforce the mechanical part, and the skill supplies the behavioral boundary for narration.
