@@ -1,0 +1,604 @@
+"""Persistent, bounded, procedural cell graphs for Pliny campaigns.
+
+The EncounterDirector owns the save transaction. This service never writes files
+directly: map, actors, cursor, encounter and reward receipts commit together.
+The narrator describes player intent; the graph and actor records are authority.
+"""
+from __future__ import annotations
+
+from collections import deque
+from copy import deepcopy
+import json
+import math
+from pathlib import Path
+
+from dm_engine.actor_factory import stable_id, modifier
+from dm_engine.rng import RNGService
+from dm_engine.loot_integration import add_loot_to_character
+
+SIZE_BANDS = {"small": (5, 7), "medium": (8, 12), "large": (13, 18)}
+RARITIES = ("mundane", "common", "uncommon", "rare", "very_rare", "legendary")
+# Independent rolls: no chance result changes if a loot/container roll is added.
+DISCOVERY_THRESHOLD = 4   # d20, 20% per declared exploration opportunity
+MAX_PARTY = 6
+MAX_ENEMIES = 6
+MAX_NOTES_PER_CELL = 12
+CELL_KINDS = ("entry", "passage", "guard", "cache", "feature", "boss")
+
+
+def _key(key):
+    if not isinstance(key, str) or not key.strip() or len(key) > 160:
+        raise ValueError("A stable nonempty key (up to 160 characters) is required")
+    return key
+
+
+def load_types(data: Path):
+    return json.loads((data / "world" / "dungeon_types.json").read_text(encoding="utf8"))["types"]
+
+
+def distances(graph, start):
+    result = {start: 0}
+    q = deque([start])
+    while q:
+        node = q.popleft()
+        for nxt in graph[node]:
+            if nxt not in result:
+                result[nxt] = result[node] + 1
+                q.append(nxt)
+    return result
+
+
+def build_graph(num, size, rng):
+    """Link a short spine, then small wings, then at most two cross-links.
+
+    No graph has >18 cells, degree >3, depth >7, or more than two extra
+    connections beyond a spanning tree. Entrance stays a leaf.
+    """
+    spine = {"small": 3, "medium": 4, "large": 5}[size]
+    graph = {str(n): [] for n in range(1, num + 1)}
+    def link(a, b):
+        graph[a].append(b)
+        graph[b].append(a)
+    for n in range(1, spine):
+        link(str(n), str(n + 1))
+    next_id = spine + 1
+    while next_id <= num:
+        depth = distances(graph, "1")
+        candidates = [i for i in depth if i != "1" and len(graph[i]) < 3 and depth[i] < 6]
+        # Prefer branching from the spine and shallower wings.
+        anchor = rng.choices(candidates, weights=[1/(1+depth[i]) for i in candidates])[0]
+        length = min(num-next_id+1, rng.choice((1, 1, 2)), 7-depth[anchor])
+        for _ in range(length):
+            new = str(next_id)
+            link(anchor, new)
+            anchor = new
+            next_id += 1
+    depth = distances(graph, "1")
+    far = max((i for i in graph if len(graph[i]) == 1 and i != "1"), key=lambda n: (depth[n], int(n)))
+    cap = {"small": 0, "medium": 1, "large": 2}[size]
+    for _ in range(rng.randint(0, cap)):
+        pairs = [(a,b) for a in graph for b in graph if int(a)<int(b)
+                 and a not in {"1",far} and b not in {"1",far}
+                 and len(graph[a])<3 and len(graph[b])<3 and b not in graph[a]
+                 and abs(depth[a]-depth[b])<=2 and distances(graph,a)[b]>=3]
+        if not pairs:
+            break
+        link(*rng.choice(pairs))
+    final_depth=distances(graph,"1")
+    far=max((i for i in graph if len(graph[i])==1 and i!="1"),key=lambda n:(final_depth[n],int(n)))
+    return {n: sorted(neighbors,key=int) for n,neighbors in graph.items()}, far
+
+
+class DungeonDirector:
+    def __init__(self, director):
+        self.d = director
+        self.gs = director.gs
+        self.types = load_types(director.factory.data)
+        self.dungeons = director.dungeons
+        self.world = director.world
+        self.region = director.region
+        self.seed = director.seed
+        self.discoveries = self.gs.setdefault("dungeon_discoveries", {})
+
+    def rng(self, key, purpose):
+        return RNGService(self.seed).get_stream(f"dungeon-v2:{self.region}:{key}:{purpose}")
+
+    def _get(self, key):
+        row = self.dungeons.get(key)
+        if not row or row.get("schema_version") != 2:
+            raise ValueError("Unknown procedural dungeon")
+        return row
+
+    def _idle(self):
+        if any(e["state"]["status"] == "active" for e in self.d.encounters.values()):
+            raise ValueError("Resolve or retreat from active combat first")
+
+    def _party(self, ids):
+        if ids is None:
+            active = self.d.campaign["characters"].get("active_character_id")
+            ids = [active] if active else []
+        if not isinstance(ids,list) or not 1<=len(ids)<=MAX_PARTY or len(set(ids))!=len(ids):
+            raise ValueError(f"A party of 1–{MAX_PARTY} unique player IDs is required")
+        result = [self.d.actor(i) for i in ids]
+        if any(p.character_type!="pc" or p.hp_current<=0 for p in result):
+            raise ValueError("Party must consist of living player characters")
+        return result
+
+    def available_types(self):
+        return {k: deepcopy(v) for k,v in self.types.items() if self.region in v["region_ids"] or "all" in v["region_ids"]}
+
+    def _location(self,location_id):
+        if location_id is None: return None
+        site=self.world.lookup("location",location_id)
+        if self.region not in site["region_ids"]: raise ValueError("Discovery site is not in current region")
+        return {"id":location_id,"name":site["name"],"relationship":"nearby fictional dungeon, not the historical site itself"}
+
+    def _ids(self,ids):
+        return list(ids) if isinstance(ids,list) else [self.d.campaign["characters"].get("active_character_id")] if ids is None else ids
+
+    def discover(self,event_key,*,player_ids=None,location_id=None):
+        """Call once for a meaningful exploration opportunity outside a dungeon.
+
+        Same event is a durable result, even a failed discovery. No global
+        dungeon seeding, and no automatic creation for routine movement.
+        """
+        _key(event_key)
+        request={"region_id":self.region,"party_ids":self._ids(player_ids),"location_id":location_id}
+        if event_key in self.discoveries:
+            saved=self.discoveries[event_key]
+            if saved["request"]!=request: raise ValueError("Discovery key already used")
+            return deepcopy(saved)
+        self._idle()
+        if self.gs.get("active_dungeon"): raise ValueError("Already exploring a dungeon")
+        self._party(player_ids);self._location(location_id)
+        roll=self.rng(event_key,"discovery").randint(1,20)
+        result={"request":request,"roll":roll,"threshold":DISCOVERY_THRESHOLD,
+                "discovered":roll<=DISCOVERY_THRESHOLD,"dungeon_key":None,"name":None}
+        if result["discovered"]:
+            key=stable_id("dungeon",self.d.cid,event_key)
+            row=self.generate(key,player_ids=request["party_ids"],location_id=location_id)
+            result.update(dungeon_key=key,name=row["name"])
+        self.discoveries[event_key]=result
+        return deepcopy(result)
+
+    def _options(self, typ):
+        # A regional type has an authored habitat-appropriate local pool.
+        # Common inhabited types use inhabitants, not wandering wildlife.
+        if typ["population"]=="human": return []
+        allowed=set(typ["creature_ids"])
+        generic="all" in typ["region_ids"]
+        choices=[]
+        for item in self.world.region_creatures(self.region):
+            c=item["definition"]; profile=c["encounter_profile"]
+            if not profile["default_hostile_candidate"]: continue
+            if generic:
+                if c["type"] not in {"beast","monstrosity","elemental","spirit","undead"}: continue
+            elif item["creature_id"] not in allowed: continue
+            for rank,variant in profile["variants"].items():
+                # Generic land cavern does not get exclusively swimming fauna.
+                if generic and max(variant["movement_modes"].get(m,0) for m in ("walk","climb","burrow"))<15: continue
+                choices.append(("creature",item["creature_id"],rank,variant["xp"]))
+        return choices
+
+    def _populate(self,key,cell,typ,party,budget,boss):
+        rng=self.rng(key,"enemies:"+cell)
+        level=round(sum(p.level for p in party)/len(party))
+        creatures=self._options(typ)
+        # Named inhabitants are both authentic fallback at low budgets and a
+        # way to scale humanoid threats without inflating ordinary animals.
+        named=[("named",n,None,40*n+15*n*n) for n in range(1,min(20,level+(5 if boss else 2))+1)]
+        options=creatures+named
+        target_count=min(MAX_ENEMIES, max(1, len(party)+rng.choice((-1,0,0,1))))
+        if boss: target_count=min(MAX_ENEMIES,max(1,len(party)+rng.choice((0,1,1,2))))
+        # Large parties can need more bounded actors if local threats are weak.
+        possible=[o for o in options if o[3]<=budget]
+        if not possible:
+            raise ValueError("No suitable dungeon threat in budget")
+        minimum=min(o[3] for o in possible)
+        target_count=max(1,min(target_count,budget//minimum))
+        if boss:
+            target_count=max(target_count,min(MAX_ENEMIES,math.ceil(budget/max(o[3] for o in possible))))
+            # Reserve the minimum named-character budget for the leader.
+            target_count=min(target_count,1+(budget-55)//minimum)
+        left=budget
+        picks=[]
+        for index in range(target_count):
+            remain=target_count-index-1
+            feasible=[o for o in possible if o[3]<=left-minimum*remain]
+            if not feasible: break
+            target=left/(remain+1)
+            # Boss must be a real named character when affordable; allocate a
+            # larger share to the leader, with thematic guards as budget allows.
+            if boss and index==0:
+                leaders=[o for o in feasible if o[0]=="named"]
+                if not leaders: raise ValueError("Boss budget cannot accommodate a named leader")
+                feasible=leaders
+                target=max(target,left*.70)
+            best=min(feasible,key=lambda o:abs(o[3]-target))
+            strong=[o for o in feasible if o[3]>=max(minimum,best[3]*.60)
+                    and abs(o[3]-target)<=abs(best[3]-target)+max(25,target*.35)]
+            weights=[(5 if o[0]=="creature" else 1)*(2 if o[2]=="typical" else 1)
+                     /(1+abs(o[3]-target)/max(1,target)) for o in strong]
+            pick=best if boss and index==0 else rng.choices(strong,weights=weights)[0]
+            picks.append(pick); left-=pick[3]
+        enemy_ids=[]; planned=[]
+        for i,(kind,ident,rank,xp) in enumerate(picks):
+            actor_key=f"dungeon-v2:{key}:{cell}:{i}"
+            if kind=="named":
+                spec=self.d.named(actor_key,level=ident,class_id=rng.choice(typ["npc_classes"]))
+                actor=self.d.actor(spec["id"])
+            else:
+                actor=self.d.factory.creature(self.d.cid,self.region,ident,actor_key,rank=rank)
+            actor.profile.update(dungeon_key=key,dungeon_cell=cell,dungeon_boss=bool(boss and i==0))
+            self.d._save_actor(actor)
+            enemy_ids.append(actor.id)
+            planned.append({"id":actor.id,"name":actor.name,"kind":kind,"level":actor.level,
+                "creature_id":ident if kind=="creature" else None,"rank":rank,
+                "class_id":actor.class_id,"xp":xp,"hp":actor.hp_max,"ac":actor.ac,
+                "boss":bool(boss and i==0)})
+        return enemy_ids,planned,sum(p[3] for p in picks)
+
+    def _cache(self,key,cell,party,boss):
+        rng=self.rng(key,"loot-tier:"+cell)
+        level=round(sum(p.level for p in party)/len(party))
+        max_rank=2 if level<5 else 3 if level<11 else 4 if level<17 else 5
+        # The grade is fixed now, not the item, amount, gems or currency.
+        available=["mundane"]+[r for r in RARITIES[1:max_rank+1] if self.d.loot._magic_candidates(r,self.region,strict_region=True)]
+        weights={"mundane":65 if not boss else 25,"common":24,"uncommon":13,"rare":7,"very_rare":3,"legendary":1}
+        rarity=rng.choices(available,weights=[weights[r] for r in available])[0]
+        richness=1 if level<5 else 2 if level<11 else 3 if level<17 else 4
+        if boss: richness=min(4,richness+1)
+        container_type=("small_chest","ruin_cache","large_chest","hoard_dragon_lair")[richness-1]
+        id=stable_id("cache",self.d.cid,key,cell)
+        label=("Small storage chest","Sealed cache","Large strongbox","Reinforced treasure chest")[richness-1]
+        return {"id":id,"room":int(cell),"cell_id":cell,"type":container_type,"label":label,
+                "rarity":rarity,"richness":richness,"receipt":None}
+
+    def generate(self,key,*,type_id=None,size=None,player_ids=None,location_id=None,difficulty=None):
+        _key(key)
+        if size is not None and size not in SIZE_BANDS: raise ValueError("Unknown size")
+        request={"region_id":self.region,"type_id":type_id,"size":size,"location_id":location_id,
+                 "party_ids":self._ids(player_ids),"difficulty":difficulty}
+        if key in self.dungeons:
+            existing=self._get(key)
+            if existing["request"]!=request: raise ValueError("Dungeon key already used for a different request")
+            return deepcopy(existing)
+        self._idle()
+        if self.gs.get("active_dungeon"): raise ValueError("Leave the active dungeon before generating another")
+        party=self._party(player_ids)
+        anchor=self._location(location_id)
+        danger=difficulty or self.d.campaign["settings"].get("difficulty","standard")
+        if danger not in {"easy","standard","hard"}: raise ValueError("Dungeon difficulty must be easy, standard or hard")
+        types=self.available_types()
+        rng=self.rng(key,"shape")
+        if type_id is not None and type_id not in types: raise ValueError("Dungeon type unavailable in this region")
+        type_id=type_id or rng.choices(list(types),weights=[8 if "all" not in t["region_ids"] else 1 for t in types.values()])[0]
+        typ=types[type_id]
+        size_roll=rng.randint(1,20)
+        actual_size=size or ("small" if size_roll<=11 else "medium" if size_roll<=17 else "large")
+        count=rng.randint(*SIZE_BANDS[actual_size])
+        graph,far=build_graph(count,actual_size,rng)
+        boss=actual_size=="large" or rng.random()<{"small":.15,"medium":.45,"large":1}[actual_size]
+        depth=distances(graph,"1")
+        combat_n=min(8,max(1,round((count-1)*rng.uniform(.40,.57))))
+        # Guarantee a boss in large dungeons, one combat-free entrance, and
+        # at least one unguarded cache (risk/reward choices outside direct fights).
+        choices=[c for c in graph if c!="1" and (not boss or c!=far)]
+        guards=set(rng.sample(choices,min(combat_n-int(boss),len(choices))))
+        if boss: guards.add(far)
+        safe=[c for c in graph if c!="1" and c not in guards]
+        caches={rng.choice(safe)}
+        loot_n=min(6,max(1,round((count-1)*rng.uniform(.25,.40))))
+        if boss and (actual_size=="large" or rng.random()<.8): caches.add(far)
+        for c in rng.sample([c for c in graph if c!="1" and c not in caches],min(max(0,loot_n-len(caches)),count-1-len(caches))):
+            caches.add(c)
+        cells={};containers={}
+        base=round(self.d._budget(party,"standard")*{"easy":.75,"standard":1,"hard":1.3}[danger])
+        for c in graph:
+            kind="entry" if c=="1" else "boss" if boss and c==far else "guard" if c in guards else "cache" if c in caches else rng.choice(("passage","feature"))
+            if kind in {"guard","boss"}:
+                # Raw XP is a heuristic (named NPCs can be dangerous at
+                # the same budget); use encounter fractions appropriate to a
+                # sustained multi-room expedition rather than road fights.
+                budget=max(55,int(base*(1.0 if kind=="boss" else (.25+.25*depth[c]/max(depth.values())))))
+                ids,planned,xp=self._populate(key,c,typ,party,budget,kind=="boss")
+            else: budget=0;ids=[];planned=[];xp=0
+            container_ids=[]
+            if c in caches:
+                box=self._cache(key,c,party,kind=="boss")
+                containers[box["id"]]=box
+                container_ids.append(box["id"])
+            descriptors={"entry":"A defensible threshold; the only outside access.",
+                         "passage":"A traversable connecting cell with no planned encounter or container.",
+                         "guard":"An occupied chamber; its listed enemies block onward exploration.",
+                         "cache":"A quiet storage or recovery cell with a registered container.",
+                         "feature":"A quiet place for inspection and local narrative details; no mechanical hazard assumed.",
+                         "boss":"An inner stronghold with a persistent named leader and its planned retinue."}
+            cells[c]={"id":c,"label":typ["room_labels"][kind],"kind":kind,"description":descriptors[kind],
+                      "links":graph[c],"depth":depth[c],"encounter_key":f"dungeon-v2:{key}:room:{c}" if ids else None,
+                      "enemy_ids":ids,"planned_enemies":planned,"budget":budget,"estimated_xp":xp,
+                      "budget_warning":bool(ids and xp<.60*budget),
+                      "container_ids":container_ids,"visited":False,"visits":0,
+                      "status":"unresolved" if ids else "quiet","notes":[]}
+        title=f"{typ['title']} of the {rng.choice(typ['name_fragments'])}"
+        # Make even a repeated base name independently identifiable.
+        if any(d.get("name")==title for d in self.dungeons.values()):
+            title+=f" ({stable_id('site',self.d.cid,key)[-6:]})"
+        dungeon={"schema_version":2,"key":key,"name":title,"request":request,"region_id":self.region,"anchor":anchor,
+                 "type_id":type_id,"type_title":typ["title"],"setting":typ["setting"],"evidence_note":typ["evidence_note"],
+                 "size":actual_size,"size_roll":size_roll,"difficulty":danger,"cell_count":count,"entry_cell":"1","boss_cell":far if boss else None,
+                 "party_ids":[p.id for p in party],"party_levels":{p.id:p.level for p in party},
+                 "cells":cells,"containers":containers,"entry_count":0,"move_receipts":{},"note_receipts":{},
+                 "rest_receipts":{},"rest_hours":0}
+        self.dungeons[key]=dungeon
+        return deepcopy(dungeon)
+
+    def _current(self,key=None):
+        cursor=self.gs.get("active_dungeon")
+        if not cursor or (key is not None and cursor["key"]!=key): raise ValueError("Enter the specified dungeon first")
+        d=self._get(cursor["key"])
+        if d["region_id"]!=self.region: raise ValueError("Dungeon outside current region")
+        return d,cursor,d["cells"][cursor["cell_id"]]
+
+    def _alive(self,d):
+        if not any(self.d.actor(id).hp_current>0 for id in d["party_ids"]):
+            raise ValueError("No living party member can explore")
+
+    def enter(self,key):
+        d=self._get(key)
+        if d["region_id"]!=self.region: raise ValueError("Dungeon outside current region")
+        self._idle();self._alive(d)
+        current=self.gs.get("active_dungeon")
+        if current:
+            if current["key"]!=key: raise ValueError("Leave the active dungeon first")
+            return self.look()
+        if self.d.campaign["characters"].get("active_character_id") not in d["party_ids"]:
+            self.d.campaign["characters"]["active_character_id"]=next(i for i in d["party_ids"] if self.d.actor(i).hp_current>0)
+        self.gs["active_dungeon"]={"key":key,"cell_id":d["entry_cell"],"from_cell":None}
+        d["entry_count"]+=1
+        d["entry_moves"]=len(d["move_receipts"])
+        self._visit(d["cells"][d["entry_cell"]])
+        return self.look()
+
+    @staticmethod
+    def _visit(cell):
+        cell["visited"]=True;cell["visits"]+=1
+
+    def move(self,move_key,destination):
+        _key(move_key)
+        d,cursor,cell=self._current()
+        destination=str(destination)
+        if move_key in d["move_receipts"]:
+            saved=d["move_receipts"][move_key]
+            if saved["destination"]!=destination: raise ValueError("Movement key already used")
+            return {**deepcopy(saved),"already_applied":True,"state":self.look()}
+        self._idle();self._alive(d)
+        if destination not in cell["links"]: raise ValueError("Destination is not adjacent to current cell")
+        self.sync(cell)
+        if cell["status"] in {"unresolved","retreated","defeated"} and destination!=cursor["from_cell"]:
+            raise ValueError("An unresolved enemy cell permits retreat only to the previous cell")
+        cursor.update(cell_id=destination,from_cell=cell["id"])
+        self._visit(d["cells"][destination])
+        receipt={"from":cell["id"],"destination":destination,"already_applied":False}
+        d["move_receipts"][move_key]=receipt
+        return {**receipt,"state":self.look()}
+
+    def exit(self):
+        d,cursor,cell=self._current()
+        self._idle();self._alive(d)
+        if cell["id"]!=d["entry_cell"]: raise ValueError("Return to the entrance before leaving")
+        self.gs["active_dungeon"]=None
+        d["last_exit_entry"]=d["entry_count"]
+        d["last_exit_had_exploration"]=len(d["move_receipts"])>d.get("entry_moves",0)
+        return {"key":d["key"],"name":d["name"],"exited":True}
+
+    def sync(self,cell):
+        key=cell["encounter_key"]
+        if not key or key not in self.d.encounters: return cell["status"]
+        e=self.d.encounters[key]
+        if all(self.d.actor(id).hp_current<=0 for id in e["enemy_ids"]): status="cleared"
+        elif e["state"]["status"]=="active": status="engaged"
+        elif e["state"]["status"]=="suspended": status="retreated"
+        else: status="defeated"
+        cell["status"]=status
+        return status
+
+    def fight(self,key,room=None,*,player_ids=None,count=None):
+        d,cursor,cell=self._current(key)
+        if room is not None and str(room)!=cell["id"]: raise ValueError("Combat must be in current dungeon cell")
+        if player_ids is not None and player_ids!=d["party_ids"]: raise ValueError("Dungeon party is fixed at creation")
+        if count is not None and count!=len(cell["enemy_ids"]): raise ValueError("Dungeon enemies are fixed at creation")
+        if not cell["enemy_ids"]: raise ValueError("No enemies in this cell")
+        ekey=cell["encounter_key"]
+        if ekey in self.d.encounters:
+            e=self.d.encounters[ekey]
+            status=self.sync(cell)
+            if status=="retreated":
+                self._idle()
+                # Same actors, HP/slots, turn and receipts, not a respawn.
+                # Reconcile PC defeat flags after a different cell encounter.
+                for member in e["state"]["combatants"]:
+                    member["is_defeated"]=self.d.actor(member["character_id"]).hp_current<=0
+                self._alive(d)
+                e["state"]["status"]="active"
+                # Current actor may have been defeated during another encounter.
+                engine=self.d._engine(e); state=engine.load_encounter(e["state"]["id"])
+                if state.current_combatant.is_defeated:
+                    engine.advance_turn(state.id);e["state"]=state.to_dict()
+                cell["status"]="engaged"
+            return deepcopy(e)
+        self._idle();self._alive(d)
+        result=self.d.start(ekey,player_ids=d["party_ids"],difficulty="boss" if cell["kind"]=="boss" else "standard",
+                            _prepared_ids=cell["enemy_ids"],_dungeon_key=key,_dungeon_cell=cell["id"],_budget_override=cell["budget"])
+        cell["status"]="engaged"
+        return result
+
+    def retreat(self,entry):
+        d,_,cell=self._current(entry["dungeon_key"])
+        if cell["id"]!=entry["dungeon_cell"]: raise ValueError("Not current dungeon encounter")
+        if entry["state"]["status"]=="active":
+            entry["state"]["status"]="suspended"
+            cell["status"]="retreated"
+            for actor_id in entry["party_ids"] + entry["enemy_ids"]:
+                actor=self.d.actor(actor_id)
+                actor.conditions={k:v for k,v in actor.conditions.items() if v.get("encounter_id")!=entry["state"]["id"]}
+                if actor.profile.get("temp_hp_effect",{}).get("encounter_id")==entry["state"]["id"]:
+                    actor.temp_hp=0;actor.profile.pop("temp_hp_effect",None)
+                self.d._save_actor(actor)
+        return deepcopy(entry)
+
+    def rest(self,dungeon_key,rest_key,*,kind="short",hit_dice=None):
+        """Bounded expedition recovery; DM establishes safe elapsed time.
+
+        Short rest in quiet/cleared cell spends finite player hit dice. Long
+        rest requires a real exit after exploration; restores only living PCs.
+        Dungeon enemies and containers NEVER reset. The campaign uses relative
+        hours here, because calendar travel is not yet simulated end-to-end.
+        """
+        _key(rest_key)
+        d=self._get(dungeon_key)
+        if d["region_id"]!=self.region: raise ValueError("Dungeon outside current region")
+        if kind not in {"short","long"}: raise ValueError("Rest kind must be short or long")
+        if hit_dice is not None and (not isinstance(hit_dice,dict) or kind=="long"):
+            raise ValueError("Hit dice map is for short rests only")
+        if hit_dice is not None and (set(hit_dice)-set(d["party_ids"]) or any(type(n)is not int or n<0 for n in hit_dice.values())):
+            raise ValueError("Invalid hit dice allocation")
+        request={"kind":kind,"hit_dice":deepcopy(hit_dice)}
+        receipts=d.setdefault("rest_receipts",{})
+        if rest_key in receipts:
+            saved=receipts[rest_key]
+            if saved["request"]!=request: raise ValueError("Rest key already used")
+            return {**deepcopy(saved),"already_applied":True}
+        self._idle();self._alive(d)
+        if kind=="short":
+            _,_,cell=self._current(dungeon_key)
+            if self.sync(cell) not in {"quiet","cleared"}: raise ValueError("Short rest requires a quiet or cleared cell")
+            where=cell["id"]
+        else:
+            if self.gs.get("active_dungeon") or not d.get("last_exit_had_exploration") or d.get("last_exit_entry")==d.get("long_rest_after_exit"):
+                raise ValueError("Long rest requires exiting after exploration, once per expedition")
+            where="outside"
+        actors=[self.d.actor(i) for i in d["party_ids"]]
+        allocations={}
+        for a in actors:
+            if kind=="short":
+                count=(min(a.hit_dice_current,max(0,math.ceil((a.hp_max-a.hp_current)/(a.hit_dice_size/2+1)))) if hit_dice is None else hit_dice.get(a.id,0))
+                if a.hp_current<=0:
+                    if hit_dice is not None and count: raise ValueError("Defeated player cannot spend dice")
+                    count=0
+                if count>a.hit_dice_current: raise ValueError("Not enough hit dice")
+                allocations[a.id]=count
+        changes={}
+        for a in actors:
+            hp=a.hp_current;dice=a.hit_dice_current
+            rolls=[]
+            if hp>0:
+                if kind=="short":
+                    n=allocations[a.id]
+                    r=self.rng(dungeon_key,"rest:"+rest_key+":"+a.id)
+                    rolls=[r.randint(1,a.hit_dice_size) for _ in range(n)]
+                    a.hp_current=min(a.hp_max,hp+sum(max(0,v+modifier(a.ability_scores.constitution)) for v in rolls))
+                    a.hit_dice_current-=n
+                else:
+                    a.hp_current=a.hp_max
+                    a.hit_dice_current=min(a.hit_dice_max,dice+(a.hit_dice_max+1)//2)
+                    a.spell_slots={k:(maximum,maximum) for k,(_,maximum) in a.spell_slots.items()}
+                    a.temp_hp=0
+                self.d._save_actor(a)
+            changes[a.id]={"hp_before":hp,"hp_after":a.hp_current,"hit_dice_before":dice,
+                           "hit_dice_after":a.hit_dice_current,"rolls":rolls}
+        hours=1 if kind=="short" else 8
+        if kind=="long":d["long_rest_after_exit"]=d["last_exit_entry"]
+        d["rest_hours"]=d.get("rest_hours",0)+hours
+        self.gs["dungeon_rest_hours"]=self.gs.get("dungeon_rest_hours",0)+hours
+        gt=self.gs.get("game_time")
+        days=("Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday")
+        if isinstance(gt,dict) and type(gt.get("hour")) is int and 1<=gt["hour"]<=24 and gt.get("day_of_week") in days:
+            next_hour=gt["hour"]-1+hours
+            gt["day_of_week"]=days[(days.index(gt["day_of_week"])+next_hour//24)%7]
+            gt["hour"]=next_hour%24+1
+        receipt={"request":request,"location":where,"hours":hours,"changes":changes,"already_applied":False}
+        receipts[rest_key]=receipt
+        return deepcopy(receipt)
+
+    def note(self,key,text):
+        _key(key)
+        if not isinstance(text,str) or not text.strip() or len(text)>400: raise ValueError("Cell note must be 1–400 characters")
+        d,_,cell=self._current()
+        if key in d["note_receipts"]:
+            saved=d["note_receipts"][key]
+            if saved!={"cell_id":cell["id"],"text":text}: raise ValueError("Note key already used")
+            return deepcopy(saved)
+        if len(cell["notes"])>=MAX_NOTES_PER_CELL: raise ValueError("Cell note limit reached")
+        saved={"cell_id":cell["id"],"text":text}
+        cell["notes"].append(text);d["note_receipts"][key]=saved
+        return deepcopy(saved)
+
+    def claim(self,key,container_id,recipient_id,*,accessible):
+        d=self._get(key)
+        box=d["containers"].get(container_id)
+        if not box: raise ValueError("Unknown registered dungeon container")
+        if box["receipt"] is not None: return {**deepcopy(box["receipt"]),"already_claimed":True}
+        _,_,cell=self._current(key)
+        self._idle()
+        if container_id not in cell["container_ids"] or not accessible: raise ValueError("Container must be accessible in current cell")
+        if recipient_id not in d["party_ids"] or self.d.actor(recipient_id).hp_current<=0: raise ValueError("Living dungeon party member required")
+        if self.sync(cell) not in {"quiet","cleared"}: raise ValueError("Resolve this cell's enemies before opening loot")
+        result=self.d.loot.roll_container_loot(box["type"],d["region_id"],"dungeon-v2:"+key,container_id,
+                        strict_region=True,planned_rarity=box["rarity"])
+        recipient=self.d._pc(recipient_id);summary=add_loot_to_character(recipient,result)
+        if "combat_state" in recipient: recipient["combat_state"]["inventory"]=deepcopy(recipient["inventory"])
+        receipt={"dungeon_key":key,"cell_id":cell["id"],"container_id":container_id,"recipient_id":recipient_id,
+                 "region_id":d["region_id"],"rarity":box["rarity"],"loot":result.to_dict(),"summary":summary,"already_claimed":False}
+        box["receipt"]=receipt
+        return deepcopy(receipt)
+
+    def summary(self,d):
+        for cell in d["cells"].values(): self.sync(cell)
+        seen=sum(c["visited"] for c in d["cells"].values())
+        encounters=[c for c in d["cells"].values() if c["enemy_ids"]]
+        defeated=sum(c["status"]=="cleared" for c in encounters)
+        opened=sum(b["receipt"] is not None for b in d["containers"].values())
+        status="unexplored" if not seen else "cleared" if seen==d["cell_count"] and defeated==len(encounters) else "fully_explored" if seen==d["cell_count"] else "partially_explored"
+        return {"exploration_status":status,"visited_cells":seen,"total_cells":d["cell_count"],
+                "cleared_encounters":defeated,"total_encounters":len(encounters),
+                "opened_containers":opened,"total_containers":len(d["containers"]),
+                "boss_defeated":d["cells"][d["boss_cell"]]["status"]=="cleared" if d["boss_cell"] else None}
+
+    def look(self):
+        d,cursor,cell=self._current()
+        self.sync(cell)
+        actors=[self.d.actor(i) for i in cell["enemy_ids"]]
+        return {"key":d["key"],"name":d["name"],"type":d["type_title"],"region_id":d["region_id"],
+                "current_cell":deepcopy(cell),"retreat_to":cursor["from_cell"],
+                "visible_exits":[{"cell_id":c,"visited":d["cells"][c]["visited"]} for c in cell["links"]],
+                "containers":[{k:v for k,v in d["containers"][i].items() if k!="receipt"} |
+                    {"opened":d["containers"][i]["receipt"] is not None} for i in cell["container_ids"]],
+                "enemy_state":[{"id":a.id,"name":a.name,"hp":a.hp_current,
+                                "hp_max":a.hp_max,"ac":a.ac,"level":a.level} for a in actors],
+                **self.summary(d),
+                "rest_hours":d.get("rest_hours",0)}
+
+    def sheet(self,key):
+        d=self._get(key)
+        summary=self.summary(d)
+        return {**deepcopy(d),"summary":summary,"active_cursor":deepcopy(self.gs.get("active_dungeon")) if
+                (self.gs.get("active_dungeon") or {}).get("key")==key else None}
+
+    def context(self):
+        d,cur,cell=self._current()
+        look=self.look()
+        # Fixed prompt block: compact full ground-truth graph (DM-only), plus
+        # precise local state; do not narrate unseen cell contents.
+        graph="; ".join(f"{n}:{'/'.join(c['links'])}({c['kind']},{c['status']}{',seen' if c['visited'] else ''})" for n,c in d["cells"].items())
+        enemies=", ".join(f"{a['name']} {a['id']} HP {a['hp']}/{a['hp_max']} AC {a['ac']}" for a in look["enemy_state"]) or "none"
+        boxes=", ".join(f"{x['id']} ({x['label']}, {x['rarity']}, {'opened' if x['opened'] else 'unopened'})" for x in look["containers"]) or "none"
+        notes=" | ".join(cell["notes"][-3:]) or "none"
+        return (f"## Active dungeon: {d['name']} [{d['key']}] (authoritative DM-only map)\n"
+                f"Type: {d['type_title']}; {d['setting']}; {d['size']}; fictional. Anchor: {d['anchor']['name'] if d.get('anchor') else d['region_id']}. Current cell {cell['id']} {cell['label']}; "
+                f"status {cell['status']}; exits {', '.join(cell['links'])}; retreat to {cur['from_cell']}.\n"
+                f"Enemies: {enemies}. Containers: {boxes}. Notes: {notes}. Rest hours {d.get('rest_hours',0)}.\n"
+                f"Ground-truth links (cell:neighbors): {graph}.\n"
+                "Do not invent cells, enemies, exits or treasure. Use /dungeonlook, /dungeonmap <key>, "
+                "/dungeonmove <move-key> <cell>, /dungeonfight <key> <room>, /dungeonloot <key> <container-id>. "
+                "Do not reveal unexplored contents, unopened rarity or future enemies to players. Narration never changes this map.")

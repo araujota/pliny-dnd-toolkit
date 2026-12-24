@@ -311,7 +311,7 @@ class LootGenerator:
         region_id: str | None,
         encounter_id: str,
         container_id: str,
-        *, strict_region: bool = False,
+        *, strict_region: bool = False, planned_rarity: str | None = None,
     ) -> LootResult:
         """Roll loot for searching a container (chest, corpse, ruin, hoard).
 
@@ -329,6 +329,8 @@ class LootGenerator:
 
         if strict_region and region_id not in self._loot_tables["regional_loot_themes"]:
             raise ValueError("Unknown regional loot table")
+        if planned_rarity is not None and (planned_rarity not in {"mundane","common","uncommon","rare","very_rare","legendary"} or not strict_region):
+            raise ValueError("Planned rarity requires a known strict regional rarity")
         stream = f"{encounter_id}_{container_id}"
         container_data = self._loot_tables["container_loot"][container_type]
 
@@ -367,9 +369,14 @@ class LootGenerator:
         roll = magic_rng.random()
 
         magic_items = []
-        if roll < chance_magic:
-            rarity = self._weighted_choice(magic_rng, magic_rarity_dist)
-            rarity, candidates = self._regional_rarity_candidates(rarity, region_id, strict_region)
+        if (planned_rarity is None and roll < chance_magic) or planned_rarity not in (None, "mundane"):
+            if planned_rarity is not None:
+                rarity = planned_rarity
+                candidates = self._magic_candidates(rarity,region_id,strict_region=True)
+                if not candidates: raise ValueError("No local item matches the dungeon's stored rarity")
+            else:
+                rarity = self._weighted_choice(magic_rng, magic_rarity_dist)
+                rarity, candidates = self._regional_rarity_candidates(rarity, region_id, strict_region)
 
             if candidates:
                 item_id = magic_rng.choice(candidates)

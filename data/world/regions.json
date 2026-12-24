@@ -2224,33 +2224,31 @@
     "magna_graecia": {
       "id": "magna_graecia",
       "name": "Magna Graecia",
-      "name_en": "Mainland Greece",
+      "name_en": "Magna Graecia (Southern Italy)",
       "type": "region",
-      "parent": "achaea",
-      "description": "Mainland Greece - Attica, Peloponnese, Boeotia, Thessaly. Birthplace of democracy, philosophy, Olympic games.",
+      "parent": "italia",
+      "description": "Greek-founded cities of southern Italy within Roman Italia; a cultural region, not a Roman province.",
       "climate": "Mediterranean - hot dry summers, mild wet winters",
-      "terrain": "Mountainous, rocky, coastline with peninsulas",
-      "capital": "Athens (cultural, political)",
+      "terrain": "Southern Apennines, rocky coasts, plains and straits",
+      "capital": "No separate provincial capital (Roman Italy)",
       "major_cities": [
-        "Athens (democracy, philosophy)",
-        "Sparta (military state)",
-        "Corinth (isthmian trade)",
-        "Thebes (Boeotia)",
-        "Delphi (Oracle)",
-        "Olympia (games)"
+        "Tarentum (Taras)",
+        "Rhegium",
+        "Locri Epizephyrii",
+        "Croton",
+        "Neapolis"
       ],
-      "population": "Large - Athens 50,000+, Sparta military society",
+      "population": "Mixed Greek- and Latin-speaking communities; exact population uncertain",
       "resources": {
         "natural": [
           "olive oil",
           "wine",
-          "marble",
-          "silver (Laurion mines)"
+          "fish",
+          "salt"
         ],
         "mineral": [
-          "silver (Laurion)",
-          "marble (Pentelic)",
-          "iron"
+          "building stone",
+          "clay"
         ],
         "agricultural": [
           "olives",
@@ -2260,42 +2258,37 @@
         ]
       },
       "peoples": [
+        "itali_graeci",
         "graeci"
       ],
       "trade": {
         "routes": [
-          "Aegean sea routes",
-          "Peloponnesian League",
-          "Delian League",
-          "Corinthian Isthmus"
+          "Ionian Sea",
+          "Strait of Messina",
+          "Tyrrhenian coastal routes"
         ],
         "goods": [
           "olive oil",
           "wine",
-          "pottery (Attic black-figure)",
-          "marble",
-          "philosophy (teachers)"
+          "pottery",
+          "fish sauce"
         ]
       },
-      "military_significance": "Sparta: hoplite dominance. Athens: naval power. Macedon: Philip/Alexander conquest. Roman protectorate.",
+      "military_significance": "Within Roman Italy; coastal routes and ports connect the peninsula with Sicily and the eastern Mediterranean.",
       "gameplay_hooks": [
-        "Philosophical debate (Socrates, Plato, Aristotle)",
-        "Olympic games (athletics, competition)",
-        "Oracle of Delphi consultation",
-        "Spartan military training (agoge)",
-        "Athenian democracy politics",
-        "Macedonian invasion (Philip, Alexander)"
+        "Strait navigation",
+        "Votive offerings to Persephone",
+        "Salvage dispute",
+        "Greek and Latin civic customs"
       ],
       "pliny_references": [
-        "Natural History 4.2-15 (Greek geography)",
-        "Natural History 7 (human nature)"
+        "Natural History 3 (Italy)",
+        "Strabo Geography 6 (southern Italy)"
       ],
       "campaign_seeds": [
-        "Mystery of the Delphic Oracle",
-        "Spartan-King Demotion (political intrigue)",
-        "Alexander's Indian Campaign preparation",
-        "Philosopher's curse (Socrates' hemlock)",
-        "Olympic games sabotage"
+        "An oath at the strait",
+        "Missing votive tablet",
+        "A cargo lost near the rocks"
       ],
       "elemental_affinity": {
         "dominant": "fire",

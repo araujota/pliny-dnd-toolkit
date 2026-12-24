@@ -722,6 +722,7 @@ def get_turn_context(
     budget_tokens: int = 4000,
     era_id: str | None = None,
     starting_date: str | None = None,
+    dungeon_context: str | None = None,
 ) -> str:
     """Assemble the full per-turn context snapshot with budget management.
 
@@ -770,6 +771,8 @@ def get_turn_context(
         content=assemble_region_context(region_id),
     ))
 
+    if dungeon_context:
+        sections.append(ContextSection("dungeon", 11, dungeon_context))
     # 2. Campaign state block (priority 9 — NPCs, locations, story beats, relationships)
     if campaign_state:
         sections.append(ContextSection(
@@ -867,7 +870,7 @@ def get_turn_context(
     # 4. Low-priority sections (priority <= 3) may be summarized if they
     #    partially fit; everything else is dropped entirely.
 
-    fixed_ids = ("region",)
+    fixed_ids = ("region","dungeon")
     fixed_sections = [s for s in sections if s.section_id in fixed_ids]
     variable_sections = [s for s in sections if s.section_id not in fixed_ids]
     variable_sections.sort(key=lambda s: s.priority, reverse=True)

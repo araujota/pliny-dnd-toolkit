@@ -47,13 +47,20 @@ Available Commands:
   /actor <id>             - Inspect a saved combat actor
   /encounter <key> [JSON options] - Generate a regional encounter
   /boss <key> [JSON options] - Generate named boss and encounter
-  /dungeonfight <key> <room> [count] - Start a region-scoped dungeon encounter
+  /dungeonfight <key> <room> [count] - Start/resume the current cell's fixed encounter
   /combat <key>           - Inspect persisted combat state
   /act <key> <action-key> <actor> <target> <action> <distance>
   /advance <key> <turn-key> <actor> <round>
   /disengage <key>         - End encounter without granting victory
   /enemyloot <key> <enemy> - Claim accessible defeated opponent
-  /dungeon <key> <location-id> <tier> <rooms>
+  /dungeonroll <event-key> [JSON options] - Roll discovery once on an adventure
+  /dungeontypes - List common and local types
+  /dungeon <key> [JSON options] - Generate a named procedural dungeon on demand
+  /dungeonenter <key> | /dungeonmove <move-key> <cell> | /dungeonexit
+  /dungeonlook | /dungeonmap <key> - Current room / full GM-only ground truth
+  /dungeonnote <note-key> <text> - Record durable cell event
+  /dungeonrest <key> <rest-key> [JSON options] - Safe short rest or outside long rest
+  /dungeon <key> <location-id> <tier> <rooms> - Legacy explicit caches
   /dungeonloot <key> <container-id> - Claim accessible dungeon cache
   /candidate <seed> <key> [max_cr] - Deterministic regional creature candidate
   /loot <container_id> <type> - Claim an accessible container once
@@ -307,7 +314,7 @@ def cmd_search(manager, args):
 
 def cmd_regional(manager, args):
     if len(args) != 1 or not manager.active_campaign:
-        raise ValueError("Usage in campaign: /regional <creature|patron|spell|magic_item|item|people|hybrid|location|faction>")
+        raise ValueError("Usage in campaign: /regional <creature|patron|spell|magic_item|item|people|hybrid|location|faction|dungeon_type>")
     campaign = manager.active_campaign
     region = campaign["game_state"].get("current_region") or campaign["settings"]["starting_region"]
     result = manager.get_world_catalog().regional_content(region, args[0])
@@ -371,7 +378,7 @@ def cmd_mechanical(manager, command, args):
         result=manager.start_named_boss_encounter(args[0],**options)
     elif command=="dungeonfight":
         if len(args) not in (2,3):raise ValueError("Usage: /dungeonfight <key> <room> [count]")
-        result=manager.start_dungeon_encounter(args[0],int(args[1]),count=int(args[2]) if len(args)==3 else 1)
+        result=manager.start_dungeon_encounter(args[0],int(args[1]),count=int(args[2]) if len(args)==3 else None)
     elif command=="combat":
         expect(1,"<key>"); result=manager.get_mechanical_encounter(args[0])
     elif command=="act":
@@ -384,9 +391,34 @@ def cmd_mechanical(manager, command, args):
         expect(1,"<key>");result=manager.finish_mechanical_encounter(args[0])
     elif command=="enemyloot":
         expect(2,"<key> <enemy>");result=manager.claim_enemy_loot(*args,accessible_remains=True)
-    elif command=="dungeon":
-        expect(4,"<key> <location-id> <tier> <rooms>")
-        result=manager.create_regional_dungeon(args[0],args[1],tier=int(args[2]),rooms=int(args[3]))
+    elif command in {"dungeon","dungeonroll"}:
+        if not args: raise ValueError("Usage: /"+command+" <key> [JSON options]")
+        if command=="dungeon" and len(args)==4 and not args[1].startswith("{"):
+            result=manager.create_regional_dungeon(args[0],args[1],tier=int(args[2]),rooms=int(args[3]))
+        else:
+            options=json.loads(" ".join(args[1:])) if len(args)>1 else {}
+            if not isinstance(options,dict): raise ValueError("Options must be a JSON object")
+            result=(manager.generate_dungeon if command=="dungeon" else manager.discover_dungeon)(args[0],**options)
+    elif command=="dungeontypes":
+        expect(0,""); result=manager.get_dungeon_types()
+    elif command=="dungeonenter":
+        expect(1,"<key>"); result=manager.enter_dungeon(args[0])
+    elif command=="dungeonmove":
+        expect(2,"<move-key> <cell>"); result=manager.move_dungeon(*args)
+    elif command=="dungeonexit":
+        expect(0,""); result=manager.leave_dungeon()
+    elif command=="dungeonlook":
+        expect(0,""); result=manager.get_dungeon_room()
+    elif command=="dungeonmap":
+        expect(1,"<key>"); result=manager.get_dungeon_map(args[0])
+    elif command=="dungeonrest":
+        if len(args)<2: raise ValueError("Usage: /dungeonrest <key> <rest-key> [JSON options]")
+        options=json.loads(" ".join(args[2:])) if len(args)>2 else {}
+        if not isinstance(options,dict): raise ValueError("Rest options must be a JSON object")
+        result=manager.rest_dungeon(args[0],args[1],**options)
+    elif command=="dungeonnote":
+        if len(args)<2: raise ValueError("Usage: /dungeonnote <note-key> <text>")
+        result=manager.note_dungeon(args[0]," ".join(args[1:]))
     elif command=="dungeonloot":
         expect(2,"<key> <container-id>");result=manager.claim_dungeon_loot(*args,accessible=True)
     else: raise ValueError("Unknown mechanical command")
@@ -461,7 +493,7 @@ def main():
                         handlers[command](manager, args)
                     except (KeyError, ValueError) as error:
                         print(f"Error: {error}")
-                elif command in {"profile","npc","actor","encounter","boss","dungeonfight","combat","act","advance","disengage","enemyloot","dungeon","dungeonloot"}:
+                elif command in {"profile","npc","actor","encounter","boss","dungeonfight","combat","act","advance","disengage","enemyloot","dungeon","dungeonloot","dungeonroll","dungeontypes","dungeonenter","dungeonmove","dungeonexit","dungeonlook","dungeonmap","dungeonnote","dungeonrest"}:
                     from dm_engine.state import RuleViolationError
                     try:
                         cmd_mechanical(manager,command,args)

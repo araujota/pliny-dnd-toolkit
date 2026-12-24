@@ -1,0 +1,1426 @@
+{
+  "schema_version": 1,
+  "types": {
+    "bandit_hideout": {
+      "id": "bandit_hideout",
+      "title": "Raiders' refuge",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "hidden occupation",
+      "room_labels": {
+        "entry": "Hidden Entrance",
+        "passage": "Watch Post",
+        "guard": "Sleeping Niche",
+        "cache": "Supply Store",
+        "feature": "Council Chamber",
+        "boss": "Captain's Den"
+      },
+      "name_fragments": [
+        "Night Watch",
+        "Broken Oath",
+        "Hidden Road"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 3–6 (regional geography and settlements); generic fictional cell model"
+      ],
+      "inspiration_site_ids": []
+    },
+    "abandoned_storehouse": {
+      "id": "abandoned_storehouse",
+      "title": "Abandoned storehouse",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "disused storage",
+      "room_labels": {
+        "entry": "Loading Entry",
+        "passage": "Distribution Passage",
+        "guard": "Sorting Chamber",
+        "cache": "Sealed Storeroom",
+        "feature": "Account Room",
+        "boss": "Master Vault"
+      },
+      "name_fragments": [
+        "Sealed Account",
+        "Last Shipment",
+        "Forgotten Tally"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "mercator",
+        "augeo",
+        "miles"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 3–6 (regional geography and settlements); generic fictional cell model"
+      ],
+      "inspiration_site_ids": []
+    },
+    "natural_cavern": {
+      "id": "natural_cavern",
+      "title": "Natural cavern",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "natural rock shelter",
+      "room_labels": {
+        "entry": "Rock Mouth",
+        "passage": "Narrow Gallery",
+        "guard": "Dry Ledge",
+        "cache": "Deep Hollow",
+        "feature": "Stone Basin",
+        "boss": "Inner Grotto"
+      },
+      "name_fragments": [
+        "Cold Echo",
+        "Hollow Stone",
+        "Last Torch"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "sagittarius",
+        "custos"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 3–6 (regional geography and settlements); generic fictional cell model"
+      ],
+      "inspiration_site_ids": []
+    },
+    "border_redoubt": {
+      "id": "border_redoubt",
+      "title": "Derelict redoubt",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "abandoned defensive work",
+      "room_labels": {
+        "entry": "Collapsed Gate",
+        "passage": "Sentry Corridor",
+        "guard": "Bunk Room",
+        "cache": "Armory Store",
+        "feature": "Signal Chamber",
+        "boss": "Command Room"
+      },
+      "name_fragments": [
+        "Silent Watch",
+        "Lost Standard",
+        "Broken Rampart"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 3–6 (regional geography and settlements); generic fictional cell model"
+      ],
+      "inspiration_site_ids": []
+    },
+    "achaea_dungeon": {
+      "id": "achaea_dungeon",
+      "title": "Votive cave",
+      "region_ids": [
+        "achaea"
+      ],
+      "setting": "rock-cut sanctuary",
+      "room_labels": {
+        "entry": "Votive Steps",
+        "passage": "Limestone Dromos",
+        "guard": "Tripod Chamber",
+        "cache": "Offering Niche",
+        "feature": "Echo Alcove",
+        "boss": "Inner Adyton"
+      },
+      "name_fragments": [
+        "Bronze Tripod",
+        "Silent Oracle",
+        "Laurel Shadow"
+      ],
+      "creature_ids": [
+        "stymphalian_bird",
+        "bonasus"
+      ],
+      "npc_classes": [
+        "augur",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 4",
+        "Strabo 8-9",
+        "Ovid Metamorphoses"
+      ],
+      "inspiration_site_ids": [
+        "delphi_apollo",
+        "gymnasium_votive"
+      ]
+    },
+    "aegyptus_dungeon": {
+      "id": "aegyptus_dungeon",
+      "title": "Desert shaft tomb",
+      "region_ids": [
+        "aegyptus"
+      ],
+      "setting": "rock-cut funerary annex",
+      "room_labels": {
+        "entry": "Sand-Choked Shaft",
+        "passage": "Painted Passage",
+        "guard": "Guardian Gallery",
+        "cache": "Canopic Store",
+        "feature": "False-Door Room",
+        "boss": "Sealed Burial Annex"
+      },
+      "name_fragments": [
+        "Red Sand",
+        "Broken Seal",
+        "Four Jars"
+      ],
+      "creature_ids": [
+        "ichneumon_guardian",
+        "amphisbaena",
+        "cerastes",
+        "sphinx_of_giza"
+      ],
+      "npc_classes": [
+        "pontifex",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 5-6",
+        "NH 8.37",
+        "NH 13.21-26",
+        "Strabo 17.1",
+        "Periplus 1-3"
+      ],
+      "inspiration_site_ids": [
+        "alexandria_serapeum",
+        "nilometer_reed_jetty"
+      ]
+    },
+    "aethiopia_kush_dungeon": {
+      "id": "aethiopia_kush_dungeon",
+      "title": "Meroitic temple store",
+      "region_ids": [
+        "aethiopia_kush"
+      ],
+      "setting": "invented temple-adjacent granary",
+      "room_labels": {
+        "entry": "Mudbrick Gate",
+        "passage": "Raised Passage",
+        "guard": "Lion Relief Court",
+        "cache": "Sealed Grain Store",
+        "feature": "Tally Room",
+        "boss": "Keeper's Chamber"
+      },
+      "name_fragments": [
+        "Lion Seal",
+        "Missing Measure",
+        "Red Millet"
+      ],
+      "creature_ids": [
+        "apedemak_lion_guard",
+        "crocotta",
+        "iaculus"
+      ],
+      "npc_classes": [
+        "pontifex",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 6.35",
+        "NH 8.32",
+        "Periplus 2",
+        "Walters Tanyidamani plaque",
+        "Münster Apedemak"
+      ],
+      "inspiration_site_ids": [
+        "meroe",
+        "lion_plaque_granary"
+      ]
+    },
+    "africa_byzacium_dungeon": {
+      "id": "africa_byzacium_dungeon",
+      "title": "Olive-press cellar",
+      "region_ids": [
+        "africa_byzacium"
+      ],
+      "setting": "oil production complex",
+      "room_labels": {
+        "entry": "Press Ramp",
+        "passage": "Oil Channel",
+        "guard": "Press Chamber",
+        "cache": "Amphora Cellar",
+        "feature": "Millstone Room",
+        "boss": "Overseer's Vault"
+      },
+      "name_fragments": [
+        "Three Stones",
+        "Bitter Olive",
+        "Black Oil"
+      ],
+      "creature_ids": [
+        "olive_mill_genius",
+        "basiliscus"
+      ],
+      "npc_classes": [
+        "mercator",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 5",
+        "NH 18",
+        "Strabo 17.3"
+      ],
+      "inspiration_site_ids": [
+        "hadrumetum",
+        "three_stone_mill"
+      ]
+    },
+    "africa_proconsularis_dungeon": {
+      "id": "africa_proconsularis_dungeon",
+      "title": "Punic storage vault",
+      "region_ids": [
+        "africa_proconsularis"
+      ],
+      "setting": "abandoned Punic-style cistern and store",
+      "room_labels": {
+        "entry": "Brick Stair",
+        "passage": "Arched Passage",
+        "guard": "Mason's Chamber",
+        "cache": "Grain Vault",
+        "feature": "Weights Room",
+        "boss": "Keeper's Vault"
+      },
+      "name_fragments": [
+        "Broken Measure",
+        "Lost Tally",
+        "Salted Grain"
+      ],
+      "creature_ids": [
+        "punic_granary_spirit",
+        "amphisbaena"
+      ],
+      "npc_classes": [
+        "mercator",
+        "pontifex"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 5",
+        "Strabo 17.3",
+        "NH 18"
+      ],
+      "inspiration_site_ids": [
+        "carthago",
+        "measureless_granary"
+      ]
+    },
+    "armenia_minor_dungeon": {
+      "id": "armenia_minor_dungeon",
+      "title": "Pass watch shelter",
+      "region_ids": [
+        "armenia_minor"
+      ],
+      "setting": "rocky frontier refuge",
+      "room_labels": {
+        "entry": "Cairn Gate",
+        "passage": "Rock Passage",
+        "guard": "Watch Chamber",
+        "cache": "Supply Niche",
+        "feature": "Beacon Room",
+        "boss": "Pass Captain's Hold"
+      },
+      "name_fragments": [
+        "Three Cairns",
+        "Winter Beacon",
+        "Lost Caravan"
+      ],
+      "creature_ids": [
+        "armenian_pass_guard"
+      ],
+      "npc_classes": [
+        "miles",
+        "sagittarius"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 6.9",
+        "Strabo 12.3",
+        "Tacitus Annals 15 (later)"
+      ],
+      "inspiration_site_ids": [
+        "euphrates_pass",
+        "three_cairn_pass"
+      ]
+    },
+    "asia_minor_dungeon": {
+      "id": "asia_minor_dungeon",
+      "title": "Artemision outwork",
+      "region_ids": [
+        "asia_minor"
+      ],
+      "setting": "disused votive workshop",
+      "room_labels": {
+        "entry": "Columned Threshold",
+        "passage": "Workshop Passage",
+        "guard": "Kiln Guardroom",
+        "cache": "Wax Store",
+        "feature": "Seal Chamber",
+        "boss": "Master's Inner Room"
+      },
+      "name_fragments": [
+        "Bee Seal",
+        "Bronze Mold",
+        "Ashen Clay"
+      ],
+      "creature_ids": [
+        "salamandra",
+        "gorgon_of_the_anatolia"
+      ],
+      "npc_classes": [
+        "pontifex",
+        "artifex"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 5",
+        "Strabo 12-14",
+        "NH 36"
+      ],
+      "inspiration_site_ids": [
+        "ephesus_artemision",
+        "bee_seal_workshop"
+      ]
+    },
+    "bithynia_dungeon": {
+      "id": "bithynia_dungeon",
+      "title": "Pontic waterside vault",
+      "region_ids": [
+        "bithynia"
+      ],
+      "setting": "coastal rock chambers with flooded alcoves",
+      "room_labels": {
+        "entry": "Mooring Mouth",
+        "passage": "Wet Gallery",
+        "guard": "Flooded Guardroom",
+        "cache": "Dry Cargo Niche",
+        "feature": "Pilot Shrine",
+        "boss": "Deep Basin"
+      },
+      "name_fragments": [
+        "Lost Pilot",
+        "Black Current",
+        "Anchor Stone"
+      ],
+      "creature_ids": [
+        "pontic_echeneis",
+        "sea_nereid"
+      ],
+      "npc_classes": [
+        "miles",
+        "mercator"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 5-6",
+        "Strabo 12.4"
+      ],
+      "inspiration_site_ids": [
+        "nicomedia",
+        "mooring_of_the_lost_pilot"
+      ]
+    },
+    "britannia_dungeon": {
+      "id": "britannia_dungeon",
+      "title": "Spring sanctuary annex",
+      "region_ids": [
+        "britannia"
+      ],
+      "setting": "abandoned spring-fed ritual annex",
+      "room_labels": {
+        "entry": "Lead-Road Gate",
+        "passage": "Bath Passage",
+        "guard": "Steaming Chamber",
+        "cache": "Votive Locker",
+        "feature": "Spring Basin",
+        "boss": "Inner Reservoir"
+      },
+      "name_fragments": [
+        "Silent Spring",
+        "Lead Tablet",
+        "Cold Steam"
+      ],
+      "creature_ids": [
+        "sulis_spring_wight",
+        "mist_spirit_of_britannia"
+      ],
+      "npc_classes": [
+        "pontifex",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 4",
+        "NH 16.95",
+        "Tacitus Agricola (later)"
+      ],
+      "inspiration_site_ids": [
+        "aquae_sulis",
+        "lead_road_shrine"
+      ]
+    },
+    "cappadocia_dungeon": {
+      "id": "cappadocia_dungeon",
+      "title": "Tufa-cut refuge",
+      "region_ids": [
+        "cappadocia"
+      ],
+      "setting": "volcanic rock shelter",
+      "room_labels": {
+        "entry": "Tufa Entry",
+        "passage": "Rock-Cut Corridor",
+        "guard": "Watch Alcove",
+        "cache": "Dry Store",
+        "feature": "Hearth Room",
+        "boss": "Inner Strongroom"
+      },
+      "name_fragments": [
+        "White Ash",
+        "Frozen Lamp",
+        "Twin Chimneys"
+      ],
+      "creature_ids": [
+        "argaeus_snow_spirit"
+      ],
+      "npc_classes": [
+        "miles",
+        "sagittarius"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 6.3,8",
+        "Strabo 12.2"
+      ],
+      "inspiration_site_ids": [
+        "cappadocian_comana",
+        "argaeus_shelter"
+      ]
+    },
+    "cyrenaica_dungeon": {
+      "id": "cyrenaica_dungeon",
+      "title": "Silphium estate vault",
+      "region_ids": [
+        "cyrenaica"
+      ],
+      "setting": "disused walled garden cellar",
+      "room_labels": {
+        "entry": "Garden Gate",
+        "passage": "Root Passage",
+        "guard": "Drying Chamber",
+        "cache": "Resin Store",
+        "feature": "Seed Room",
+        "boss": "Estate Strongroom"
+      },
+      "name_fragments": [
+        "Withered Stalk",
+        "Resin Jar",
+        "Lost Root"
+      ],
+      "creature_ids": [
+        "silphium_guardian",
+        "basiliscus",
+        "cerastes"
+      ],
+      "npc_classes": [
+        "mercator",
+        "sagittarius"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 5",
+        "NH 19",
+        "NH 22.48",
+        "Strabo 17.3"
+      ],
+      "inspiration_site_ids": [
+        "cyrene_apollo",
+        "silphium_walled_garden"
+      ]
+    },
+    "galatia_dungeon": {
+      "id": "galatia_dungeon",
+      "title": "Stone cult outwork",
+      "region_ids": [
+        "galatia"
+      ],
+      "setting": "invented roadside stone sanctuary annex",
+      "room_labels": {
+        "entry": "Stone Threshold",
+        "passage": "Slab Passage",
+        "guard": "Guardian Court",
+        "cache": "Offering Store",
+        "feature": "Black Pebble Room",
+        "boss": "Inner Stone Court"
+      },
+      "name_fragments": [
+        "Black Pebble",
+        "Split Stone",
+        "Unanswered Vow"
+      ],
+      "creature_ids": [
+        "pessinus_stone_guard",
+        "bonasus"
+      ],
+      "npc_classes": [
+        "pontifex",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 5",
+        "Strabo 12.5"
+      ],
+      "inspiration_site_ids": [
+        "pessinus",
+        "black_pebble_station"
+      ]
+    },
+    "gallia_aquitania_dungeon": {
+      "id": "gallia_aquitania_dungeon",
+      "title": "Pyrenean rock shelter",
+      "region_ids": [
+        "gallia_aquitania"
+      ],
+      "setting": "mountain wayfarer refuge",
+      "room_labels": {
+        "entry": "Cliff Mouth",
+        "passage": "Ledge Tunnel",
+        "guard": "Watch Shelf",
+        "cache": "Wool Store",
+        "feature": "Spring Alcove",
+        "boss": "High Refuge"
+      },
+      "name_fragments": [
+        "Three Tributaries",
+        "Ibex Horn",
+        "Last Pass"
+      ],
+      "creature_ids": [
+        "pyrenean_ibex_spirit",
+        "gaulish_sacred_wolf"
+      ],
+      "npc_classes": [
+        "sagittarius",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 4",
+        "Strabo 4.2"
+      ],
+      "inspiration_site_ids": [
+        "burdigala",
+        "three_tributaries"
+      ]
+    },
+    "gallia_belgica_dungeon": {
+      "id": "gallia_belgica_dungeon",
+      "title": "Saltmarsh ferry store",
+      "region_ids": [
+        "gallia_belgica"
+      ],
+      "setting": "disused ferry building and cellars",
+      "room_labels": {
+        "entry": "Ferry Ramp",
+        "passage": "Bank Passage",
+        "guard": "Watch Store",
+        "cache": "Tack Room",
+        "feature": "Salt Chamber",
+        "boss": "Ferryman's Hold"
+      },
+      "name_fragments": [
+        "Empty Ferry",
+        "Salted Tack",
+        "Low Tide"
+      ],
+      "creature_ids": [
+        "gaulish_sacred_wolf"
+      ],
+      "npc_classes": [
+        "mercator",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 4",
+        "Strabo 4.3",
+        "Tacitus Histories 4-5 (later)"
+      ],
+      "inspiration_site_ids": [
+        "durocortorum",
+        "saltmarsh_ferry"
+      ]
+    },
+    "gallia_lugdunensis_dungeon": {
+      "id": "gallia_lugdunensis_dungeon",
+      "title": "Oak-votive refuge",
+      "region_ids": [
+        "gallia_lugdunensis"
+      ],
+      "setting": "woodland shrine annex",
+      "room_labels": {
+        "entry": "Oak Threshold",
+        "passage": "Root Gallery",
+        "guard": "Guard Clearing",
+        "cache": "Votive Chest Room",
+        "feature": "Petition Alcove",
+        "boss": "Grove Keeper's Hall"
+      },
+      "name_fragments": [
+        "Three Petitions",
+        "Mistletoe",
+        "Split Oak"
+      ],
+      "creature_ids": [
+        "mistletoe_warden",
+        "gaulish_sacred_wolf",
+        "gaulish_druidic_champion"
+      ],
+      "npc_classes": [
+        "pontifex",
+        "sagittarius"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 4",
+        "NH 16.95",
+        "Strabo 4.3"
+      ],
+      "inspiration_site_ids": [
+        "lugudunum_altar",
+        "oak_of_three_petitions"
+      ]
+    },
+    "gallia_narbonensis_dungeon": {
+      "id": "gallia_narbonensis_dungeon",
+      "title": "Rhône warehouse crypt",
+      "region_ids": [
+        "gallia_narbonensis"
+      ],
+      "setting": "riverbank vaulted store",
+      "room_labels": {
+        "entry": "River Gate",
+        "passage": "Wet Passage",
+        "guard": "Mooring Chamber",
+        "cache": "Cargo Store",
+        "feature": "River Niche",
+        "boss": "Master's Vault"
+      },
+      "name_fragments": [
+        "Red Current",
+        "Broken Mooring",
+        "Amphora Seal"
+      ],
+      "creature_ids": [
+        "rhodanus_nymph",
+        "salamandra"
+      ],
+      "npc_classes": [
+        "mercator",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 3",
+        "Strabo 4.1",
+        "NH 14"
+      ],
+      "inspiration_site_ids": [
+        "narbo_martius",
+        "rhodanus_mooring_shrine"
+      ]
+    },
+    "germania_inferior_dungeon": {
+      "id": "germania_inferior_dungeon",
+      "title": "Rhine landing redoubt",
+      "region_ids": [
+        "germania_inferior"
+      ],
+      "setting": "disused frontier river landing",
+      "room_labels": {
+        "entry": "Barge Ramp",
+        "passage": "Bank Passage",
+        "guard": "Sentry Room",
+        "cache": "Supply Store",
+        "feature": "Ferry Ledger",
+        "boss": "Watch Captain's Hall"
+      },
+      "name_fragments": [
+        "Empty Barge",
+        "Lost Landing",
+        "Iron Ferry"
+      ],
+      "creature_ids": [
+        "rhenus_ferryman"
+      ],
+      "npc_classes": [
+        "miles",
+        "sagittarius"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 4",
+        "Tacitus Histories 4-5 (later)"
+      ],
+      "inspiration_site_ids": [
+        "noviomagus",
+        "empty_barge_landing"
+      ]
+    },
+    "germania_magna_dungeon": {
+      "id": "germania_magna_dungeon",
+      "title": "Amber grove earthwork",
+      "region_ids": [
+        "germania_magna"
+      ],
+      "setting": "wooded refuge and earthwork chambers",
+      "room_labels": {
+        "entry": "Birch Gate",
+        "passage": "Earth Passage",
+        "guard": "Watch Chamber",
+        "cache": "Amber Store",
+        "feature": "Grove Alcove",
+        "boss": "Chieftain's Hall"
+      },
+      "name_fragments": [
+        "Amber Birch",
+        "Broken Antler",
+        "Silent Grove"
+      ],
+      "creature_ids": [
+        "aurochs_of_the_grove",
+        "achlis",
+        "wolf"
+      ],
+      "npc_classes": [
+        "custos",
+        "sagittarius"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 4",
+        "NH 37.11-12",
+        "Tacitus Germania 9-10,40 (later)"
+      ],
+      "inspiration_site_ids": [
+        "rhine_east_bank",
+        "amber_birch_grove"
+      ]
+    },
+    "hispania_lusitania_dungeon": {
+      "id": "hispania_lusitania_dungeon",
+      "title": "Tagus spring refuge",
+      "region_ids": [
+        "hispania_lusitania"
+      ],
+      "setting": "river-fed rock refuge",
+      "room_labels": {
+        "entry": "Spring Mouth",
+        "passage": "Wet Passage",
+        "guard": "Watch Niche",
+        "cache": "Oath Store",
+        "feature": "Basin Chamber",
+        "boss": "Inner Spring"
+      },
+      "name_fragments": [
+        "Western Oath",
+        "River Stone",
+        "Drowned Lamp"
+      ],
+      "creature_ids": [
+        "tagus_water_horse",
+        "lusitanian_warrior_spirit"
+      ],
+      "npc_classes": [
+        "miles",
+        "sagittarius"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 4",
+        "Strabo 3",
+        "NH 8"
+      ],
+      "inspiration_site_ids": [
+        "emerita_augusta",
+        "western_spring_oath"
+      ]
+    },
+    "hispania_tarraconensis_dungeon": {
+      "id": "hispania_tarraconensis_dungeon",
+      "title": "Gold-mine sluice complex",
+      "region_ids": [
+        "hispania_tarraconensis"
+      ],
+      "setting": "abandoned mining annex",
+      "room_labels": {
+        "entry": "Sluice Gate",
+        "passage": "Drain Passage",
+        "guard": "Workface",
+        "cache": "Ore Store",
+        "feature": "Survey Chamber",
+        "boss": "Deep Gallery"
+      },
+      "name_fragments": [
+        "Broken Sluice",
+        "Last Ore",
+        "Blind Survey"
+      ],
+      "creature_ids": [
+        "mine_genius",
+        "caculus_fire_breather"
+      ],
+      "npc_classes": [
+        "artifex",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 3",
+        "NH 33.21",
+        "Strabo 3"
+      ],
+      "inspiration_site_ids": [
+        "las_medulas",
+        "sluice_of_consuls"
+      ]
+    },
+    "india_trade_dungeon": {
+      "id": "india_trade_dungeon",
+      "title": "Yaksha pool retreat",
+      "region_ids": [
+        "india_trade"
+      ],
+      "setting": "invented reservoir-side refuge",
+      "room_labels": {
+        "entry": "Pool Stair",
+        "passage": "Pillared Passage",
+        "guard": "Guardian Chamber",
+        "cache": "Trade Locker",
+        "feature": "Water Court",
+        "boss": "Inner Pool"
+      },
+      "name_fragments": [
+        "Lotus Seal",
+        "Ivory Tally",
+        "Still Water"
+      ],
+      "creature_ids": [
+        "naga_pool_guardian",
+        "iaculus",
+        "leucrocotta"
+      ],
+      "npc_classes": [
+        "pontifex",
+        "mercator"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 6.21-26",
+        "NH 8.30-33",
+        "Periplus 38-56",
+        "Met Tree and Serpent"
+      ],
+      "inspiration_site_ids": [
+        "barygaza",
+        "yaksha_pool"
+      ]
+    },
+    "insularum_graeciae_dungeon": {
+      "id": "insularum_graeciae_dungeon",
+      "title": "Aegean sea grotto",
+      "region_ids": [
+        "insularum_graeciae"
+      ],
+      "setting": "coastal grotto with wet chambers",
+      "room_labels": {
+        "entry": "Sea Mouth",
+        "passage": "Tidal Gallery",
+        "guard": "Flooded Chamber",
+        "cache": "Dry Salvage Niche",
+        "feature": "Echo Pool",
+        "boss": "Deep Grotto"
+      },
+      "name_fragments": [
+        "Dolphin Islet",
+        "Lost Oar",
+        "Pearl Current"
+      ],
+      "creature_ids": [
+        "aegean_triton",
+        "torpedo_ray",
+        "sea_nereid",
+        "dactylus_marvel",
+        "sea_hare_marvel"
+      ],
+      "npc_classes": [
+        "miles",
+        "mercator"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 4",
+        "Strabo 10",
+        "NH 9.4,8"
+      ],
+      "inspiration_site_ids": [
+        "delos",
+        "dolphin_islet"
+      ]
+    },
+    "italia_dungeon": {
+      "id": "italia_dungeon",
+      "title": "Campanian villa cellar",
+      "region_ids": [
+        "italia"
+      ],
+      "setting": "invented villa service and shrine annex",
+      "room_labels": {
+        "entry": "Vineyard Stair",
+        "passage": "Service Passage",
+        "guard": "Press Chamber",
+        "cache": "Amphora Cellar",
+        "feature": "Lararium Annex",
+        "boss": "Estate Vault"
+      },
+      "name_fragments": [
+        "Broken Lar",
+        "Black Grapes",
+        "Last Amphora"
+      ],
+      "creature_ids": [
+        "lar_familiaris",
+        "salamandra"
+      ],
+      "npc_classes": [
+        "miles",
+        "augeo"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 3",
+        "NH 2.106",
+        "Strabo 5",
+        "Ovid Fasti"
+      ],
+      "inspiration_site_ids": [
+        "misenum",
+        "campanian_vineyard_lararium"
+      ]
+    },
+    "iudaea_dungeon": {
+      "id": "iudaea_dungeon",
+      "title": "Wadi deed refuge",
+      "region_ids": [
+        "iudaea"
+      ],
+      "setting": "invented cistern-side refuge",
+      "room_labels": {
+        "entry": "Courtyard Entry",
+        "passage": "Rock Passage",
+        "guard": "Watch Room",
+        "cache": "Jar Store",
+        "feature": "Deed Alcove",
+        "boss": "Inner Reservoir"
+      },
+      "name_fragments": [
+        "Missing Deed",
+        "Dry Cistern",
+        "Lost Jar"
+      ],
+      "creature_ids": [
+        "wadi_shade"
+      ],
+      "npc_classes": [
+        "miles",
+        "mercator"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 5",
+        "Josephus Jewish War 6-7 (near contemporary)",
+        "Met World Between Empires"
+      ],
+      "inspiration_site_ids": [
+        "caesarea_maritima",
+        "wadi_deed_courtyard"
+      ]
+    },
+    "magna_graecia_dungeon": {
+      "id": "magna_graecia_dungeon",
+      "title": "Strait salvage grotto",
+      "region_ids": [
+        "magna_graecia"
+      ],
+      "setting": "coastal cave and salvage store",
+      "room_labels": {
+        "entry": "Strand Mouth",
+        "passage": "Spray Passage",
+        "guard": "Tidal Chamber",
+        "cache": "Salvage Store",
+        "feature": "Oath Niche",
+        "boss": "Deep Pool"
+      },
+      "name_fragments": [
+        "Oath Rock",
+        "Broken Oar",
+        "Salt Echo"
+      ],
+      "creature_ids": [
+        "scylla_reef_spawn",
+        "torpedo_ray",
+        "sea_nereid",
+        "dactylus_marvel"
+      ],
+      "npc_classes": [
+        "miles",
+        "mercator"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 3",
+        "Strabo 6",
+        "Ovid Metamorphoses 13-14"
+      ],
+      "inspiration_site_ids": [
+        "locri",
+        "oath_rock_strand"
+      ]
+    },
+    "mauretania_tingitana_dungeon": {
+      "id": "mauretania_tingitana_dungeon",
+      "title": "Atlantic press vault",
+      "region_ids": [
+        "mauretania_tingitana"
+      ],
+      "setting": "abandoned oil estate annex",
+      "room_labels": {
+        "entry": "Press Gate",
+        "passage": "Stone Passage",
+        "guard": "Mill Chamber",
+        "cache": "Oil Store",
+        "feature": "Weight Niche",
+        "boss": "Estate Vault"
+      },
+      "name_fragments": [
+        "Atlantic Press",
+        "Lost Weight",
+        "Red Earth"
+      ],
+      "creature_ids": [
+        "antaeus_echo",
+        "crocotta"
+      ],
+      "npc_classes": [
+        "mercator",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 5",
+        "Strabo 17.3",
+        "NH 8"
+      ],
+      "inspiration_site_ids": [
+        "volubilis",
+        "atlantic_oil_press"
+      ]
+    },
+    "mesopotamia_rome_dungeon": {
+      "id": "mesopotamia_rome_dungeon",
+      "title": "Clay-tablet archive annex",
+      "region_ids": [
+        "mesopotamia_rome"
+      ],
+      "setting": "invented mudbrick archive cellar",
+      "room_labels": {
+        "entry": "Brick Gate",
+        "passage": "Tablet Passage",
+        "guard": "Guardian Court",
+        "cache": "Clay Store",
+        "feature": "Seal Room",
+        "boss": "Inner Archive"
+      },
+      "name_fragments": [
+        "Clay Seal",
+        "Unfired Tablet",
+        "Broken Inventory"
+      ],
+      "creature_ids": [
+        "euphrates_lamassu",
+        "desert_djinn_of_syria"
+      ],
+      "npc_classes": [
+        "pontifex",
+        "mercator"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 6.29-31",
+        "Strabo 16.1",
+        "Met World Between Empires"
+      ],
+      "inspiration_site_ids": [
+        "harran",
+        "euphrates_clay_archive"
+      ]
+    },
+    "numidia_dungeon": {
+      "id": "numidia_dungeon",
+      "title": "Lion-well refuge",
+      "region_ids": [
+        "numidia"
+      ],
+      "setting": "rock-cut well annex",
+      "room_labels": {
+        "entry": "Well Gate",
+        "passage": "Rock Passage",
+        "guard": "Guard Niche",
+        "cache": "Water Store",
+        "feature": "Lion Court",
+        "boss": "Deep Well Room"
+      },
+      "name_fragments": [
+        "Lion Well",
+        "Dry Rope",
+        "Hidden Spring"
+      ],
+      "creature_ids": [
+        "numidian_lion_spirit",
+        "crocotta",
+        "iaculus"
+      ],
+      "npc_classes": [
+        "sagittarius",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 5",
+        "NH 8",
+        "Strabo 17.3"
+      ],
+      "inspiration_site_ids": [
+        "theveste",
+        "lion_well"
+      ]
+    },
+    "parthia_core_dungeon": {
+      "id": "parthia_core_dungeon",
+      "title": "Oath-brazier caravan vault",
+      "region_ids": [
+        "parthia_core"
+      ],
+      "setting": "invented caravan court annex",
+      "room_labels": {
+        "entry": "Court Gate",
+        "passage": "Brick Passage",
+        "guard": "Watch Room",
+        "cache": "Cargo Store",
+        "feature": "Brazier Room",
+        "boss": "Inner Strongroom"
+      },
+      "name_fragments": [
+        "Oath Brazier",
+        "Lost Seal",
+        "Ember Court"
+      ],
+      "creature_ids": [
+        "oath_flame_spirit",
+        "grypus"
+      ],
+      "npc_classes": [
+        "miles",
+        "mercator"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 6.29",
+        "Strabo 11,16",
+        "Met World Between Empires",
+        "Iranica Zoroastrianism"
+      ],
+      "inspiration_site_ids": [
+        "ctesiphon",
+        "oath_brazier_court"
+      ]
+    },
+    "sarmatia_dungeon": {
+      "id": "sarmatia_dungeon",
+      "title": "Kurgan outwork",
+      "region_ids": [
+        "sarmatia"
+      ],
+      "setting": "invented mound-side chambers",
+      "room_labels": {
+        "entry": "Mound Gate",
+        "passage": "Earth Passage",
+        "guard": "Guard Chamber",
+        "cache": "Tack Niche",
+        "feature": "Stag Plaque Room",
+        "boss": "Inner Chamber"
+      },
+      "name_fragments": [
+        "Seven Stags",
+        "Broken Plaque",
+        "Winter Mound"
+      ],
+      "creature_ids": [
+        "kurgan_guardian"
+      ],
+      "npc_classes": [
+        "custos",
+        "sagittarius"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 4,6",
+        "Strabo 7,11",
+        "Herodotus 4 (earlier)"
+      ],
+      "inspiration_site_ids": [
+        "borysthenes_routes",
+        "seven_stag_mounds"
+      ]
+    },
+    "serica_trade_dungeon": {
+      "id": "serica_trade_dungeon",
+      "title": "Western-route lacquer store",
+      "region_ids": [
+        "serica_trade"
+      ],
+      "setting": "invented Han-trade corridor waystation",
+      "room_labels": {
+        "entry": "Waystation Gate",
+        "passage": "Earthen Gallery",
+        "guard": "Watch Chamber",
+        "cache": "Lacquer Store",
+        "feature": "Seal Room",
+        "boss": "Inner Strongroom"
+      },
+      "name_fragments": [
+        "Lacquer Case",
+        "Cloud Seal",
+        "Last Relay"
+      ],
+      "creature_ids": [
+        "han_cloud_dragon",
+        "grypus"
+      ],
+      "npc_classes": [
+        "mercator",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 6.20",
+        "Met Age of Empires",
+        "Han tomb panel"
+      ],
+      "inspiration_site_ids": [
+        "han_western_routes",
+        "lacquer_case_inn"
+      ]
+    },
+    "syria_dungeon": {
+      "id": "syria_dungeon",
+      "title": "Caravan cistern complex",
+      "region_ids": [
+        "syria"
+      ],
+      "setting": "invented desert caravan annex",
+      "room_labels": {
+        "entry": "Caravan Gate",
+        "passage": "Cistern Passage",
+        "guard": "Watch Room",
+        "cache": "Seal Store",
+        "feature": "Storm Court",
+        "boss": "Deep Reservoir"
+      },
+      "name_fragments": [
+        "Caravan Seal",
+        "Thunder Jar",
+        "Dry Basin"
+      ],
+      "creature_ids": [
+        "hadad_storm_spirit",
+        "cerastes",
+        "desert_djinn_of_syria"
+      ],
+      "npc_classes": [
+        "mercator",
+        "miles"
+      ],
+      "population": "mixed",
+      "evidence_note": "Fictional procedural location inspired by the regional material culture and myth; not a documented archaeological site.",
+      "source_refs": [
+        "NH 5",
+        "Strabo 16.2",
+        "Met World Between Empires"
+      ],
+      "inspiration_site_ids": [
+        "palmyra_bel",
+        "caravan_seal_cistern"
+      ]
+    }
+  }
+}

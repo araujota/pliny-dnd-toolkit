@@ -148,10 +148,23 @@ class EncounterDirector:
 
     def start(self,key:str,*,player_ids:list[str]|None=None,count:int|None=None,difficulty:str="standard",
               creature_specs:list[dict]|None=None,named_ids:list[str]|None=None,
-              location_id:str|None=None,allow_nonhostile:bool=False)->dict:
+              location_id:str|None=None,allow_nonhostile:bool=False,
+              _prepared_ids:list[str]|None=None,_dungeon_key:str|None=None,_dungeon_cell:str|None=None,
+              _budget_override:int|None=None)->dict:
         if not isinstance(key,str) or not key.strip(): raise ValueError("Stable encounter key required")
         if count is not None and (type(count) is not int or not 1<=count<=12): raise ValueError("Count must be 1–12 or omitted")
         named_ids=named_ids or []
+        cursor=self.gs.get("active_dungeon")
+        if cursor:
+            dungeon=self.dungeons[cursor["key"]];cell=dungeon["cells"][cursor["cell_id"]]
+            if (_dungeon_key!=cursor["key"] or _dungeon_cell!=cursor["cell_id"] or
+                not _prepared_ids or _prepared_ids!=cell["enemy_ids"] or key!=cell["encounter_key"] or
+                player_ids!=dungeon["party_ids"] or _budget_override!=cell["budget"] or
+                named_ids or creature_specs is not None or count is not None or allow_nonhostile or location_id or
+                difficulty!=("boss" if cell["kind"]=="boss" else "standard")):
+                raise ValueError("Use the active dungeon cell's fixed encounter")
+        elif _prepared_ids is not None or _dungeon_key is not None or _dungeon_cell is not None or _budget_override is not None:
+            raise ValueError("Prepared enemies belong to the active dungeon")
         if player_ids is None:
             active=self.campaign["characters"].get("active_character_id")
             player_ids=[active] if active else []
@@ -167,10 +180,11 @@ class EncounterDirector:
         if any(e["state"]["status"]=="active" for e in self.encounters.values()):
             raise ValueError("Finish the active encounter before starting another")
         players=[self.factory.player(self.cid,self._pc(pid),self.region) for pid in player_ids]
-        if any(p.hp_current==0 for p in players): raise ValueError("Defeated player cannot start a new combat")
-        budget=self._budget(players,difficulty)
+        if (_prepared_ids is None and any(p.hp_current<=0 for p in players)) or all(p.hp_current<=0 for p in players):
+            raise ValueError("No eligible party for new combat")
+        budget=self._budget(players,difficulty) if _budget_override is None else _budget_override
         selected_count=count
-        if selected_count is None:
+        if selected_count is None and _prepared_ids is None:
             values=[v["xp"] for x in self.world.region_creatures(self.region)
                     if x["definition"]["encounter_profile"]["default_hostile_candidate"]
                     for v in x["definition"]["encounter_profile"]["variants"].values() if v["xp"]<=budget]
@@ -181,10 +195,13 @@ class EncounterDirector:
         enemies=[]
         for id in named_ids:
             npc=self.actor(id)
-            if npc.character_type!="npc" or npc.profile.get("kind")!="named" or npc.region_id!=self.region or npc.hp_current<=0:
+            if npc.character_type!="npc" or npc.profile.get("kind")!="named" or npc.region_id!=self.region or npc.hp_current<=0 or npc.profile.get("dungeon_key"):
                 raise ValueError("Named opponent is not an available living NPC in this region")
             enemies.append(npc)
-        if creature_specs is None:
+        if _prepared_ids is not None:
+            enemies.extend(self.actor(i) for i in _prepared_ids)
+            specs=[]
+        elif creature_specs is None:
             # A pure named encounter should not unexpectedly add random beasts.
             specs=[] if named_ids else [{"creature_id":cid,"rank":rank} for cid,rank in self._regional_group(key,selected_count,budget,location_id)]
         else:
@@ -202,6 +219,8 @@ class EncounterDirector:
                "manual_composition":creature_specs is not None or bool(named_ids),"events":[],
                "action_receipts":{},"turn_receipts":{},"turn_usage":{},"action_uses":{},
                "party_ids":player_ids,"enemy_ids":[a.id for a in enemies]}
+        if _prepared_ids is not None:
+            entry.update(dungeon_key=_dungeon_key,dungeon_cell=_dungeon_cell)
         if entry["estimated_total_xp"] < budget*0.65:
             entry["difficulty_warning"]="Available local threats are substantially below the requested budget; consider a named boss, more combatants, or a different setting."
         elif entry["estimated_total_xp"] > budget:
@@ -211,6 +230,12 @@ class EncounterDirector:
         engine=self._engine(entry,False)
         state=engine.start_combat(stable_id("enc",self.cid,key),self.cid,[
             {"character_id":a.id,"side":"pc" if a.character_type=="pc" else "npc","dex_modifier":modifier(a.ability_scores.dexterity),"hp_at_start":a.hp_current} for a in all_actors])
+        # A dungeon's original party stays fixed even when some members are
+        # downed in a previous room. Never let a zero-HP actor take a turn.
+        for a in all_actors:
+            if a.hp_current<=0: engine.mark_defeated(state.id,a.id)
+        if state.status=="active" and state.current_combatant.is_defeated:
+            engine.advance_turn(state.id)
         entry["state"]=state.to_dict()
         for a in all_actors: self._save_actor(a)
         self.encounters[key]=entry
@@ -237,8 +262,12 @@ class EncounterDirector:
             specs=[{"creature_id":cid,"rank":rank} for cid,rank in self._regional_group(key,bodyguards,rem,location_id)]
         return self.start(key,player_ids=player_ids,difficulty="boss",named_ids=[npc["id"]],creature_specs=specs,location_id=location_id)
 
-    def dungeon_encounter(self,dungeon_key:str,room:int,*,player_ids:list[str]|None=None,count:int=1)->dict:
+    def dungeon_encounter(self,dungeon_key:str,room:int,*,player_ids:list[str]|None=None,count:int|None=None)->dict:
         dungeon=self.dungeons[dungeon_key]
+        if dungeon.get("schema_version")==2:
+            return self.dungeon().fight(dungeon_key,room,player_ids=player_ids,count=count)
+        if self.gs.get("active_dungeon"): raise ValueError("Leave active procedural dungeon first")
+        count=1 if count is None else count
         if self.region!=dungeon["request"]["region_id"]: raise ValueError("Dungeon outside current region")
         cell=next((x for x in dungeon["containers"].values() if x["room"]==room),None)
         if not cell: raise ValueError("Unknown dungeon room")
@@ -405,6 +434,8 @@ class EncounterDirector:
                  "temp_hp_before":temp_before,"temp_hp_after":target.temp_hp,"rolls":roll_info,"defeated":target.hp_current==0,
                  "encounter_status":state.status,"reborn":reborn,"already_applied":False}
         e["action_receipts"][action_key]=receipt
+        if e.get("dungeon_key"):
+            self.dungeon().sync(self.dungeons[e["dungeon_key"]]["cells"][e["dungeon_cell"]])
         e["events"].append({"event_type":"action_resolved","payload":deepcopy(receipt)})
         # Normalize enum values so identical receipt is returned after reload.
         return json.loads(json.dumps(receipt))
@@ -427,7 +458,10 @@ class EncounterDirector:
 
     def finish(self,key:str)->dict:
         """Explicit disengagement; does not grant victory or synthesize loot."""
-        e=self.encounters[key];engine=self._engine(e);state=engine.end_combat(e["state"]["id"])
+        e=self.encounters[key]
+        if e.get("dungeon_key"):
+            return self.dungeon().retreat(e)
+        engine=self._engine(e);state=engine.end_combat(e["state"]["id"])
         e["state"]=state.to_dict()
         # Remove only temporary encounter conditions after disengagement.
         for id in e["party_ids"]+e["enemy_ids"]:
@@ -442,6 +476,10 @@ class EncounterDirector:
         if enemy_id not in e["enemy_ids"] or recipient_id not in e["party_ids"]:
             raise ValueError("Opponent and recipient must belong to encounter")
         if enemy_id in self.claims: return {**deepcopy(self.claims[enemy_id]),"already_claimed":True}
+        if e.get("dungeon_key"):
+            dungeon,cursor,cell=self.dungeon()._current(e["dungeon_key"])
+            if cell["id"]!=e["dungeon_cell"]: raise ValueError("Return to the defeated enemy's cell")
+        elif self.gs.get("active_dungeon"): raise ValueError("Leave the current dungeon before outdoor loot")
         if self.region!=e["region_id"]: raise ValueError("Return to encounter region to recover loot")
         if e["state"]["status"]!="completed": raise ValueError("Finish encounter before recovering loot")
         if not accessible_remains: raise ValueError("Narrator must establish access to the remnant or possessions")
@@ -465,6 +503,7 @@ class EncounterDirector:
         return deepcopy(receipt)
 
     def create_dungeon(self,key:str,location_id:str,*,tier:int=1,rooms:int=3)->dict:
+        if self.gs.get("active_dungeon"): raise ValueError("Leave active procedural dungeon first")
         if not isinstance(key,str) or not key.strip() or type(tier) is not int or not 1<=tier<=4 or type(rooms) is not int or not 1<=rooms<=12:
             raise ValueError("Dungeon needs a stable key, tier 1–4, and 1–12 rooms")
         site=self.world.lookup("location",location_id)
@@ -483,7 +522,11 @@ class EncounterDirector:
         return deepcopy(d)
 
     def dungeon_loot(self,key:str,container_id:str,recipient_id:str,*,accessible:bool)->dict:
-        d=self.dungeons[key];cell=d["containers"][container_id]
+        d=self.dungeons[key]
+        if d.get("schema_version")==2:
+            return self.dungeon().claim(key,container_id,recipient_id,accessible=accessible)
+        if self.gs.get("active_dungeon"): raise ValueError("Leave active procedural dungeon first")
+        cell=d["containers"][container_id]
         if cell["receipt"] is not None: return {**deepcopy(cell["receipt"]),"already_claimed":True}
         if cell.get("encounter_key"):
             encounter=self.encounters[cell["encounter_key"]]
@@ -502,3 +545,30 @@ class EncounterDirector:
         receipt={"dungeon_key":key,"container_id":container_id,"region_id":d["request"]["region_id"],"recipient_id":recipient_id,"loot":loot.to_dict(),"summary":summary,"already_claimed":False}
         cell["receipt"]=receipt
         return deepcopy(receipt)
+
+
+    def dungeon(self):
+        from dm_engine.dungeon import DungeonDirector
+        return DungeonDirector(self)
+
+    def discover_dungeon(self,key,**options):
+        return self.dungeon().discover(key,**options)
+
+    def generate_dungeon(self,key,**options):
+        return self.dungeon().generate(key,**options)
+
+    def enter_dungeon(self,key):
+        return self.dungeon().enter(key)
+
+    def move_dungeon(self,key,destination):
+        return self.dungeon().move(key,destination)
+
+    def leave_dungeon(self):
+        return self.dungeon().exit()
+
+    def note_dungeon(self,key,text):
+        return self.dungeon().note(key,text)
+
+
+    def rest_dungeon(self,dungeon_key,rest_key,**options):
+        return self.dungeon().rest(dungeon_key,rest_key,**options)

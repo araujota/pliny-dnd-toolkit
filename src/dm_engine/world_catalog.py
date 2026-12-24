@@ -25,6 +25,7 @@ class WorldCatalog:
         "source": ("world/research_bible.json", "sources"),
         "location": ("world/research_bible.json", "locations"),
         "faction": ("world/research_bible.json", "factions"),
+        "dungeon_type": ("world/dungeon_types.json", "types"),
         "creature": ("world/natural_history.json", "creatures"),
         "resource": ("world/natural_history.json", "resources"),
         "phenomenon": ("world/natural_history.json", "phenomena"),
@@ -173,6 +174,10 @@ class WorldCatalog:
 
     def regional_content(self, region_id: str, kind: str) -> list[dict[str, Any]]:
         """Resolve stable IDs from the regional bible rather than invent recommendations."""
+        if kind == "dungeon_type":
+            self.lookup("region",region_id)
+            return [{"id":key,"definition":deepcopy(row)} for key,row in sorted(self._entries(kind).items())
+                    if region_id in row["region_ids"] or "all" in row["region_ids"]]
         keys = {"creature": "creature_ids", "magic_item": "magic_item_ids",
                 "item": "trade_good_ids", "patron": "patron_ids", "spell": "spell_ids",
                 "people": "culture_ids", "hybrid": "hybrid_ids",

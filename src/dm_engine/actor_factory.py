@@ -190,9 +190,10 @@ class ActorFactory:
                 actions[item_id]["ammo_item_id"]="sling_stone_unit" if item_id=="sling" else "arrow_bundle_unit"
             if ranged and "thrown" in props:
                 actions[item_id]["consumes_weapon"]=True
-        if not actions or class_id=="monachus":
-            die = "1d4" if class_id!="monachus" or level<5 else "1d6" if level<11 else "1d8" if level<17 else "1d10"
-            actions["unarmed"]={"name":"Unarmed strike","resolution":"single_attack_roll","attack_ability":"dexterity" if class_id=="monachus" else "strength","damage_ability":"dexterity" if class_id=="monachus" else "strength","proficiency_bonus":pb,"damage_dice":die,"damage_type":"bludgeoning","range_ft":5,"target_count":1,"source":"weapon"}
+        # Every character retains a fallback when ammunition or a thrown
+        # weapon is exhausted. No new inventory is created.
+        die = "1d4" if class_id!="monachus" or level<5 else "1d6" if level<11 else "1d8" if level<17 else "1d10"
+        actions["unarmed"]={"name":"Unarmed strike","resolution":"single_attack_roll","attack_ability":"dexterity" if class_id=="monachus" else "strength","damage_ability":"dexterity" if class_id=="monachus" else "strength","proficiency_bonus":pb,"damage_dice":die,"damage_type":"bludgeoning","range_ft":5,"target_count":1,"source":"weapon"}
         return actions
 
     def spell_actions(self, ids: list[str], casting_ability: str | None) -> dict:

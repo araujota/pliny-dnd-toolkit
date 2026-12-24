@@ -313,6 +313,35 @@ def validate_encounter_data(errors: list[str]) -> None:
             errors.append(f"Orphaned exclusive creature item {iid}")
 
 
+def validate_dungeon_types(errors: list[str]) -> None:
+    data=load_json(WORLD_DIR/"dungeon_types.json")
+    types=data.get("types",{})
+    regions=load_json(WORLD_DIR/"regions.json").get("regions",{})
+    creatures=load_json(WORLD_DIR/"natural_history.json").get("creatures",{})
+    classes=load_json(RULES_DIR/"npc_generation.json").get("classes",{})
+    regional=set()
+    for key,row in types.items():
+        try:
+            assert row["id"]==key and row["title"] and row["setting"] and row["evidence_note"]
+            ids=set(row["region_ids"])
+            assert ids and (ids=={"all"} or len(ids)==1 and ids<=set(regions))
+            if ids!={"all"}:
+                regional.update(ids)
+                assert row["creature_ids"], "regional type has no thematic inhabitants"
+            assert set(row["room_labels"])=={"entry","passage","guard","cache","feature","boss"}
+            assert all(row["room_labels"].values()) and len(row["name_fragments"])>=3
+            assert row["population"] in {"mixed","human"}
+            assert row["npc_classes"] and set(row["npc_classes"])<=set(classes)
+            for cid in row["creature_ids"]:
+                creature=creatures[cid]
+                assert creature["encounter_profile"]["default_hostile_candidate"], cid
+                assert ids<=set(creature["region_ids"]) or "all" in creature["region_ids"], cid
+        except (AssertionError, KeyError, TypeError) as exc:
+            errors.append(f"Dungeon type {key}: invalid definition or reference {exc}")
+    if data.get("schema_version")!=1 or regional!=set(regions) or not any(r.get("region_ids")==["all"] for r in types.values()):
+        errors.append("Dungeon types: need a regional type for every region and common types")
+
+
 def main() -> int:
     """Run all validations. Returns 0 on success, 1 on failure."""
     errors: list[str] = []
@@ -324,6 +353,7 @@ def main() -> int:
     validate_languages(errors)
     validate_loot(errors)
     validate_encounter_data(errors)
+    validate_dungeon_types(errors)
 
     if errors:
         print(f"VALIDATION FAILED: {len(errors)} error(s)")

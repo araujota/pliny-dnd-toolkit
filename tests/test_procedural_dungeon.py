@@ -1,0 +1,440 @@
+"""Procedural dungeon contract: authored types, bounded topology, frozen state,
+all party sizes, delayed rewards, and transactional public entry points."""
+from collections import Counter, deque
+from copy import deepcopy
+import json
+import random
+from pathlib import Path
+import shutil
+
+import pytest
+
+from campaign_mode_manager import CampaignModeManager
+from dm_engine.dungeon import SIZE_BANDS, RARITIES, build_graph, distances, load_types
+from dm_engine.encounter_director import EncounterDirector
+from dm_engine.loot import LootGenerator
+from dm_engine.rng import RNGService
+from dm_engine.world_catalog import WorldCatalog
+from test_regional_combat import new_campaign, ALLOC
+
+DATA=Path(__file__).resolve().parents[1]/"data"
+WORLD=WorldCatalog(DATA)
+REGIONS=WORLD.ids("region")
+TYPES=load_types(DATA)
+
+def campaign(region,level,party_size,seed):
+    c=new_campaign(region,level,seed)
+    hero=c["characters"]["roster"][0]
+    for i in range(1,party_size):
+        c["characters"]["roster"].append({**deepcopy(hero),"character_id":f"hero-{i}","character_name":f"Other {i}"})
+    return c,[p["character_id"] for p in c["characters"]["roster"]]
+
+def test_thousands_of_bounded_linked_cell_graphs():
+    for size,(lo,hi) in SIZE_BANDS.items():
+        loops={"small":0,"medium":1,"large":2}[size]
+        for n in range(lo,hi+1):
+            for seed in range(128):
+                graph,far=build_graph(n,size,random.Random(seed))
+                assert len(graph)==n and len(graph["1"])==len(graph[far])==1
+                assert len(distances(graph,"1"))==n and max(distances(graph,"1").values())<=7
+                assert all(1<=len(v)<=3 and len(v)==len(set(v)) and k not in v for k,v in graph.items())
+                assert all(a in graph[b] for a,edges in graph.items() for b in edges)
+                assert n-1<=sum(map(len,graph.values()))//2<=n-1+loops
+                assert far==max((k for k,v in graph.items() if len(v)==1 and k!="1"),key=lambda n:(distances(graph,"1")[n],int(n)))
+                assert build_graph(n,size,random.Random(seed))==(graph,far)
+
+@pytest.mark.parametrize("region",REGIONS)
+@pytest.mark.parametrize("size,level,party_size",[("small",1,1),("medium",7,3),("large",20,6),("large",4,2)])
+def test_each_region_thematic_content_budget_and_no_prerolled_chest(region,size,level,party_size):
+    c,ids=campaign(region,level,party_size,79)
+    d=EncounterDirector(c,DATA); service=d.dungeon()
+    assert len(service.available_types())==5
+    assert not d.dungeons and not d.actors
+    typ=region+"_dungeon"
+    row=service.generate("map",type_id=typ,size=size,player_ids=ids)
+    assert service.generate("map",type_id=typ,size=size,player_ids=ids)==row
+    assert row["region_id"]==region and row["type_id"]==typ and row["name"]
+    assert row["party_ids"]==ids and row["party_levels"]=={p:level for p in ids}
+    assert SIZE_BANDS[size][0]<=row["cell_count"]<=SIZE_BANDS[size][1]
+    assert len(row["cells"])==row["cell_count"] and len(row["containers"])<=6
+    assert any(cell["kind"]=="cache" for cell in row["cells"].values())
+    assert not row["cells"]["1"]["enemy_ids"] and not row["cells"]["1"]["container_ids"]
+    assert sum(bool(x["enemy_ids"]) for x in row["cells"].values())<=8
+    if size=="large":
+        assert row["boss_cell"] and row["cells"][row["boss_cell"]]["container_ids"]
+    if row["boss_cell"]:
+        boss=row["cells"][row["boss_cell"]]
+        assert len(boss["links"])==1 and boss["kind"]=="boss"
+        assert boss["planned_enemies"][0]["boss"] and boss["planned_enemies"][0]["kind"]=="named"
+    all_ids=[]
+    for cid,cell in row["cells"].items():
+        assert cell["label"]==TYPES[typ]["room_labels"][cell["kind"]]
+        assert not cell["visited"] and cell["visits"]==0
+        assert len(cell["enemy_ids"])<=6 and len(cell["container_ids"])<=1
+        assert cell["estimated_xp"]==sum(s["xp"] for s in cell["planned_enemies"])
+        assert cell["estimated_xp"]<=cell["budget"]
+        assert cell["budget_warning"]==bool(cell["enemy_ids"] and cell["estimated_xp"]<.60*cell["budget"])
+        all_ids.extend(cell["enemy_ids"])
+        for enemy in cell["planned_enemies"]:
+            actor=d.actor(enemy["id"])
+            assert actor.region_id==region and actor.profile["dungeon_cell"]==cid
+            assert actor.hp_max==enemy["hp"] and actor.ac==enemy["ac"]
+            assert actor.hp_current==actor.hp_max
+            if enemy["kind"]=="creature":
+                assert enemy["creature_id"] in TYPES[typ]["creature_ids"]
+                assert WORLD.creature_profile(enemy["creature_id"])["default_hostile_candidate"]
+            else:
+                assert actor.class_id in TYPES[typ]["npc_classes"]
+                assert actor.race_id in d.factory.region_races(region)
+        for bid in cell["container_ids"]:
+            box=row["containers"][bid]
+            assert box["cell_id"]==cid and box["receipt"] is None
+            assert "loot" not in box and "item_id" not in box
+            assert box["rarity"] in RARITIES
+            max_index=2 if level<5 else 3 if level<11 else 4 if level<17 else 5
+            assert RARITIES.index(box["rarity"])<=max_index
+            if box["rarity"]!="mundane":
+                assert d.loot._magic_candidates(box["rarity"],region,strict_region=True)
+            loot=LootGenerator(RNGService(d.seed)).roll_container_loot(box["type"],region,"dungeon-v2:map",bid,strict_region=True,planned_rarity=box["rarity"])
+            assert [i["rarity"] for i in loot.magic_items]==([] if box["rarity"]=="mundane" else [box["rarity"]])
+            theme=d.loot._get_region_theme(region)
+            assert all(i["item_id"] in theme["trade_goods"] for i in loot.items)
+            assert all(i["item_id"] in theme["magic_item_ids"] for i in loot.magic_items)
+    assert len(set(all_ids))==len(all_ids)==len(d.actors)
+    assert EncounterDirector(json.loads(json.dumps(c)),DATA).dungeon().sheet("map")["cells"]==row["cells"]
+
+@pytest.mark.parametrize("region",REGIONS)
+def test_common_types_in_every_region(region):
+    c,ids=campaign(region,3,2,1)
+    d=EncounterDirector(c,DATA)
+    for typ in ("bandit_hideout","abandoned_storehouse","natural_cavern","border_redoubt"):
+        a=d.dungeon().generate(typ,type_id=typ,size="small",player_ids=ids)
+        for cell in a["cells"].values():
+            for enemy in cell["planned_enemies"]:
+                assert d.actor(enemy["id"]).region_id==region
+                if TYPES[typ]["population"]=="human": assert enemy["kind"]=="named"
+    assert len(d.dungeons)==4
+
+def test_discovery_roll_no_world_prepopulation_and_retry():
+    c,ids=campaign("italia",2,1,79);d=EncounterDirector(c,DATA);svc=d.dungeon()
+    assert not d.dungeons
+    # Verify deterministic search stream outcomes, while avoiding creation on
+    # every roll here; successes/failures go through the real API below.
+    rolls=[svc.rng(f"event{i}","discovery").randint(1,20) for i in range(1000)]
+    assert .16<sum(x<=4 for x in rolls)/len(rolls)<.24
+    for i in [rolls.index(x) for x in (1,4,5,20)]:
+        key=f"event{i}"
+        result=svc.discover(key,player_ids=ids)
+        assert result["roll"]==rolls[i]
+        assert result["discovered"]==(rolls[i]<=4)
+        assert svc.discover(key,player_ids=ids)==result
+        if result["discovered"]:
+            assert result["dungeon_key"] in d.dungeons
+        else:
+            assert result["dungeon_key"] is None
+    assert len(d.dungeons)==2
+    restored=EncounterDirector(json.loads(json.dumps(c)),DATA).dungeon()
+    assert restored.discover("event"+str(rolls.index(5)),player_ids=ids)["discovered"] is False
+
+def test_seed_variation_and_strength_scaling():
+    rows=[]
+    for level,party in ((1,1),(5,1),(5,4),(20,4)):
+        c,ids=campaign("italia",level,party,21);d=EncounterDirector(c,DATA)
+        a=d.dungeon().generate("same",size="large",type_id="italia_dungeon",player_ids=ids)
+        rows.append((sum(x["estimated_xp"] for x in a["cells"].values()),sum(len(x["enemy_ids"]) for x in a["cells"].values())))
+    assert [x[0] for x in rows]==sorted({x[0] for x in rows})
+    assert rows[2][1]>rows[1][1]
+    c,ids=campaign("italia",5,3,24);d=EncounterDirector(c,DATA);svc=d.dungeon()
+    a=svc.generate("same",player_ids=ids);b=svc.generate("other",player_ids=ids)
+    assert a["name"]!=b["name"]
+    assert not set(a["containers"])&set(b["containers"])
+    assert not {i for cell in a["cells"].values() for i in cell["enemy_ids"]}&{i for cell in b["cells"].values() for i in cell["enemy_ids"]}
+    with pytest.raises(ValueError):svc.generate("same",size="large",player_ids=ids)
+    with pytest.raises(ValueError):svc.generate("foreign",type_id="aegyptus_dungeon")
+    with pytest.raises(ValueError):svc.generate("foreign-location",location_id="meroe")
+
+def path_to(row,source,target):
+    q=deque([(source,[])])
+    seen={source}
+    while q:
+        cell,steps=q.popleft()
+        if cell==target:return steps
+        for n in row["cells"][cell]["links"]:
+            if n not in seen:
+                seen.add(n);q.append((n,steps+[n]))
+    raise AssertionError("unreachable")
+
+@pytest.fixture
+def mgr(tmp_path):
+    shutil.copytree(DATA,tmp_path/"data")
+    shutil.copytree(DATA.parent/"campaigns/templates",tmp_path/"campaigns/templates")
+    m=CampaignModeManager(tmp_path);m.create_campaign("Dungeon",starting_region="aethiopia_kush",master_seed=79)
+    ids=[]
+    for i in range(3):
+        row=m.create_character(f"PC {i}","miles","romani",ability_scores=ALLOC,character_level=8,
+             equipment=["gladius","lorica_hamata","scutum"])
+        ids.append(row["character_id"])
+    return m,ids
+
+def fight_manager(m,key,pass_enemies=True):
+    # Real damage/turns through the public API, enemy turns may pass in this
+    # deterministic integration test. Stress script uses both sides' actions.
+    for n in range(600):
+        e=m.get_mechanical_encounter(key);s=e["state"]
+        if s["status"]=="completed":return e
+        cur=s["combatants"][s["current_turn_index"]]["character_id"];actor=e["actors"][cur]
+        if cur in e["party_ids"] or not pass_enemies:
+            opponents=e["enemy_ids"] if cur in e["party_ids"] else e["party_ids"]
+            target=next(i for i in opponents if e["actors"][i]["hp_current"]>0)
+            actions=[k for k,v in actor["actions"].items() if v["resolution"]=="single_attack_roll" and v["range_ft"]>=5]
+            for act in actions:
+                try:
+                    m.resolve_combat_action(key,f"a:{n}:{s['current_round']}:{cur}",cur,target,act,distance_ft=5)
+                    break
+                except ValueError:continue
+        after=m.get_mechanical_encounter(key)["state"]
+        if after["status"]=="active":
+            m.advance_combat_turn(key,f"t:{n}:{after['current_round']}:{cur}",actor_id=cur,round_no=after["current_round"])
+    raise AssertionError("combat did not complete")
+
+def test_manager_navigation_retreat_resume_reload_loot_and_narration(mgr):
+    m,ids=mgr;cid=m.active_campaign_id
+    d=m.generate_dungeon("granary",type_id="aethiopia_kush_dungeon",size="small",player_ids=ids,location_id="meroe")
+    assert d["anchor"]["relationship"].startswith("nearby fictional")
+    assert not m.active_campaign["game_state"].get("active_dungeon")
+    box=next(iter(d["containers"]))
+    with pytest.raises(ValueError):m.claim_dungeon_loot("granary",box,accessible=True)
+    m.enter_dungeon("granary")
+    assert m.get_dungeon_room()["current_cell"]["id"]=="1"
+    assert "Ground-truth links" in m.get_turn_context(budget_tokens=100)
+    assert "Active dungeon" in m.get_turn_context()
+    before=deepcopy(m.active_campaign)
+    with pytest.raises(ValueError):m.set_current_region("italia")
+    with pytest.raises(ValueError):m.get_turn_context(region_id="italia")
+    with pytest.raises(ValueError):m.move_dungeon("teleport","999")
+    with pytest.raises(ValueError):m.claim_container_loot("invented-chest","small_chest")
+    with pytest.raises(ValueError):m.start_regional_encounter("invented")
+    with pytest.raises(ValueError):m.generate_dungeon("invented")
+    with pytest.raises(ValueError):m.claim_dungeon_loot("granary",box,accessible=True)
+    assert m.active_campaign==before
+    # Traverse to closest enemy through quiet cells.
+    guard=min((c for c in d["cells"].values() if c["enemy_ids"]),key=lambda c:len(path_to(d,"1",c["id"])))
+    steps=path_to(d,"1",guard["id"])
+    for j,to in enumerate(steps):
+        res=m.move_dungeon(f"walk{j}",to)
+        assert res["destination"]==to
+        assert m.move_dungeon(f"walk{j}",to)["already_applied"]
+    cell=m.get_dungeon_room()["current_cell"]
+    assert cell["id"]==guard["id"] and cell["enemy_ids"]==guard["enemy_ids"]
+    assert all(a["id"] in m.get_turn_context() for a in cell["planned_enemies"])
+    with pytest.raises(ValueError):m.leave_dungeon()
+    with pytest.raises(ValueError):m.start_dungeon_encounter("granary",int(cell["id"]),count=len(cell["enemy_ids"])+1)
+    encounter=m.start_dungeon_encounter("granary",int(cell["id"]));key=encounter["key"]
+    assert encounter["enemy_ids"]==cell["enemy_ids"]
+    with pytest.raises(ValueError):m.move_dungeon("during-combat",m.get_dungeon_room()["retreat_to"])
+    # At least one actual action before retreat, preserving actor state.
+    s=encounter["state"];cur=s["combatants"][s["current_turn_index"]]["character_id"]
+    actor=m.get_mechanical_actor(cur)
+    target=next(iter(encounter["enemy_ids"] if cur in ids else ids))
+    aid=next(k for k,v in actor["actions"].items() if v["resolution"]=="single_attack_roll" and v["range_ft"]>=5)
+    m.resolve_combat_action(key,"before-retreat",cur,target,aid,distance_ft=5)
+    before_hp={i:m.get_mechanical_actor(i)["hp_current"] for i in ids+cell["enemy_ids"]}
+    m.finish_mechanical_encounter(key)
+    assert m.get_mechanical_encounter(key)["state"]["status"]=="suspended"
+    retreat=m.get_dungeon_room()["retreat_to"]
+    m.move_dungeon("retreat",retreat)
+    m.exit_mode();m.enter_mode(cid)
+    assert m.get_dungeon_room()["current_cell"]["id"]==retreat
+    m.move_dungeon("reenter",cell["id"])
+    assert m.get_dungeon_room()["current_cell"]["status"]=="retreated"
+    assert m.start_dungeon_encounter("granary",int(cell["id"]))["state"]["status"]=="active"
+    assert {i:m.get_mechanical_actor(i)["hp_current"] for i in before_hp}==before_hp
+    assert m.resolve_combat_action(key,"before-retreat",cur,target,aid,distance_ft=5)["already_applied"]
+    result=fight_manager(m,key)
+    assert all(m.get_mechanical_actor(i)["hp_current"]==0 for i in cell["enemy_ids"])
+    assert m.get_dungeon_room()["current_cell"]["status"]=="cleared"
+    assert m.start_dungeon_encounter("granary",int(cell["id"]))["state"]["status"]=="completed"
+    # Exact graph cannot be altered by combat/narrative.
+    m.note_dungeon("local-event","The keeper's record was recovered.")
+    assert m.note_dungeon("local-event","The keeper's record was recovered.")["cell_id"]==cell["id"]
+    # Reach a registered cache, fighting through any blockers.
+    target_cell=d["containers"][box]["cell_id"]
+    for j,to in enumerate(path_to(d,cell["id"],target_cell)):
+        m.move_dungeon(f"treasure-walk{j}",to)
+        here=m.get_dungeon_room()["current_cell"]
+        if here["status"]=="unresolved":
+            e=m.start_dungeon_encounter("granary",int(to))
+            fight_manager(m,e["key"])
+    if m.get_dungeon_room()["current_cell"]["status"]=="unresolved":
+        e=m.start_dungeon_encounter("granary",int(target_cell));fight_manager(m,e["key"])
+    with pytest.raises(ValueError):m.claim_dungeon_loot("granary",box,accessible=False)
+    loot=m.claim_dungeon_loot("granary",box,accessible=True,recipient_id=ids[0])
+    assert loot["rarity"]==d["containers"][box]["rarity"]
+    inv=deepcopy(m.get_mechanical_actor(ids[0])["inventory"])
+    m.exit_mode();m.enter_mode(cid)
+    assert m.claim_dungeon_loot("granary",box,accessible=True,recipient_id=ids[0])["already_claimed"]
+    assert m.get_mechanical_actor(ids[0])["inventory"]==inv
+    current=m.get_dungeon_map("granary")
+    assert current["cells"][cell["id"]]["notes"]==["The keeper's record was recovered."]
+    assert {k:v["links"] for k,v in current["cells"].items()}=={k:v["links"] for k,v in d["cells"].items()}
+    # Exit must follow links, even after reload; no fresh enemies or chest.
+    for j,to in enumerate(path_to(d,target_cell,"1")):
+        m.move_dungeon(f"exit-walk{j}",to)
+        here=m.get_dungeon_room()["current_cell"]
+        if here["status"]=="unresolved":
+            e=m.start_dungeon_encounter("granary",int(to));fight_manager(m,e["key"])
+    assert m.leave_dungeon()["exited"]
+    assert "Active dungeon:" not in m.get_turn_context()
+    m.enter_dungeon("granary")
+    assert m.get_dungeon_map("granary")["containers"][box]["receipt"] is not None
+    assert m.get_dungeon_map("granary")["entry_count"]==2
+
+def test_random_size_and_boss_rates_and_no_duplicate_names():
+    c,ids=campaign("italia",3,1,123);d=EncounterDirector(c,DATA);svc=d.dungeon()
+    sizes=Counter();bosses=Counter();local=0;names=set()
+    for i in range(180):
+        row=svc.generate(f"opportunity-{i}",player_ids=ids)
+        sizes[row["size"]]+=1
+        bosses[row["size"]]+=bool(row["boss_cell"])
+        local+=row["type_id"]=="italia_dungeon"
+        assert row["name"] not in names
+        names.add(row["name"])
+        assert row["size"]==("small" if row["size_roll"]<=11 else "medium" if row["size_roll"]<=17 else "large")
+    assert .42<sizes["small"]/180<.68
+    assert .15<sizes["medium"]/180<.44
+    assert .07<sizes["large"]/180<.24
+    assert bosses["large"]==sizes["large"]
+    assert 0<bosses["small"]<sizes["small"] and 0<bosses["medium"]<sizes["medium"]
+    assert .52<local/180<.79
+
+def test_rest_spends_dice_and_preserves_dungeon_state_and_partial_party():
+    c,ids=campaign("italia",5,3,15);d=EncounterDirector(c,DATA);svc=d.dungeon()
+    row=svc.generate("rest",type_id="bandit_hideout",size="small",player_ids=ids)
+    svc.enter("rest")
+    before_map=deepcopy(row["cells"])
+    hero=d.actor(ids[0]);hero.hp_current=1;d._save_actor(hero)
+    down=d.actor(ids[1]);down.hp_current=0;d._save_actor(down)
+    c["game_state"]["game_time"]={"day_of_week":"Friday","hour":24,"season":"summer"}
+    initial=deepcopy(d.actor(ids[0]).to_dict())
+    with pytest.raises(ValueError):svc.rest("rest","bad",hit_dice={ids[0]:6})
+    assert d.actor(ids[0]).to_dict()==initial
+    receipt=svc.rest("rest","recovery",hit_dice={ids[0]:2})
+    assert d.actor(ids[0]).hit_dice_current==3
+    assert d.actor(ids[1]).hp_current==0
+    assert svc.rest("rest","recovery",hit_dice={ids[0]:2})["already_applied"]
+    assert c["game_state"]["game_time"]["hour"]==1 and c["game_state"]["game_time"]["day_of_week"]=="Saturday"
+    with pytest.raises(ValueError):svc.rest("rest","recovery",hit_dice={ids[0]:1})
+    with pytest.raises(ValueError):svc.rest("rest","camp",kind="long")
+    cell=next(iter(row["cells"]["1"]["links"]))
+    svc.move("out",cell)
+    if row["cells"][cell]["enemy_ids"]:
+        with pytest.raises(ValueError):svc.rest("rest","hostile")
+        e=svc.fight("rest",int(cell))
+        member=next(a for a in e["state"]["combatants"] if a["character_id"]==ids[1])
+        assert member["is_defeated"]
+        svc.retreat(d.encounters[e["key"]])
+    svc.move("back","1");svc.exit()
+    camp=svc.rest("rest","camp",kind="long")
+    assert camp["hours"]==8 and d.actor(ids[0]).hp_current==d.actor(ids[0]).hp_max
+    assert d.actor(ids[0]).hit_dice_current==5 and d.actor(ids[1]).hp_current==0
+    assert svc.rest("rest","camp",kind="long")["already_applied"]
+    with pytest.raises(ValueError):svc.rest("rest","camp2",kind="long")
+    assert c["game_state"]["dungeon_rest_hours"]==9
+    assert {k:v["enemy_ids"] for k,v in svc.sheet("rest")["cells"].items()}=={k:v["enemy_ids"] for k,v in before_map.items()}
+    assert {k:v["links"] for k,v in svc.sheet("rest")["cells"].items()}=={k:v["links"] for k,v in before_map.items()}
+    assert all(b["receipt"] is None for b in svc.sheet("rest")["containers"].values())
+    assert "unarmed" in d.actor(ids[0]).actions
+
+def test_catalog_types_and_protected_world_anchor():
+    assert len(WORLD.ids("dungeon_type"))==36
+    for region in REGIONS:
+        rows=WORLD.regional_content(region,"dungeon_type")
+        assert len(rows)==5 and any(row["id"]==region+"_dungeon" for row in rows)
+    c,ids=campaign("serica_trade",6,3,79);d=EncounterDirector(c,DATA)
+    row=d.dungeon().generate("han",type_id="serica_trade_dungeon",size="large",player_ids=ids,location_id="han_western_routes")
+    assert row["anchor"]["id"]=="han_western_routes"
+    assert "fictional" in row["evidence_note"].lower()
+    assert not any(e["creature_id"] in {"phoenix","phoenix_ash_hatchling"} for cell in row["cells"].values() for e in cell["planned_enemies"])
+
+def test_discovery_split_save_chest_order_and_unrelated_rng():
+    c,ids=campaign("italia",6,3,79);d=EncounterDirector(c,DATA);svc=d.dungeon()
+    miss=next(f"miss-{i}" for i in range(30) if svc.rng(f"miss-{i}","discovery").randint(1,20)>4)
+    assert not svc.discover(miss,player_ids=ids)["discovered"] and not d.dungeons
+    r=svc.discover("exploration-13",player_ids=ids)
+    assert r["discovered"] and svc.discover("exploration-13",player_ids=ids)==r
+    assert len(d.dungeons)==1
+    key=r["dungeon_key"];row=svc.sheet(key)
+    safe=[b for b in row["containers"].values() if all(not row["cells"][n]["enemy_ids"] for n in path_to(row,"1",b["cell_id"]))]
+    assert len(safe)>=2
+    boxes=safe[:2]
+    assert all(b["receipt"] is None and "loot" not in b for b in boxes)
+    initial=json.dumps(c)
+    def play(order,extra):
+        d=EncounterDirector(json.loads(initial),DATA)
+        svc=d.dungeon(); svc.enter(key)
+        results={};index=0
+        for box in order:
+            for n in path_to(row,svc.look()["current_cell"]["id"],box["cell_id"]):
+                index+=1;svc.move(f"move-{index}",n)
+            before=deepcopy(d._pc(ids[0]))
+            receipt=svc.claim(key,box["id"],ids[0],accessible=True)
+            results[box["id"]]=receipt["loot"]
+            after=deepcopy(d._pc(ids[0]))
+            assert after!=before
+            d=EncounterDirector(json.loads(json.dumps(d.campaign)),DATA);svc=d.dungeon()
+            assert svc.claim(key,box["id"],ids[0],accessible=True)["already_claimed"]
+            assert d._pc(ids[0])==after
+            if extra:
+                for n in path_to(row,svc.look()["current_cell"]["id"],"1"):
+                    index+=1;svc.move(f"move-{index}",n)
+                svc.exit()
+                d.loot.roll_container_loot("small_chest","italia","other-opportunity","unrelated",strict_region=True)
+                d=EncounterDirector(json.loads(json.dumps(d.campaign)),DATA);svc=d.dungeon()
+                svc.enter(key)
+        assert {k:v["links"] for k,v in svc.sheet(key)["cells"].items()}=={k:v["links"] for k,v in row["cells"].items()}
+        assert len(d.dungeons)==1
+        pc=d._pc(ids[0])
+        return results,pc["wealth"]["coins"],Counter({x["item_id"]:x["quantity"] for x in pc["inventory"]})
+    assert play(boxes,False)==play(list(reversed(boxes)),True)
+
+def test_dungeon_difficulty_and_determinism_across_fresh_campaigns():
+    def gen(difficulty):
+        c,ids=campaign("italia",9,3,79)
+        d=EncounterDirector(c,DATA);row=d.dungeon().generate("test",type_id="italia_dungeon",size="large",player_ids=ids,difficulty=difficulty)
+        return row
+    a=gen("standard");b=gen("standard");hard=gen("hard");easy=gen("easy")
+    assert a==b
+    assert {k:v["links"] for k,v in a["cells"].items()}=={k:v["links"] for k,v in hard["cells"].items()}
+    assert sum(c["budget"] for c in easy["cells"].values())<sum(c["budget"] for c in a["cells"].values())<sum(c["budget"] for c in hard["cells"].values())
+
+def test_transactional_generation_and_chest_claim_rollback(mgr,monkeypatch):
+    import campaign_mode_manager as manager_module
+    m,ids=mgr
+    file=m.campaigns_dir / f"{m.active_campaign_id}.json"
+    old_bytes=file.read_bytes();old=deepcopy(m.active_campaign)
+    def fail_replace(*args): raise OSError("injected publication failure")
+    with monkeypatch.context() as patch:
+        patch.setattr(manager_module.os,"replace",fail_replace)
+        with pytest.raises(OSError):m.generate_dungeon("atomic",size="medium",player_ids=ids)
+    assert file.read_bytes()==old_bytes and m.active_campaign==old
+    assert not list(m.campaigns_dir.glob(".campaign-*"))
+    for n in range(20):
+        key=f"atomic-{n}"
+        row=m.create_regional_dungeon(key,location_id="meroe",size="medium",type_id="aethiopia_kush_dungeon",player_ids=ids)
+        assert row["schema_version"]==2
+        safe=[b for b in row["containers"].values() if all(not row["cells"][n]["enemy_ids"] for n in path_to(row,"1",b["cell_id"]))]
+        if safe:break
+    assert safe
+    box=safe[0]
+    m.enter_dungeon(key)
+    for j,cell in enumerate(path_to(row,"1",box["cell_id"])):
+        m.move_dungeon(f"walk{j}",cell)
+    old_bytes=file.read_bytes();old=deepcopy(m.active_campaign)
+    with monkeypatch.context() as patch:
+        patch.setattr(manager_module.os,"replace",fail_replace)
+        with pytest.raises(OSError):m.claim_dungeon_loot(key,box["id"],accessible=True,recipient_id=ids[0])
+    assert file.read_bytes()==old_bytes and m.active_campaign==old
+    assert m.get_dungeon_map(key)["containers"][box["id"]]["receipt"] is None
+    r=m.claim_dungeon_loot(key,box["id"],accessible=True,recipient_id=ids[0])
+    assert r["loot"] and not r["already_claimed"]
+    assert m.claim_dungeon_loot(key,box["id"],accessible=True,recipient_id=ids[0])["already_claimed"]
