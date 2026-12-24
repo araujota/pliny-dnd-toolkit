@@ -156,18 +156,18 @@ class CampaignModeManager:
         """Initialize campaign mode manager.
         
         Args:
-            dm_engine_dir: Path to dm-engine directory. Defaults to ~/dm-engine
+            dm_engine_dir: Path to dm-engine directory. Defaults to the checkout containing this module
         """
         if dm_engine_dir is None:
-            dm_engine_dir = Path.home() / "dm-engine"
+            dm_engine_dir = Path(__file__).resolve().parent
         
-        self.dm_engine_dir = dm_engine_dir
+        self.dm_engine_dir = dm_engine_dir = Path(dm_engine_dir)
         self.campaigns_dir = dm_engine_dir / "campaigns"
         self.templates_dir = self.campaigns_dir / "templates"
         self.config_file = dm_engine_dir / "campaign_mode_config.json"
         
         # Ensure directories exist
-        self.campaigns_dir.mkdir(exist_ok=True)
+        self.campaigns_dir.mkdir(parents=True, exist_ok=True)
         self.templates_dir.mkdir(exist_ok=True)
         
         # Load configuration
@@ -305,12 +305,17 @@ class CampaignModeManager:
         if "world_flags" not in campaign.get("game_state", {}):
             campaign["game_state"]["world_flags"] = {}
 
+        # Stable seed for agent-facing game draws; explicit seeds support replays.
+        from secrets import randbits
+        master_seed = kwargs.get("master_seed")
+        if master_seed is None:
+            master_seed = randbits(32)
+        if type(master_seed) is not int or not 0 <= master_seed < 2**32:
+            raise ValueError("master_seed must be a 32-bit nonnegative integer")
+        campaign["game_state"]["master_seed"] = master_seed
+
         # Save campaign
-        campaign_file = self.campaigns_dir / f"{campaign_id}.json"
-        campaign_file.write_text(
-            json.dumps(campaign, indent=2, ensure_ascii=False),
-            encoding='utf-8'
-        )
+        self._write_campaign(campaign)
         
         # Update config
         self.config["campaign_state"]["available_campaigns"].append(campaign_id)
@@ -320,6 +325,8 @@ class CampaignModeManager:
         # Set as active
         self.active_campaign_id = campaign_id
         self.active_campaign = campaign
+        self.active_character_id = None
+        self.active_character = None
         
         return campaign
     
@@ -332,6 +339,8 @@ class CampaignModeManager:
         Returns:
             Campaign dictionary
         """
+        if not campaign_id or Path(campaign_id).name != campaign_id or "/" in campaign_id or "\\" in campaign_id:
+            raise ValueError("Invalid campaign ID")
         campaign_file = self.campaigns_dir / f"{campaign_id}.json"
         
         if not campaign_file.exists():
@@ -348,6 +357,13 @@ class CampaignModeManager:
         self.active_campaign_id = campaign_id
         self.active_campaign = campaign
         
+        # Restore the saved active character, never retain another campaign's character.
+        self.active_character_id = campaign.get("characters", {}).get("active_character_id")
+        self.active_character = next((c for c in campaign.get("characters", {}).get("roster", [])
+                                      if c.get("character_id") == self.active_character_id), None)
+        if self.active_character is None:
+            self.active_character_id = None
+
         # Update config
         self.config["campaign_state"]["current_campaign_id"] = campaign_id
         self._save_config()
@@ -372,20 +388,32 @@ class CampaignModeManager:
         
         return self._load_campaign(campaign_id)
     
+    def _write_campaign(self, campaign: dict) -> Path:
+        """Replace a complete JSON save atomically (single writer per campaign)."""
+        from tempfile import NamedTemporaryFile
+        campaign_file = self.campaigns_dir / f"{campaign['campaign_id']}.json"
+        temp_path = None
+        try:
+            with NamedTemporaryFile(mode="w", encoding="utf-8", dir=self.campaigns_dir,
+                                    prefix=".campaign-", delete=False) as fp:
+                temp_path = Path(fp.name)
+                json.dump(campaign, fp, ensure_ascii=False, indent=2)
+                fp.flush()
+                os.fsync(fp.fileno())
+            os.replace(temp_path, campaign_file)
+        finally:
+            if temp_path is not None:
+                temp_path.unlink(missing_ok=True)
+        return campaign_file
+
     def save_campaign(self):
         """Save current campaign state."""
         if not self.active_campaign:
             raise ValueError("No active campaign to save")
         
-        campaign_file = self.campaigns_dir / f"{self.active_campaign_id}.json"
-        campaign_file.write_text(
-            json.dumps(self.active_campaign, indent=2, ensure_ascii=False),
-            encoding='utf-8'
-        )
-        
-        # Update last session date
         self.active_campaign["last_session_date"] = datetime.now().isoformat()
-        
+        campaign_file = self._write_campaign(self.active_campaign)
+
         return campaign_file
     
     def list_campaigns(self) -> List[Dict[str, Any]]:
@@ -460,7 +488,8 @@ class CampaignModeManager:
         character = json.loads(template_file.read_text(encoding='utf-8'))
         
         # Generate character ID
-        character_id = f"char_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        from uuid import uuid4
+        character_id = f"char_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid4().hex[:8]}"
         
         # Set character data
         character["character_id"] = character_id
@@ -590,7 +619,8 @@ class CampaignModeManager:
         session = json.loads(template_file.read_text(encoding='utf-8'))
         
         # Generate session ID
-        session_id = f"session_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        from uuid import uuid4
+        session_id = f"session_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid4().hex[:8]}"
         
         # Set session data
         session["session_id"] = session_id
@@ -808,6 +838,7 @@ class CampaignModeManager:
             region_id = self.active_campaign.get("settings", {}).get(
                 "starting_region", "italia"
             )
+            region_id = self.active_campaign["game_state"].get("current_region") or region_id
 
         # Build GameTime if we have day/hour
         gt = self.active_campaign["game_state"].get("game_time", {})
@@ -823,9 +854,9 @@ class CampaignModeManager:
         character_state = None
         if self.active_character:
             character_state = {
+                **self.active_character,
                 "dominant_humor": self.active_character.get("humor_dominance"),
-                "conditions": [],  # conditions tracked in combat state, not campaign
-                "languages": self.active_character.get("languages", []),
+                "conditions": self.active_character.get("conditions", []),
             }
 
         # World flags
@@ -853,4 +884,89 @@ class CampaignModeManager:
             narrative_history=narrative_history,
             campaign_state=campaign_state,
             budget_tokens=budget_tokens,
+            era_id=self.active_campaign["settings"].get("era"),
+            starting_date=self.active_campaign["settings"].get("starting_date"),
         )
+
+
+    def get_rules_data(self):
+        """Load mechanical definitions for the active campaign's rules version."""
+        if not self.active_campaign:
+            raise ValueError("No active campaign")
+        from dm_engine.rules_data import RulesData
+        version = self.active_campaign["settings"].get("rules_version", DEFAULT_RULES_VERSION)
+        # Legacy manager accepted 1.1 before separate 1.1 files existed.
+        return RulesData(self.dm_engine_dir / "data" / "rules",
+                         rules_version="1.0" if version == "1.1" else version)
+
+    def get_world_catalog(self):
+        """Return a read-only catalog for Hermes or any agent integration."""
+        from dm_engine.world_catalog import WorldCatalog
+        return WorldCatalog(self.dm_engine_dir / "data")
+
+    def set_current_region(self, region_id: str) -> str:
+        """Record a validated current region; does not simulate travel costs."""
+        if not self.active_campaign:
+            raise ValueError("No active campaign")
+        if region_id not in self.get_world_catalog().ids("region"):
+            raise ValueError(f"Unknown region: {region_id}")
+        self.active_campaign["game_state"]["current_region"] = region_id
+        self.save_campaign()
+        return region_id
+
+
+    def claim_container_loot(self, container_id: str, container_type: str) -> dict:
+        """Resolve an already-authorized container search once per campaign.
+
+        The narrator decides that the party can access a container; this method
+        handles deterministic loot, its receipt and the active character's
+        inventory/wealth. A retry for the same stable container ID returns the
+        receipt without awarding it twice, including after save/reload.
+        """
+        from copy import deepcopy
+        from hashlib import blake2b
+        from dm_engine.loot import LootGenerator
+        from dm_engine.loot_integration import add_loot_to_character
+        from dm_engine.rng import RNGService
+
+        if not self.active_campaign or not self.active_character:
+            raise ValueError("An active campaign and character are required")
+        if self.active_campaign["settings"].get("rules_version", DEFAULT_RULES_VERSION) != DEFAULT_RULES_VERSION:
+            raise ValueError("Container loot requires Pliny rules")
+        if not isinstance(container_id, str) or not container_id.strip():
+            raise ValueError("A stable nonempty container ID is required")
+        campaign = deepcopy(self.active_campaign)
+        gs = campaign["game_state"]
+        claims = gs.setdefault("container_loot_claims", {})
+        if container_id in claims:
+            receipt = claims[container_id]
+            if receipt["container_type"] != container_type:
+                raise ValueError("Container ID already used with a different type")
+            return {**deepcopy(receipt), "already_claimed": True}
+
+        region = gs.get("current_region") or campaign["settings"]["starting_region"]
+        self.get_world_catalog().lookup("region", region)
+        if "master_seed" not in gs:
+            gs["master_seed"] = int.from_bytes(
+                blake2b(campaign["campaign_id"].encode(), digest_size=4).digest(), "big"
+            )
+        generator = LootGenerator(
+            RNGService(gs["master_seed"]),
+            self.dm_engine_dir / "data" / "world" / "loot_tables.json",
+            self.dm_engine_dir / "data" / "rules" / "magic_items_pliny.json",
+        )
+        loot = generator.roll_container_loot(container_type, region, "container", container_id)
+        char = next(c for c in campaign["characters"]["roster"]
+                    if c["character_id"] == self.active_character_id)
+        # Existing equipment fields are not migrated; generated goods are held
+        # separately in inventory and coins/gems in wealth.
+        summary = add_loot_to_character(char, loot)
+        receipt = {"container_id": container_id, "container_type": container_type,
+                   "region_id": region, "character_id": char["character_id"],
+                   "loot": loot.to_dict(), "summary": summary}
+        claims[container_id] = receipt
+        campaign["last_session_date"] = datetime.now().isoformat()
+        self._write_campaign(campaign)
+        self.active_campaign = campaign
+        self.active_character = char
+        return {**deepcopy(receipt), "already_claimed": False}

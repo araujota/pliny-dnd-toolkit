@@ -207,3 +207,14 @@ class TestWorldFlagMutations:
         value = mutator.get_world_flag("camp_1", "nonexistent")
 
         assert value is None
+
+def test_inventory_requires_positive_quantity_and_sufficient_stock(mutator):
+    m, _ = mutator
+    m.add_item("camp_1", "char_1", "torch", 2)
+    with pytest.raises(RuleViolationError):
+        m.remove_item("camp_1", "char_1", "torch", 3)
+    with pytest.raises(RuleViolationError):
+        m.add_item("camp_1", "char_1", "torch", -1)
+    with pytest.raises(RuleViolationError):
+        m.remove_item("camp_1", "char_1", "torch", -1)
+    assert m._get_character("camp_1", "char_1").inventory == [{"item_id": "torch", "quantity": 2}]

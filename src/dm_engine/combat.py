@@ -13,7 +13,7 @@ from typing import Any
 
 from dm_engine.rng import RNGService
 from dm_engine.events import EventStore
-from dm_engine.state import CharacterState, EntityNotFoundError
+from dm_engine.state import CharacterState, EntityNotFoundError, RuleViolationError
 
 
 @dataclass
@@ -118,6 +118,13 @@ class CombatEngine:
         combatant_specs: list of {character_id, side, dex_modifier, hp_at_start}
         Initiative is rolled from the "initiative" RNG stream.
         """
+        if encounter_id in self._encounters:
+            raise RuleViolationError(f"Encounter {encounter_id} already exists")
+        if not combatant_specs:
+            raise RuleViolationError("An encounter needs combatants")
+        ids = [spec["character_id"] for spec in combatant_specs]
+        if len(set(ids)) != len(ids):
+            raise RuleViolationError("Duplicate combatant IDs")
         # Roll initiative for all combatants
         initiative_rolls = self._rng.roll_initiative("initiative", len(combatant_specs))
 
@@ -177,23 +184,23 @@ class CombatEngine:
         if encounter.status == "completed":
             return None
 
-        encounter.current_turn_index += 1
-
-        # Check if round is complete
-        if encounter.is_round_complete:
-            encounter.current_round += 1
-            encounter.current_turn_index = 0
-
-            # Emit round end event
-            now = datetime.now(timezone.utc).isoformat()
-            self._event_store.append(
-                campaign_id=encounter.campaign_id,
-                game_time=now,
-                event_type="combat_round_end",
-                payload={"encounter_id": encounter_id, "round": encounter.current_round - 1},
-            )
-
-        return encounter.current_combatant
+        # Skip defeated combatants, emitting a round boundary when wrapping.
+        for _ in range(len(encounter.combatants)):
+            encounter.current_turn_index += 1
+            if encounter.is_round_complete:
+                encounter.current_round += 1
+                encounter.current_turn_index = 0
+                self._event_store.append(
+                    campaign_id=encounter.campaign_id,
+                    game_time=datetime.now(timezone.utc).isoformat(),
+                    event_type="combat_round_end",
+                    payload={"encounter_id": encounter_id, "round": encounter.current_round - 1},
+                )
+            current = encounter.current_combatant
+            if current is not None and not current.is_defeated:
+                return current
+        self.end_combat(encounter_id)
+        return None
 
     def mark_defeated(self, encounter_id: str, character_id: str) -> None:
         """Mark a combatant as defeated."""
@@ -205,6 +212,8 @@ class CombatEngine:
             if combatant.character_id == character_id:
                 combatant.is_defeated = True
                 break
+        else:
+            raise EntityNotFoundError(f"Combatant {character_id} not found in {encounter_id}")
 
         # Check if encounter should end
         self._check_encounter_end(encounter)
@@ -215,6 +224,8 @@ class CombatEngine:
         if encounter is None:
             raise EntityNotFoundError(f"Encounter {encounter_id} not found")
 
+        if encounter.status == "completed":
+            return encounter
         encounter.status = "completed"
 
         # Emit event

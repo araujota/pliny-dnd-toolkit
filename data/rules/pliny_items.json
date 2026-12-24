@@ -184,6 +184,19 @@
       "flavor": "The lead-weighted dart; thrown in volleys before close combat, designed to wound and demoralize enemy formations.",
       "material_notes": "lead (regions.json: britannia — excellent lead mines, critical for plumbing and warfare)",
       "is_exotic": true
+    },
+    "sling": {
+      "display_name": "Funda (sling)",
+      "base_id": "sling",
+      "category": "simple_ranged",
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning",
+      "properties": [
+        "ammunition"
+      ],
+      "range": "30/120 feet",
+      "value_cp": 10,
+      "weight": 0.1
     }
   },
   "equipment": {
@@ -250,6 +263,85 @@
       ],
       "material_source": "iron (same source as gladius)",
       "flavor": "The Roman dagger; carried by legionaries for close quarters and utility tasks."
+    },
+    "potion_of_greater_healing": {
+      "display_name": "Greater healing draught",
+      "category": "potion",
+      "healing_dice": "4d4 + 4",
+      "value_cp": 1500,
+      "weight": 0.1
+    }
+  },
+  "trade_goods": {
+    "amber_bead": {
+      "display_name": "Amber bead",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 0.05,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "furs": {
+      "display_name": "Bundle of furs",
+      "category": "trade_good",
+      "value_cp": 150,
+      "weight": 5,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "grain_sack": {
+      "display_name": "Sack of grain",
+      "category": "trade_good",
+      "value_cp": 50,
+      "weight": 20,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "honey_jar": {
+      "display_name": "Jar of honey",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 2,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "incense": {
+      "display_name": "Packet of incense",
+      "category": "trade_good",
+      "value_cp": 50,
+      "weight": 0.5,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "iron_ingot": {
+      "display_name": "Iron ingot",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 5,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "marble_small": {
+      "display_name": "Small worked marble piece",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 5,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "olive_oil": {
+      "display_name": "Flask of olive oil",
+      "category": "trade_good",
+      "value_cp": 20,
+      "weight": 1,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "olive_oil_jar": {
+      "display_name": "Jar of olive oil",
+      "category": "trade_good",
+      "value_cp": 80,
+      "weight": 5,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "wine_amphora": {
+      "display_name": "Amphora of wine",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 25,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
     }
   }
 }

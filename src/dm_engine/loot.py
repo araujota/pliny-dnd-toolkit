@@ -70,6 +70,10 @@ class LootGenerator:
         self._loot_tables = json.loads(Path(loot_tables_path).read_text(encoding="utf-8"))
         self._magic_items_data = json.loads(Path(magic_items_path).read_text(encoding="utf-8"))
         self._magic_items = self._magic_items_data["items"]
+        for region, theme in self._loot_tables.get("regional_loot_themes", {}).items():
+            unknown = set(theme.get("magic_item_ids", [])) - self._magic_items.keys()
+            if unknown:
+                raise ValueError(f"Unknown magic item IDs in region {region}: {sorted(unknown)}")
 
     def _roll_cr_band(self, cr: int) -> str:
         """Determine CR band (0-4, 5-10, 11-16, 17-20)."""
@@ -160,26 +164,7 @@ class LootGenerator:
         # Determine rarity
         rarity = self._weighted_choice(magic_rng, rarity_dist)
 
-        # Filter magic items by rarity and region bias
-        candidates = []
-        for item_id, item_data in self._magic_items.items():
-            if item_data["rarity"] != rarity:
-                continue
-
-            # Region bias (if specified)
-            if region_id:
-                region_theme = self._get_region_theme(region_id)
-                if region_theme:
-                    bias = region_theme.get("magic_item_bias")
-                    if bias and not self._matches_theme(item_id, bias):
-                        continue  # Skip items that don't match regional theme
-
-            candidates.append(item_id)
-
-        if not candidates:
-            # Fallback: any item of that rarity
-            candidates = [item_id for item_id, item_data in self._magic_items.items() if item_data["rarity"] == rarity]
-
+        candidates = self._magic_candidates(rarity, region_id)
         if not candidates:
             return []
 
@@ -233,6 +218,24 @@ class LootGenerator:
     def _get_region_theme(self, region_id: str) -> dict[str, Any] | None:
         """Get regional loot theme from loot_tables.json."""
         return self._loot_tables.get("regional_loot_themes", {}).get(region_id)
+
+    def _magic_candidates(self, rarity: str, region_id: str | None) -> list[str]:
+        """Prefer authored regional item IDs, preserving the rolled rarity.
+
+        Fall back to the global set if the region has no item of that rarity.
+        Legacy custom loot tables without explicit IDs keep keyword matching.
+        """
+        candidates = [item_id for item_id, data in self._magic_items.items()
+                      if data["rarity"] == rarity]
+        theme = self._get_region_theme(region_id) if region_id else None
+        if not theme:
+            return candidates
+        if "magic_item_ids" in theme:
+            regional = [item_id for item_id in candidates if item_id in theme["magic_item_ids"]]
+        else:
+            bias = theme.get("magic_item_bias")
+            regional = [item_id for item_id in candidates if bias and self._matches_theme(item_id, bias)]
+        return regional or candidates
 
     def _matches_theme(self, item_id: str, theme: str) -> bool:
         """Check if item matches regional theme (keyword match on item_id or display_name)."""
@@ -330,11 +333,10 @@ class LootGenerator:
 
         # Roll regional trade goods
         region_theme = self._get_region_theme(region_id) if region_id else None
-        if region_theme:
-            trade_goods = region_theme["trade_goods"]
-            for _ in range(item_count):
-                item_id = item_rng.choice(trade_goods)
-                items.append({"item_id": item_id, "quantity": 1})
+        trade_goods = (region_theme or {}).get("trade_goods") or self._loot_tables["enemy_loot_by_cr"]["0-4"]["items"]["mundane_table"]
+        for _ in range(item_count):
+            item_id = item_rng.choice(trade_goods)
+            items.append({"item_id": item_id, "quantity": 1})
 
         # Magic item chance
         chance_magic = items_data["chance_magic"]
@@ -346,15 +348,7 @@ class LootGenerator:
         magic_items = []
         if roll < chance_magic:
             rarity = self._weighted_choice(magic_rng, magic_rarity_dist)
-            candidates = [item_id for item_id, item_data in self._magic_items.items() if item_data["rarity"] == rarity]
-
-            # Region bias
-            if region_theme:
-                bias = region_theme.get("magic_item_bias")
-                if bias:
-                    biased_candidates = [c for c in candidates if self._matches_theme(c, bias)]
-                    if biased_candidates:
-                        candidates = biased_candidates
+            candidates = self._magic_candidates(rarity, region_id)
 
             if candidates:
                 item_id = magic_rng.choice(candidates)

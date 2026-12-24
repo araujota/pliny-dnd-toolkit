@@ -170,8 +170,8 @@
       "items": {
         "chance_mundane": 0.3,
         "mundane_table": [
-          "vorpal_sword_equivalent",
-          "armor_of_shield_equivalent"
+          "spatha",
+          "lorica_segmentata"
         ],
         "chance_magic": 0.6,
         "magic_rarity_distribution": {
@@ -389,6 +389,7 @@
         "marble_small"
       ],
       "magic_item_bias": "roman_religion",
+      "magic_item_ids": ["jupiter_iron_ring", "medusa_bronze_shield", "serpent_tooth_pouch", "caculus_brand", "ring_of_avidius_cursed"],
       "price_modifier": 1.2
     },
     "gallia_lugdunensis": {
@@ -400,6 +401,7 @@
         "sling"
       ],
       "magic_item_bias": "gaulish_religion",
+      "magic_item_ids": ["swallow_stone", "druidic_mist_veil", "golden_sickle_of_gaul", "nemeton_acorn_pendant", "taranis_thunder_ring"],
       "price_modifier": 1.1
     },
     "aegyptus": {
@@ -411,6 +413,7 @@
         "waterskin"
       ],
       "magic_item_bias": "egyptian_necropolis",
+      "magic_item_ids": ["nile_sapphire_pendant", "eye_of_horus_amulet", "book_of_the_dead_papyrus", "isis_knot_bracelet"],
       "price_modifier": 1.3
     },
     "syria": {
@@ -422,6 +425,7 @@
         "incense"
       ],
       "magic_item_bias": "syrian_temple",
+      "magic_item_ids": ["sacred_fish_scale", "dove_of_atargatis_statuette", "galli_eunuch_dagger"],
       "price_modifier": 1.2
     },
     "britannia": {
@@ -433,6 +437,7 @@
         "waterskin"
       ],
       "magic_item_bias": "brittonic_otherworld",
+      "magic_item_ids": ["otherworld_apple_branch", "mist_thread_spool"],
       "price_modifier": 1.0
     },
     "hispania_tarraconensis": {
@@ -444,6 +449,7 @@
         "sling"
       ],
       "magic_item_bias": "celtiberian_warrior",
+      "magic_item_ids": ["bandua_warrior_torC", "endovelicus_healing_spring_water", "celtiberian_oath_bracelet"],
       "price_modifier": 1.15
     },
     "asia_minor": {
@@ -455,6 +461,7 @@
         "incense"
       ],
       "magic_item_bias": "anatolian_temple",
+      "magic_item_ids": ["artemis_epesia_statuette", "pergamon_altar_fragment", "golden_fleece_fragment"],
       "price_modifier": 1.2
     },
     "germania_magna": {
@@ -465,6 +472,7 @@
         "honey_jar"
       ],
       "magic_item_bias": "germanic",
+      "magic_item_ids": [],
       "price_modifier": 0.85
     },
     "achaea": {
@@ -476,6 +484,7 @@
         "olive_oil"
       ],
       "magic_item_bias": "hellenic_oracle",
+      "magic_item_ids": ["sapphire_of_divine_favor", "laurel_of_delphi_crown", "eleusinian_mystery_key", "theophrastus_rock", "prometheus_fire_starter", "minotaur_labyrinth_key", "circe_cup_of_domination", "cerberus_tooth_talisman"],
       "price_modifier": 1.25
     }
   }

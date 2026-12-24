@@ -55,6 +55,10 @@ class InventoryMutator:
 
         Returns (from_char, to_char) tuple with updated inventories.
         """
+        if type(quantity) is not int or quantity <= 0:
+            raise RuleViolationError("Quantity must be a positive integer")
+        if from_character_id == to_character_id:
+            raise RuleViolationError("Cannot transfer an item to the same character")
         campaign = self._get_campaign(campaign_id)
 
         from_char = self._get_character(campaign_id, from_character_id)

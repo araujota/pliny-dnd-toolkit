@@ -171,6 +171,8 @@ class CampaignMutator:
         quantity: int = 1,
     ) -> CharacterState:
         """Add an item to a character's inventory and emit an event."""
+        if type(quantity) is not int or quantity <= 0:
+            raise RuleViolationError("Quantity must be a positive integer")
         campaign = self._get_campaign(campaign_id)
         char = self._get_character(campaign_id, character_id)
 
@@ -208,12 +210,16 @@ class CampaignMutator:
         quantity: int = 1,
     ) -> CharacterState:
         """Remove an item from a character's inventory and emit an event."""
+        if type(quantity) is not int or quantity <= 0:
+            raise RuleViolationError("Quantity must be a positive integer")
         campaign = self._get_campaign(campaign_id)
         char = self._get_character(campaign_id, character_id)
 
         # Find and remove item
         for i, entry in enumerate(char.inventory):
             if entry["item_id"] == item_id:
+                if entry["quantity"] < quantity:
+                    raise RuleViolationError("Insufficient quantity to remove")
                 if entry["quantity"] > quantity:
                     entry["quantity"] -= quantity
                 else:

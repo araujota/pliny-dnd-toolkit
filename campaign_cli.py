@@ -10,7 +10,7 @@ from pathlib import Path
 from datetime import datetime
 
 # Add dm-engine to path
-dm_engine_dir = Path.home() / "dm-engine"
+dm_engine_dir = Path(__file__).resolve().parent
 sys.path.insert(0, str(dm_engine_dir))
 
 from campaign_mode_manager import CampaignModeManager
@@ -36,6 +36,12 @@ Available Commands:
   /sessions                - Show session history
   /session                 - Add new session
   /hooks                   - Show plot hooks
+  /context                 - Render the current agent turn context
+  /region <id>             - Record current region (no travel simulation)
+  /catalog <kind> [id]     - List or inspect exact authored lore entries
+  /rule <spell|item> <id>  - Look up a campaign-versioned rule
+  /candidate <seed> <key> [max_cr] - Deterministic regional creature candidate
+  /loot <container_id> <type> - Claim an accessible container once
   /help                    - Show this help message
   /quit                    - Exit campaign mode and quit
 
@@ -258,9 +264,60 @@ def cmd_hooks(manager, args):
             print(f"  ✓ {hook['title']} (ID: {hook['hook_id']})")
             print()
 
+def cmd_context(manager, args):
+    """Show the same context available to a Python agent."""
+    print(manager.get_turn_context())
+
+
+def cmd_region(manager, args):
+    if len(args) != 1:
+        raise ValueError("Usage: /region <region_id>")
+    print(f"Current region: {manager.set_current_region(args[0])}")
+
+
+def cmd_catalog(manager, args):
+    if len(args) not in (1, 2):
+        raise ValueError("Usage: /catalog <kind> [id]")
+    catalog = manager.get_world_catalog()
+    result = catalog.lookup(*args) if len(args) == 2 else catalog.ids(args[0])
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+def cmd_rule(manager, args):
+    from dataclasses import asdict
+    if len(args) != 2 or args[0] not in ("spell", "item"):
+        raise ValueError("Usage: /rule <spell|item> <id>")
+    rules = manager.get_rules_data()
+    result = (rules.get_spell if args[0] == "spell" else rules.get_item)(args[1])
+    if result is None:
+        raise ValueError(f"Unknown {args[0]}: {args[1]}")
+    print(json.dumps(asdict(result), ensure_ascii=False, indent=2))
+
+
+def cmd_candidate(manager, args):
+    if len(args) not in (2, 3):
+        raise ValueError("Usage: /candidate <seed> <key> [max_cr]")
+    if not manager.active_campaign:
+        raise ValueError("No active campaign")
+    campaign = manager.active_campaign
+    region = campaign["game_state"].get("current_region") or campaign["settings"]["starting_region"]
+    result = manager.get_world_catalog().suggest_creature(
+        region, seed=int(args[0]), encounter_key=args[1],
+        max_cr=float(args[2]) if len(args) == 3 else None,
+    )
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+def cmd_loot(manager, args):
+    if len(args) != 2:
+        raise ValueError("Usage: /loot <container_id> <container_type>")
+    print(json.dumps(manager.claim_container_loot(*args), ensure_ascii=False, indent=2))
+
+
 def cmd_quit(manager, args):
     """Handle /quit command"""
-    cmd_exit(manager, args)
+    if manager.active_campaign:
+        cmd_exit(manager, args)
     print("Goodbye!")
     sys.exit(0)
 
@@ -317,6 +374,14 @@ def main():
                     cmd_session(manager, args)
                 elif command == 'hooks':
                     cmd_hooks(manager, args)
+                elif command in {"context", "region", "catalog", "rule", "candidate", "loot"}:
+                    handlers = {"context": cmd_context, "region": cmd_region,
+                                "catalog": cmd_catalog, "rule": cmd_rule,
+                                "candidate": cmd_candidate, "loot": cmd_loot}
+                    try:
+                        handlers[command](manager, args)
+                    except (KeyError, ValueError) as error:
+                        print(f"Error: {error}")
                 elif command == 'help':
                     print_help()
                 elif command == 'quit':

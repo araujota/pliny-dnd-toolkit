@@ -212,6 +212,28 @@ def validate_languages(errors: list[str]) -> None:
                 errors.append(f"languages.json: {lid} references unknown region '{region}'")
 
 
+def validate_loot(errors: list[str]) -> None:
+    """Every generated mundane item and curated magic-item ID must resolve."""
+    tables = load_json(WORLD_DIR / "loot_tables.json")
+    legacy = load_json(RULES_DIR / "items.json").get("items", {})
+    pliny = load_json(RULES_DIR / "pliny_items.json")
+    ids = set(legacy)
+    for section in ("weapons", "equipment", "trade_goods"):
+        ids.update(pliny.get(section, {}))
+    magic_ids = set(load_json(RULES_DIR / "magic_items_pliny.json").get("items", {}))
+    for band, entry in tables.get("enemy_loot_by_cr", {}).items():
+        for item_id in entry.get("items", {}).get("mundane_table", []):
+            if item_id not in ids:
+                errors.append(f"Loot CR {band}: missing item {item_id!r}")
+    for region, entry in tables.get("regional_loot_themes", {}).items():
+        for item_id in entry.get("trade_goods", []):
+            if item_id not in ids:
+                errors.append(f"Loot region {region}: missing item {item_id!r}")
+        for item_id in entry.get("magic_item_ids", []):
+            if item_id not in magic_ids:
+                errors.append(f"Loot region {region}: missing magic item {item_id!r}")
+
+
 def main() -> int:
     """Run all validations. Returns 0 on success, 1 on failure."""
     errors: list[str] = []
@@ -221,6 +243,7 @@ def main() -> int:
     validate_items(errors)
     validate_patrons(errors)
     validate_languages(errors)
+    validate_loot(errors)
 
     if errors:
         print(f"VALIDATION FAILED: {len(errors)} error(s)")

@@ -103,7 +103,7 @@
       "neighbor_ids": [
         "italia",
         "gallia_lugdunensis",
-        "aquitania",
+        "gallia_aquitania",
         "gallia_belgica"
       ],
       "resources": [
@@ -387,7 +387,7 @@
         "gallia_aquitania",
         "hispania_lusitania",
         "hispania_galaecia",
-        "mauretania Tingitana"
+        "mauretania_tingitana"
       ],
       "resources": [
         "silver (excellent mines)",
@@ -459,7 +459,7 @@
       ],
       "neighbor_ids": [
         "hispania_tarraconensis",
-        "mauretania Tingitana"
+        "mauretania_tingitana"
       ],
       "resources": [
         "gold ( placer)",
@@ -1188,7 +1188,7 @@
       "neighbor_ids": [
         "hispania_lusitania",
         "numidia",
-        "african_proconsularis",
+        "africa_proconsularis",
         "garamantes (desert)"
       ],
       "resources": [

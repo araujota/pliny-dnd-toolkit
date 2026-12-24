@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 from campaign_mode_manager import CampaignModeManager
 
 
-def test_character_creation_without_allocation():
+def _check_character_creation_without_allocation():
     """Test that character creation fails without ability score allocation."""
     print("TEST 1: Character creation without allocation should fail")
     print("-" * 70)
@@ -63,7 +63,7 @@ def test_character_creation_without_allocation():
                 return False
 
 
-def test_character_creation_with_invalid_point_buy():
+def _check_character_creation_with_invalid_point_buy():
     """Test that character creation fails with invalid point-buy allocation."""
     print("\nTEST 2: Character creation with invalid point-buy should fail")
     print("-" * 70)
@@ -114,7 +114,7 @@ def test_character_creation_with_invalid_point_buy():
                 return False
 
 
-def test_character_creation_with_valid_point_buy():
+def _check_character_creation_with_valid_point_buy():
     """Test that character creation succeeds with valid point-buy allocation."""
     print("\nTEST 3: Character creation with valid point-buy should succeed")
     print("-" * 70)
@@ -184,7 +184,7 @@ def test_character_creation_with_valid_point_buy():
             return False
 
 
-def test_character_creation_with_valid_standard_array():
+def _check_character_creation_with_valid_standard_array():
     """Test that character creation succeeds with valid standard array."""
     print("\nTEST 4: Character creation with valid standard array should succeed")
     print("-" * 70)
@@ -251,6 +251,22 @@ def test_character_creation_with_valid_standard_array():
             return False
 
 
+def test_character_creation_without_allocation():
+    assert _check_character_creation_without_allocation()
+
+
+def test_character_creation_with_invalid_point_buy():
+    assert _check_character_creation_with_invalid_point_buy()
+
+
+def test_character_creation_with_valid_point_buy():
+    assert _check_character_creation_with_valid_point_buy()
+
+
+def test_character_creation_with_valid_standard_array():
+    assert _check_character_creation_with_valid_standard_array()
+
+
 if __name__ == "__main__":
     print("=" * 70)
     print("ABILITY SCORE ALLOCATION ENFORCEMENT TESTS")
@@ -259,10 +275,10 @@ if __name__ == "__main__":
     
     results = []
     
-    results.append(test_character_creation_without_allocation())
-    results.append(test_character_creation_with_invalid_point_buy())
-    results.append(test_character_creation_with_valid_point_buy())
-    results.append(test_character_creation_with_valid_standard_array())
+    results.append(_check_character_creation_without_allocation())
+    results.append(_check_character_creation_with_invalid_point_buy())
+    results.append(_check_character_creation_with_valid_point_buy())
+    results.append(_check_character_creation_with_valid_standard_array())
     
     print()
     print("=" * 70)

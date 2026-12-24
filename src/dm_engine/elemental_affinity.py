@@ -67,7 +67,7 @@ def _load_regional_affinities() -> dict[str, Element]:
 
     # Map regions to their elemental affinity
     # Data structure: {"fire_regions": {"regions": [...], "effects": [...], "rituals": [...]}}
-    for element in ("fire", "air", "water", "earth"):
+    for element in ("fire", "water", "air", "earth", "balanced"):
         region_data = regional_effects.get(f"{element}_regions", {})
         if isinstance(region_data, dict):
             regions = region_data.get("regions", [])
@@ -77,7 +77,17 @@ def _load_regional_affinities() -> dict[str, Element]:
             regions = []
 
         for region_id in regions:
-            affinities[region_id] = element  # type: ignore
+            affinities.setdefault(region_id, element)  # type: ignore
+
+    # The mechanical integration table takes priority. For regions it omits,
+    # use the explicit dominant element authored in the geography catalog.
+    region_path = data_path.with_name("regions.json")
+    if region_path.exists():
+        regions = json.loads(region_path.read_text(encoding="utf-8")).get("regions", {})
+        for region_id, definition in regions.items():
+            dominant = definition.get("elemental_affinity", {}).get("dominant")
+            if dominant in ("fire", "water", "air", "earth", "balanced"):
+                affinities.setdefault(region_id, dominant)
 
     return affinities
 

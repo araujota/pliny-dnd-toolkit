@@ -63,34 +63,9 @@ def _load_languages() -> dict[str, Any]:
 
 @lru_cache(maxsize=1)
 def _build_elemental_affinities() -> dict[str, str]:
-    """Build region -> elemental affinity mapping from gameplay_integration.json.
-
-    Parses regional_elemental_effects (fire_regions, water_regions, etc.)
-    and returns a flat dict mapping region_id to element.
-    """
-    gi = _load_gameplay_integration()
-    elemental = gi.get("gameplay_systems", {}).get("elemental_magic_system", {})
-    regional = elemental.get("regional_elemental_effects", {})
-
-    affinities: dict[str, str] = {}
-
-    # Map element keys to element names
-    element_map = {
-        "fire_regions": "fire",
-        "water_regions": "water",
-        "air_regions": "air",
-        "earth_regions": "earth",
-        "balanced_regions": "balanced",
-    }
-
-    for key, element in element_map.items():
-        region_data = regional.get(key, {})
-        for region_id in region_data.get("regions", []):
-            # First assignment wins (fire > water > air > earth > balanced priority)
-            if region_id not in affinities:
-                affinities[region_id] = element
-
-    return affinities
+    """Use the same affinity table as the mechanical resolver."""
+    from dm_engine.elemental_affinity import get_region_affinity
+    return {region_id: get_region_affinity(region_id) for region_id in _load_regions()}
 
 
 @lru_cache(maxsize=1)
@@ -206,10 +181,12 @@ def creature_block(region_id: str) -> str:
     creatures = _load_natural_history()
     creature_names = []
     for cid, cdef in creatures.items():
-        if region_id in cdef.get("region_ids", []):
+        if region_id in cdef.get("region_ids", []) or (
+            region_id in _load_regions() and "all" in cdef.get("region_ids", [])
+        ):
             name = cdef.get("name_en", cdef.get("name", cid))
             cr = cdef.get("mechanical_stats", {}).get("challenge_rating", "?")
-            creature_names.append(f"{name} (CR {cr})")
+            creature_names.append(f"{name} (CR {cr}; ID: {cid})")
 
     if creature_names:
         found_any = True
@@ -236,6 +213,87 @@ def creature_block(region_id: str) -> str:
     if not found_any:
         return f"## Creatures & Hybrids of the Region\nNo catalogued creatures or hybrid species in {region_id}."
 
+    return "\n".join(lines)
+
+
+@lru_cache(maxsize=1)
+def _catalog():
+    from dm_engine.world_catalog import WorldCatalog
+    return WorldCatalog(_WORLD_DIR.parent)
+
+
+def regional_lore_block(region_id: str) -> str:
+    """Narrative grounding, not an assertion that prose effects execute."""
+    if region_id not in _load_regions():
+        return ""
+    lore = _catalog().region_lore(region_id)
+    region = lore["region"]
+    lines = ["## Local Lore & Story Seeds (setting; not automatic mechanics)"]
+    for key, label in (("major_cities", "Cities"), ("resources", "Regional goods"),
+                       ("peoples", "Local peoples"), ("campaign_hooks", "Story hooks")):
+        if region.get(key):
+            lines.append(f"{label}: " + "; ".join(region[key]))
+    if region.get("historical_notes"):
+        lines.append("Regional background: " + region["historical_notes"])
+    for people in lore["peoples"]:
+        lines.append(f"Culture {people['name_en']} ({people['id']}): "
+                     + people.get("economy", ""))
+    for resource in lore["resources"]:
+        lines.append("Resource: " + resource["name"])
+    for phenomenon in lore["phenomena"]:
+        lines.append(f"Possible phenomenon: {phenomenon['name_en']} ({phenomenon['id']})")
+    return "\n".join(lines)
+
+
+def character_sheet_block(character: dict[str, Any]) -> str:
+    """Project the saved sheet; only include fields actually present."""
+    if not character.get("character_name"):
+        return ""
+    lines = ["## Active Character (saved state)",
+             f"{character['character_name']} — {character.get('character_class', '?')}, "
+             f"level {character.get('character_level', '?')}"]
+    for key, title in (("character_race", "Culture"), ("character_subclass", "Subclass"),
+                       ("character_background", "Background")):
+        if character.get(key):
+            lines.append(f"{title}: {character[key]}")
+    scores = character.get("ability_scores") or {}
+    if scores:
+        lines.append("Ability scores: " + ", ".join(f"{k} {v}" for k, v in scores.items()))
+    for key, title in (("equipment", "Equipment"), ("inventory", "Inventory"),
+                       ("spells", "Spells"), ("features_traits", "Features")):
+        if character.get(key):
+            # Retain stable IDs and quantities instead of fabricating item effects.
+            lines.append(title + ": " + json.dumps(character[key], ensure_ascii=False, sort_keys=True))
+    if character.get("wealth"):
+        coins = character["wealth"].get("coins", {})
+        lines.append("Coins: " + ", ".join(f"{amount} {kind}" for kind, amount in sorted(coins.items())))
+    if character.get("languages"):
+        lines.append("Known languages: " + json.dumps(character["languages"], ensure_ascii=False, sort_keys=True))
+    return "\n".join(lines)
+
+
+def historical_setting_block(era_id: str, starting_date: str | None = None) -> str:
+    """Expose chronology without revealing later dated events as known facts."""
+    try:
+        era = _catalog().lookup("era", era_id)
+    except KeyError:
+        return ""
+    lines = ["## Historical Setting", f"Era: {era['name_en']} ({era_id})"]
+    if starting_date:
+        lines.append(f"Campaign starting date: {starting_date}")
+        import re
+        match = re.fullmatch(r"(\d+)\s+(BCE|CE)", starting_date.strip(), re.IGNORECASE)
+        if match:
+            year = int(match[1]) * (-1 if match[2].upper() == "BCE" else 1)
+            # Same-year events may still be in the future: exclude them without
+            # a month/day or a confirmed narrative flag.
+            prior = [entry for entry in era.get("key_events", [])
+                     if entry.get("year", year) < year]
+            if prior:
+                lines.append("Earlier events in this era: " + "; ".join(
+                    entry["event"] for entry in prior if entry.get("event")))
+    # Era descriptions may summarize events after the start date. Leave those
+    # in explicit catalog lookup, not implicit turn injection.
     return "\n".join(lines)
 
 
@@ -502,6 +560,9 @@ def assemble_full_context(
 
     # Add character state if provided
     if character_state:
+        sheet = character_sheet_block(character_state)
+        if sheet:
+            sections.append(sheet)
         humor = character_state.get("dominant_humor")
         if humor:
             sections.append(f"## Character Humor: {humor}")
@@ -598,6 +659,8 @@ def get_turn_context(
     narrative_history: list[dict[str, Any]] | None = None,
     campaign_state: dict[str, Any] | None = None,
     budget_tokens: int = 4000,
+    era_id: str | None = None,
+    starting_date: str | None = None,
 ) -> str:
     """Assemble the full per-turn context snapshot with budget management.
 
@@ -670,15 +733,27 @@ def get_turn_context(
             content=planetary_hour_block(game_time),
         ))
 
+    # Ground local narration in authored cities, resources, peoples and hooks.
+    regional_lore = regional_lore_block(region_id)
+    if regional_lore:
+        sections.append(ContextSection("regional_lore", 5, regional_lore))
+    if era_id:
+        historical = historical_setting_block(era_id, starting_date)
+        if historical:
+            sections.append(ContextSection("historical_setting", 8, historical))
+
     # 4. Creature block (priority 5)
     sections.append(ContextSection(
         section_id="creatures",
-        priority=5,
+        priority=6,
         content=creature_block(region_id),
     ))
 
     # 5. Character state blocks
     if character_state:
+        sheet = character_sheet_block(character_state)
+        if sheet:
+            sections.append(ContextSection("character_sheet", 9, sheet))
         humor = character_state.get("dominant_humor")
         if humor:
             sections.append(ContextSection(
