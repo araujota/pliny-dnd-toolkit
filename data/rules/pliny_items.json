@@ -184,6 +184,53 @@
       "flavor": "The lead-weighted dart; thrown in volleys before close combat, designed to wound and demoralize enemy formations.",
       "material_notes": "lead (regions.json: britannia — excellent lead mines, critical for plumbing and warfare)",
       "is_exotic": true
+    },
+    "sling": {
+      "display_name": "Funda (sling)",
+      "base_id": "sling",
+      "category": "simple_ranged",
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning",
+      "properties": [
+        "ammunition"
+      ],
+      "range": "30/120 feet",
+      "value_cp": 10,
+      "weight": 0.1
+    },
+    "arcus_simplex": {
+      "display_name": "Simple bow",
+      "base_id": "shortbow",
+      "category": "simple_ranged",
+      "damage_dice": "1d6",
+      "damage_type": "piercing",
+      "range": "80/240",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "value_cp": 2500,
+      "weight": 2.0,
+      "pliny_refs": [
+        "Regional ancient archery tradition; game statistics"
+      ]
+    },
+    "arcus_compositus": {
+      "display_name": "Composite bow",
+      "base_id": "longbow",
+      "category": "martial_ranged",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "range": "100/300",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "value_cp": 6000,
+      "weight": 2.0,
+      "pliny_refs": [
+        "Regional ancient archery tradition; game statistics"
+      ]
     }
   },
   "equipment": {
@@ -250,6 +297,1197 @@
       ],
       "material_source": "iron (same source as gladius)",
       "flavor": "The Roman dagger; carried by legionaries for close quarters and utility tasks."
+    },
+    "potion_of_greater_healing": {
+      "display_name": "Greater healing draught",
+      "category": "potion",
+      "healing_dice": "4d4 + 4",
+      "value_cp": 1500,
+      "weight": 0.1
+    },
+    "round_shield": {
+      "display_name": "Round shield",
+      "category": "armor",
+      "base_id": "shield",
+      "ac_bonus": 2,
+      "value_cp": 750,
+      "weight": 5.0,
+      "pliny_refs": [
+        "Regional ancient shield traditions; game statistics"
+      ]
+    },
+    "aspis": {
+      "display_name": "Aspis",
+      "category": "armor",
+      "base_id": "shield",
+      "ac_bonus": 2,
+      "value_cp": 750,
+      "weight": 5.0,
+      "pliny_refs": [
+        "Regional ancient shield traditions; game statistics"
+      ]
+    }
+  },
+  "trade_goods": {
+    "amber_bead": {
+      "display_name": "Amber bead",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 0.05,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "furs": {
+      "display_name": "Bundle of furs",
+      "category": "trade_good",
+      "value_cp": 150,
+      "weight": 5,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "grain_sack": {
+      "display_name": "Sack of grain",
+      "category": "trade_good",
+      "value_cp": 50,
+      "weight": 20,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "honey_jar": {
+      "display_name": "Jar of honey",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 2,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "incense": {
+      "display_name": "Packet of incense",
+      "category": "trade_good",
+      "value_cp": 50,
+      "weight": 0.5,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "iron_ingot": {
+      "display_name": "Iron ingot",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 5,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "marble_small": {
+      "display_name": "Small worked marble piece",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 5,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "olive_oil": {
+      "display_name": "Flask of olive oil",
+      "category": "trade_good",
+      "value_cp": 20,
+      "weight": 1,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "olive_oil_jar": {
+      "display_name": "Jar of olive oil",
+      "category": "trade_good",
+      "value_cp": 80,
+      "weight": 5,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "wine_amphora": {
+      "display_name": "Amphora of wine",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 25,
+      "balance_note": "Campaign economy tuning; not a historical price quotation."
+    },
+    "wax_tablets": {
+      "display_name": "Wax writing tablets",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1.0,
+      "description": "Wooden paired writing boards; records can be erased and reused.",
+      "source_refs": [
+        "NH 13; Roman documentary culture"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "salt_cake": {
+      "display_name": "Salt cake",
+      "category": "trade_good",
+      "value_cp": 12,
+      "weight": 1.0,
+      "description": "Pressed trade salt for exchange.",
+      "source_refs": [
+        "NH 31"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "wool_cloth": {
+      "display_name": "Unfinished wool cloth",
+      "category": "trade_good",
+      "value_cp": 90,
+      "weight": 2.0,
+      "description": "Woven fabric ready for finishing.",
+      "source_refs": [
+        "NH 8; NH 11"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "gold_dust": {
+      "display_name": "Sealed pouch of gold dust",
+      "category": "trade_good",
+      "value_cp": 900,
+      "weight": 0.1,
+      "description": "A small measured quantity of precious metal with a seal.",
+      "source_refs": [
+        "NH 33.21"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "papyrus_roll": {
+      "display_name": "Papyrus roll",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 0.25,
+      "description": "Blank sheets joined into a small roll for contracts or letters.",
+      "source_refs": [
+        "NH 13.21-26"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "fine_linen": {
+      "display_name": "Fine linen bolt",
+      "category": "trade_good",
+      "value_cp": 250,
+      "weight": 3.0,
+      "description": "Textile for temple and household use.",
+      "source_refs": [
+        "NH 19"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "lead_ingot": {
+      "display_name": "Lead ingot",
+      "category": "trade_good",
+      "value_cp": 100,
+      "weight": 4.0,
+      "description": "Stamped soft-metal trade bar.",
+      "source_refs": [
+        "NH 34"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "timber_bundle": {
+      "display_name": "Seasoned timber bundle",
+      "category": "trade_good",
+      "value_cp": 120,
+      "weight": 8.0,
+      "description": "Small lengths of wood for repair and craft.",
+      "source_refs": [
+        "NH 16"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "horse_tack": {
+      "display_name": "Leather horse tack",
+      "category": "trade_good",
+      "value_cp": 170,
+      "weight": 3.0,
+      "description": "Reins and straps for maintaining a mount.",
+      "source_refs": [
+        "NH 8; equestrian material culture"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "reed_mat": {
+      "display_name": "Reed mat",
+      "category": "trade_good",
+      "value_cp": 25,
+      "weight": 2.0,
+      "description": "Woven mat for shade and cargo packing.",
+      "source_refs": [
+        "NH 16"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "pepper_pouch": {
+      "display_name": "Pepper pouch",
+      "category": "trade_good",
+      "value_cp": 300,
+      "weight": 0.5,
+      "description": "Valuable spice traded through Indian Ocean ports.",
+      "source_refs": [
+        "NH 12; Periplus"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "silk_bolt": {
+      "display_name": "Silk bolt",
+      "category": "trade_good",
+      "value_cp": 1400,
+      "weight": 2.0,
+      "description": "Imported fine textile passing through intermediaries.",
+      "source_refs": [
+        "NH 6.20"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "sorghum_sack": {
+      "display_name": "Sorghum sack",
+      "category": "trade_good",
+      "value_cp": 40,
+      "weight": 5.0,
+      "description": "Dried grain for trade and cooking.",
+      "source_refs": [
+        "Kushite agricultural context; Walters Tanyidamani plaque"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "fish_sauce_jar": {
+      "display_name": "Sealed fish sauce jar",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 3.0,
+      "description": "Trade ceramic with preserved condiment.",
+      "source_refs": [
+        "NH 31"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "myrrh_resin": {
+      "display_name": "Myrrh resin",
+      "category": "trade_good",
+      "value_cp": 180,
+      "weight": 0.5,
+      "description": "Fragrant imported resin used as a commercial and ceremonial commodity.",
+      "source_refs": [
+        "NH 12"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "frankincense_resin": {
+      "display_name": "Frankincense resin",
+      "category": "trade_good",
+      "value_cp": 170,
+      "weight": 0.5,
+      "description": "Sealed aromatic trade packet; not proof of origin.",
+      "source_refs": [
+        "NH 12.30-32"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "purple_dye_lot": {
+      "display_name": "Purple-dyed wool sample",
+      "category": "trade_good",
+      "value_cp": 600,
+      "weight": 0.25,
+      "description": "Expensive small dyer's sample; its color can be imitated.",
+      "source_refs": [
+        "NH 9.60"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "glass_bead_string": {
+      "display_name": "Glass bead string",
+      "category": "trade_good",
+      "value_cp": 50,
+      "weight": 0.2,
+      "description": "Common trade beads in varied colors.",
+      "source_refs": [
+        "NH 36"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "cinnabar_pigment": {
+      "display_name": "Sealed red mineral pigment lot",
+      "category": "trade_good",
+      "value_cp": 220,
+      "weight": 0.25,
+      "description": "Sealed workshop material; hazardous, not a medicine.",
+      "source_refs": [
+        "NH 33.38-39"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "marble_offcut": {
+      "display_name": "Worked marble offcut",
+      "category": "trade_good",
+      "value_cp": 80,
+      "weight": 4.0,
+      "description": "Stone for a mason's sample or miniature votive.",
+      "source_refs": [
+        "NH 36"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "bronze_votive_blank": {
+      "display_name": "Bronze votive blank",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 0.3,
+      "description": "Cast but uninscribed small offering plaque.",
+      "source_refs": [
+        "NH 34"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "coral_bead": {
+      "display_name": "Coral bead",
+      "category": "trade_good",
+      "value_cp": 160,
+      "weight": 0.05,
+      "description": "A polished coral-like red bead of uncertain origin.",
+      "source_refs": [
+        "NH 32.11"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "rock_crystal": {
+      "display_name": "Rock crystal fragment",
+      "category": "trade_good",
+      "value_cp": 250,
+      "weight": 0.1,
+      "description": "Transparent stone, valued for craft and ornament.",
+      "source_refs": [
+        "NH 37"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "jet_bead": {
+      "display_name": "Jet bead",
+      "category": "trade_good",
+      "value_cp": 80,
+      "weight": 0.05,
+      "description": "Black polished fossil material, sometimes sold under other names.",
+      "source_refs": [
+        "NH 36.34"
+      ],
+      "evidence_status": "material_culture; game prices not historical"
+    },
+    "lion_pelt": {
+      "display_name": "Lion Pelt",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "lion",
+      "description": "Fictional collectible associated only with Lion; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "monoceros_horn": {
+      "display_name": "Monoceros Horn",
+      "category": "creature_component",
+      "value_cp": 1100,
+      "weight": 0.2,
+      "exclusive_creature_id": "monoceros",
+      "description": "Fictional collectible associated only with Unicorn (Rhinoceros); recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "manticore_spike": {
+      "display_name": "Manticore Spike",
+      "category": "creature_component",
+      "value_cp": 1850,
+      "weight": 0.2,
+      "exclusive_creature_id": "manticore",
+      "description": "Fictional collectible associated only with Manticore; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "phoenix_shed_feather": {
+      "display_name": "Phoenix Shed Feather",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "phoenix",
+      "description": "Fictional collectible associated only with Phoenix; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "bear_pelt": {
+      "display_name": "Bear Pelt",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "bear",
+      "description": "Fictional collectible associated only with Bear; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "wolf_pelt": {
+      "display_name": "Wolf Pelt",
+      "category": "creature_component",
+      "value_cp": 162,
+      "weight": 0.2,
+      "exclusive_creature_id": "wolf",
+      "description": "Fictional collectible associated only with Wolf; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "boar_tusk": {
+      "display_name": "Boar Tusk",
+      "category": "creature_component",
+      "value_cp": 225,
+      "weight": 0.2,
+      "exclusive_creature_id": "boar",
+      "description": "Fictional collectible associated only with Wild Boar; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "sacred_wolf_fang": {
+      "display_name": "Sacred Wolf Fang",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "gaulish_sacred_wolf",
+      "description": "Fictional collectible associated only with Sacred Gaulish Wolf; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "annwn_mist_tuft": {
+      "display_name": "Annwn Mist Tuft",
+      "category": "creature_component",
+      "value_cp": 1350,
+      "weight": 0.2,
+      "exclusive_creature_id": "annwn_hound",
+      "description": "Fictional collectible associated only with Hound of Annwn (Otherworld Hound); recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "sea_serpent_scale": {
+      "display_name": "Sea Serpent Scale",
+      "category": "creature_component",
+      "value_cp": 2600,
+      "weight": 0.2,
+      "exclusive_creature_id": "sea_serpent_of_st_goes",
+      "description": "Fictional collectible associated only with Sea Serpent (Madoc's Serpent); recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "mist_condensate": {
+      "display_name": "Mist Condensate",
+      "category": "creature_component",
+      "value_cp": 1100,
+      "weight": 0.2,
+      "exclusive_creature_id": "mist_spirit_of_britannia",
+      "description": "Fictional collectible associated only with Mist Spirit; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "sphinx_riddle_shard": {
+      "display_name": "Sphinx Riddle Shard",
+      "category": "creature_component",
+      "value_cp": 2350,
+      "weight": 0.2,
+      "exclusive_creature_id": "sphinx_of_giza",
+      "description": "Fictional collectible associated only with Sphinx of Giza; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "harpy_flight_feather": {
+      "display_name": "Harpy Flight Feather",
+      "category": "creature_component",
+      "value_cp": 1600,
+      "weight": 0.2,
+      "exclusive_creature_id": "harpy_of_stymphalus",
+      "description": "Fictional collectible associated only with Harpy of Stymphalus; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "warrior_oath_fragment": {
+      "display_name": "Warrior Oath Fragment",
+      "category": "creature_component",
+      "value_cp": 1850,
+      "weight": 0.2,
+      "exclusive_creature_id": "lusitanian_warrior_spirit",
+      "description": "Fictional collectible associated only with Lusitanian Warrior Spirit; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "cacus_cinder": {
+      "display_name": "Cacus Cinder",
+      "category": "creature_component",
+      "value_cp": 2100,
+      "weight": 0.2,
+      "exclusive_creature_id": "caculus_fire_breather",
+      "description": "Fictional collectible associated only with Cacus (Fire-Breathing Monster); recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "chimera_ember_horn": {
+      "display_name": "Chimera Ember Horn",
+      "category": "creature_component",
+      "value_cp": 2600,
+      "weight": 0.2,
+      "exclusive_creature_id": "chimera_of_lycia",
+      "description": "Fictional collectible associated only with Chimera of Lycia; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "gorgon_serpent_scale": {
+      "display_name": "Gorgon Serpent Scale",
+      "category": "creature_component",
+      "value_cp": 2350,
+      "weight": 0.2,
+      "exclusive_creature_id": "gorgon_of_the_anatolia",
+      "description": "Fictional collectible associated only with Gorgon (Serpent-haired Monster); recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "djinn_glass_fragment": {
+      "display_name": "Djinn Glass Fragment",
+      "category": "creature_component",
+      "value_cp": 2100,
+      "weight": 0.2,
+      "exclusive_creature_id": "desert_djinn_of_syria",
+      "description": "Fictional collectible associated only with Desert Djinn (Jinni); recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "chaos_serpent_scale": {
+      "display_name": "Chaos Serpent Scale",
+      "category": "creature_component",
+      "value_cp": 3350,
+      "weight": 0.2,
+      "exclusive_creature_id": "serpent_of_tiamat",
+      "description": "Fictional collectible associated only with Serpent of Tiamat (Chaos Serpent); recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "wild_hunt_antler_shard": {
+      "display_name": "Wild Hunt Antler Shard",
+      "category": "creature_component",
+      "value_cp": 2100,
+      "weight": 0.2,
+      "exclusive_creature_id": "cernunnos_wild_huntmaster",
+      "description": "Fictional collectible associated only with Cernunnos (Horned God); recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [],
+      "evidence_status": "game_adaptation"
+    },
+    "rhone_water_token": {
+      "display_name": "Rhone Water Token",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "rhodanus_nymph",
+      "description": "Fictional collectible associated only with Nymph of the Rhone; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Strabo 4.1; regional game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "warden_mistletoe": {
+      "display_name": "Warden Mistletoe",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "mistletoe_warden",
+      "description": "Fictional collectible associated only with Mistletoe Warden; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 16.95"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "ibex_echo_horn": {
+      "display_name": "Ibex Echo Horn",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "pyrenean_ibex_spirit",
+      "description": "Fictional collectible associated only with Pyrenean Horn Keeper; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Strabo 4.2; regional game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "genius_gold_flake": {
+      "display_name": "Genius Gold Flake",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "mine_genius",
+      "description": "Fictional collectible associated only with Genius of a Gold Seam; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 33.21; game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "tagus_water_pearl": {
+      "display_name": "Tagus Water Pearl",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "tagus_water_horse",
+      "description": "Fictional collectible associated only with Tagus Water Horse; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Strabo 3; game invention, not attested Celtic kelpie"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "granary_clay_seal": {
+      "display_name": "Granary Clay Seal",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "punic_granary_spirit",
+      "description": "Fictional collectible associated only with Granary Watcher; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 18; game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "storm_courier_shard": {
+      "display_name": "Storm Courier Shard",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "hadad_storm_spirit",
+      "description": "Fictional collectible associated only with Storm Courier of Hadad; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Ancient Near Eastern storm cult; game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "wadi_echo_silt": {
+      "display_name": "Wadi Echo Silt",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "wadi_shade",
+      "description": "Fictional collectible associated only with Wadi Shade; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Regional game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "bronze_bird_feather": {
+      "display_name": "Bronze Bird Feather",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "stymphalian_bird",
+      "description": "Fictional collectible associated only with Stymphalian Bronze Bird; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Apollonius Argonautica 2; Heracles myth"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "spring_wight_crystal": {
+      "display_name": "Spring Wight Crystal",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "sulis_spring_wight",
+      "description": "Fictional collectible associated only with Hot Spring Keeper; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Roman Inscriptions of Britain Bath; game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "aurochs_horn_tip": {
+      "display_name": "Aurochs Horn Tip",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "aurochs_of_the_grove",
+      "description": "Fictional collectible associated only with Grove Aurochs; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Caesar Gallic War 6.28; NH 8"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "ferryman_oar_splinter": {
+      "display_name": "Ferryman Oar Splinter",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "rhenus_ferryman",
+      "description": "Fictional collectible associated only with Rhine Ferryman Spirit; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 4; regional game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "antaeus_earth_fragment": {
+      "display_name": "Antaeus Earth Fragment",
+      "category": "creature_component",
+      "value_cp": 1100,
+      "weight": 0.2,
+      "exclusive_creature_id": "antaeus_echo",
+      "description": "Fictional collectible associated only with Echo of Antaeus; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Pindar Isthmian 4; Strabo 17.3"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "watering_oath_claw": {
+      "display_name": "Watering Oath Claw",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "numidian_lion_spirit",
+      "description": "Fictional collectible associated only with Lion of the Watering Oath; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8; regional game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "mill_genius_olive_stone": {
+      "display_name": "Mill Genius Olive Stone",
+      "category": "creature_component",
+      "value_cp": 225,
+      "weight": 0.2,
+      "exclusive_creature_id": "olive_mill_genius",
+      "description": "Fictional collectible associated only with Genius of the Olive Mill; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 15; regional game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "silphium_guardian_seed": {
+      "display_name": "Silphium Guardian Seed",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "silphium_guardian",
+      "description": "Fictional collectible associated only with Silphium Root Guardian; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 19; 22.48"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "echeneis_suction_scale": {
+      "display_name": "Echeneis Suction Scale",
+      "category": "creature_component",
+      "value_cp": 225,
+      "weight": 0.2,
+      "exclusive_creature_id": "pontic_echeneis",
+      "description": "Fictional collectible associated only with Pontic Ship Holder; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 9.41; 32.1"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "pessinus_servant_chip": {
+      "display_name": "Pessinus Servant Chip",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "pessinus_stone_guard",
+      "description": "Fictional collectible associated only with Pessinus Stone Servant; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Strabo 12.5; game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "argaeus_frost_crystal": {
+      "display_name": "Argaeus Frost Crystal",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "argaeus_snow_spirit",
+      "description": "Fictional collectible associated only with Argaeus Snow Spirit; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Strabo 12.2; game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "pass_guard_stone_fragment": {
+      "display_name": "Pass Guard Stone Fragment",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "armenian_pass_guard",
+      "description": "Fictional collectible associated only with Pass Guardian; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 6.9; game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "lamassu_wing_fragment": {
+      "display_name": "Lamassu Wing Fragment",
+      "category": "creature_component",
+      "value_cp": 1100,
+      "weight": 0.2,
+      "exclusive_creature_id": "euphrates_lamassu",
+      "description": "Fictional collectible associated only with Reed-Bank Lamassu; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Ancient Mesopotamian guardian imagery; game adaptation"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "oath_flame_ember": {
+      "display_name": "Oath Flame Ember",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "oath_flame_spirit",
+      "description": "Fictional collectible associated only with Oath Flame; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Iranian oath and fire traditions; game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "kurgan_spectral_fragment": {
+      "display_name": "Kurgan Spectral Fragment",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "kurgan_guardian",
+      "description": "Fictional collectible associated only with Mound Ancestor's Guardian; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Steppe funerary and animal art; game invention"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "naga_shed_scale": {
+      "display_name": "Naga Shed Scale",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "naga_pool_guardian",
+      "description": "Fictional collectible associated only with Naga Pool Guardian; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Met Tree and Serpent; early South Asian imagery"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "cloud_dragon_shed_scale": {
+      "display_name": "Cloud Dragon Shed Scale",
+      "category": "creature_component",
+      "value_cp": 1100,
+      "weight": 0.2,
+      "exclusive_creature_id": "han_cloud_dragon",
+      "description": "Fictional collectible associated only with Cloud Dragon; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Met Age of Empires; game adaptation"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "lion_guard_faience": {
+      "display_name": "Lion Guard Faience",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "apedemak_lion_guard",
+      "description": "Fictional collectible associated only with Lion Temple Guardian; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Walters Tanyidamani plaque; Apedemak iconography"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "reef_spawn_tooth": {
+      "display_name": "Reef Spawn Tooth",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "scylla_reef_spawn",
+      "description": "Fictional collectible associated only with Scylla Reef Spawn; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "Homer Odyssey 12; Ovid Metamorphoses 13-14"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "catoblepas_horn_shard": {
+      "display_name": "Catoblepas Horn Shard",
+      "category": "creature_component",
+      "value_cp": 1350,
+      "weight": 0.2,
+      "exclusive_creature_id": "catoblepas",
+      "description": "Fictional collectible associated only with Catoblepas; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.32"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "basilisk_crown_scale": {
+      "display_name": "Basilisk Crown Scale",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "basiliscus",
+      "description": "Fictional collectible associated only with Basilisk of Cyrenaica; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.33"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "leucrocotta_jaw_fragment": {
+      "display_name": "Leucrocotta Jaw Fragment",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "leucrocotta",
+      "description": "Fictional collectible associated only with Leucrocotta; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.30"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "crocotta_tooth": {
+      "display_name": "Crocotta Tooth",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "crocotta",
+      "description": "Fictional collectible associated only with Crocotta; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.30,45"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "amphisbaena_scale": {
+      "display_name": "Amphisbaena Scale",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "amphisbaena",
+      "description": "Fictional collectible associated only with Amphisbaena; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.35"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "cerastes_horn_scale": {
+      "display_name": "Cerastes Horn Scale",
+      "category": "creature_component",
+      "value_cp": 162,
+      "weight": 0.2,
+      "exclusive_creature_id": "cerastes",
+      "description": "Fictional collectible associated only with Horned Serpent; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.35"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "iaculus_shed_skin": {
+      "display_name": "Iaculus Shed Skin",
+      "category": "creature_component",
+      "value_cp": 225,
+      "weight": 0.2,
+      "exclusive_creature_id": "iaculus",
+      "description": "Fictional collectible associated only with Tree-Dart Serpent; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.35"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "tarandus_shed_antler": {
+      "display_name": "Tarandus Shed Antler",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "tarandus",
+      "description": "Fictional collectible associated only with Color-Changing Tarandus; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.52"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "salamandra_frost_ash": {
+      "display_name": "Salamandra Frost Ash",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "salamandra",
+      "description": "Fictional collectible associated only with Salamander of the Hearth; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 10.86; 29.23"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "torpedo_ray_scale": {
+      "display_name": "Torpedo Ray Scale",
+      "category": "creature_component",
+      "value_cp": 225,
+      "weight": 0.2,
+      "exclusive_creature_id": "torpedo_ray",
+      "description": "Fictional collectible associated only with Numbing Ray; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 9.67; 32.2"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "polypus_ink_pearl": {
+      "display_name": "Polypus Ink Pearl",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "giant_polypus",
+      "description": "Fictional collectible associated only with Giant Polypus; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 9"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "nereid_foam_gem": {
+      "display_name": "Nereid Foam Gem",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "sea_nereid",
+      "description": "Fictional collectible associated only with Nereid of the Coast; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 9.4"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "cinnamon_bird_shed_feather": {
+      "display_name": "Cinnamon Bird Shed Feather",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "cinnamon_bird",
+      "description": "Fictional collectible associated only with Cinnamon Bird; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 10; NH 12.63"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "grypus_flight_feather": {
+      "display_name": "Grypus Flight Feather",
+      "category": "creature_component",
+      "value_cp": 1100,
+      "weight": 0.2,
+      "exclusive_creature_id": "grypus",
+      "description": "Fictional collectible associated only with Gold Guardian Gryphon; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 7.2; Herodotus 4"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "achlis_shed_antler": {
+      "display_name": "Achlis Shed Antler",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "achlis",
+      "description": "Fictional collectible associated only with Achlis; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.16"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "bonasus_shed_hair": {
+      "display_name": "Bonasus Shed Hair",
+      "category": "creature_component",
+      "value_cp": 600,
+      "weight": 0.2,
+      "exclusive_creature_id": "bonasus",
+      "description": "Fictional collectible associated only with Bonasus; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.16"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "eale_horn_shaving": {
+      "display_name": "Eale Horn Shaving",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "eale",
+      "description": "Fictional collectible associated only with Eale, the Turning-Horn Beast; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.30"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "flint_bull_hide_fragment": {
+      "display_name": "Flint Bull Hide Fragment",
+      "category": "creature_component",
+      "value_cp": 1100,
+      "weight": 0.2,
+      "exclusive_creature_id": "flint_hide_bull",
+      "description": "Fictional collectible associated only with Flint-Hide Wild Bull; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.30"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "pegasos_shed_feather": {
+      "display_name": "Pegasos Shed Feather",
+      "category": "creature_component",
+      "value_cp": 850,
+      "weight": 0.2,
+      "exclusive_creature_id": "horned_pegasus",
+      "description": "Fictional collectible associated only with Horned Pegasos; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.30"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "lycaon_shed_fur": {
+      "display_name": "Lycaon Shed Fur",
+      "category": "creature_component",
+      "value_cp": 350,
+      "weight": 0.2,
+      "exclusive_creature_id": "lycaon",
+      "description": "Fictional collectible associated only with Lycaon, Many-Colored Wolf; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.52"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "elephant_rival_scale": {
+      "display_name": "Elephant Rival Scale",
+      "category": "creature_component",
+      "value_cp": 1600,
+      "weight": 0.2,
+      "exclusive_creature_id": "dragon_elephant_rival",
+      "description": "Fictional collectible associated only with Elephant-Rival Dragon; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 8.11-14"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "dactylus_shell_fragment": {
+      "display_name": "Dactylus Shell Fragment",
+      "category": "creature_component",
+      "value_cp": 225,
+      "weight": 0.2,
+      "exclusive_creature_id": "dactylus_marvel",
+      "description": "Fictional collectible associated only with Dactylus of the Shore; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 9.87"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "sea_hare_ink_pearl": {
+      "display_name": "Sea Hare Ink Pearl",
+      "category": "creature_component",
+      "value_cp": 225,
+      "weight": 0.2,
+      "exclusive_creature_id": "sea_hare_marvel",
+      "description": "Fictional collectible associated only with Sea Hare Marvel; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 32.3"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "phoenix_hatchling_ash": {
+      "display_name": "Phoenix Hatchling Ash",
+      "category": "creature_component",
+      "value_cp": 1100,
+      "weight": 0.2,
+      "exclusive_creature_id": "phoenix_ash_hatchling",
+      "description": "Fictional collectible associated only with Ash-Born Phoenix Hatchling; recovered from an accessible remnant, not automatic proof of a kill.",
+      "source_refs": [
+        "NH 10.2"
+      ],
+      "evidence_status": "game_adaptation"
+    },
+    "arrow_bundle_unit": {
+      "display_name": "Arrow",
+      "category": "ammunition",
+      "value_cp": 2,
+      "weight": 0.05,
+      "description": "One game bow arrow."
+    },
+    "sling_stone_unit": {
+      "display_name": "Sling stone",
+      "category": "ammunition",
+      "value_cp": 1,
+      "weight": 0.1,
+      "description": "One game sling stone."
     }
   }
 }

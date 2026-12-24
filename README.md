@@ -4,7 +4,7 @@ A Python toolkit for running text adventures in a fantasy version of the Roman w
 
 ## Start a campaign
 
-Use Python 3.14 or newer. The launcher expects the project in a folder called dm-engine in your home directory. If that folder already exists, back it up before installing.
+Use Python 3.14 or newer. The launcher uses the checkout containing the script, so you can clone into any directory. If your target directory already exists, back it up before installing.
 
 From your home directory, run the following with [uv](https://docs.astral.sh/uv/).
 
@@ -17,6 +17,8 @@ uv run python campaign_launcher.py
 
 At the prompt, type `/create First Adventure`, then `/enter`. Use `/help` for commands.
 
+The same commands work when the script is launched from a different working directory. The campaign files remain in the checkout.
+
 The manager starts with [blank settings](campaign_mode_config.example.json). Your local settings go in `campaign_mode_config.json` and your saves go in `campaigns/`. Git ignores both. Only reusable templates belong in `campaigns/templates/`.
 
 ## Reference
@@ -28,3 +30,53 @@ The manager starts with [blank settings](campaign_mode_config.example.json). You
 - [Engine specification](SPEC.md)
 
 Run `uv run python -m pytest` in a separate test checkout. Some tests create local campaigns.
+
+
+## Agent-facing world queries
+
+The Python manager and interactive CLI are narrator-independent. For example,
+in an active campaign:
+
+- `/context` projects the current region, local lore, candidate creatures, and campaign state.
+- `/region aegyptus` records the current region. This is an explicit state update, not a travel-cost simulation.
+- `/catalog creature sphinx_of_giza` returns the complete authored entry, including stats, hooks and loot prose.
+- `/catalog people` lists stable culture IDs. Other kinds include region, resource, phenomenon, hybrid, era, war, class, subclass, patron, language, spell, item, and magic_item.
+- `/rule spell ignis_orbis` resolves a spell through the campaign's versioned rules loader.
+- `/candidate 42 nile-bank 5` returns a deterministic regional creature candidate of CR at most 5. It does not start combat, establish hostility or grant loot.
+
+Python agents can call `CampaignModeManager.get_world_catalog()`,
+`get_rules_data()`, `set_current_region()`, and `get_turn_context()` directly.
+The catalog distinguishes authored lore from enforced mechanics: prose abilities,
+rituals, creature-specific loot and magic item effects are not automatically
+executed by these queries.
+
+- `/loot nile:chest-1 small_chest` resolves an accessible container and records its
+  loot receipt and the active character's reward in the campaign. Retries cannot
+  award that same container again. Use stable container IDs; the narrator must
+  first establish that the party can search the container.
+- `WorldCatalog.creature_combatant(region_id, creature_id, instance_id, campaign_id)`
+  returns a typed NPC and a compatible combatant spec using authored HP, AC,
+  ability scores and speed, ready for the caller to pass to `CombatEngine`.
+
+See [the first-pass integration audit](docs/ENGINE_AUDIT.md) for implementation
+coverage and the next priorities. The narrator is still responsible for effects
+and actions that have only prose definitions.
+
+### Historical-fantasy world bible (79 CE)
+
+See [Research Bible](docs/RESEARCH_BIBLE.md) for the 37-book Pliny research
+guide, all 32 regional dossiers, native traditions, searchable source registry,
+and API/CLI examples. New content is in the regular rules and world data
+rather than a separate narration-only document. Use `/catalog bible <region_id>`,
+`/search book <terms>`, and `/regional <kind>` to query it.
+
+### Regional encounters and persistent named opponents
+
+See [Regional Combat](docs/REGIONAL_COMBAT.md) for named player-equivalent
+NPCs, 90 creature profiles, deterministic regional encounters, typed combat
+actions, dungeon sites and one-time body/cache rewards. The campaign CLI and
+Python manager expose the same persistent state.
+
+### Procedural dungeon exploration
+
+Use `/dungeonroll <stable-event-key>` at meaningful adventure exploration opportunities, or `/dungeon <key> [JSON options]` for an explicit GM-created site. The engine generates named, regional cell graphs (5–18 rooms), freezes real encounters, rolls loot grades separately from contents, and persists the party's position, visits, cleared fights, opened boxes and notes. Enter, inspect and traverse through `/dungeonenter`, `/dungeonlook`, `/dungeonmap`, `/dungeonmove`, `/dungeonfight`, `/dungeonloot`, and `/dungeonexit`. See [Dungeon engine](docs/DUNGEON_ENGINE.md) for the full narrator protocol, examples exporter, recovery rules and compatibility.

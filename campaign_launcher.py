@@ -30,7 +30,7 @@ def print_welcome():
 def main():
     """Launch the campaign CLI"""
     # Add dm-engine to path
-    dm_engine_dir = Path.home() / "dm-engine"
+    dm_engine_dir = Path(__file__).resolve().parent
     sys.path.insert(0, str(dm_engine_dir))
     
     # Print welcome
@@ -42,7 +42,7 @@ def main():
         cli_main()
     except ImportError as e:
         print(f"Error: Could not import campaign CLI: {e}")
-        print("Make sure campaign_cli.py exists in ~/dm-engine/")
+        print("Make sure campaign_cli.py exists beside campaign_launcher.py")
         sys.exit(1)
     except Exception as e:
         print(f"Error: {e}")

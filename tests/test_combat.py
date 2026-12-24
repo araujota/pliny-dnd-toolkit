@@ -267,3 +267,20 @@ class TestEncounterEnd:
 
         with pytest.raises(EntityNotFoundError):
             engine.end_combat("nonexistent")
+
+def test_defeated_combatants_do_not_receive_turns(combat_engine):
+    engine, event_store = combat_engine
+    encounter = engine.start_combat("enc", "camp", [
+        {"character_id": "pc", "side": "pc"},
+        {"character_id": "npc1", "side": "npc"},
+        {"character_id": "npc2", "side": "npc"},
+    ])
+    engine.mark_defeated("enc", "npc1")
+    for _ in range(6):
+        assert engine.advance_turn("enc").character_id != "npc1"
+    with pytest.raises(EntityNotFoundError):
+        engine.mark_defeated("enc", "unknown")
+    engine.mark_defeated("enc", "npc2")
+    assert engine.advance_turn("enc") is None
+    engine.end_combat("enc")
+    assert len([e for e in event_store.get_events("camp") if e.event_type == "combat_ended"]) == 1

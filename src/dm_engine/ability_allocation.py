@@ -76,18 +76,18 @@ class AbilityScoreAllocator:
         base_class_map = {
             'monachus': 'monk',
             'miles': 'fighter',
-            'rerum_investigator': 'rogue',
+            'rerum_investigator': 'wizard',
             'pontifex': 'cleric',
             'sagittarius': 'ranger',
-            'custos': 'barbarian',
+            'custos': 'rogue',
             'artifex': 'artificer',
-            'augeo': 'wizard',
-            'auctor': 'bard',
+            'augeo': 'druid',
+            'auctor': 'barbarian',
             'auctor_bardus': 'bard',
             'mercator': 'merchant',  # custom
             'colonus': 'farmer',     # custom
-            'alchemist': 'alchemist', # custom
-            'augur': 'augur'         # custom
+            'alchemist': 'artificer', # custom
+            'augur': 'cleric'         # custom
         }
         
         base_class = base_class_map.get(class_id, class_id)
@@ -103,6 +103,8 @@ class AbilityScoreAllocator:
             'barbarian': {'strength': 2, 'constitution': 1},
             'wizard': {'intelligence': 2, 'constitution': 1},
             'bard': {'charisma': 2, 'dexterity': 1},
+            'druid': {'wisdom': 2, 'constitution': 1},
+            'artificer': {'intelligence': 2, 'constitution': 1},
         }
         
         return class_bonuses.get(base_class, {})

@@ -52,7 +52,14 @@ def roll_loot_for_defeated_enemies(
     for enemy in defeated_enemies:
         enemy_id = enemy["enemy_id"]
         cr = enemy.get("cr", 0)
-        loot_result = loot_generator.roll_enemy_loot(cr=cr, region_id=region_id, encounter_id=encounter_id, enemy_id=enemy_id)
+        if enemy.get("actor_state"):
+            from dm_engine.state import CharacterState
+            actor = CharacterState.from_dict(enemy["actor_state"])
+            if actor.id != enemy_id or actor.region_id != region_id or actor.hp_current != 0:
+                raise ValueError("Defeated creature state does not match this encounter")
+            loot_result = loot_generator.roll_creature_loot(actor, encounter_id, accessible_remains=enemy.get("accessible_remains", False))
+        else:
+            loot_result = loot_generator.roll_enemy_loot(cr=cr, region_id=region_id, encounter_id=encounter_id, enemy_id=enemy_id, strict_region=region_id is not None)
 
         # Aggregate coins
         for coin_type, amount in loot_result.coins.items():

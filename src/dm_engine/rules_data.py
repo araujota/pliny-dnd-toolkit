@@ -115,14 +115,18 @@ class ItemDef:
         )
 
 
+PLINY_VERSION = "2.0.0-pliny"
+
+
 class RulesData:
     """Loader and cache for rules JSON data."""
 
-    def __init__(self, rules_dir: Path | str | None = None):
+    def __init__(self, rules_dir: Path | str | None = None, *, rules_version: str | None = None):
         """Initialize rules data loader.
 
         Args:
             rules_dir: Path to directory containing JSON files. Defaults to data/rules/.
+            rules_version: Select the Pliny overlay explicitly; None preserves the legacy API.
         """
         if rules_dir is None:
             # Default: look for data/rules/ relative to package
@@ -140,6 +144,10 @@ class RulesData:
         self._version: str = "unknown"
 
         self._load_all()
+        if rules_version == PLINY_VERSION:
+            self._load_pliny_overlay()
+        elif rules_version is not None and rules_version != self._version:
+            raise RulesDataError(f"Unsupported rules version {rules_version!r}")
 
     def _load_all(self) -> None:
         """Load all JSON files and validate."""
@@ -204,6 +212,35 @@ class RulesData:
         self._items = {}
         for name, item_data in items_data.items():
             self._items[name] = ItemDef.from_dict(name, item_data)
+
+    def _load_pliny_overlay(self) -> None:
+        """Extend legacy definitions without discarding their IDs or mechanics.
+
+        The authored overlay contains distinct base IDs, flavor, and mechanical
+        fields. Keep the full definition; do not infer effects from prose.
+        """
+        def read(filename: str) -> dict[str, Any]:
+            path = self._rules_dir / filename
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as exc:
+                raise RulesDataError(f"Cannot load {path}: {exc}") from exc
+            if data.get("metadata", {}).get("version") != PLINY_VERSION:
+                raise RulesDataError(f"Rules version mismatch in {filename}")
+            return data
+
+        spells = read("pliny_spells.json")
+        for name, definition in spells["spells"].items():
+            if name in self._spells:
+                raise RulesDataError(f"Duplicate spell ID {name!r}")
+            self._spells[name] = SpellDef.from_dict(name, definition)
+        items = read("pliny_items.json")
+        for section in ("weapons", "equipment", "trade_goods"):
+            for name, definition in items.get(section, {}).items():
+                if name in self._items:
+                    raise RulesDataError(f"Duplicate item ID {name!r}")
+                self._items[name] = ItemDef.from_dict(name, definition)
+        self._version = PLINY_VERSION
 
     @property
     def version(self) -> str:

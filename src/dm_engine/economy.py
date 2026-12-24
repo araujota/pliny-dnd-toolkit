@@ -130,6 +130,10 @@ class EconomyMutator:
         if from_coin not in COIN_RATES or to_coin not in COIN_RATES:
             raise ValueError(f"Invalid coin type: {from_coin} or {to_coin}")
 
+        if type(amount) is not int or amount < 0:
+            raise ValueError("Amount must be a nonnegative integer")
+        if self._wealth.coins.get(from_coin, 0) < amount:
+            return False
         if from_coin == to_coin:
             return True  # No conversion needed
 
@@ -304,6 +308,8 @@ class EconomyMutator:
         Returns:
             Amount received in copper pieces.
         """
+        if type(value_cp) is not int or value_cp < 0:
+            raise ValueError("Value must be a nonnegative integer")
         # Apply regional price modifier
         if region_id:
             value_cp = self._apply_price_modifier(value_cp, region_id)

@@ -1,6 +1,6 @@
 # World Lore Data - Pliny Historical Campaign Setting
 
-This directory contains historical and geographical data for a D&D 5e campaign set in the Roman Empire era (c. 77 CE), based on Pliny the Elder's *Naturalis Historia*.
+This directory contains historical and geographical data for a D&D 5e campaign set in the Roman Empire era (c. 79 CE), based on Pliny the Elder's *Naturalis Historia*.
 
 ## File Structure
 

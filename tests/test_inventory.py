@@ -200,3 +200,14 @@ class TestInventoryQueries:
         item_ids = [entry["item_id"] for entry in inv]
         assert "potion_of_healing" in item_ids
         assert "longsword" in item_ids
+
+def test_negative_and_self_transfer_do_not_mutate(inventory_env):
+    from dm_engine.state import RuleViolationError
+    mutator = inventory_env["mutator"]
+    initial = mutator.get_inventory("camp_inv", "fighter_1")
+    for target, quantity in (("wizard_1", -2), ("wizard_1", 0), ("fighter_1", 1)):
+        with pytest.raises(RuleViolationError):
+            mutator.transfer_item("camp_inv", "fighter_1", target, "potion_of_healing", quantity)
+    assert mutator.get_inventory("camp_inv", "fighter_1") == initial
+    assert not [e for e in inventory_env["event_store"].get_events("camp_inv")
+                if e.event_type == "item_transferred"]

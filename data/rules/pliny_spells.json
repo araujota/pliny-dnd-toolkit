@@ -27,7 +27,8 @@
       "healing_dice": "1d8 + spellcasting_modifier",
       "healing_dice_count": 1,
       "higher_levels": "adds 1d8 per slot level above 1st",
-      "flavor": "The physician's touch; humoral balance restored through natural remedies cataloged by Pliny."
+      "flavor": "The physician's touch; humoral balance restored through natural remedies cataloged by Pliny.",
+      "effect_status": "implemented_single_target_in_campaign_director"
     },
     "ictus_invisibilia": {
       "display_name": "Ictus Invisibilia",
@@ -49,7 +50,8 @@
       "damage_type": "force",
       "missiles": 3,
       "higher_levels": "adds 1 missile per slot level above 1st",
-      "flavor": "Invisible darts of celestial force; the sympathies of the elements wielded against a target."
+      "flavor": "Invisible darts of celestial force; the sympathies of the elements wielded against a target.",
+      "effect_status": "implemented_single_target_in_campaign_director"
     },
     "scutum_aegis": {
       "display_name": "Scutum Aegis",
@@ -98,7 +100,8 @@
       "half_on_save": true,
       "higher_levels": "adds 1d6 damage per slot level above 3rd",
       "material_component": "a pinch of sulfur or alum (mineral fire-starters from Book 34)",
-      "flavor": "A sphere of volcanic fire; the destructive power of Etna's slopes channeled by the rerum investigator."
+      "flavor": "A sphere of volcanic fire; the destructive power of Etna's slopes channeled by the rerum investigator.",
+      "effect_status": "implemented_single_target_in_campaign_director"
     },
     "contra_magiam": {
       "display_name": "Contra Magiam",
@@ -334,6 +337,886 @@
       "flavor": "Humoral restoration; the physician balances the four humors through bloodletting, purgation, or diet as Pliny describes in Book 22.",
       "grounding": "gameplay_integration.json humor_health_system.medicine_skill_checks.treat_humor_imbalance",
       "is_new": true
+    },
+    "ignis_domesticus": {
+      "display_name": "Hearth Ember",
+      "base_id": null,
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "elemental_descriptor": "fire",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 hour",
+      "effect": "A clean hand-sized light burns without consuming the game object; not harmful.",
+      "pliny_refs": [
+        "NH 2; Ovid Fasti 6"
+      ],
+      "source_refs": [
+        "NH 2; Ovid Fasti 6"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "limen_memoria": {
+      "display_name": "Memory of the Threshold",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "earth",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "Ask a threshold spirit for one sensory trace of a willing visitor's crossing; ambiguous if no trace remains.",
+      "pliny_refs": [
+        "Roman household cult; game invention"
+      ],
+      "source_refs": [
+        "Roman household cult; game invention"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "signum_aquae": {
+      "display_name": "Sign of the Spring",
+      "base_id": null,
+      "is_new": true,
+      "level": 0,
+      "school": "divination",
+      "elemental_descriptor": "water",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Locate nearby exposed magical water or detect a magical disturbance in a pool; does not establish health or safety.",
+      "pliny_refs": [
+        "NH 31.1-30"
+      ],
+      "source_refs": [
+        "NH 31.1-30"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "iter_siderum": {
+      "display_name": "Journey by the Stars",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "air",
+      "casting_time": "1 action",
+      "range": "self",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 hour",
+      "effect": "Advantage on one navigation check under a clear sky; ordinary terrain obstacles remain.",
+      "pliny_refs": [
+        "NH 2; NH 18 weather signs"
+      ],
+      "source_refs": [
+        "NH 2; NH 18 weather signs"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "vinculum_quercus": {
+      "display_name": "Bond of the Oak",
+      "base_id": null,
+      "is_new": true,
+      "level": 2,
+      "school": "abjuration",
+      "elemental_descriptor": "earth",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "Mark one willing creature or a boundary; an intruder crossing it creates a perceptible chime, not physical restraint.",
+      "pliny_refs": [
+        "NH 16.95"
+      ],
+      "source_refs": [
+        "NH 16.95"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "vestigia_secreta": {
+      "display_name": "Hidden Tracks",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "earth",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 minutes",
+      "effect": "Reveal recent tracks on exposed soil; cannot identify a track without evidence.",
+      "pliny_refs": [
+        "NH 8 animal habits"
+      ],
+      "source_refs": [
+        "NH 8 animal habits"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "cura_iumenti": {
+      "display_name": "Care of the Mount",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Heal a willing beast 1d8 plus spellcasting modifier; does not make an animal obedient.",
+      "pliny_refs": [
+        "NH 8 animal care"
+      ],
+      "source_refs": [
+        "NH 8 animal care"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "implemented_single_target_in_campaign_director",
+      "healing_dice": "1d8 + spellcasting_modifier",
+      "healing_dice_count": 1,
+      "target_type": "willing beast"
+    },
+    "saxum_audit": {
+      "display_name": "Listening Stone",
+      "base_id": null,
+      "is_new": true,
+      "level": 2,
+      "school": "divination",
+      "elemental_descriptor": "earth",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "Sense one hollow space in natural stone within 30 feet; no map of worked buildings.",
+      "pliny_refs": [
+        "NH 36.25; B33 mining"
+      ],
+      "source_refs": [
+        "NH 36.25; B33 mining"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "somnium_votivum": {
+      "display_name": "Votive Dream",
+      "base_id": null,
+      "is_new": true,
+      "level": 2,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "8 hours",
+      "effect": "Give one willing sleeper a symbolic dream of an unresolved local question; not proof or a prediction.",
+      "pliny_refs": [
+        "Ancient incubation cults; NH 30"
+      ],
+      "source_refs": [
+        "Ancient incubation cults; NH 30"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "signum_tempestatis": {
+      "display_name": "Sign of the Storm",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "air",
+      "casting_time": "1 action",
+      "range": "self",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 minutes",
+      "effect": "Advantage on one weather interpretation check in exposed terrain.",
+      "pliny_refs": [
+        "NH 2; NH 18"
+      ],
+      "source_refs": [
+        "NH 2; NH 18"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "unda_quies": {
+      "display_name": "Quiet Waters",
+      "base_id": null,
+      "is_new": true,
+      "level": 2,
+      "school": "abjuration",
+      "elemental_descriptor": "water",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "Reduce a localized choppy surface to gentle water; cannot stop a major current or storm.",
+      "pliny_refs": [
+        "NH 31; NH 9"
+      ],
+      "source_refs": [
+        "NH 31; NH 9"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "signum_apis": {
+      "display_name": "Bee's Message",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "air",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "Interpret the motion of a nearby nonhostile bee swarm as a symbolic direction only.",
+      "pliny_refs": [
+        "NH 11; Ephesian iconography"
+      ],
+      "source_refs": [
+        "NH 11; Ephesian iconography"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "memoria_laminae": {
+      "display_name": "Memory of the Tablet",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "earth",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "24 hours",
+      "effect": "Preserve the exact words of one consenting speaker's statement; reveal them once by touch.",
+      "pliny_refs": [
+        "NH 13.21-26; ancient documental culture"
+      ],
+      "source_refs": [
+        "NH 13.21-26; ancient documental culture"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "fructus_servare": {
+      "display_name": "Preserve the Harvest",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "elemental_descriptor": "earth",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "24 hours",
+      "effect": "Protect a small basket of game food from supernatural spoilage; ordinary handling still needed.",
+      "pliny_refs": [
+        "NH 18; NH 15"
+      ],
+      "source_refs": [
+        "NH 18; NH 15"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "lux_solis": {
+      "display_name": "Glare of the Sun",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "elemental_descriptor": "fire",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "One target takes 2d6 radiant damage on a failed Constitution save, half on success.",
+      "pliny_refs": [
+        "NH 2"
+      ],
+      "source_refs": [
+        "NH 2"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "implemented_single_target_in_campaign_director",
+      "damage_dice": "2d6",
+      "damage_type": "radiant",
+      "saving_throw": "constitution",
+      "half_on_save": true
+    },
+    "speculum_imaginis": {
+      "display_name": "Image in the Mirror",
+      "base_id": null,
+      "is_new": true,
+      "level": 2,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "Reveal one visibly magical distortion in a reflection; not a general truth detector.",
+      "pliny_refs": [
+        "NH 33 mirrors; Han bronze mirrors"
+      ],
+      "source_refs": [
+        "NH 33 mirrors; Han bronze mirrors"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "umbra_nereidis": {
+      "display_name": "Nereid's Veil",
+      "base_id": null,
+      "is_new": true,
+      "level": 2,
+      "school": "illusion",
+      "elemental_descriptor": "water",
+      "casting_time": "1 action",
+      "range": "self",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 minutes",
+      "effect": "Create the appearance of watery shadows around yourself; advantage on one Stealth check near water.",
+      "pliny_refs": [
+        "NH 9.4"
+      ],
+      "source_refs": [
+        "NH 9.4"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "lapis_magnetis": {
+      "display_name": "Magnet Stone",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "transmutation",
+      "elemental_descriptor": "earth",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Attract one unattended small iron object within range; no effect on worn equipment.",
+      "pliny_refs": [
+        "NH 36.25"
+      ],
+      "source_refs": [
+        "NH 36.25"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "defixio_voti": {
+      "display_name": "Binding of the Votive",
+      "base_id": null,
+      "is_new": true,
+      "level": 2,
+      "school": "abjuration",
+      "elemental_descriptor": "earth",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 hour",
+      "effect": "Seal a small container so opening it produces an audible chime; no compulsory control of others.",
+      "pliny_refs": [
+        "Ancient curse/votive tablets; game invention"
+      ],
+      "source_refs": [
+        "Ancient curse/votive tablets; game invention"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "amiculum_ambra": {
+      "display_name": "Amber Ward",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "A harmless amber glow warns of visible magical disturbances; does not automatically identify them.",
+      "pliny_refs": [
+        "NH 37.11-12"
+      ],
+      "source_refs": [
+        "NH 37.11-12"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "frigus_salamandrae": {
+      "display_name": "Salamander's Chill",
+      "base_id": null,
+      "is_new": true,
+      "level": 2,
+      "school": "evocation",
+      "elemental_descriptor": "water",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "One target takes 3d6 cold damage on a failed Dexterity save, half on success.",
+      "pliny_refs": [
+        "NH 10.86; 29.23"
+      ],
+      "source_refs": [
+        "NH 10.86; 29.23"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "implemented_single_target_in_campaign_director",
+      "damage_dice": "3d6",
+      "damage_type": "cold",
+      "saving_throw": "dexterity",
+      "half_on_save": true
+    },
+    "nox_cinerea": {
+      "display_name": "Ashen Night",
+      "base_id": null,
+      "is_new": true,
+      "level": 2,
+      "school": "illusion",
+      "elemental_descriptor": "air",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "A localized illusory haze obscures sight until a creature examines it or enters it.",
+      "pliny_refs": [
+        "NH 2 volcanic phenomena; game invention"
+      ],
+      "source_refs": [
+        "NH 2 volcanic phenomena; game invention"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "cantus_leucrocottae": {
+      "display_name": "Echo of the Leucrocotta",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "illusion",
+      "elemental_descriptor": "air",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "Reproduce a brief voice-like sound previously heard; the illusion cannot compel recognition or obedience.",
+      "pliny_refs": [
+        "NH 8.30"
+      ],
+      "source_refs": [
+        "NH 8.30"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "coralium_vigil": {
+      "display_name": "Watchful Coral",
+      "base_id": null,
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "elemental_descriptor": "water",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "8 hours",
+      "effect": "Mark a doorway with a fictional red coral ward that flickers if disturbed.",
+      "pliny_refs": [
+        "NH 32; ancient amulet tradition"
+      ],
+      "source_refs": [
+        "NH 32; ancient amulet tradition"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "incantatio_echeneidis": {
+      "display_name": "Invocation of the Ship Holder",
+      "base_id": null,
+      "is_new": true,
+      "level": 3,
+      "school": "transmutation",
+      "elemental_descriptor": "water",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "Slow one small unattended vessel in calm water; does not affect a fleet or force a ship to capsize.",
+      "pliny_refs": [
+        "NH 9.41; 32.1"
+      ],
+      "source_refs": [
+        "NH 9.41; 32.1"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "quies_terrae": {
+      "display_name": "Respite of the Earth",
+      "base_id": null,
+      "is_new": true,
+      "level": 4,
+      "school": "abjuration",
+      "elemental_descriptor": "earth",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "Stabilize a small area of loose supernatural rubble temporarily. Does not halt natural earthquakes or render an unsafe structure safe.",
+      "pliny_refs": [
+        "NH 2"
+      ],
+      "source_refs": [
+        "NH 2"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "avis_renascens": {
+      "display_name": "Renewing Bird",
+      "base_id": null,
+      "is_new": true,
+      "level": 5,
+      "school": "conjuration",
+      "elemental_descriptor": "fire",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "Conjure a brief harmless fiery bird that carries one willing creature’s spoken message to a known nearby ally. Does not resurrect the dead.",
+      "pliny_refs": [
+        "NH 10.2"
+      ],
+      "source_refs": [
+        "NH 10.2"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "oraculum_piscis": {
+      "display_name": "Oracle of the Fish",
+      "base_id": null,
+      "is_new": true,
+      "level": 3,
+      "school": "divination",
+      "elemental_descriptor": "water",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 minutes",
+      "effect": "Ask a willing magical water guardian one local question. Its answer may be symbolic, incomplete or mistaken.",
+      "pliny_refs": [
+        "NH 32.8"
+      ],
+      "source_refs": [
+        "NH 32.8"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "cornu_mutabile": {
+      "display_name": "Turning Horn Ward",
+      "base_id": null,
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "elemental_descriptor": "earth",
+      "casting_time": "1 action",
+      "range": "self",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "Once during this duration, gain +2 AC against one attack you can see, as an Eale turns its horns.",
+      "pliny_refs": [
+        "NH 8.30"
+      ],
+      "source_refs": [
+        "NH 8.30"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "caelum_geminum": {
+      "display_name": "Twin Lights of the Mast",
+      "base_id": null,
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "elemental_descriptor": "air",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 hour",
+      "effect": "Place a pair of magical lights atop a vessel; once during the casting, advantage on one navigation check in poor visibility.",
+      "pliny_refs": [
+        "NH 2"
+      ],
+      "source_refs": [
+        "NH 2"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "aqua_memoriae": {
+      "display_name": "Water of Memory",
+      "base_id": null,
+      "is_new": true,
+      "level": 4,
+      "school": "divination",
+      "elemental_descriptor": "water",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 minutes",
+      "effect": "Show one consenting creature a sensory fragment of its own remembered event; memories remain fallible.",
+      "pliny_refs": [
+        "NH 31.11"
+      ],
+      "source_refs": [
+        "NH 31.11"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "corona_siderum": {
+      "display_name": "Crown of the Stars",
+      "base_id": null,
+      "is_new": true,
+      "level": 5,
+      "school": "divination",
+      "elemental_descriptor": "air",
+      "casting_time": "1 action",
+      "range": "self",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 hour",
+      "effect": "Observe a symbolic celestial pattern providing one clue about a regional mystery; cannot establish fate or predict future historical events.",
+      "pliny_refs": [
+        "NH 2"
+      ],
+      "source_refs": [
+        "NH 2"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "lapis_ignis": {
+      "display_name": "Stone of Inner Fire",
+      "base_id": null,
+      "is_new": true,
+      "level": 3,
+      "school": "evocation",
+      "elemental_descriptor": "fire",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "One target takes 4d8 fire damage on a failed Dexterity save, half on success.",
+      "pliny_refs": [
+        "NH 2; NH 36"
+      ],
+      "source_refs": [
+        "NH 2; NH 36"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "implemented_single_target_in_campaign_director",
+      "damage_dice": "4d8",
+      "damage_type": "fire",
+      "saving_throw": "dexterity",
+      "half_on_save": true
+    },
+    "nubes_han": {
+      "display_name": "Cloud of the Western Mountain",
+      "base_id": null,
+      "is_new": true,
+      "level": 4,
+      "school": "illusion",
+      "elemental_descriptor": "air",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 minutes",
+      "effect": "A stylized cloud illusion occupies a 20-foot area; no transport, weather control or compulsory fear.",
+      "pliny_refs": [
+        "Met Age of Empires; invented adaptation"
+      ],
+      "source_refs": [
+        "Met Age of Empires; invented adaptation"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
+    },
+    "custos_lotus": {
+      "display_name": "Lotus Guardian",
+      "base_id": null,
+      "is_new": true,
+      "level": 4,
+      "school": "abjuration",
+      "elemental_descriptor": "earth",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 minute",
+      "effect": "A protective lion-and-lotus image grants one willing creature 2d8 temporary hit points.",
+      "pliny_refs": [
+        "Kushite Apedemak imagery; invented adaptation"
+      ],
+      "source_refs": [
+        "Kushite Apedemak imagery; invented adaptation"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "implemented_single_target_in_campaign_director",
+      "temporary_hp_dice": "2d8"
+    },
+    "foedus_umbrae": {
+      "display_name": "Covenant of the Shade",
+      "base_id": null,
+      "is_new": true,
+      "level": 5,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 minutes",
+      "effect": "A willing fictional spirit may recount one remembered event from its own perspective; it is not an infallible witness.",
+      "pliny_refs": [
+        "NH 7 and 30; ancient ghost literature"
+      ],
+      "source_refs": [
+        "NH 7 and 30; ancient ghost literature"
+      ],
+      "evidence_status": "game_invention",
+      "effect_status": "narrator_adjudicated"
     }
   }
 }

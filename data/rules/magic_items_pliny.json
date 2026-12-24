@@ -117,7 +117,7 @@
     "circe_cup_of_domination": {
       "display_name": "Cup of Circe",
       "rarity": "rare",
-      "pliny_ref": "Book 8 (magical beasts), Book 29 (potions): Inferred from Circe's myth \u2014 she transformed men into beasts with drugs and herbs.",
+      "pliny_ref": "Book 8 (magical beasts), Book 29 (potions): Inferred from Circe's myth — she transformed men into beasts with drugs and herbs.",
       "effect": "Once per long rest, as an action, target one humanoid within 10 ft. to make a DC 16 Wisdom save or be charmed for 1 hour (you have advantage on Persuasion checks vs. them).",
       "value_cp": 18000,
       "attunement": true,
@@ -203,7 +203,7 @@
       "value_cp": 12000,
       "attunement": true,
       "cursed": true,
-      "description": "A gold ring, set with a black diamond. It whispers of wealth untold \u2014 and the sin of wanting more."
+      "description": "A gold ring, set with a black diamond. It whispers of wealth untold — and the sin of wanting more."
     },
     "golden_sickle_of_gaul": {
       "display_name": "Golden Sickle of Gaul",
@@ -248,7 +248,7 @@
     "otherworld_apple_branch": {
       "display_name": "Branch of Apples (Avalon)",
       "rarity": "rare",
-      "pliny_ref": "Brittonic Otherworld mythology: islands of apples (Avalon/M\u00f4n). Silver bough in Virgil's Aeneid (6.771) reflects Celtic otherworld traditions.",
+      "pliny_ref": "Brittonic Otherworld mythology: islands of apples (Avalon/Môn). Silver bough in Virgil's Aeneid (6.771) reflects Celtic otherworld traditions.",
       "effect": "While holding this branch, you can cast misty step at will (no material components). The branch never wilts, and mist shrouds you when you cast from it.",
       "value_cp": 20000,
       "attunement": true,
@@ -431,6 +431,622 @@
         "asia_minor",
         "bithynia"
       ]
+    },
+    "lararium_bronze": {
+      "display_name": "Bronze of the Household Lar",
+      "rarity": "common",
+      "pliny_ref": "NH 34; Ovid Fasti 5",
+      "source_refs": [
+        "NH 34; Ovid Fasti 5"
+      ],
+      "effect": "Once per dawn, ask the guardian whether a named household member crossed the threshold since sunset; no universal location tracking.",
+      "value_cp": 200,
+      "attunement": false,
+      "description": "The little bronze carries the smell of warm hearth ash. It remembers the names regularly spoken at its threshold.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "massaliot_anchor": {
+      "display_name": "Massaliot Anchor Charm",
+      "rarity": "uncommon",
+      "pliny_ref": "Strabo 4.1; NH 34",
+      "source_refs": [
+        "Strabo 4.1; NH 34"
+      ],
+      "effect": "Once per day, gain advantage on a check to moor or secure cargo in bad weather.",
+      "value_cp": 1800,
+      "attunement": false,
+      "description": "A tiny bronze anchor bears Greek dedication and a Latin cargo mark.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "oak_vow_torc": {
+      "display_name": "Oak Vow Torc",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 16.95; game adaptation",
+      "source_refs": [
+        "NH 16.95; game adaptation"
+      ],
+      "effect": "When witnessing a freely spoken agreement, preserve its exact wording until the next dawn.",
+      "value_cp": 2200,
+      "attunement": false,
+      "description": "An oak-leaf motif surrounds a small silver-filled inscription.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "cavalry_votive": {
+      "display_name": "Cavalry Votive Horse",
+      "rarity": "common",
+      "pliny_ref": "Roman-era Epona iconography",
+      "source_refs": [
+        "Roman-era Epona iconography"
+      ],
+      "effect": "Once per day, calm one frightened mundane mount on a successful Animal Handling check with advantage.",
+      "value_cp": 400,
+      "attunement": false,
+      "description": "A clay horse with an owner's initials and repaired legs.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "spring_votive": {
+      "display_name": "Pyrenean Spring Votive",
+      "rarity": "common",
+      "pliny_ref": "NH 31",
+      "source_refs": [
+        "NH 31"
+      ],
+      "effect": "Once per day, indicate whether a nearby spring contains unusual magical residue, not whether it is safe to drink.",
+      "value_cp": 350,
+      "attunement": false,
+      "description": "A crude stone hand offered in thanks for safe passage.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "asturian_gold_nugget": {
+      "display_name": "Gold Seam Witness",
+      "rarity": "rare",
+      "pliny_ref": "NH 33.21",
+      "source_refs": [
+        "NH 33.21"
+      ],
+      "effect": "Once per day, briefly reveal a hollow in natural stone within 30 feet; no detection through worked walls.",
+      "value_cp": 18000,
+      "attunement": true,
+      "description": "Small gold nugget enclosed in a lead seal marked by miners.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "endovelicus_votive": {
+      "display_name": "Endovelicus Dream Tablet",
+      "rarity": "uncommon",
+      "pliny_ref": "Roman-period local dedications",
+      "source_refs": [
+        "Roman-period local dedications"
+      ],
+      "effect": "Once per long rest, receive one symbolic dream about an unresolved local oath; no guaranteed answer.",
+      "value_cp": 2300,
+      "attunement": false,
+      "description": "A stone votive with worn Latin lettering and a place for a sleeper's name.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "caelestis_crescent": {
+      "display_name": "Crescent of Caelestis",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 2; Punic/Roman iconography",
+      "source_refs": [
+        "NH 2; Punic/Roman iconography"
+      ],
+      "effect": "Once per day, grant advantage on a check to interpret a weather omen.",
+      "value_cp": 2500,
+      "attunement": false,
+      "description": "A bronze celestial disk with a Punic-style crescent and Roman dedication.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "faience_ankh": {
+      "display_name": "Faience Ankh of the Ferry",
+      "rarity": "common",
+      "pliny_ref": "Egyptian amulet traditions",
+      "source_refs": [
+        "Egyptian amulet traditions"
+      ],
+      "effect": "Once per dawn, advantage on one check to assist a conscious traveler crossing water.",
+      "value_cp": 600,
+      "attunement": false,
+      "description": "Blue-green glazed amulet on linen, marked with the owner's name.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "hierapolis_silver_fish": {
+      "display_name": "Fish Votive of Hierapolis",
+      "rarity": "uncommon",
+      "pliny_ref": "Ancient Atargatis cult; game adaptation",
+      "source_refs": [
+        "Ancient Atargatis cult; game adaptation"
+      ],
+      "effect": "Once per day, grant advantage on one water-related Survival check near a sacred pool.",
+      "value_cp": 2400,
+      "attunement": false,
+      "description": "Silver fish with a narrow cavity for a written promise.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "sealed_memory_tablet": {
+      "display_name": "Sealed Memory Tablet",
+      "rarity": "common",
+      "pliny_ref": "NH 35; documentary culture",
+      "source_refs": [
+        "NH 35; documentary culture"
+      ],
+      "effect": "Once per day, compare a spoken claim to the one written statement on the tablet; cannot detect general lies.",
+      "value_cp": 500,
+      "attunement": false,
+      "description": "An ordinary-looking sealed clay copy of a contract, magic only in the game.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "ephesian_bee_seal": {
+      "display_name": "Ephesian Bee Seal",
+      "rarity": "uncommon",
+      "pliny_ref": "Ephesian coin/cult imagery",
+      "source_refs": [
+        "Ephesian coin/cult imagery"
+      ],
+      "effect": "Once per day, advantage on a check to establish the origin of a marked cargo or official seal.",
+      "value_cp": 2200,
+      "attunement": false,
+      "description": "A seal stone in the shape of a bee, from a fictional civic votive maker.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "asclepian_staff": {
+      "display_name": "Staff of the Serpent Keeper",
+      "rarity": "rare",
+      "pliny_ref": "Greek Asclepius cult; NH 25",
+      "source_refs": [
+        "Greek Asclepius cult; NH 25"
+      ],
+      "effect": "Once per long rest, restore 2d8 HP to a willing touched creature; game effect only.",
+      "value_cp": 18000,
+      "attunement": true,
+      "description": "A staff with a small coiled bronze serpent.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "sulis_votive_leaf": {
+      "display_name": "Leaf of the Warm Spring",
+      "rarity": "common",
+      "pliny_ref": "RIB Bath; later curse-tablet evidence inspires fiction",
+      "source_refs": [
+        "RIB Bath; later curse-tablet evidence inspires fiction"
+      ],
+      "effect": "Once per day, reveal the direction of one named object within 30 feet if it was willingly entrusted to the wearer.",
+      "value_cp": 450,
+      "attunement": false,
+      "description": "A folded lead leaf, offered with the name of a lost object.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "amber_oath_bead": {
+      "display_name": "Amber Oath Bead",
+      "rarity": "common",
+      "pliny_ref": "NH 37.11-12",
+      "source_refs": [
+        "NH 37.11-12"
+      ],
+      "effect": "Once per day, glow gently when within 10 feet of a naturally charged magical object.",
+      "value_cp": 650,
+      "attunement": false,
+      "description": "Amber bead with trapped fibre and a weathered hole.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "rhine_river_offering": {
+      "display_name": "Lower Rhine Ferry Token",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 4; regional game invention",
+      "source_refs": [
+        "NH 4; regional game invention"
+      ],
+      "effect": "Once per dawn, advantage on one check to navigate a river crossing; cannot replace a boat.",
+      "value_cp": 2000,
+      "attunement": false,
+      "description": "A punched copper token suspended from a cord.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "pillars_stone": {
+      "display_name": "Stone of the Pillars",
+      "rarity": "uncommon",
+      "pliny_ref": "Strabo 3,17",
+      "source_refs": [
+        "Strabo 3,17"
+      ],
+      "effect": "Once per day, advantage on one check to keep footing on a coastal rock or dock.",
+      "value_cp": 2500,
+      "attunement": false,
+      "description": "Smoothed Atlantic pebble inscribed with Heracles' attributes.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "lion_votive_claw": {
+      "display_name": "Lion Oath Claw",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 8; regional game adaptation",
+      "source_refs": [
+        "NH 8; regional game adaptation"
+      ],
+      "effect": "Once per day, grant advantage on one save against fear while defending another traveler.",
+      "value_cp": 2600,
+      "attunement": false,
+      "description": "A bronze imitation of a claw, cast with a well owner's symbol.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "terracotta_harvest_lamp": {
+      "display_name": "Harvest Terracotta Lamp",
+      "rarity": "common",
+      "pliny_ref": "NH 18",
+      "source_refs": [
+        "NH 18"
+      ],
+      "effect": "Once per day, illuminate spoiled food gently; no medical or toxicological guarantee.",
+      "value_cp": 450,
+      "attunement": false,
+      "description": "A clay lamp depicts stalks surrounding a small household altar.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "silphium_impression": {
+      "display_name": "Silphium Seal Impression",
+      "rarity": "rare",
+      "pliny_ref": "NH 19; 22.48",
+      "source_refs": [
+        "NH 19; 22.48"
+      ],
+      "effect": "Once per day, advantage on a check to identify a counterfeit rare plant or resin.",
+      "value_cp": 14000,
+      "attunement": true,
+      "description": "A wax-backed silver seal bearing the celebrated plant, not an actual surviving root.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "propontis_pilot_charm": {
+      "display_name": "Propontis Pilot's Charm",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 9; Strabo 12",
+      "source_refs": [
+        "NH 9; Strabo 12"
+      ],
+      "effect": "Once per day, reveal the nearest safe-looking mooring within sight; weather and visibility still matter.",
+      "value_cp": 2400,
+      "attunement": false,
+      "description": "Blue glass set into a knotted bronze ring.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "pessinus_black_pebble": {
+      "display_name": "Pessinus Votive Pebble",
+      "rarity": "uncommon",
+      "pliny_ref": "Strabo 12.5; game invention",
+      "source_refs": [
+        "Strabo 12.5; game invention"
+      ],
+      "effect": "Once per dawn, grant advantage on a single check to resist forced movement from a protected threshold.",
+      "value_cp": 2600,
+      "attunement": false,
+      "description": "Dark polished stone carried in a decorated miniature bowl, not the historical cult stone.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "comana_votive_disk": {
+      "display_name": "Comana Votive Disk",
+      "rarity": "uncommon",
+      "pliny_ref": "Strabo 12.2",
+      "source_refs": [
+        "Strabo 12.2"
+      ],
+      "effect": "Once per long rest, grant advantage on one check to keep supplies intact in cold or rough travel.",
+      "value_cp": 2400,
+      "attunement": false,
+      "description": "Bronze disk engraved with a mountain and a protective hand.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "anahit_silver_rosette": {
+      "display_name": "Silver Rosette of Anahit",
+      "rarity": "uncommon",
+      "pliny_ref": "Iranian-Armenian cult inspiration",
+      "source_refs": [
+        "Iranian-Armenian cult inspiration"
+      ],
+      "effect": "Once per dawn, purify a small vessel of fictional magical corruption; not a real water treatment.",
+      "value_cp": 2500,
+      "attunement": false,
+      "description": "Silver rosette with a mountain-ringed spring.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "star_calendar_tablet": {
+      "display_name": "Star Calendar Tablet",
+      "rarity": "rare",
+      "pliny_ref": "NH 2; Babylonian astral traditions",
+      "source_refs": [
+        "NH 2; Babylonian astral traditions"
+      ],
+      "effect": "Once per clear night, answer one question about the local position or season of a known star.",
+      "value_cp": 17000,
+      "attunement": true,
+      "description": "Clay tablet with carefully impressed celestial signs; the game artifact holds an enchanted calendar.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "mithra_oath_seal": {
+      "display_name": "Iranian Oath Seal",
+      "rarity": "uncommon",
+      "pliny_ref": "Iranian Mithra oath tradition",
+      "source_refs": [
+        "Iranian Mithra oath tradition"
+      ],
+      "effect": "Once per long rest, record the exact words of one willing oath and play them back once.",
+      "value_cp": 2600,
+      "attunement": false,
+      "description": "Engraved stone with a ring and rays; a fictional seal of a pledger.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "steppe_stag_plaque": {
+      "display_name": "Steppe Stag Plaque",
+      "rarity": "uncommon",
+      "pliny_ref": "Steppe animal art; game adaptation",
+      "source_refs": [
+        "Steppe animal art; game adaptation"
+      ],
+      "effect": "Once per day, advantage on one check to care for a tired mount or find shelter on the steppe.",
+      "value_cp": 2300,
+      "attunement": false,
+      "description": "Bent gold-colored bronze plaque in a curling animal style.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "yaksha_votive": {
+      "display_name": "Yaksha Offering Figure",
+      "rarity": "uncommon",
+      "pliny_ref": "Met Tree and Serpent",
+      "source_refs": [
+        "Met Tree and Serpent"
+      ],
+      "effect": "Once per day, advantage on a check to negotiate access to a spring or grove after a respectful offering.",
+      "value_cp": 2400,
+      "attunement": false,
+      "description": "Small stone guardian holding a bowl, commissioned rather than looted from a sanctuary.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "han_bronze_mirror": {
+      "display_name": "Mirror of Cloud Patterns",
+      "rarity": "rare",
+      "pliny_ref": "Met Age of Empires",
+      "source_refs": [
+        "Met Age of Empires"
+      ],
+      "effect": "Once per long rest, reveal a disguised magical reflection for one minute; ordinary disguise still works without reflection.",
+      "value_cp": 22000,
+      "attunement": true,
+      "description": "Bronze mirror with an inscription and swirling beasts, inspired by Han funerary and household art.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "meroitic_lion_plaque": {
+      "display_name": "Meroitic Lion Plaque",
+      "rarity": "uncommon",
+      "pliny_ref": "Walters Tanyidamani plaque",
+      "source_refs": [
+        "Walters Tanyidamani plaque"
+      ],
+      "effect": "Once per day, advantage on a fear save while escorting a vulnerable companion.",
+      "value_cp": 2800,
+      "attunement": false,
+      "description": "A fictional bronze votive modeled on the lion-headed protector's imagery.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "delian_votive_dolphin": {
+      "display_name": "Delian Dolphin Votive",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 9.8-10",
+      "source_refs": [
+        "NH 9.8-10"
+      ],
+      "effect": "Once per dawn, advantage on one check to notice a nearby shoal or marine creature.",
+      "value_cp": 2200,
+      "attunement": false,
+      "description": "A carved dolphin suspended from fine cord.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "locrian_votive_tablet": {
+      "display_name": "Locrian Votive Tablet",
+      "rarity": "uncommon",
+      "pliny_ref": "Locrian Persephone votive tradition; game invention",
+      "source_refs": [
+        "Locrian Persephone votive tradition; game invention"
+      ],
+      "effect": "Once per long rest, hear a brief symbolic echo of an oath made at a nearby threshold; not guaranteed factual.",
+      "value_cp": 2300,
+      "attunement": false,
+      "description": "A terracotta tablet depicting a doorway and two figures.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "gagates_seal": {
+      "display_name": "Gagates Jet Seal",
+      "rarity": "common",
+      "pliny_ref": "NH 36.34",
+      "source_refs": [
+        "NH 36.34"
+      ],
+      "effect": "Once per day, reveal a brief glow beside an enchanted object, not ordinary illness or poison.",
+      "value_cp": 700,
+      "attunement": false,
+      "description": "Black polished seal; Pliny claims unusual properties for gagates.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "magnet_lodestone": {
+      "display_name": "Stone of Magnes",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 36.25",
+      "source_refs": [
+        "NH 36.25"
+      ],
+      "effect": "Once per day, draw an unattended small iron object from 10 feet.",
+      "value_cp": 2300,
+      "attunement": false,
+      "description": "Lodestone set in a crafted wooden handle.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "coral_child_ward": {
+      "display_name": "Coral of the Watchful Door",
+      "rarity": "common",
+      "pliny_ref": "NH 32.11",
+      "source_refs": [
+        "NH 32.11"
+      ],
+      "effect": "Detect a single supernatural crossing of its marked door until dawn.",
+      "value_cp": 650,
+      "attunement": false,
+      "description": "A red carved charm with a knotted cord.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "remora_votive": {
+      "display_name": "Echeneis Votive",
+      "rarity": "rare",
+      "pliny_ref": "NH 9.41; 32.1",
+      "source_refs": [
+        "NH 9.41; 32.1"
+      ],
+      "effect": "Once per day, slow a small unattended boat in calm water for one round; cannot halt fleets.",
+      "value_cp": 15000,
+      "attunement": true,
+      "description": "A tiny bronze fish said to embody a ship-stopper's sympathy.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "torpedo_glass": {
+      "display_name": "Torpedo Glass",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 9.67; 32.2",
+      "source_refs": [
+        "NH 9.67; 32.2"
+      ],
+      "effect": "Once per day, a creature touched can make its next Dexterity save with advantage.",
+      "value_cp": 2600,
+      "attunement": false,
+      "description": "Blue glass contains branching lines resembling a ray.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "mistletoe_locket": {
+      "display_name": "Oak Mistletoe Locket",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 16.95; 24.6",
+      "source_refs": [
+        "NH 16.95; 24.6"
+      ],
+      "effect": "Once per day, advantage on a check to recognize a magical ward on a living tree.",
+      "value_cp": 2100,
+      "attunement": false,
+      "description": "A dry stylized leaf in a bronze locket, not a medicinal preparation.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "papyrus_witness": {
+      "display_name": "Papyrus of the Last Scribe",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 13.21-26",
+      "source_refs": [
+        "NH 13.21-26"
+      ],
+      "effect": "Once per day, reproduce one short consenting statement dictated to the roll.",
+      "value_cp": 2500,
+      "attunement": false,
+      "description": "Fine sheets bound in a sealed wooden case.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "pearl_of_tides": {
+      "display_name": "Pearl of the Tide Witness",
+      "rarity": "rare",
+      "pliny_ref": "NH 9.54-59",
+      "source_refs": [
+        "NH 9.54-59"
+      ],
+      "effect": "Once per dawn, reveal whether nearby coastal water is rising or falling.",
+      "value_cp": 16000,
+      "attunement": true,
+      "description": "A pale pearl with a faint etched wave.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "purple_standard": {
+      "display_name": "Purple Thread of Byblos",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 9.60",
+      "source_refs": [
+        "NH 9.60"
+      ],
+      "effect": "Once per day, advantage on one check to identify textile provenance; cannot tell exact identity of a wearer.",
+      "value_cp": 2800,
+      "attunement": false,
+      "description": "A small purple cloth strip stamped with a dyer's mark.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "amethyst_cup_token": {
+      "display_name": "Amethyst Cup Token",
+      "rarity": "common",
+      "pliny_ref": "NH 37",
+      "source_refs": [
+        "NH 37"
+      ],
+      "effect": "Once per day, advantage on a save against a fictional disorientation spell; no real health effect.",
+      "value_cp": 700,
+      "attunement": false,
+      "description": "A violet engraved gemstone reputed by ancient lapidaries to be a charm.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "crystal_starlens": {
+      "display_name": "Crystal Star Lens",
+      "rarity": "rare",
+      "pliny_ref": "NH 37; NH 2",
+      "source_refs": [
+        "NH 37; NH 2"
+      ],
+      "effect": "Once per clear night, advantage on a navigation check based on the sky.",
+      "value_cp": 18000,
+      "attunement": true,
+      "description": "Rock crystal set into a narrow bronze frame.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
+    },
+    "frankincense_censer": {
+      "display_name": "Censer of the Caravan",
+      "rarity": "uncommon",
+      "pliny_ref": "NH 12.30-32; Periplus",
+      "source_refs": [
+        "NH 12.30-32; Periplus"
+      ],
+      "effect": "Once per day, a magical glow marks the direction to a known camp within one mile.",
+      "value_cp": 2700,
+      "attunement": false,
+      "description": "Small bronze censer with a port mark and an unused compartment.",
+      "evidence_status": "fictional enchanted object inspired by source",
+      "effect_status": "narrator_adjudicated"
     }
   }
 }

@@ -1,0 +1,1533 @@
+{
+  "version": "1.0",
+  "regions": {
+    "italia": {
+      "name_pool": [
+        "Marcus",
+        "Lucius",
+        "Gaius",
+        "Quintus",
+        "Julia",
+        "Aelia",
+        "Flavia",
+        "Cornelia"
+      ],
+      "class_pool": [
+        "miles",
+        "pontifex",
+        "rerum_investigator",
+        "custos",
+        "artifex",
+        "mercator"
+      ],
+      "weapons": [
+        "gladius",
+        "spatha",
+        "hasta",
+        "pilum"
+      ],
+      "armor": [
+        "lorica_segmentata",
+        "lorica_hamata",
+        "leather_armor"
+      ],
+      "shield": "scutum",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "gallia_narbonensis": {
+      "name_pool": [
+        "Ategnatus",
+        "Bituitos",
+        "Cintugnatus",
+        "Divixta",
+        "Secunda",
+        "Lucius"
+      ],
+      "class_pool": [
+        "mercator",
+        "miles",
+        "auctor_bardus",
+        "sagittarius",
+        "artifex"
+      ],
+      "weapons": [
+        "spatha",
+        "hasta",
+        "gladius"
+      ],
+      "armor": [
+        "lorica_hamata",
+        "leather_armor"
+      ],
+      "shield": "scutum",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "gallia_lugdunensis": {
+      "name_pool": [
+        "Catuarus",
+        "Segomaros",
+        "Brigomara",
+        "Ategnata",
+        "Diviciacus"
+      ],
+      "class_pool": [
+        "augeo",
+        "auctor",
+        "auctor_bardus",
+        "sagittarius",
+        "mercator"
+      ],
+      "weapons": [
+        "spatha",
+        "hasta",
+        "arcus_simplex"
+      ],
+      "armor": [
+        "lorica_hamata",
+        "leather_armor"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "gallia_belgica": {
+      "name_pool": [
+        "Catuarus",
+        "Segomaros",
+        "Boduognatus",
+        "Brigomara",
+        "Segomara"
+      ],
+      "class_pool": [
+        "sagittarius",
+        "miles",
+        "auctor",
+        "mercator",
+        "auctor_bardus"
+      ],
+      "weapons": [
+        "spatha",
+        "hasta",
+        "arcus_simplex"
+      ],
+      "armor": [
+        "lorica_hamata",
+        "leather_armor"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "gallia_aquitania": {
+      "name_pool": [
+        "Anderexo",
+        "Andere",
+        "Belex",
+        "Segomaros",
+        "Ategnata"
+      ],
+      "class_pool": [
+        "sagittarius",
+        "augeo",
+        "colonus",
+        "mercator",
+        "auctor"
+      ],
+      "weapons": [
+        "hasta",
+        "spatha",
+        "arcus_simplex"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "hispania_tarraconensis": {
+      "name_pool": [
+        "Ambatus",
+        "Segontius",
+        "Abilus",
+        "Medugenus",
+        "Caesia"
+      ],
+      "class_pool": [
+        "miles",
+        "sagittarius",
+        "auctor",
+        "artifex",
+        "mercator"
+      ],
+      "weapons": [
+        "falcata",
+        "hasta",
+        "sling"
+      ],
+      "armor": [
+        "lorica_hamata",
+        "leather_armor"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "hispania_lusitania": {
+      "name_pool": [
+        "Arantonius",
+        "Segontius",
+        "Reburrus",
+        "Tanginus",
+        "Tangina"
+      ],
+      "class_pool": [
+        "sagittarius",
+        "auctor",
+        "augeo",
+        "miles",
+        "colonus"
+      ],
+      "weapons": [
+        "falcata",
+        "hasta",
+        "sling"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "africa_proconsularis": {
+      "name_pool": [
+        "Hanno",
+        "Bostar",
+        "Abdeshmun",
+        "Abdmelqart",
+        "Safonbaal",
+        "Flavia"
+      ],
+      "class_pool": [
+        "mercator",
+        "pontifex",
+        "artifex",
+        "miles",
+        "colonus"
+      ],
+      "weapons": [
+        "hasta",
+        "gladius",
+        "sling"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "aegyptus": {
+      "name_pool": [
+        "Panehsy",
+        "Petosiris",
+        "Heron",
+        "Sarapion",
+        "Isidora",
+        "Thermouthis"
+      ],
+      "class_pool": [
+        "pontifex",
+        "augur",
+        "rerum_investigator",
+        "alchemist",
+        "mercator"
+      ],
+      "weapons": [
+        "hasta",
+        "arcus_simplex",
+        "pugio"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "syria": {
+      "name_pool": [
+        "Maliku",
+        "Hairan",
+        "Wahballat",
+        "Yarhai",
+        "Zenobia",
+        "Barates"
+      ],
+      "class_pool": [
+        "mercator",
+        "augur",
+        "pontifex",
+        "sagittarius",
+        "miles"
+      ],
+      "weapons": [
+        "arcus_compositus",
+        "hasta",
+        "spatha"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "iudaea": {
+      "name_pool": [
+        "Yosef",
+        "Shimon",
+        "Yohanan",
+        "Yehuda",
+        "Miriam",
+        "Salome"
+      ],
+      "class_pool": [
+        "mercator",
+        "colonus",
+        "custos",
+        "rerum_investigator",
+        "sagittarius"
+      ],
+      "weapons": [
+        "sling",
+        "hasta",
+        "pugio"
+      ],
+      "armor": [
+        "leather_armor"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "asia_minor": {
+      "name_pool": [
+        "Menodoros",
+        "Apollonios",
+        "Attalos",
+        "Meleagros",
+        "Artemisia",
+        "Attale"
+      ],
+      "class_pool": [
+        "pontifex",
+        "rerum_investigator",
+        "augur",
+        "mercator",
+        "miles"
+      ],
+      "weapons": [
+        "xenon_xiphos",
+        "hasta",
+        "arcus_simplex"
+      ],
+      "armor": [
+        "lorica_hamata",
+        "leather_armor"
+      ],
+      "shield": "aspis",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "achaea": {
+      "name_pool": [
+        "Dionysios",
+        "Menandros",
+        "Theodoros",
+        "Leon",
+        "Artemisia",
+        "Demetria"
+      ],
+      "class_pool": [
+        "rerum_investigator",
+        "auctor_bardus",
+        "pontifex",
+        "miles",
+        "mercator"
+      ],
+      "weapons": [
+        "xenon_xiphos",
+        "hasta",
+        "sling"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "aspis",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "britannia": {
+      "name_pool": [
+        "Cunobelinus",
+        "Segovax",
+        "Caratacus",
+        "Cartimandua",
+        "Boduica",
+        "Brigomara"
+      ],
+      "class_pool": [
+        "sagittarius",
+        "augeo",
+        "auctor",
+        "mercator",
+        "miles"
+      ],
+      "weapons": [
+        "hasta",
+        "spatha",
+        "sling"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "germania_magna": {
+      "name_pool": [
+        "Segimer",
+        "Inguiomer",
+        "Armin",
+        "Marbod",
+        "Thusnelda",
+        "Ganna"
+      ],
+      "class_pool": [
+        "auctor",
+        "sagittarius",
+        "augeo",
+        "auctor_bardus",
+        "miles"
+      ],
+      "weapons": [
+        "hasta",
+        "spatha",
+        "arcus_simplex"
+      ],
+      "armor": [
+        "leather_armor"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "germania_inferior": {
+      "name_pool": [
+        "Chariovalda",
+        "Chariomer",
+        "Segimer",
+        "Albruna",
+        "Thusnelda",
+        "Vegda"
+      ],
+      "class_pool": [
+        "miles",
+        "sagittarius",
+        "auctor",
+        "mercator",
+        "artifex"
+      ],
+      "weapons": [
+        "hasta",
+        "spatha",
+        "gladius"
+      ],
+      "armor": [
+        "lorica_hamata",
+        "leather_armor"
+      ],
+      "shield": "scutum",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "mauretania_tingitana": {
+      "name_pool": [
+        "Aderbal",
+        "Massiva",
+        "Micipsa",
+        "Juba",
+        "Tacfarina",
+        "Julia"
+      ],
+      "class_pool": [
+        "mercator",
+        "sagittarius",
+        "auctor",
+        "miles",
+        "colonus"
+      ],
+      "weapons": [
+        "hasta",
+        "arcus_simplex",
+        "sling"
+      ],
+      "armor": [
+        "leather_armor"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "numidia": {
+      "name_pool": [
+        "Massiva",
+        "Hiempsal",
+        "Adherbal",
+        "Gauda",
+        "Safonbaal",
+        "Julia"
+      ],
+      "class_pool": [
+        "sagittarius",
+        "miles",
+        "mercator",
+        "auctor",
+        "colonus"
+      ],
+      "weapons": [
+        "hasta",
+        "arcus_simplex",
+        "sling"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "africa_byzacium": {
+      "name_pool": [
+        "Hanno",
+        "Bostar",
+        "Abdmelqart",
+        "Abdeshmun",
+        "Flavia",
+        "Salambo"
+      ],
+      "class_pool": [
+        "colonus",
+        "mercator",
+        "pontifex",
+        "miles",
+        "artifex"
+      ],
+      "weapons": [
+        "hasta",
+        "sling",
+        "gladius"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "cyrenaica": {
+      "name_pool": [
+        "Arkesilaos",
+        "Battos",
+        "Theodoros",
+        "Apollonios",
+        "Apollonia",
+        "Artemisia"
+      ],
+      "class_pool": [
+        "mercator",
+        "pontifex",
+        "alchemist",
+        "rerum_investigator",
+        "sagittarius"
+      ],
+      "weapons": [
+        "xenon_xiphos",
+        "hasta",
+        "sling"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "aspis",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "bithynia": {
+      "name_pool": [
+        "Diodoros",
+        "Dionysios",
+        "Nikomedes",
+        "Menodoros",
+        "Apollonia",
+        "Berenike"
+      ],
+      "class_pool": [
+        "mercator",
+        "miles",
+        "artifex",
+        "augur",
+        "rerum_investigator"
+      ],
+      "weapons": [
+        "xenon_xiphos",
+        "hasta",
+        "arcus_simplex"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "aspis",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "galatia": {
+      "name_pool": [
+        "Deiotaros",
+        "Brogitaros",
+        "Adobogiona",
+        "Menodoros",
+        "Attale",
+        "Segomaros"
+      ],
+      "class_pool": [
+        "miles",
+        "auctor",
+        "pontifex",
+        "sagittarius",
+        "mercator"
+      ],
+      "weapons": [
+        "spatha",
+        "hasta",
+        "arcus_simplex"
+      ],
+      "armor": [
+        "lorica_hamata",
+        "leather_armor"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "cappadocia": {
+      "name_pool": [
+        "Ariobarzanes",
+        "Archelaos",
+        "Menodoros",
+        "Apollonios",
+        "Ariaratheia",
+        "Attale"
+      ],
+      "class_pool": [
+        "miles",
+        "mercator",
+        "pontifex",
+        "augur",
+        "sagittarius"
+      ],
+      "weapons": [
+        "hasta",
+        "arcus_compositus",
+        "xenon_xiphos"
+      ],
+      "armor": [
+        "lorica_hamata",
+        "leather_armor"
+      ],
+      "shield": "aspis",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "armenia_minor": {
+      "name_pool": [
+        "Artavasdes",
+        "Tigranes",
+        "Tiridates",
+        "Vardan",
+        "Anahit",
+        "Erato"
+      ],
+      "class_pool": [
+        "sagittarius",
+        "miles",
+        "auctor",
+        "mercator",
+        "augur"
+      ],
+      "weapons": [
+        "arcus_compositus",
+        "hasta",
+        "spatha"
+      ],
+      "armor": [
+        "lorica_hamata",
+        "leather_armor"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "mesopotamia_rome": {
+      "name_pool": [
+        "Nabu-etir",
+        "Bel-iddin",
+        "Maliku",
+        "Yarhai",
+        "Wahballat",
+        "Nanaya"
+      ],
+      "class_pool": [
+        "mercator",
+        "augur",
+        "alchemist",
+        "rerum_investigator",
+        "sagittarius"
+      ],
+      "weapons": [
+        "arcus_compositus",
+        "hasta",
+        "pugio"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "parthia_core": {
+      "name_pool": [
+        "Arshak",
+        "Ardavan",
+        "Vardan",
+        "Vologases",
+        "Abdagases",
+        "Musa",
+        "Anahid"
+      ],
+      "class_pool": [
+        "sagittarius",
+        "miles",
+        "mercator",
+        "augur",
+        "auctor"
+      ],
+      "weapons": [
+        "arcus_compositus",
+        "hasta",
+        "spatha"
+      ],
+      "armor": [
+        "lorica_hamata",
+        "leather_armor"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "sarmatia": {
+      "name_pool": [
+        "Amage",
+        "Spadines",
+        "Inismeos",
+        "Banadaspos",
+        "Pharzoi",
+        "Amage"
+      ],
+      "class_pool": [
+        "sagittarius",
+        "auctor",
+        "miles",
+        "mercator",
+        "augeo"
+      ],
+      "weapons": [
+        "arcus_compositus",
+        "hasta",
+        "spatha"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "india_trade": {
+      "name_pool": [
+        "Dharmadeva",
+        "Nagadatta",
+        "Sangha",
+        "Devadatta",
+        "Visakha",
+        "Sujata"
+      ],
+      "class_pool": [
+        "mercator",
+        "monachus",
+        "augeo",
+        "alchemist",
+        "rerum_investigator"
+      ],
+      "weapons": [
+        "arcus_simplex",
+        "hasta",
+        "pugio"
+      ],
+      "armor": [
+        "leather_armor"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "serica_trade": {
+      "name_pool": [
+        "Zhang An",
+        "Liu Ming",
+        "Ban Wen",
+        "Li Rong",
+        "Zhao He",
+        "Wang Yun"
+      ],
+      "class_pool": [
+        "mercator",
+        "sagittarius",
+        "artifex",
+        "augur",
+        "rerum_investigator"
+      ],
+      "weapons": [
+        "arcus_compositus",
+        "hasta",
+        "spatha"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "aethiopia_kush": {
+      "name_pool": [
+        "Teriteqas",
+        "Amanikharer",
+        "Amanitore",
+        "Arikankharer",
+        "Shanakdakhete",
+        "Natakamani"
+      ],
+      "class_pool": [
+        "pontifex",
+        "miles",
+        "sagittarius",
+        "mercator",
+        "artifex"
+      ],
+      "weapons": [
+        "arcus_simplex",
+        "hasta",
+        "pugio"
+      ],
+      "armor": [
+        "leather_armor"
+      ],
+      "shield": "round_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "insularum_graeciae": {
+      "name_pool": [
+        "Nikomedes",
+        "Leon",
+        "Dionysios",
+        "Demetrios",
+        "Thaleia",
+        "Melite"
+      ],
+      "class_pool": [
+        "mercator",
+        "auctor_bardus",
+        "pontifex",
+        "sagittarius",
+        "rerum_investigator"
+      ],
+      "weapons": [
+        "xenon_xiphos",
+        "hasta",
+        "sling"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "aspis",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    },
+    "magna_graecia": {
+      "name_pool": [
+        "Dionysios",
+        "Ariston",
+        "Leon",
+        "Marcus",
+        "Julia",
+        "Demetria"
+      ],
+      "class_pool": [
+        "mercator",
+        "pontifex",
+        "miles",
+        "auctor_bardus",
+        "artifex"
+      ],
+      "weapons": [
+        "xenon_xiphos",
+        "gladius",
+        "hasta"
+      ],
+      "armor": [
+        "leather_armor",
+        "lorica_hamata"
+      ],
+      "shield": "aspis",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+    }
+  },
+  "classes": {
+    "miles": {
+      "hit_die": 10,
+      "ability_priority": [
+        "strength",
+        "constitution",
+        "dexterity",
+        "wisdom",
+        "intelligence",
+        "charisma"
+      ],
+      "weapon_style": "martial",
+      "casting": "none",
+      "spellcasting_ability": null,
+      "armor_training": "heavy",
+      "shield_training": true,
+      "extra_attack": [
+        5,
+        11,
+        20
+      ]
+    },
+    "rerum_investigator": {
+      "hit_die": 6,
+      "ability_priority": [
+        "intelligence",
+        "constitution",
+        "dexterity",
+        "wisdom",
+        "charisma",
+        "strength"
+      ],
+      "weapon_style": "simple",
+      "casting": "full",
+      "spellcasting_ability": "intelligence",
+      "armor_training": "none",
+      "shield_training": false,
+      "extra_attack": []
+    },
+    "pontifex": {
+      "hit_die": 8,
+      "ability_priority": [
+        "wisdom",
+        "constitution",
+        "strength",
+        "charisma",
+        "dexterity",
+        "intelligence"
+      ],
+      "weapon_style": "simple",
+      "casting": "full",
+      "spellcasting_ability": "wisdom",
+      "armor_training": "heavy",
+      "shield_training": true,
+      "extra_attack": []
+    },
+    "sagittarius": {
+      "hit_die": 10,
+      "ability_priority": [
+        "dexterity",
+        "wisdom",
+        "constitution",
+        "strength",
+        "intelligence",
+        "charisma"
+      ],
+      "weapon_style": "ranged",
+      "casting": "half",
+      "spellcasting_ability": "dexterity",
+      "armor_training": "medium",
+      "shield_training": true,
+      "extra_attack": [
+        5
+      ]
+    },
+    "custos": {
+      "hit_die": 8,
+      "ability_priority": [
+        "dexterity",
+        "charisma",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "strength"
+      ],
+      "weapon_style": "finesse",
+      "casting": "none",
+      "spellcasting_ability": null,
+      "armor_training": "light",
+      "shield_training": false,
+      "extra_attack": []
+    },
+    "artifex": {
+      "hit_die": 8,
+      "ability_priority": [
+        "intelligence",
+        "constitution",
+        "dexterity",
+        "wisdom",
+        "strength",
+        "charisma"
+      ],
+      "weapon_style": "simple",
+      "casting": "half",
+      "spellcasting_ability": "intelligence",
+      "armor_training": "medium",
+      "shield_training": true,
+      "extra_attack": []
+    },
+    "augeo": {
+      "hit_die": 8,
+      "ability_priority": [
+        "wisdom",
+        "constitution",
+        "dexterity",
+        "intelligence",
+        "charisma",
+        "strength"
+      ],
+      "weapon_style": "simple",
+      "casting": "full",
+      "spellcasting_ability": "wisdom",
+      "armor_training": "light",
+      "shield_training": true,
+      "extra_attack": []
+    },
+    "monachus": {
+      "hit_die": 8,
+      "ability_priority": [
+        "dexterity",
+        "wisdom",
+        "constitution",
+        "strength",
+        "intelligence",
+        "charisma"
+      ],
+      "weapon_style": "unarmed",
+      "casting": "none",
+      "spellcasting_ability": null,
+      "armor_training": "none",
+      "shield_training": false,
+      "extra_attack": [
+        5
+      ]
+    },
+    "auctor": {
+      "hit_die": 12,
+      "ability_priority": [
+        "strength",
+        "constitution",
+        "dexterity",
+        "wisdom",
+        "charisma",
+        "intelligence"
+      ],
+      "weapon_style": "martial",
+      "casting": "none",
+      "spellcasting_ability": null,
+      "armor_training": "medium",
+      "shield_training": true,
+      "extra_attack": [
+        5
+      ]
+    },
+    "auctor_bardus": {
+      "hit_die": 8,
+      "ability_priority": [
+        "charisma",
+        "dexterity",
+        "constitution",
+        "wisdom",
+        "intelligence",
+        "strength"
+      ],
+      "weapon_style": "finesse",
+      "casting": "full",
+      "spellcasting_ability": "charisma",
+      "armor_training": "light",
+      "shield_training": false,
+      "extra_attack": []
+    },
+    "mercator": {
+      "hit_die": 8,
+      "ability_priority": [
+        "charisma",
+        "intelligence",
+        "dexterity",
+        "constitution",
+        "wisdom",
+        "strength"
+      ],
+      "weapon_style": "finesse",
+      "casting": "none",
+      "spellcasting_ability": null,
+      "armor_training": "light",
+      "shield_training": false,
+      "extra_attack": []
+    },
+    "colonus": {
+      "hit_die": 8,
+      "ability_priority": [
+        "constitution",
+        "strength",
+        "wisdom",
+        "dexterity",
+        "charisma",
+        "intelligence"
+      ],
+      "weapon_style": "simple",
+      "casting": "none",
+      "spellcasting_ability": null,
+      "armor_training": "light",
+      "shield_training": false,
+      "extra_attack": []
+    },
+    "alchemist": {
+      "hit_die": 8,
+      "ability_priority": [
+        "intelligence",
+        "constitution",
+        "dexterity",
+        "wisdom",
+        "charisma",
+        "strength"
+      ],
+      "weapon_style": "simple",
+      "casting": "half",
+      "spellcasting_ability": "intelligence",
+      "armor_training": "medium",
+      "shield_training": true,
+      "extra_attack": []
+    },
+    "augur": {
+      "hit_die": 8,
+      "ability_priority": [
+        "wisdom",
+        "intelligence",
+        "constitution",
+        "dexterity",
+        "charisma",
+        "strength"
+      ],
+      "weapon_style": "simple",
+      "casting": "full",
+      "spellcasting_ability": "wisdom",
+      "armor_training": "light",
+      "shield_training": false,
+      "extra_attack": []
+    }
+  },
+  "subclass_builds": {
+    "monachus": {
+      "path_of_the_four_elements": {
+        "priority": [
+          "wisdom",
+          "dexterity"
+        ]
+      },
+      "path_of_the_open_hand": {
+        "priority": [
+          "dexterity",
+          "constitution"
+        ]
+      },
+      "path_of_the_drunken_master": {
+        "priority": [
+          "dexterity",
+          "charisma"
+        ]
+      }
+    },
+    "miles": {
+      "champion": {
+        "priority": [
+          "strength",
+          "constitution"
+        ]
+      },
+      "battle_master": {
+        "priority": [
+          "strength",
+          "intelligence"
+        ]
+      },
+      "eldritch_knight": {
+        "priority": [
+          "strength",
+          "intelligence",
+          "constitution"
+        ],
+        "casting": "third",
+        "spellcasting_ability": "intelligence",
+        "spells": [
+          "ictus_invisibilia",
+          "scutum_aegis",
+          "lux_solis",
+          "lapis_ignis"
+        ]
+      }
+    },
+    "rerum_investigator": {
+      "school_of_evocation": {
+        "priority": [
+          "intelligence",
+          "constitution"
+        ],
+        "spells": [
+          "ignis_orbis",
+          "lapis_ignis",
+          "frigus_salamandrae"
+        ]
+      },
+      "school_of_divination": {
+        "priority": [
+          "intelligence",
+          "wisdom"
+        ],
+        "spells": [
+          "signum_aquae",
+          "somnium_votivum",
+          "corona_siderum"
+        ]
+      },
+      "school_of_abjuration": {
+        "priority": [
+          "intelligence",
+          "dexterity"
+        ],
+        "spells": [
+          "scutum_aegis",
+          "contra_magiam",
+          "quies_terrae"
+        ]
+      }
+    },
+    "pontifex": {
+      "life_domain": {
+        "priority": [
+          "wisdom",
+          "constitution"
+        ],
+        "spells": [
+          "salus_vulnerantis",
+          "redditus_animae"
+        ]
+      },
+      "light_domain": {
+        "priority": [
+          "wisdom",
+          "charisma"
+        ],
+        "spells": [
+          "lux_solis",
+          "ignis_orbis"
+        ]
+      },
+      "trickery_domain": {
+        "priority": [
+          "wisdom",
+          "dexterity"
+        ],
+        "spells": [
+          "nox_cinerea",
+          "speculum_imaginis"
+        ]
+      }
+    },
+    "sagittarius": {
+      "hunter": {
+        "priority": [
+          "dexterity",
+          "constitution"
+        ]
+      },
+      "beast_master": {
+        "priority": [
+          "wisdom",
+          "dexterity"
+        ],
+        "spells": [
+          "cura_iumenti"
+        ]
+      },
+      "fm": {
+        "priority": [
+          "dexterity",
+          "strength"
+        ],
+        "spells": [
+          "vestigia_secreta"
+        ]
+      }
+    },
+    "custos": {
+      "thief": {
+        "priority": [
+          "dexterity",
+          "intelligence"
+        ]
+      },
+      "assassin": {
+        "priority": [
+          "dexterity",
+          "constitution"
+        ]
+      },
+      "arcane_trickster": {
+        "priority": [
+          "dexterity",
+          "intelligence"
+        ],
+        "casting": "third",
+        "spellcasting_ability": "intelligence",
+        "spells": [
+          "ictus_invisibilia",
+          "nox_cinerea",
+          "cantus_leucrocottae"
+        ]
+      }
+    },
+    "artifex": {
+      "alchemist": {
+        "priority": [
+          "intelligence",
+          "wisdom"
+        ],
+        "spells": [
+          "salus_vulnerantis",
+          "humorum_restitutio"
+        ]
+      },
+      "battle_smith": {
+        "priority": [
+          "intelligence",
+          "strength"
+        ],
+        "weapon_style": "martial"
+      },
+      "armorer": {
+        "priority": [
+          "intelligence",
+          "constitution"
+        ],
+        "armor_training": "heavy"
+      }
+    },
+    "augeo": {
+      "circle_of_the_lands": {
+        "priority": [
+          "wisdom",
+          "intelligence"
+        ],
+        "spells": [
+          "vinculum_quercus",
+          "saxum_audit"
+        ]
+      },
+      "circle_of_the_moon": {
+        "priority": [
+          "wisdom",
+          "constitution"
+        ],
+        "spells": [
+          "cura_iumenti"
+        ]
+      },
+      "circle_of_the_sea": {
+        "priority": [
+          "wisdom",
+          "dexterity"
+        ],
+        "spells": [
+          "unda_quies",
+          "umbra_nereidis"
+        ]
+      }
+    },
+    "auctor": {
+      "berserker": {
+        "priority": [
+          "strength",
+          "constitution"
+        ]
+      },
+      "totem_warrior": {
+        "priority": [
+          "strength",
+          "wisdom"
+        ]
+      },
+      "elemental_warrior": {
+        "priority": [
+          "strength",
+          "constitution",
+          "wisdom"
+        ]
+      }
+    },
+    "auctor_bardus": {
+      "college_of_lore": {
+        "priority": [
+          "charisma",
+          "intelligence"
+        ],
+        "spells": [
+          "memoria_laminae",
+          "somnium_votivum"
+        ]
+      },
+      "college_of_valor": {
+        "priority": [
+          "charisma",
+          "strength"
+        ],
+        "weapon_style": "martial",
+        "armor_training": "medium"
+      },
+      "college_of_glory": {
+        "priority": [
+          "charisma",
+          "constitution"
+        ],
+        "spells": [
+          "lux_solis"
+        ]
+      }
+    },
+    "mercator": {
+      "merchant": {
+        "priority": [
+          "charisma",
+          "intelligence"
+        ]
+      },
+      "explorer": {
+        "priority": [
+          "dexterity",
+          "wisdom"
+        ],
+        "weapon_style": "simple"
+      },
+      "scholar": {
+        "priority": [
+          "intelligence",
+          "charisma"
+        ]
+      }
+    },
+    "colonus": {
+      "farmer": {
+        "priority": [
+          "constitution",
+          "wisdom"
+        ]
+      },
+      "settler": {
+        "priority": [
+          "constitution",
+          "dexterity"
+        ]
+      },
+      "veteran": {
+        "priority": [
+          "strength",
+          "constitution"
+        ],
+        "weapon_style": "martial",
+        "armor_training": "medium",
+        "shield_training": true
+      }
+    },
+    "alchemist": {
+      "nigredo": {
+        "priority": [
+          "intelligence",
+          "constitution"
+        ],
+        "spells": [
+          "frigus_salamandrae",
+          "nox_cinerea"
+        ]
+      },
+      "albedo": {
+        "priority": [
+          "intelligence",
+          "wisdom"
+        ],
+        "spells": [
+          "salus_vulnerantis",
+          "amiculum_ambra"
+        ]
+      },
+      "citrinitas": {
+        "priority": [
+          "intelligence",
+          "charisma"
+        ],
+        "spells": [
+          "lux_solis",
+          "lapis_ignis"
+        ]
+      }
+    },
+    "augur": {
+      "egyptian_decan": {
+        "priority": [
+          "wisdom",
+          "intelligence"
+        ],
+        "spells": [
+          "corona_siderum",
+          "somnium_votivum"
+        ]
+      },
+      "greek_hellenistic": {
+        "priority": [
+          "intelligence",
+          "wisdom"
+        ],
+        "spells": [
+          "iter_siderum",
+          "memoria_laminae"
+        ]
+      },
+      "chaldean_omen": {
+        "priority": [
+          "wisdom",
+          "charisma"
+        ],
+        "spells": [
+          "signum_tempestatis",
+          "oraculum_piscis"
+        ]
+      }
+    }
+  }
+}

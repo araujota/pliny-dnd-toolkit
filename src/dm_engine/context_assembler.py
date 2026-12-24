@@ -63,34 +63,9 @@ def _load_languages() -> dict[str, Any]:
 
 @lru_cache(maxsize=1)
 def _build_elemental_affinities() -> dict[str, str]:
-    """Build region -> elemental affinity mapping from gameplay_integration.json.
-
-    Parses regional_elemental_effects (fire_regions, water_regions, etc.)
-    and returns a flat dict mapping region_id to element.
-    """
-    gi = _load_gameplay_integration()
-    elemental = gi.get("gameplay_systems", {}).get("elemental_magic_system", {})
-    regional = elemental.get("regional_elemental_effects", {})
-
-    affinities: dict[str, str] = {}
-
-    # Map element keys to element names
-    element_map = {
-        "fire_regions": "fire",
-        "water_regions": "water",
-        "air_regions": "air",
-        "earth_regions": "earth",
-        "balanced_regions": "balanced",
-    }
-
-    for key, element in element_map.items():
-        region_data = regional.get(key, {})
-        for region_id in region_data.get("regions", []):
-            # First assignment wins (fire > water > air > earth > balanced priority)
-            if region_id not in affinities:
-                affinities[region_id] = element
-
-    return affinities
+    """Use the same affinity table as the mechanical resolver."""
+    from dm_engine.elemental_affinity import get_region_affinity
+    return {region_id: get_region_affinity(region_id) for region_id in _load_regions()}
 
 
 @lru_cache(maxsize=1)
@@ -206,10 +181,14 @@ def creature_block(region_id: str) -> str:
     creatures = _load_natural_history()
     creature_names = []
     for cid, cdef in creatures.items():
-        if region_id in cdef.get("region_ids", []):
+        if cdef.get("default_candidate") is False:
+            continue
+        if region_id in cdef.get("region_ids", []) or (
+            region_id in _load_regions() and "all" in cdef.get("region_ids", [])
+        ):
             name = cdef.get("name_en", cdef.get("name", cid))
             cr = cdef.get("mechanical_stats", {}).get("challenge_rating", "?")
-            creature_names.append(f"{name} (CR {cr})")
+            creature_names.append(f"{name} (CR {cr}; ID: {cid})")
 
     if creature_names:
         found_any = True
@@ -224,10 +203,10 @@ def creature_block(region_id: str) -> str:
         secondary = hab.get("secondary_regions", [])
         if region_id in primary:
             name = sdef.get("name_en", sdef.get("name", sid))
-            hybrid_names.append(f"{name} (primary habitat)")
+            hybrid_names.append(f"{name} (primary habitat; ID: {sid})")
         elif region_id in secondary:
             name = sdef.get("name_en", sdef.get("name", sid))
-            hybrid_names.append(f"{name} (secondary habitat)")
+            hybrid_names.append(f"{name} (secondary habitat; ID: {sid})")
 
     if hybrid_names:
         found_any = True
@@ -236,6 +215,135 @@ def creature_block(region_id: str) -> str:
     if not found_any:
         return f"## Creatures & Hybrids of the Region\nNo catalogued creatures or hybrid species in {region_id}."
 
+    return "\n".join(lines)
+
+
+@lru_cache(maxsize=1)
+def _catalog():
+    from dm_engine.world_catalog import WorldCatalog
+    return WorldCatalog(_WORLD_DIR.parent)
+
+
+def regional_lore_block(region_id: str, *, use_79_bible: bool = False) -> str:
+    """Narrative grounding, not an assertion that prose effects execute."""
+    if region_id not in _load_regions():
+        return ""
+    lore = _catalog().region_lore(region_id)
+    region = lore["region"]
+    lines = ["## Local Lore & Story Seeds (setting; not automatic mechanics)"]
+    for key, label in (("major_cities", "Cities"), ("resources", "Regional goods"),
+                       ("peoples", "Local peoples"), ("campaign_hooks", "Story hooks")):
+        if region.get(key):
+            lines.append(f"{label}: " + "; ".join(region[key]))
+    if not use_79_bible and region.get("historical_notes"):
+        lines.append("Regional background: " + region["historical_notes"])
+    for people in lore["peoples"]:
+        lines.append(f"Culture {people['name_en']} ({people['id']}): "
+                     + people.get("economy", ""))
+    for resource in lore["resources"]:
+        lines.append("Resource: " + resource["name"])
+    for phenomenon in lore["phenomena"]:
+        lines.append(f"Possible phenomenon: {phenomenon['name_en']} ({phenomenon['id']})")
+    return "\n".join(lines)
+
+
+def regional_bible_block(region_id: str) -> str:
+    """Compact period dossier; full source-text references are catalog lookups."""
+    if region_id not in _load_regions():
+        return ""
+    pack = _catalog().region_bible(region_id)
+    if not pack:
+        return ""
+    lines = ["## Regional Bible (79 CE historical baseline; not campaign facts)",
+             "Period: " + pack["historical_baseline"],
+             "Daily life: " + pack["daily_life"],
+             "Cult and myth (attestation varies): " + pack["religion_and_myth"],
+             "Fictional adventure seeds: " + pack["adventure_seeds"],
+             "Places: " + "; ".join(f"{entry['definition']['name']} ({entry['id']})" for entry in _catalog().regional_content(region_id, "location")),
+             "Local association: " + "; ".join(f"{entry['definition']['name']} ({entry['id']}): {entry['definition']['goal']}" for entry in _catalog().regional_content(region_id, "faction")),
+             "Region-specific patron IDs: " + ", ".join(pack["patron_ids"]),
+             "Associated spell IDs: " + ", ".join(pack["spell_ids"]),
+             "Regional treasure IDs: " + ", ".join(pack["magic_item_ids"]),
+             "Sources: " + "; ".join(pack["source_refs"]),
+             "Do not treat later or remote reports as eyewitness fact. All supernatural game effects are adaptations.",
+             "Inspect full dossier via /catalog bible " + region_id]
+    return "\n".join(lines)
+
+
+def character_sheet_block(character: dict[str, Any]) -> str:
+    """Project the saved sheet; only include fields actually present."""
+    if not character.get("character_name"):
+        return ""
+    lines = ["## Active Character (saved state)",
+             f"{character['character_name']} — {character.get('character_class', '?')}, "
+             f"level {character.get('character_level', '?')}"]
+    for key, title in (("character_race", "Culture"), ("character_subclass", "Subclass"),
+                       ("character_background", "Background")):
+        if character.get(key):
+            lines.append(f"{title}: {character[key]}")
+    culture_id = character.get("character_race")
+    if culture_id:
+        for kind in ("hybrid", "people"):
+            try:
+                origin = _catalog().lookup(kind, culture_id)
+            except KeyError:
+                continue
+            if kind == "hybrid":
+                lines.append("Ancestry (fictional): " + origin.get("appearance", {}).get("description", ""))
+                traits = origin.get("player_traits", {}).get("traits", [])
+                if traits:
+                    lines.append("Ancestry traits (narrative unless explicitly implemented): " + "; ".join(traits))
+            else:
+                lines.append("Cultural context (individuals vary): " + origin.get("economy", ""))
+            break
+    patron_id = character.get("patron_id")
+    if patron_id:
+        try:
+            patron = _catalog().lookup("patron", patron_id)
+        except KeyError:
+            patron = {}
+        if patron:
+            lines.append("Patron: " + patron["display_name"])
+            if patron.get("bargain"):
+                lines.append("Fictional bargain: " + patron["bargain"])
+    scores = character.get("ability_scores") or {}
+    if scores:
+        lines.append("Ability scores: " + ", ".join(f"{k} {v}" for k, v in scores.items()))
+    for key, title in (("equipment", "Equipment"), ("inventory", "Inventory"),
+                       ("spells", "Spells"), ("features_traits", "Features")):
+        if character.get(key):
+            # Retain stable IDs and quantities instead of fabricating item effects.
+            lines.append(title + ": " + json.dumps(character[key], ensure_ascii=False, sort_keys=True))
+    if character.get("wealth"):
+        coins = character["wealth"].get("coins", {})
+        lines.append("Coins: " + ", ".join(f"{amount} {kind}" for kind, amount in sorted(coins.items())))
+    if character.get("languages"):
+        lines.append("Known languages: " + json.dumps(character["languages"], ensure_ascii=False, sort_keys=True))
+    return "\n".join(lines)
+
+
+def historical_setting_block(era_id: str, starting_date: str | None = None) -> str:
+    """Expose chronology without revealing later dated events as known facts."""
+    try:
+        era = _catalog().lookup("era", era_id)
+    except KeyError:
+        return ""
+    lines = ["## Historical Setting", f"Era: {era['name_en']} ({era_id})"]
+    if starting_date:
+        lines.append(f"Campaign starting date: {starting_date}")
+        import re
+        match = re.fullmatch(r"(\d+)\s+(BCE|CE)", starting_date.strip(), re.IGNORECASE)
+        if match:
+            year = int(match[1]) * (-1 if match[2].upper() == "BCE" else 1)
+            # Same-year events may still be in the future: exclude them without
+            # a month/day or a confirmed narrative flag.
+            prior = [entry for entry in era.get("key_events", [])
+                     if entry.get("year", year) < year]
+            if prior:
+                lines.append("Earlier events in this era: " + "; ".join(
+                    entry["event"] for entry in prior if entry.get("event")))
+    # Era descriptions may summarize events after the start date. Leave those
+    # in explicit catalog lookup, not implicit turn injection.
     return "\n".join(lines)
 
 
@@ -502,6 +610,9 @@ def assemble_full_context(
 
     # Add character state if provided
     if character_state:
+        sheet = character_sheet_block(character_state)
+        if sheet:
+            sections.append(sheet)
         humor = character_state.get("dominant_humor")
         if humor:
             sections.append(f"## Character Humor: {humor}")
@@ -553,6 +664,17 @@ def campaign_state_block(campaign_state: dict[str, Any] | None = None) -> str:
             name = npc_data.get('name', npc_id)
             lines.append(f"- {name}: {status} ({faction})")
     
+    # Durable mechanical actor identity and current combat state. Full sheets
+    # are available from the director; don't duplicate all actions in context.
+    for npc_id, actor in campaign_state.get("mechanical_npcs", {}).items():
+        lines.append(f"- Named NPC {actor['name']} ({npc_id}): level {actor['level']} "
+                     f"{actor.get('race_id')} {actor.get('class_id')}/{actor.get('subclass_id')}; "
+                     f"HP {actor['hp_current']}/{actor['hp_max']}; AC {actor['ac']}")
+    for key, combat in campaign_state.get("mechanical_encounters",{}).items():
+        state=combat["state"]
+        current=state["combatants"][state["current_turn_index"]]["character_id"]
+        lines.append(f"- Mechanical combat {key} (round {state['current_round']}): current actor {current}. "
+                     f"Inspect /combat {key} for full sheets and actions.")
     # Location summary
     locations = campaign_state.get('locations', {})
     if locations:
@@ -598,6 +720,9 @@ def get_turn_context(
     narrative_history: list[dict[str, Any]] | None = None,
     campaign_state: dict[str, Any] | None = None,
     budget_tokens: int = 4000,
+    era_id: str | None = None,
+    starting_date: str | None = None,
+    dungeon_context: str | None = None,
 ) -> str:
     """Assemble the full per-turn context snapshot with budget management.
 
@@ -646,6 +771,8 @@ def get_turn_context(
         content=assemble_region_context(region_id),
     ))
 
+    if dungeon_context:
+        sections.append(ContextSection("dungeon", 11, dungeon_context))
     # 2. Campaign state block (priority 9 — NPCs, locations, story beats, relationships)
     if campaign_state:
         sections.append(ContextSection(
@@ -670,15 +797,34 @@ def get_turn_context(
             content=planetary_hour_block(game_time),
         ))
 
+    # Ground local narration in authored cities, resources, peoples and hooks.
+    # Do not inject the 79 CE snapshot in earlier/later campaigns.
+    import re
+    is_79 = starting_date is None or bool(re.search(r"\b79\s*(?:CE|AD)\b", starting_date, re.I))
+    if is_79:
+        bible = regional_bible_block(region_id)
+        if bible:
+            sections.append(ContextSection("regional_bible", 8, bible))
+    regional_lore = regional_lore_block(region_id, use_79_bible=is_79)
+    if regional_lore:
+        sections.append(ContextSection("regional_lore", 5, regional_lore))
+    if era_id:
+        historical = historical_setting_block(era_id, starting_date)
+        if historical:
+            sections.append(ContextSection("historical_setting", 8, historical))
+
     # 4. Creature block (priority 5)
     sections.append(ContextSection(
         section_id="creatures",
-        priority=5,
+        priority=6,
         content=creature_block(region_id),
     ))
 
     # 5. Character state blocks
     if character_state:
+        sheet = character_sheet_block(character_state)
+        if sheet:
+            sections.append(ContextSection("character_sheet", 9, sheet))
         humor = character_state.get("dominant_humor")
         if humor:
             sections.append(ContextSection(
@@ -724,7 +870,7 @@ def get_turn_context(
     # 4. Low-priority sections (priority <= 3) may be summarized if they
     #    partially fit; everything else is dropped entirely.
 
-    fixed_ids = ("region",)
+    fixed_ids = ("region","dungeon")
     fixed_sections = [s for s in sections if s.section_id in fixed_ids]
     variable_sections = [s for s in sections if s.section_id not in fixed_ids]
     variable_sections.sort(key=lambda s: s.priority, reverse=True)

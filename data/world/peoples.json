@@ -1118,6 +1118,599 @@
         "ritual_use": "Sciapodes parts used in shade-making rituals. Their foot used in sun protection magic.",
         "spell_alternative": "Can cast 'protect from sun' (homebrew spell) once per day by extending foot (provides shade for 1 hour)."
       }
+    },
+    "narbonenses": {
+      "id": "narbonenses",
+      "name": "Narbonensian urban communities",
+      "name_en": "Narbonensian urban communities",
+      "region_ids": [
+        "gallia_narbonensis"
+      ],
+      "language": "Latin, Gaulish (Gauloises), Greek (Ἑλληνική)",
+      "economy": "Mediterranean shipping, vineyards, city guilds and Roman colonial law; heritage and citizenship differ.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 14",
+        "NH 3",
+        "Strabo 4.1"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "latin",
+          "gaulish",
+          "graeca"
+        ]
+      }
+    },
+    "aquitanes": {
+      "id": "aquitanes",
+      "name": "Aquitanian communities",
+      "name_en": "Aquitanian communities",
+      "region_ids": [
+        "gallia_aquitania"
+      ],
+      "language": "Aquitanian, Latin",
+      "economy": "Mountain and river valleys with local languages, names and practices; avoid treating them all as Gauls.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 4",
+        "Strabo 4.2"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "aquitanic",
+          "latin"
+        ]
+      }
+    },
+    "celtiberi": {
+      "id": "celtiberi",
+      "name": "Celtiberian communities",
+      "name_en": "Celtiberian communities",
+      "region_ids": [
+        "hispania_tarraconensis"
+      ],
+      "language": "Celtiberian, Latin",
+      "economy": "Town councils, farms, mines and former hillfort landscapes; language shift and citizenship are uneven.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 3",
+        "NH 33.21",
+        "Strabo 3"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "celtiberic",
+          "latin"
+        ]
+      }
+    },
+    "lusitani": {
+      "id": "lusitani",
+      "name": "Lusitanian communities",
+      "name_en": "Lusitanian communities",
+      "region_ids": [
+        "hispania_lusitania"
+      ],
+      "language": "Lusitanian, Latin",
+      "economy": "Western hill communities near veteran colonies, ranching and metal trade.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 4",
+        "NH 8",
+        "Strabo 3"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "lusitanic",
+          "latin"
+        ]
+      }
+    },
+    "punici": {
+      "id": "punici",
+      "name": "Punic-speaking North Africans",
+      "name_en": "Punic-speaking North Africans",
+      "region_ids": [
+        "africa_proconsularis",
+        "africa_byzacium",
+        "numidia"
+      ],
+      "language": "Punic (פוני), Latin",
+      "economy": "Urban, rural and coastal populations with Punic language and local religious continuity; not simply descendants of Carthaginian elites.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 18",
+        "NH 5",
+        "NH 8",
+        "Strabo 17.3"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "punic",
+          "latin"
+        ]
+      }
+    },
+    "mauri": {
+      "id": "mauri",
+      "name": "Maurian communities",
+      "name_en": "Maurian communities",
+      "region_ids": [
+        "mauretania_tingitana",
+        "numidia"
+      ],
+      "language": "Libyco-Berber speech varieties, Punic (פוני)",
+      "economy": "Independent local lineages and citizens of towns, hill herders and ocean traders.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 5",
+        "NH 8",
+        "Strabo 17.3"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "libyco_berber",
+          "punic"
+        ]
+      }
+    },
+    "cyrenaei": {
+      "id": "cyrenaei",
+      "name": "Cyrenaean communities",
+      "name_en": "Cyrenaean communities",
+      "region_ids": [
+        "cyrenaica"
+      ],
+      "language": "Greek (Ἑλληνική), Latin",
+      "economy": "Greek-speaking cities in an African hinterland; trade and agricultural estates coexist with neighboring language traditions.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 19",
+        "NH 22.48",
+        "NH 5",
+        "Strabo 17.3"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "graeca",
+          "latin"
+        ]
+      }
+    },
+    "libyes": {
+      "id": "libyes",
+      "name": "Libyan communities",
+      "name_en": "Libyan communities",
+      "region_ids": [
+        "cyrenaica",
+        "africa_byzacium",
+        "mauretania_tingitana"
+      ],
+      "language": "Libyco-Berber speech varieties",
+      "economy": "Diverse inland and coastal communities; language label is approximate, not one unified culture.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 18",
+        "NH 19",
+        "NH 22.48",
+        "NH 5",
+        "NH 8",
+        "Strabo 17.3"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "libyco_berber"
+        ]
+      }
+    },
+    "syriaci": {
+      "id": "syriaci",
+      "name": "Syrian city communities",
+      "name_en": "Syrian city communities",
+      "region_ids": [
+        "syria"
+      ],
+      "language": "Aramaic (אֲרָמִית), Greek (Ἑλληνική)",
+      "economy": "Urban and caravan networks around Antioch and inland sanctuaries; local Aramaic varieties differ.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "Met World Between Empires",
+        "NH 5",
+        "Strabo 16.2"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "aramaica",
+          "graeca"
+        ]
+      }
+    },
+    "palmyreni": {
+      "id": "palmyreni",
+      "name": "Palmyrene merchants and townspeople",
+      "name_en": "Palmyrene merchants and townspeople",
+      "region_ids": [
+        "syria",
+        "mesopotamia_rome"
+      ],
+      "language": "Aramaic (אֲרָמִית), Greek (Ἑλληνική)",
+      "economy": "Caravan families, civic elites, craftspeople and religious associations; not all are traders.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "Met World Between Empires",
+        "NH 5",
+        "NH 6.29-31",
+        "Strabo 16.1",
+        "Strabo 16.2"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "aramaica",
+          "graeca"
+        ]
+      }
+    },
+    "iudaei": {
+      "id": "iudaei",
+      "name": "Judaean Jewish communities",
+      "name_en": "Judaean Jewish communities",
+      "region_ids": [
+        "iudaea",
+        "aegyptus",
+        "syria"
+      ],
+      "language": "Aramaic (אֲרָמִית), Hebrew",
+      "economy": "Family and community life after the destruction of the Temple; practices and languages vary; religious identity is not a game species.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "Josephus Jewish War 6-7 (near contemporary)",
+        "Met World Between Empires",
+        "NH 13.21-26",
+        "NH 5",
+        "NH 5-6",
+        "NH 8.37",
+        "Periplus 1-3",
+        "Strabo 16.2",
+        "Strabo 17.1"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "aramaica",
+          "hebraica"
+        ]
+      }
+    },
+    "galatae": {
+      "id": "galatae",
+      "name": "Galatian communities",
+      "name_en": "Galatian communities",
+      "region_ids": [
+        "galatia"
+      ],
+      "language": "Galatian Celtic, Greek (Ἑλληνική)",
+      "economy": "Celtic-derived traditions and Anatolian urban life in varying mixtures; civic status and cult vary.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 5",
+        "Strabo 12.5"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "galatic",
+          "graeca"
+        ]
+      }
+    },
+    "phryges": {
+      "id": "phryges",
+      "name": "Phrygian communities",
+      "name_en": "Phrygian communities",
+      "region_ids": [
+        "galatia",
+        "asia_minor"
+      ],
+      "language": "Phrygian, Greek (Ἑλληνική)",
+      "economy": "Rural estates, upland towns, sanctuaries and artisans; Greek is widespread but not exclusive.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 36",
+        "NH 5",
+        "Strabo 12-14",
+        "Strabo 12.5"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "phrygian",
+          "graeca"
+        ]
+      }
+    },
+    "cappadoces": {
+      "id": "cappadoces",
+      "name": "Cappadocian communities",
+      "name_en": "Cappadocian communities",
+      "region_ids": [
+        "cappadocia",
+        "armenia_minor"
+      ],
+      "language": "Greek (Ἑλληνική), Aramaic (אֲרָמִית)",
+      "economy": "Highland towns and agricultural estates, temple institutions and imperial frontier trade; local languages poorly recovered.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 6.3,8",
+        "NH 6.9",
+        "Strabo 12.2",
+        "Strabo 12.3",
+        "Tacitus Annals 15 (later)"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "graeca",
+          "aramaica"
+        ]
+      }
+    },
+    "armenii": {
+      "id": "armenii",
+      "name": "Armenian communities",
+      "name_en": "Armenian communities",
+      "region_ids": [
+        "armenia_minor"
+      ],
+      "language": "Early Armenian, Parthian (Pahlavi)",
+      "economy": "Mountain and valley communities linked to Greater Armenia and neighboring dynasts; spoken Armenian is not yet written in its later alphabet.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 6.9",
+        "Strabo 12.3",
+        "Tacitus Annals 15 (later)"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "armenian",
+          "parthica"
+        ]
+      }
+    },
+    "bithyni": {
+      "id": "bithyni",
+      "name": "Bithynian communities",
+      "name_en": "Bithynian communities",
+      "region_ids": [
+        "bithynia"
+      ],
+      "language": "Greek (Ἑλληνική)",
+      "economy": "Port towns and upland settlements within Bithynia-Pontus; many identities and civic rivalries.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 5-6",
+        "Strabo 12.4"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "graeca"
+        ]
+      }
+    },
+    "bactri": {
+      "id": "bactri",
+      "name": "Bactrian trading communities",
+      "name_en": "Bactrian trading communities",
+      "region_ids": [
+        "parthia_core",
+        "india_trade",
+        "serica_trade"
+      ],
+      "language": "Bactrian, Greek (Ἑλληνική)",
+      "economy": "Central Asian crossroads, varied political allegiance and languages; merchants, villagers and artisans.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "Han tomb panel",
+        "Iranica Zoroastrianism",
+        "Met Age of Empires",
+        "Met Tree and Serpent",
+        "Met World Between Empires",
+        "NH 6.20",
+        "NH 6.21-26",
+        "NH 6.29",
+        "NH 8.30-33",
+        "Periplus 38-56",
+        "Strabo 11,16"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "bactrian",
+          "graeca"
+        ]
+      }
+    },
+    "babylonii": {
+      "id": "babylonii",
+      "name": "Mesopotamian city communities",
+      "name_en": "Mesopotamian city communities",
+      "region_ids": [
+        "mesopotamia_rome",
+        "parthia_core"
+      ],
+      "language": "Aramaic (אֲרָמִית), Greek (Ἑλληνική)",
+      "economy": "River towns, scribes, merchants and agricultural households; scholarly cuneiform persists in some settings, not everyday universal use.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "Iranica Zoroastrianism",
+        "Met World Between Empires",
+        "NH 6.29",
+        "NH 6.29-31",
+        "Strabo 11,16",
+        "Strabo 16.1"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "aramaica",
+          "graeca"
+        ]
+      }
+    },
+    "indi_trade": {
+      "id": "indi_trade",
+      "name": "Western Indian port communities",
+      "name_en": "Western Indian port communities",
+      "region_ids": [
+        "india_trade"
+      ],
+      "language": "Middle Indo-Aryan varieties, Early Dravidian varieties",
+      "economy": "Diverse western and southern ports; cargo and languages depend on route, not a single Indian nation.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "Met Tree and Serpent",
+        "NH 6.21-26",
+        "NH 8.30-33",
+        "Periplus 38-56"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "prakrit",
+          "dravida"
+        ]
+      }
+    },
+    "han_trade": {
+      "id": "han_trade",
+      "name": "Han and western-route traders",
+      "name_en": "Han and western-route traders",
+      "region_ids": [
+        "serica_trade"
+      ],
+      "language": "Han-era Chinese, Bactrian",
+      "economy": "Silk intermediaries, envoys and local merchants at separate nodes; Roman contact often indirect.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "Han tomb panel",
+        "Met Age of Empires",
+        "NH 6.20"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "han_chinese",
+          "bactrian"
+        ]
+      }
+    },
+    "kushitae": {
+      "id": "kushitae",
+      "name": "Meroitic Kushite communities",
+      "name_en": "Meroitic Kushite communities",
+      "region_ids": [
+        "aethiopia_kush"
+      ],
+      "language": "Meroitic, Egyptian (Hieroglyphic/Demotic/Coptic)",
+      "economy": "Independent Nile kingdom with its own script, temples, local officials and river trade.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "Münster Apedemak",
+        "NH 6.35",
+        "NH 8.32",
+        "Periplus 2",
+        "Walters Tanyidamani plaque"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "meroitic",
+          "aegyptiaca"
+        ]
+      }
+    },
+    "batavi": {
+      "id": "batavi",
+      "name": "Batavian communities",
+      "name_en": "Batavian communities",
+      "region_ids": [
+        "germania_inferior"
+      ],
+      "language": "Germanic (Proto-Germanic dialects), Latin",
+      "economy": "Lower Rhine kin networks, auxiliary soldiers, farms and trade; the recent revolt has different meanings to different families.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 4",
+        "Tacitus Histories 4-5 (later)"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "germanic",
+          "latin"
+        ]
+      }
+    },
+    "achaici": {
+      "id": "achaici",
+      "name": "Achaean urban communities",
+      "name_en": "Achaean urban communities",
+      "region_ids": [
+        "achaea",
+        "insularum_graeciae"
+      ],
+      "language": "Greek (Ἑλληνική), Latin",
+      "economy": "Greek civic and religious identities coexist with Roman provincial systems.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 4",
+        "NH 9.4,8",
+        "Ovid Metamorphoses",
+        "Strabo 10",
+        "Strabo 8-9"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "graeca",
+          "latin"
+        ]
+      }
+    },
+    "itali_graeci": {
+      "id": "itali_graeci",
+      "name": "Southern Italian Greek-speaking communities",
+      "name_en": "Southern Italian Greek-speaking communities",
+      "region_ids": [
+        "magna_graecia"
+      ],
+      "language": "Greek (Ἑλληνική), Latin",
+      "economy": "Port populations descended from several waves of settlement with overlapping civic identities.",
+      "social_structure": "Varies with family, occupation, legal status and locality.",
+      "source_refs": [
+        "NH 3",
+        "Ovid Metamorphoses 13-14",
+        "Strabo 6"
+      ],
+      "evidence_status": "historical cultural grouping; individuals vary",
+      "mechanical_traits": {
+        "languages": [
+          "graeca",
+          "latin"
+        ]
+      }
     }
   }
 }

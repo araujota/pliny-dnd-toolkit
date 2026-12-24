@@ -647,6 +647,426 @@
         "party_interaction": "PCs might encounter her in human form (beautiful woman) - Insight check to detect true form. Can negotiate with her (she's intelligent). She might join party if convinced to use talents against other monsters.",
         "moral_dilemma": "Is she evil by nature or corrupted? Some philosophers argue she was once human, cursed by gods. This affects whether she can be redeemed."
       }
+    },
+    "panotii": {
+      "id": "panotii",
+      "name": "Panotian Wanderers",
+      "name_en": "Panotian Wanderers",
+      "type": "humanoid",
+      "category": "fictional_player_ancestry",
+      "pliny_description": "Great ear-like membranes can fold around the body; inspired by distant-island reports, not real communities.",
+      "source_refs": [
+        "NH 4; reports of the Panotii"
+      ],
+      "evidence_status": "fictional ancestry; not a portrayal of historical humans",
+      "habitat": {
+        "primary_regions": [
+          "germania_magna",
+          "sarmatia"
+        ],
+        "secondary_regions": []
+      },
+      "appearance": {
+        "description": "Great ear-like membranes can fold around the body; inspired by distant-island reports, not real communities."
+      },
+      "society": {
+        "culture": "Some sail with itinerant craftspeople; others live near forest roads. They disagree about life beyond the river.",
+        "relation_to_humans": "Individual relationships vary; not automatically hostile."
+      },
+      "player_traits": {
+        "ability_scores": {
+          "dexterity": 2,
+          "wisdom": 1
+        },
+        "traits": [
+          "Keen hearing; membrane cloak (narrative, not flight)."
+        ],
+        "language_choice": "Choose a locally appropriate language with narrator; no automatic language assignment from biology."
+      },
+      "abilities": {},
+      "mechanics_note": "Ability-score modifiers implemented at creation. Other described ancestry qualities are narrative only; no extra actions or automatic proficiency.",
+      "encounter_hooks": [
+        "Some sail with itinerant craftspeople; others live near forest roads. They disagree about life beyond the river."
+      ],
+      "loot": []
+    },
+    "astomi": {
+      "id": "astomi",
+      "name": "Scent Folk",
+      "name_en": "Scent Folk",
+      "type": "humanoid",
+      "category": "fictional_player_ancestry",
+      "pliny_description": "Fictional luminous beings exchange breath and sensory impressions through a smooth mask-like face; not a claim about real Indians.",
+      "source_refs": [
+        "NH 7.2"
+      ],
+      "evidence_status": "fictional ancestry; not a portrayal of historical humans",
+      "habitat": {
+        "primary_regions": [
+          "india_trade"
+        ],
+        "secondary_regions": []
+      },
+      "appearance": {
+        "description": "Fictional luminous beings exchange breath and sensory impressions through a smooth mask-like face; not a claim about real Indians."
+      },
+      "society": {
+        "culture": "Some tend resin gardens, trade fragrances or serve as scribes; others dislike the perfume trade.",
+        "relation_to_humans": "Individual relationships vary; not automatically hostile."
+      },
+      "player_traits": {
+        "ability_scores": {
+          "wisdom": 2,
+          "intelligence": 1
+        },
+        "traits": [
+          "Scent sensitivity; communicate through gesture and a chosen language. Ordinary PC food rules remain."
+        ],
+        "language_choice": "Choose a locally appropriate language with narrator; no automatic language assignment from biology."
+      },
+      "abilities": {},
+      "mechanics_note": "Ability-score modifiers implemented at creation. Other described ancestry qualities are narrative only; no extra actions or automatic proficiency.",
+      "encounter_hooks": [
+        "Some tend resin gardens, trade fragrances or serve as scribes; others dislike the perfume trade."
+      ],
+      "loot": []
+    },
+    "arimaspi_wanderers": {
+      "id": "arimaspi_wanderers",
+      "name": "One-Eyed Star Wanderers",
+      "name_en": "One-Eyed Star Wanderers",
+      "type": "humanoid",
+      "category": "fictional_player_ancestry",
+      "pliny_description": "Fictional wanderers with one luminous eye, deliberately distinct from any historical Scythian or Central Asian population.",
+      "source_refs": [
+        "NH 7.2; Herodotus 4"
+      ],
+      "evidence_status": "fictional ancestry; not a portrayal of historical humans",
+      "habitat": {
+        "primary_regions": [
+          "sarmatia",
+          "serica_trade"
+        ],
+        "secondary_regions": []
+      },
+      "appearance": {
+        "description": "Fictional wanderers with one luminous eye, deliberately distinct from any historical Scythian or Central Asian population."
+      },
+      "society": {
+        "culture": "Individual shepherds, merchants, watchkeepers and poets; some reject Pliny's story of a perpetual war for gold.",
+        "relation_to_humans": "Individual relationships vary; not automatically hostile."
+      },
+      "player_traits": {
+        "ability_scores": {
+          "wisdom": 2,
+          "constitution": 1
+        },
+        "traits": [
+          "Night watch tradition; normal PC vision unless rules explicitly implement another sense."
+        ],
+        "language_choice": "Choose a locally appropriate language with narrator; no automatic language assignment from biology."
+      },
+      "abilities": {},
+      "mechanics_note": "Ability-score modifiers implemented at creation. Other described ancestry qualities are narrative only; no extra actions or automatic proficiency.",
+      "encounter_hooks": [
+        "Individual shepherds, merchants, watchkeepers and poets; some reject Pliny's story of a perpetual war for gold."
+      ],
+      "loot": []
+    },
+    "triton_kin": {
+      "id": "triton_kin",
+      "name": "Triton Kin",
+      "name_en": "Triton Kin",
+      "type": "humanoid",
+      "category": "fictional_player_ancestry",
+      "pliny_description": "Amphibious-looking marine people with scaled shoulders and webbed fingers.",
+      "source_refs": [
+        "NH 9.4"
+      ],
+      "evidence_status": "fictional ancestry; not a portrayal of historical humans",
+      "habitat": {
+        "primary_regions": [
+          "insularum_graeciae",
+          "magna_graecia",
+          "bithynia"
+        ],
+        "secondary_regions": []
+      },
+      "appearance": {
+        "description": "Amphibious-looking marine people with scaled shoulders and webbed fingers."
+      },
+      "society": {
+        "culture": "Pilot families, shore dwellers and solitary travelers bargain with fishing communities; many choose land life.",
+        "relation_to_humans": "Individual relationships vary; not automatically hostile."
+      },
+      "player_traits": {
+        "ability_scores": {
+          "constitution": 2,
+          "charisma": 1
+        },
+        "traits": [
+          "Water affinity; swimming adaptation is narrative until mechanically supported."
+        ],
+        "language_choice": "Choose a locally appropriate language with narrator; no automatic language assignment from biology."
+      },
+      "abilities": {},
+      "mechanics_note": "Ability-score modifiers implemented at creation. Other described ancestry qualities are narrative only; no extra actions or automatic proficiency.",
+      "encounter_hooks": [
+        "Pilot families, shore dwellers and solitary travelers bargain with fishing communities; many choose land life."
+      ],
+      "loot": []
+    },
+    "centaur_kin": {
+      "id": "centaur_kin",
+      "name": "Centaur Kin",
+      "name_en": "Centaur Kin",
+      "type": "humanoid",
+      "category": "fictional_player_ancestry",
+      "pliny_description": "Horse-bodied beings with human torso, inspired by Greek myth and Pliny's surprising reports.",
+      "source_refs": [
+        "NH 7.3; Greek centaur stories"
+      ],
+      "evidence_status": "fictional ancestry; not a portrayal of historical humans",
+      "habitat": {
+        "primary_regions": [
+          "achaea",
+          "asia_minor",
+          "galatia"
+        ],
+        "secondary_regions": []
+      },
+      "appearance": {
+        "description": "Horse-bodied beings with human torso, inspired by Greek myth and Pliny's surprising reports."
+      },
+      "society": {
+        "culture": "Some practice medicine or herd animals; others build cities accessible to their bodies. No fixed disposition.",
+        "relation_to_humans": "Individual relationships vary; not automatically hostile."
+      },
+      "player_traits": {
+        "ability_scores": {
+          "strength": 2,
+          "wisdom": 1
+        },
+        "traits": [
+          "Horse-bodied mobility; do not assume a free mount or extra attacks."
+        ],
+        "language_choice": "Choose a locally appropriate language with narrator; no automatic language assignment from biology."
+      },
+      "abilities": {},
+      "mechanics_note": "Ability-score modifiers implemented at creation. Other described ancestry qualities are narrative only; no extra actions or automatic proficiency.",
+      "encounter_hooks": [
+        "Some practice medicine or herd animals; others build cities accessible to their bodies. No fixed disposition."
+      ],
+      "loot": []
+    },
+    "satyr_kin": {
+      "id": "satyr_kin",
+      "name": "Satyr Kin",
+      "name_en": "Satyr Kin",
+      "type": "humanoid",
+      "category": "fictional_player_ancestry",
+      "pliny_description": "Horned woodland people inspired by Greek and Roman art; differences in stature and appearance are individual.",
+      "source_refs": [
+        "Greek myth; NH 8 references satyrs"
+      ],
+      "evidence_status": "fictional ancestry; not a portrayal of historical humans",
+      "habitat": {
+        "primary_regions": [
+          "achaea",
+          "insularum_graeciae",
+          "magna_graecia"
+        ],
+        "secondary_regions": []
+      },
+      "appearance": {
+        "description": "Horned woodland people inspired by Greek and Roman art; differences in stature and appearance are individual."
+      },
+      "society": {
+        "culture": "Wine growers, storytellers, shepherds and musicians; many live in towns and reject outsider stereotypes.",
+        "relation_to_humans": "Individual relationships vary; not automatically hostile."
+      },
+      "player_traits": {
+        "ability_scores": {
+          "dexterity": 2,
+          "charisma": 1
+        },
+        "traits": [
+          "Sure-footed imagery, no automatic charm or poison resistance."
+        ],
+        "language_choice": "Choose a locally appropriate language with narrator; no automatic language assignment from biology."
+      },
+      "abilities": {},
+      "mechanics_note": "Ability-score modifiers implemented at creation. Other described ancestry qualities are narrative only; no extra actions or automatic proficiency.",
+      "encounter_hooks": [
+        "Wine growers, storytellers, shepherds and musicians; many live in towns and reject outsider stereotypes."
+      ],
+      "loot": []
+    },
+    "dryad_kin": {
+      "id": "dryad_kin",
+      "name": "Dryad Kin",
+      "name_en": "Dryad Kin",
+      "type": "humanoid",
+      "category": "fictional_player_ancestry",
+      "pliny_description": "Tree-associated people with bark-like patterns; mortal wanderers need not die if a particular tree falls.",
+      "source_refs": [
+        "Greek nymph myth; NH 16 tree lore"
+      ],
+      "evidence_status": "fictional ancestry; not a portrayal of historical humans",
+      "habitat": {
+        "primary_regions": [
+          "gallia_lugdunensis",
+          "achaea",
+          "asia_minor"
+        ],
+        "secondary_regions": []
+      },
+      "appearance": {
+        "description": "Tree-associated people with bark-like patterns; mortal wanderers need not die if a particular tree falls."
+      },
+      "society": {
+        "culture": "Some maintain groves or gardens, others leave them for city guilds; woodland affiliation is a choice.",
+        "relation_to_humans": "Individual relationships vary; not automatically hostile."
+      },
+      "player_traits": {
+        "ability_scores": {
+          "wisdom": 2,
+          "dexterity": 1
+        },
+        "traits": [
+          "Plant affinity narrative; no automatic spellcasting."
+        ],
+        "language_choice": "Choose a locally appropriate language with narrator; no automatic language assignment from biology."
+      },
+      "abilities": {},
+      "mechanics_note": "Ability-score modifiers implemented at creation. Other described ancestry qualities are narrative only; no extra actions or automatic proficiency.",
+      "encounter_hooks": [
+        "Some maintain groves or gardens, others leave them for city guilds; woodland affiliation is a choice."
+      ],
+      "loot": []
+    },
+    "makara_kin": {
+      "id": "makara_kin",
+      "name": "Makara Kin",
+      "name_en": "Makara Kin",
+      "type": "humanoid",
+      "category": "fictional_player_ancestry",
+      "pliny_description": "Invented water people inspired by early South Asian composite aquatic beings; not a real religious community.",
+      "source_refs": [
+        "Met Tree and Serpent; early South Asian nature imagery"
+      ],
+      "evidence_status": "fictional ancestry; not a portrayal of historical humans",
+      "habitat": {
+        "primary_regions": [
+          "india_trade"
+        ],
+        "secondary_regions": []
+      },
+      "appearance": {
+        "description": "Invented water people inspired by early South Asian composite aquatic beings; not a real religious community."
+      },
+      "society": {
+        "culture": "Maritime merchants, river guides, craftworkers and hermits; families choose their own rites.",
+        "relation_to_humans": "Individual relationships vary; not automatically hostile."
+      },
+      "player_traits": {
+        "ability_scores": {
+          "constitution": 2,
+          "wisdom": 1
+        },
+        "traits": [
+          "Aquatic motif, not automatic swimming or underwater breathing rules."
+        ],
+        "language_choice": "Choose a locally appropriate language with narrator; no automatic language assignment from biology."
+      },
+      "abilities": {},
+      "mechanics_note": "Ability-score modifiers implemented at creation. Other described ancestry qualities are narrative only; no extra actions or automatic proficiency.",
+      "encounter_hooks": [
+        "Maritime merchants, river guides, craftworkers and hermits; families choose their own rites."
+      ],
+      "loot": []
+    },
+    "cloud_serpent_kin": {
+      "id": "cloud_serpent_kin",
+      "name": "Cloud Serpent Kin",
+      "name_en": "Cloud Serpent Kin",
+      "type": "humanoid",
+      "category": "fictional_player_ancestry",
+      "pliny_description": "Invented serpentine people inspired by Eastern Han cloud and immortal iconography; not a historical Han population.",
+      "source_refs": [
+        "Met Age of Empires"
+      ],
+      "evidence_status": "fictional ancestry; not a portrayal of historical humans",
+      "habitat": {
+        "primary_regions": [
+          "serica_trade"
+        ],
+        "secondary_regions": []
+      },
+      "appearance": {
+        "description": "Invented serpentine people inspired by Eastern Han cloud and immortal iconography; not a historical Han population."
+      },
+      "society": {
+        "culture": "Some guard memorial goods, others travel with intermediaries or teach calligraphy; no uniform morality.",
+        "relation_to_humans": "Individual relationships vary; not automatically hostile."
+      },
+      "player_traits": {
+        "ability_scores": {
+          "intelligence": 2,
+          "charisma": 1
+        },
+        "traits": [
+          "Cloud-reading narrative, not innate flight or divination."
+        ],
+        "language_choice": "Choose a locally appropriate language with narrator; no automatic language assignment from biology."
+      },
+      "abilities": {},
+      "mechanics_note": "Ability-score modifiers implemented at creation. Other described ancestry qualities are narrative only; no extra actions or automatic proficiency.",
+      "encounter_hooks": [
+        "Some guard memorial goods, others travel with intermediaries or teach calligraphy; no uniform morality."
+      ],
+      "loot": []
+    },
+    "lotus_lion_kin": {
+      "id": "lotus_lion_kin",
+      "name": "Lotus Lion Kin",
+      "name_en": "Lotus Lion Kin",
+      "type": "humanoid",
+      "category": "fictional_player_ancestry",
+      "pliny_description": "Invented lion-featured people inspired by Kushite lion and lotus imagery; specifically not an ethnicity of Kush.",
+      "source_refs": [
+        "Walters Tanyidamani plaque; Apedemak iconography"
+      ],
+      "evidence_status": "fictional ancestry; not a portrayal of historical humans",
+      "habitat": {
+        "primary_regions": [
+          "aethiopia_kush"
+        ],
+        "secondary_regions": []
+      },
+      "appearance": {
+        "description": "Invented lion-featured people inspired by Kushite lion and lotus imagery; specifically not an ethnicity of Kush."
+      },
+      "society": {
+        "culture": "Families include temple attendants, ferrymen, farmers and travelers of distinct convictions.",
+        "relation_to_humans": "Individual relationships vary; not automatically hostile."
+      },
+      "player_traits": {
+        "ability_scores": {
+          "constitution": 2,
+          "strength": 1
+        },
+        "traits": [
+          "Guardian imagery, no automatic roar or fear effects."
+        ],
+        "language_choice": "Choose a locally appropriate language with narrator; no automatic language assignment from biology."
+      },
+      "abilities": {},
+      "mechanics_note": "Ability-score modifiers implemented at creation. Other described ancestry qualities are narrative only; no extra actions or automatic proficiency.",
+      "encounter_hooks": [
+        "Families include temple attendants, ferrymen, farmers and travelers of distinct convictions."
+      ],
+      "loot": []
     }
   }
 }
