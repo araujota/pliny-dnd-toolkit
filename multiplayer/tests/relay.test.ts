@@ -104,3 +104,47 @@ describe("Telegram relay",()=>{
   }finally{spy.mockRestore();if(token===undefined)delete process.env.TELEGRAM_BOT_TOKEN;else process.env.TELEGRAM_BOT_TOKEN=token}
  });
 });
+
+describe("guest walkthrough regressions",()=>{
+ beforeEach(()=>vi.useFakeTimers());
+ afterEach(()=>vi.useRealTimers());
+ it("rejects a native Reply to the previous bot prompt after the next decision opens",async()=>{
+  const t=makeTest();await register(t);await join(t,1,"Charys");
+  await host(t,"open",{windowId:"old",prompt:"Old question",required:["owner","tg:1"],revision:5});
+  await host(t,"ownerReply",{windowId:"old",text:"old owner decision"});
+  await msg(t,1,500,"old decision");
+  await host(t,"publish",{windowId:"old",outcome:"Old outcome",revision:6});
+  await host(t,"open",{windowId:"new",prompt:"New question",required:["owner","tg:1"],revision:7});
+  // Acknowledged Telegram bot message IDs from distinct windows.
+  await t.run(async ctx=>{
+   await ctx.db.insert("telegramMessages",{roomId,windowId:"old",chatId:"1",messageId:111});
+   await ctx.db.insert("telegramMessages",{roomId,windowId:"new",chatId:"1",messageId:222});
+  });
+  const secret="fixture-verified-webhook";const prior=process.env.TELEGRAM_WEBHOOK_SECRET;process.env.TELEGRAM_WEBHOOK_SECRET=secret;
+  try{
+   const deliver=async(id:number,reply:number)=>t.fetch("/telegram",{method:"POST",headers:{"Content-Type":"application/json","X-Telegram-Bot-Api-Secret-Token":secret},body:JSON.stringify({update_id:id,message:{chat:{type:"private",id:1},from:{id:1,is_bot:false},text:"my response",date:Math.floor(Date.now()/1000),reply_to_message:{message_id:reply,from:{id:900,is_bot:true}}}})});
+   expect((await deliver(501,111)).status).toBe(200);
+   let status=await host(t,"status");expect(status.window.received).toEqual([]);
+   expect((await deliveries(t,"new")).filter(r=>r.chatId==="1").at(-1)?.text).toBe("Waiting on Aulus and You.");
+   expect((await deliver(502,999)).status).toBe(200);
+   expect((await host(t,"status")).window.received).toEqual([]);
+   expect((await deliver(503,222)).status).toBe(200);
+   status=await host(t,"status");expect(status.window.received).toEqual(["tg:1"]);expect(status.window.waiting).toBe("Waiting on You.");
+  }finally{if(prior===undefined)delete process.env.TELEGRAM_WEBHOOK_SECRET;else process.env.TELEGRAM_WEBHOOK_SECRET=prior}
+ });
+ it("lets a pending guest leave and join another room without promising active seat switching",async()=>{
+  const t=makeTest();await register(t);
+  const other="second-room";
+  await t.mutation(internal.relay.host,{op:"register",roomId:other,hostHash,payload:{code:"SECOND2345",name:"Second owner",characterId:"owner-2",revision:1}});
+  await msg(t,1,600,"/join PLINY23456");
+  expect((await msg(t,1,601,"/join SECOND2345")).joined).toBe(false);
+  expect(await msg(t,1,602,"/leave")).toEqual({left:true});
+  expect((await msg(t,1,603,"/join SECOND2345")).joined).toBe(true);
+  const second=await t.mutation(internal.relay.host,{op:"status",roomId:other,hostHash,payload:{}}) as any;
+  expect(second.seats.at(-1).id).toBe("tg:1");
+  expect((await host(t,"status")).seats.length).toBe(1);
+  await t.mutation(internal.relay.host,{op:"assign",roomId:other,hostHash,payload:{seatId:"tg:1",characterId:"guest",name:"Charys",revision:2}});
+  expect(await msg(t,1,604,"/leave")).toEqual({accepted:false});
+  expect((await msg(t,1,605,"/join PLINY23456")).joined).toBe(false);
+ });
+});

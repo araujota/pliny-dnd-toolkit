@@ -10,5 +10,6 @@ export default defineSchema({
   windows:defineTable({roomId:v.string(),windowId:v.string(),baseRevision:v.number(),prompt:v.string(),required:v.array(required),responses:v.array(response),state:v.union(v.literal("collecting"),v.literal("sealed"),v.literal("published")),openedAt:v.number(),version:v.number(),outcome:v.union(v.string(),v.null()),finalRevision:v.union(v.number(),v.null())}).index("by_roomId_and_windowId",["roomId","windowId"]),
   updates:defineTable({updateId:v.string()}).index("by_updateId",["updateId"]),
   deliveries:defineTable({roomId:v.string(),windowId:v.string(),chatId:v.string(),text:v.string(),kind:v.union(v.literal("message"),v.literal("status")),state:v.union(v.literal("queued"),v.literal("sending"),v.literal("sent"),v.literal("failed")),attempts:v.number(),leaseUntil:v.number()}).index("by_state",["state"]),
+  telegramMessages:defineTable({roomId:v.string(),windowId:v.string(),chatId:v.string(),messageId:v.number()}).index("by_chatId_and_messageId",["chatId","messageId"]),
   statusMessages:defineTable({roomId:v.string(),windowId:v.string(),chatId:v.string(),messageId:v.number()}).index("by_roomId_and_windowId_and_chatId",["roomId","windowId","chatId"]),
 });

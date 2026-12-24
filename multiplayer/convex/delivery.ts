@@ -19,6 +19,10 @@ export const claim=internalMutation({args:{},returns:v.any(),handler:async(ctx)=
 }});
 export const complete=internalMutation({args:{id:v.id("deliveries"),attempt:v.number(),messageId:v.union(v.number(),v.null()),ok:v.boolean()},returns:v.null(),handler:async(ctx,a)=>{
  const row=await ctx.db.get(a.id);if(!row||row.state!=="sending"||row.attempts!==a.attempt)return null;
+ if(a.ok&&row.windowId&&a.messageId!==null){
+  const previous=await ctx.db.query("telegramMessages").withIndex("by_chatId_and_messageId",q=>q.eq("chatId",row.chatId).eq("messageId",a.messageId!)).unique();
+  if(!previous)await ctx.db.insert("telegramMessages",{roomId:row.roomId,windowId:row.windowId,chatId:row.chatId,messageId:a.messageId});
+ }
  if(a.ok&&row.kind==="status"&&a.messageId!==null){
   const old=await ctx.db.query("statusMessages").withIndex("by_roomId_and_windowId_and_chatId",q=>q.eq("roomId",row.roomId).eq("windowId",row.windowId).eq("chatId",row.chatId)).unique();
   if(old)await ctx.db.patch(old._id,{messageId:a.messageId});else await ctx.db.insert("statusMessages",{roomId:row.roomId,windowId:row.windowId,chatId:row.chatId,messageId:a.messageId});

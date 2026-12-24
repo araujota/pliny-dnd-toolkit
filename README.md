@@ -98,3 +98,5 @@ Use `/dungeonroll <stable-event-key>` at meaningful adventure exploration opport
 **Bring an existing adventurer to another campaign:** use the [versioned character passport workflow](docs/CHARACTER_PORTABILITY.md) for independent copies or explicit, recoverable transfers.
 
 **Optional Telegram multiplayer:** [one host, thin Convex relay](docs/TELEGRAM_MULTIPLAYER.md). Existing solo saves remain offline until explicitly enabled.
+
+[Direct agent pre-merge playthrough](docs/DIRECT_AGENT_WALKTHROUGH.md) records actual solo, portability, dungeon, and multiplayer acceptance observations.

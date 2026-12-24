@@ -96,6 +96,20 @@ is no automatic fallback to solo writes if the relay becomes unreachable.
 This first version has no automatic host migration or disable/revoke operation;
 do not manually edit the save to bypass the gate.
 
+## Joining somebody else's game
+
+A player does not need a Pliny checkout or their own DM. Open the owner's
+verified Telegram invite, or open that bot in your own Telegram account and
+send `/join CODE`. The bot confirms a pending lobby seat. Send your chosen
+character concept/build to the bot and await the owner's DM's admission at a
+safe checkpoint; the bot does not automatically accept passports or grant
+XP, gear, or a character. Once admitted, submit your actual intention as
+plain text when prompted, or explicitly `/pass`. `/status` is a read-only
+readiness check. Use the same Telegram account on reconnect; do not join
+again under a different identity to claim the same PC. The owner host
+adjudicates every action and commits progress. An assisting agent should
+guide this process rather than running another host or recreating the save.
+
 ## Invite and admit players
 
 Guests send `/join CODE` (or open a Telegram start link) and describe the
@@ -104,7 +118,8 @@ character they want. The lobby records their latest character request.
 host. A pending guest is not a required responder and never changes an
 already-open decision. Same Telegram identity reconnecting to the same
 room does not create another seat. This initial bot binds one private Telegram
-identity to one room; release/switch-room and cross-device linking are deferred.
+identity to one room. A pending guest can send /leave and join another room.
+Active-seat release/switch and cross-device linking are deferred.
 
 At a safe checkpoint, review each guest's character creation with them. Use
 `admit` with `seat_id` and a valid `create` object (same character creation
@@ -152,7 +167,9 @@ names. Example from the owner's point of view:
 From Charys's view after the owner responds: **Waiting on Zealander,
 Orniphius and You.** /pass is explicit; silence is not. Telegram duplicate update
 IDs cannot create more votes. Late messages after seal cannot change the
-sealed set. /status is not an action. Do not invent mechanics in waiting
+sealed set. Native replies to an old or unknown bot prompt do not count
+toward the next decision; reply to its current prompt or send plain text.
+/status is not an action. Do not invent mechanics in waiting
 messages or expose responses before the set seals.
 
 In combat, use existing initiative: the open window is for the actual
@@ -162,7 +179,9 @@ an awaited PC responded. A local revision identifies the exact window; the
 relay stores no mechanical truth. Use additional stable steps if a subsequent
 mechanic depends on an earlier roll, then publish only committed outcomes.
 Narrative-only decisions still record a meaningful narrative beat through a
-committed step. Do not open a next window until publication succeeds.
+committed step. If a sealed intention is invalid, commit a factual clarification
+beat without a roll, action consumption, or initiative advance; publish the
+correction and open another decision for the same still-awaited actor(s). Do not open a next window until publication succeeds.
 
 ## Host wake and recovery
 

@@ -26,7 +26,8 @@ http.route({path:"/telegram",method:"POST",handler:httpAction(async(ctx,req)=>{
  try{
   const update=await req.json(),m=update?.message;
   if(!m||m.chat?.type!=="private"||m.from?.is_bot||!Number.isSafeInteger(update.update_id)||!Number.isSafeInteger(m.from?.id)||!Number.isSafeInteger(m.chat?.id)||typeof m.text!=="string"||!Number.isSafeInteger(m.date))return json({ok:true,ignored:true});
-  await ctx.runMutation(internal.relay.telegram,{updateId:String(update.update_id),telegramId:String(m.from.id),chatId:String(m.chat.id),text:m.text.slice(0,4097),date:m.date});
+  const replyTo=m.reply_to_message?.from?.is_bot===true&&Number.isSafeInteger(m.reply_to_message.message_id)?m.reply_to_message.message_id:undefined;
+  await ctx.runMutation(internal.relay.telegram,{updateId:String(update.update_id),telegramId:String(m.from.id),chatId:String(m.chat.id),text:m.text.slice(0,4097),date:m.date,...(replyTo===undefined?{}:{replyTo})});
   return json({ok:true});
  }catch{return json({ok:false,error:"Retry"},503)}
 })});

@@ -92,3 +92,25 @@ def test_enable_rejects_active_dungeon_without_relay(setup):
     with pytest.raises(StateConflict,match="Regroup"):
         h.enable(p["character_id"])
     assert r.calls==[] and m.get_campaign_snapshot()==before
+
+
+def test_sale_receipt_reports_actual_credited_denominations(setup):
+    m,p,h,r=setup
+    m.claim_container_loot("payment","small_chest")
+    m.buy_item("grain_sack",0)
+    before=m.get_campaign_snapshot()["characters"]["roster"][0]["wealth"]["coins"]
+    result=m.sell_item("grain_sack",50,haggle=False)
+    after=m.get_campaign_snapshot()["characters"]["roster"][0]["wealth"]["coins"]
+    assert result["coins_received"]=={"as":2,"denarius":3}
+    assert {k: after.get(k,0)-before.get(k,0) for k in result["coins_received"]}==result["coins_received"]
+    assert result["total_received_cp"]==50
+
+
+def test_new_ranged_build_has_ammo_but_explicit_stock_and_opt_out_are_respected(setup):
+    m,p,h,r=setup
+    archer=m.create_character("Archer","sagittarius","romani",ability_scores=ALLOC,equipment=["arcus_compositus"])
+    assert {"item_id":"arrow_bundle_unit","quantity":20} in archer["inventory"]
+    specified=m.create_character("Scout","sagittarius","romani",ability_scores=ALLOC,equipment=["arcus_compositus"],inventory=[{"item_id":"arrow_bundle_unit","quantity":3}])
+    assert [i for i in specified["inventory"] if i["item_id"]=="arrow_bundle_unit"]==[{"item_id":"arrow_bundle_unit","quantity":3}]
+    no_ammo=m.create_character("Unloaded","sagittarius","romani",ability_scores=ALLOC,equipment=["arcus_compositus"],starting_ammo=False)
+    assert not any(i["item_id"]=="arrow_bundle_unit" for i in no_ammo["inventory"])

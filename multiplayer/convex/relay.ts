@@ -122,7 +122,7 @@ export const host=internalMutation({
  }});
 
 export const telegram=internalMutation({
- args:{updateId:v.string(),telegramId:v.string(),chatId:v.string(),text:v.string(),date:v.number()},
+ args:{updateId:v.string(),telegramId:v.string(),chatId:v.string(),text:v.string(),date:v.number(),replyTo:v.optional(v.number())},
  returns:v.any(),
  handler:async(ctx,a)=>{
  if(await ctx.db.query("updates").withIndex("by_updateId",q=>q.eq("updateId",a.updateId)).unique())return {duplicate:true};
@@ -133,7 +133,7 @@ export const telegram=internalMutation({
   const room=await ctx.db.query("rooms").withIndex("by_code",q=>q.eq("code",join[1].toUpperCase())).unique();
   if(!room){await queue(ctx,"","",a.chatId,"Invalid invitation code.","message");return {joined:false}}
   if(binding){
-   if(binding.roomId!==room.roomId){await queue(ctx,"","",a.chatId,"You already have a seat in another campaign. Ask its DM to release it.","message");return {joined:false}}
+   if(binding.roomId!==room.roomId){await queue(ctx,"","",a.chatId,"You already have a seat in another campaign. If it is still pending, /leave it first. Switching an active seat is not supported yet.","message");return {joined:false}}
    await queue(ctx,room.roomId,"",a.chatId,"You already have a seat in this campaign.","message");return {joined:true,duplicateSeat:true}
   }
   if(room.seats.length>=12){await queue(ctx,room.roomId,"",a.chatId,"The lobby is full.","message");return {joined:false}}
@@ -147,6 +147,14 @@ export const telegram=internalMutation({
  const r=await roomBy(ctx,binding.roomId);if(!r)return {accepted:false};
  const seat=r.seats.find(s=>s.id===binding.seatId);
  if(!seat||seat.chatId!==a.chatId)return {accepted:false};
+ if(text==="/leave"){
+  if(seat.state!=="pending"){
+   await queue(ctx,r.roomId,"",a.chatId,"This seat is active. Leaving an active party is not supported yet; speak with the DM.","message");return {accepted:false};
+  }
+  await ctx.db.delete(binding._id);
+  await ctx.db.patch(r._id,{seats:r.seats.filter(s=>s.id!==seat.id)});
+  await queue(ctx,r.roomId,"",a.chatId,"You left the pending lobby. You can now /join another campaign.","message");return {left:true};
+ }
  if(seat.state==="pending"){
   const proposal=text.slice(0,4000);
   await ctx.db.patch(r._id,{seats:r.seats.map(s=>s.id===seat.id?{...s,proposal}:s)});
@@ -154,6 +162,14 @@ export const telegram=internalMutation({
  }
  const w=r.current?await windowBy(ctx,r.roomId,r.current):null;
  if(text==="/status"){await queue(ctx,r.roomId,w?.windowId||"",a.chatId,w?waiting(w,seat.id):"Waiting for the DM to open a decision.","message");return {status:true}}
+ // A native Telegram Reply to an earlier bot prompt is not an intention
+ // for the current window, even if it arrives after that window opened.
+ if(a.replyTo!==undefined){
+  const original=await ctx.db.query("telegramMessages").withIndex("by_chatId_and_messageId",q=>q.eq("chatId",a.chatId).eq("messageId",a.replyTo!)).unique();
+  if(!w||!original||original.roomId!==r.roomId||original.windowId!==w.windowId){
+   await queue(ctx,r.roomId,w?.windowId||"",a.chatId,"That reply is to an old or unknown bot message. Reply to the current prompt, or send your current action as plain text.","message");return {accepted:false,staleReply:true};
+  }
+ }
  if(!w||w.state!=="collecting"||!w.required.some(s=>s.id===seat.id)||a.date*1000+999<w.openedAt){
   await queue(ctx,r.roomId,w?.windowId||"",a.chatId,"No open decision for your character. Wait for the DM's next prompt.","message");return {accepted:false};
  }

@@ -642,6 +642,15 @@ class CampaignModeManager:
                 if iid in factory.world.ids("item") and not any(i.get("item_id")==iid for i in character["inventory"]):
                     character["inventory"].append({"item_id":iid,"quantity":1})
             actor=factory.player(self.active_campaign_id,character,self.active_campaign["game_state"].get("current_region") or self.active_campaign["settings"]["starting_region"])
+            # A new explicitly equipped bow/sling needs starter ammunition.
+            # Match named NPC starting stock; never grant ammo on reload/import,
+            # and respect an explicitly supplied quantity or opted-out loadout.
+            starting_ammo=kwargs.get("starting_ammo",True)
+            if type(starting_ammo) is not bool:raise ValueError("starting_ammo must be boolean")
+            if starting_ammo:
+                for ammo in sorted({a["ammo_item_id"] for a in actor.actions.values() if a.get("ammo_item_id")}):
+                    if not any(i.get("item_id")==ammo for i in character["inventory"]):
+                        character["inventory"].append({"item_id":ammo,"quantity":20})
             character.update(hp_current=actor.hp_current,hp_max=actor.hp_max,hit_dice_current=actor.hit_dice_current,hit_dice_max=actor.hit_dice_max,spell_slots={str(k):list(v) for k,v in actor.spell_slots.items()},conditions={},temp_hp=0)
         # Add to campaign roster
         self.active_campaign["characters"]["roster"].append(character)
