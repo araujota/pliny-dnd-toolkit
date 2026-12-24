@@ -52,7 +52,7 @@ Use `status` for revision metadata; `context` for narrator state and today's act
 
 For an existing PC in a different campaign, follow the [character passport guide](CHARACTER_PORTABILITY.md). Copy is non-destructive; an explicitly requested transfer commits source retirement and destination arrival separately, with durable recovery. Do not use fresh character creation to approximate a saved build.
 
-For explicitly invited Telegram multiplayer, follow the [thin multiplayer relay guide](TELEGRAM_MULTIPLAYER.md). Ordinary solo play uses no relay. Once enabled, only the hosted decision API can commit progress. To **join someone else's game**, use their verified Telegram invite or /join code from the player's own account, await seat admission, and submit decisions to the host bot; no local engine or host credential is required.
+For explicitly invited Telegram multiplayer, follow the [thin multiplayer relay guide](TELEGRAM_MULTIPLAYER.md). Use `PLINY_RELAY_URL=https://rightful-wildcat-756.convex.site` and the existing [@plinyndbot](https://t.me/plinyndbot); no new deployment or bot is necessary. Only the host needs the private operator registration capability and a persistent per-host secret; allocate a dedicated Hermes API profile and supervised watcher for automatic wakeups, or use the sealed decision protocol manually in another runtime. Ordinary solo play uses no relay. Once enabled, only the hosted decision API can commit progress. To **join someone else's game**, use their verified Telegram invite or /join code from the player's own account, await seat admission, and submit decisions to the host bot; no local engine or host credential is required.
 
 ## Maintainers
 

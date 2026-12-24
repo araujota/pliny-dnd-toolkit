@@ -42,6 +42,16 @@ def test_skill_mirrors_are_identical_and_portable():
     for token in ('apply_turn', 'expected_revision', 'already_applied', 'receipt', 'discover_dungeon', 'dungeon_map', 'never award combat XP again'):
         assert token.lower() in text.lower()
     assert '.venv/bin/python scripts/pliny_agent.py' in text
+    for token in ('https://rightful-wildcat-756.convex.site', '@plinyndbot',
+                  'PLINY_REGISTER_KEY', 'PLINY_HOST_SECRET', 'PLINY_HERMES_API_KEY',
+                  'scripts/pliny_multiplayer.py watch --campaign', 'operator-issued',
+                  'one bound room per Telegram identity'):
+        assert token in text
+    for relpath in ('AGENTS.md', 'CLAUDE.md', 'multiplayer/AGENTS.md',
+                    'docs/AGENT_SKILLS.md', 'docs/TELEGRAM_MULTIPLAYER.md', 'README.md'):
+        guide = (ROOT / relpath).read_text()
+        assert 'https://rightful-wildcat-756.convex.site' in guide
+        assert '@plinyndbot' in guide
     assert 'uv run python scripts/pliny_agent.py' not in text
     subprocess.run([sys.executable, str(ROOT/'scripts/sync_agent_skills.py')], check=True, capture_output=True)
 
