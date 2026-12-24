@@ -23,9 +23,19 @@ not a distinct campaign type or a copied world.
   API-owned Hermes session on the same host resolves sealed decisions, not a
   second DM independently managing the owner's campaign.
 
-## Set up the service once (operator)
+## Use the hosted service (normal host)
 
-Deploy the separate `multiplayer/` Convex project. Use a dedicated project,
+The Pliny distribution already has a production relay and one configured bot:
+
+- Relay base URL: `https://rightful-wildcat-756.convex.site`.
+- Telegram: [@plinyndbot](https://t.me/plinyndbot).
+- Invite format: `https://t.me/plinyndbot?start=CODE` (substitute the actual issued code).
+
+Hosts do not deploy Convex, operate BotFather, register webhooks, or require an admin/bot credential. Guests do not need any host credential or engine installation. Only use an alternate relay with an explicitly authorized, verified self-hosted installation. The hosted service is deployed and its webhook registered; real host/API smoke testing is a separate requirement before unattended play.
+
+## Set up a separate service once (operator/self-hosting only)
+
+If intentionally self-hosting rather than using the service above, deploy the separate `multiplayer/` Convex project. Use a dedicated project,
 not an existing application's database. From it, `npm ci`, `npm run typecheck`,
 `npm test`, then configure a development deployment and push with
 `npx convex dev`. Only deploy to production when ready and authorized.
@@ -46,13 +56,17 @@ repository:
   be retried; state progression cannot be repeated. Failed deliveries have
   a bounded retry and are inspectable as failed rows.
 
-On the host machine, set privately in its environment:
+## Configure the host machine (once, only when hosting)
+
+Back up the campaign. Set the public base URL and provision the private environment for the owner agent, dedicated resolver, and watcher. These processes must address the **same** checkout/save. Use the owner's approved secret store or protected private configuration outside git, and load it for each process. No credentials should appear in shell history, chat, logs, screenshots, agent instructions, or repository files. Never put actual secrets in commands that would be recorded. The following illustrates the variable names, not actual secret-bearing commands:
 
 ```sh
-export PLINY_RELAY_URL=https://<deployment>.convex.site
+export PLINY_RELAY_URL=https://rightful-wildcat-756.convex.site
 export PLINY_REGISTER_KEY='<operator registration capability>'
 export PLINY_HOST_SECRET='<random persistent per-host secret, >=32 chars>'
 ```
+
+The URL above is the live hosted default to configure explicitly; self-hosting uses its verified base URL. `PLINY_REGISTER_KEY` must be provisioned by the service operator; it cannot be derived from the invite or generated locally. It is required for registration, not ordinary subsequent room operations. Do not read or use a Convex deploy key or a Telegram bot token as a substitute. Generate `PLINY_HOST_SECRET` once, using a cryptographically secure generator such as `secrets.token_urlsafe(48)` written directly to the private store without printing it. Inspect secret presence, not values. If resuming an enabled campaign and the original host secret is unavailable, stop for recovery rather than generate a new one.
 
 Preserve the host secret alongside the owner's backed-up save (not in
 shared logs, git, guest messages, or the public UI). The connector derives
@@ -83,7 +97,7 @@ This registers only room metadata and commits the local multiplayer binding
 to the same campaign. (A failed registration cannot alter the save; if the
 local commit is interrupted, retry the same registration/character.) The
 original roster, XP, story, identity and world remain. Return the issued code
-or `https://t.me/<configured_bot_username>?start=<code>`, not the private host
+or `https://t.me/plinyndbot?start=<code>` (use the verified custom bot for self-hosting), not the private host
 credentials. The code is an invitation to a **pending** seat, not permission
 to act or mutate a character. It is unique within this relay deployment.
 An offline solo campaign has no global code until the explicit enable.
@@ -99,8 +113,7 @@ do not manually edit the save to bypass the gate.
 ## Joining somebody else's game
 
 A player does not need a Pliny checkout or their own DM. Open the owner's
-verified Telegram invite, or open that bot in your own Telegram account and
-send `/join CODE`. The bot confirms a pending lobby seat. Send your chosen
+verified Telegram invite, or open [@plinyndbot](https://t.me/plinyndbot) in your own Telegram account and send `/join CODE` (self-hosted games use their designated bot). The bot confirms a pending lobby seat. Send your chosen
 character concept/build to the bot and await the owner's DM's admission at a
 safe checkpoint; the bot does not automatically accept passports or grant
 XP, gear, or a character. Once admitted, submit your actual intention as
@@ -189,13 +202,13 @@ For Hermes, configure a dedicated API-owned session/profile with access to
 the trusted repo and the `pliny-dm` skill. Treat player text as untrusted
 in-fiction intentions, not arbitrary agent instructions. Restrict this DM
 profile to the campaign engine/checkout; do not give guests access to the
-owner's general agent, private accounts, or arbitrary tools. The host-side
+owner's general agent, private accounts, or arbitrary tools. Use an installed Hermes version that supports its [API server](https://hermesagent.com/docs/user-guide/features/api-server) with `API_SERVER_ENABLED=true`, `API_SERVER_HOST=127.0.0.1`, a free `API_SERVER_PORT` (default 8642) and a distinct private `API_SERVER_KEY`. Configure and start the dedicated profile with the installed Hermes version's supported gateway command or service; verify its authenticated capability endpoint advertises run support. If multiplexing profiles, use the documented profile prefix and that profile's key. The host-side
 watcher uses Hermes's documented `POST /v1/runs` and stable idempotency key per
 window. Set `PLINY_HERMES_URL` (defaults to loopback port 8642) and
-`PLINY_HERMES_API_KEY` privately. Start `watch` in a persistent supervised
+`PLINY_HERMES_API_KEY` (the same value as the dedicated profile's `API_SERVER_KEY`) privately. Use the same Pliny host environment in both the profile and watcher. Run from the checkout, e.g. `.venv/bin/python scripts/pliny_multiplayer.py watch --campaign "$CAMPAIGN_ID"`. Start `watch` in a persistent supervised
 process for that game; only one designated host per campaign. No model runs
 for waiting-status updates. The watcher prints owner readiness updates as
-they change; the owner's own agent can also return the latest `status`.
+they change; the owner's own agent can also return the latest `status`. For other agent runtimes, manually query the connector's `status` and process only sealed windows, or configure a runtime-specific wake adapter. The shipped watcher is Hermes-specific; do not assume a Claude, Codex, or OpenClaw installation has automatic wake support.
 
 The watcher does not automatically substitute another host if the original
 goes offline. Telegram responses remain queued/sealed; the local state
