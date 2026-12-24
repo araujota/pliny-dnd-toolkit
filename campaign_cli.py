@@ -39,6 +39,8 @@ Available Commands:
   /context                 - Render the current agent turn context
   /turn <key> <revision> <JSON operations> - Commit all agent-turn writes atomically
   /createpc <JSON object>  - Create PC (name, class, race, ability_scores, etc.)
+  /characterexport <id>   - Read a detached portable character passport
+  /characterdeparture <key> - Recover a previously committed transfer passport
   /region <id>             - Record current region (no travel simulation)
   /catalog <kind> [id]     - List or inspect exact authored lore entries
   /search <kind> <terms>   - Search the bible, books, sources or catalog IDs
@@ -191,6 +193,7 @@ def cmd_characters(manager, args):
     for char in roster:
         active_marker = " → ACTIVE" if char['character_id'] == manager.active_campaign['characters']['active_character_id'] else ""
         print(f"  {char['character_name']}{active_marker}")
+        print(f"    ID: {char['character_id']}")
         print(f"    Class: {char['character_class']}")
         print(f"    Race: {char['character_race']}")
         print(f"    Level: {char['character_level']}")
@@ -499,6 +502,13 @@ def main():
                     try:
                         handlers[command](manager, args)
                     except (KeyError, ValueError) as error:
+                        print(f"Error: {error}")
+                elif command in {"characterexport", "characterdeparture"}:
+                    try:
+                        if len(args) != 1: raise ValueError("Supply an exact character ID or departure key")
+                        result = manager.export_character(args[0]) if command == "characterexport" else manager.get_character_departure(args[0])
+                        print(json.dumps(result, ensure_ascii=False, indent=2))
+                    except (ValueError, KeyError, TypeError, OSError) as error:
                         print(f"Error: {error}")
                 elif command in {"turn","createpc"}:
                     try:

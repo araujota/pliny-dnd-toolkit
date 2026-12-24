@@ -289,6 +289,12 @@ def character_sheet_block(character: dict[str, Any]) -> str:
     if "hit_dice_current" in character:lines.append(f"Hit dice {character['hit_dice_current']}/{character.get('hit_dice_max','?')}")
     if character.get("xp_tracker"):
         xp=character["xp_tracker"];lines.append(f"XP {xp.get('xp_total',0)}; earned level {xp.get('level','?')}; pending level-up {xp.get('pending_level_up',False)}")
+    if character.get("portability"):
+        origin = character["portability"]["origin"]
+        source = character["portability"]["source"]
+        lines.append(f"Imported adventurer: origin {origin['campaign_id']} / {origin['character_id']}; "
+                     f"last source {source['campaign_id']} revision {source['revision']}. "
+                     "Prior campaign history is historical, not current world state; inspect character_sheet if needed.")
     culture_id = character.get("character_race")
     if culture_id:
         for kind in ("hybrid", "people"):

@@ -94,3 +94,5 @@ Python manager expose the same persistent state.
 ### Procedural dungeon exploration
 
 Use `/dungeonroll <stable-event-key>` at meaningful adventure exploration opportunities, or `/dungeon <key> [JSON options]` for an explicit GM-created site. The engine generates named, regional cell graphs (5–18 rooms), freezes real encounters, rolls loot grades separately from contents, and persists the party's position, visits, cleared fights, opened boxes and notes. Enter, inspect and traverse through `/dungeonenter`, `/dungeonlook`, `/dungeonmap`, `/dungeonmove`, `/dungeonfight`, `/dungeonloot`, and `/dungeonexit`. See [Dungeon engine](docs/DUNGEON_ENGINE.md) for the full narrator protocol, examples exporter, recovery rules and compatibility.
+
+**Bring an existing adventurer to another campaign:** use the [versioned character passport workflow](docs/CHARACTER_PORTABILITY.md) for independent copies or explicit, recoverable transfers.

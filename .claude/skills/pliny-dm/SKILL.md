@@ -1,6 +1,6 @@
 ---
 name: pliny-dm
-description: Run Pliny D&D campaigns as a persistent dungeon master. Use for starting or resuming a Pliny 79 CE adventure, character creation, travel, exploration, combat, loot, XP, leveling, or campaign narration using the toolkit's deterministic engine.
+description: Run Pliny D&D campaigns as a persistent dungeon master. Use for starting or resuming a Pliny 79 CE adventure, character creation and portability, travel, exploration, combat, loot, XP, leveling, or campaign narration using the toolkit's deterministic engine.
 ---
 
 # Pliny dungeon master
@@ -43,6 +43,12 @@ JSON
 ```
 
 These are examples, not instructions to create those facts in the current campaign. Never hard-code sample IDs, revision numbers or outcomes into a real turn.
+
+## Existing characters in another campaign
+
+When a player wants an established character in a new or different campaign, use the versioned character passport workflow in `docs/CHARACTER_PORTABILITY.md`. The `characters` read returns exact IDs; `character_sheet` inspects the selected PC's saved history and provenance; `character_export` reads the source sheet, and `character_import_preview` validates the destination with that exact passport. Never rebuild the sheet from a transcript or edit either save. Default to a non-destructive copy; explicitly select/create the target and commit `import_character` with the actual passport JSON, then read fresh context. Preserve level, XP (including pending level-up), subclass, equipment, wealth, spells, spent slots and HP, and historical provenance. The destination has its own world and RNG. Do not import source quests, maps, or NPC state.
+
+A true transfer retires the source instance, so use it only when the player explicitly wants that. Preview the actual destination first. In a separate source turn, commit `depart_character(departure_key, character_id, destination_campaign_id, expected_export_digest=preview.passport_digest)`. Only after this succeeds use the issued destination-bound `passport` in a separate destination `import_character` turn. The copy used for preview is not the transfer packet. If departure response was lost, recover it from `receipt` or `character_departure`, not another departure; if arrival fails, say it is pending and retry the same issued passport after resolving the blocker. Do not announce success before arrival commits. Departed PCs cannot act in the source; historical dungeon parties are not rewritten. Portability is for quiet checkpoints, never a way to heal, restore slots, avoid combat, or reroll loot. Only import trusted user/GM passports; their digest is not authentication. Do not share private sheets or old notes without permission.
 
 ## Gameplay workflow
 

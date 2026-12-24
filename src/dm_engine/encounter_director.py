@@ -280,7 +280,15 @@ class EncounterDirector:
 
     def inspect(self,key:str)->dict:
         e=self.encounters[key]
-        return {**deepcopy(e),"actors":{id:self.actor(id).to_dict() for id in e["party_ids"]+e["enemy_ids"]}}
+        # Departed PCs remain inspectable in completed historical encounters,
+        # but actor() deliberately never makes them playable again.
+        archived = {r["character_id"]: r for r in self.campaign["characters"].get("retired_characters", [])
+                    if isinstance(r, dict) and r.get("status") == "transferred"}
+        def historical(id):
+            if id in archived and e["state"]["status"] not in {"active", "suspended"}:
+                return {**self.factory.player(self.cid, archived[id], e["region_id"]).to_dict(), "retired": True}
+            return self.actor(id).to_dict()
+        return {**deepcopy(e),"actors":{id:historical(id) for id in e["party_ids"]+e["enemy_ids"]}}
 
     @staticmethod
     def _roll_dice(rng,stream,dice,bonus=0,critical=False):

@@ -57,6 +57,11 @@ def do_read(manager, request):
     rules = manager.get_rules_data()
     handlers = {
         "snapshot": manager.get_campaign_snapshot,
+        "characters": manager.list_characters,
+        "character_sheet": manager.get_character_sheet,
+        "character_departure": manager.get_character_departure,
+        "character_export": manager.export_character,
+        "character_import_preview": manager.preview_character_import,
         "actor": manager.get_mechanical_actor,
         "encounter": manager.get_mechanical_encounter,
         "dungeon_types": manager.get_dungeon_types,

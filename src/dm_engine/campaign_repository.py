@@ -137,6 +137,10 @@ def validate_campaign(data):
         raise StateConflict("Campaign contains missing or duplicate character IDs; original save preserved")
     active=data.get("characters",{}).get("active_character_id")
     if active is not None and active not in ids:raise StateConflict("Active character ID is not in roster")
+    transferred=[r.get("character_id") for r in data.get("characters",{}).get("retired_characters",[])
+                 if isinstance(r,dict) and r.get("status")=="transferred"]
+    if any(not isinstance(i,str) or not i for i in transferred) or len(transferred)!=len(set(transferred)) or set(ids)&set(transferred):
+        raise StateConflict("Transferred characters must remain separate from the active roster")
     if any("combat_state" in r for r in roster):raise StateConflict("Obsolete duplicated combat state")
     for row in roster:
         if "hp_current" in row and "hp_max" in row:

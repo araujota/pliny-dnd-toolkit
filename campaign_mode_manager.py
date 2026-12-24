@@ -656,6 +656,133 @@ class CampaignModeManager:
         
         return character
     
+    def list_characters(self):
+        """Read IDs and portability status, not private full sheets."""
+        self._refresh()
+        if not self.active_campaign:
+            raise ValueError("No active campaign")
+        chars = self.active_campaign["characters"]
+        return {"active_character_id": chars.get("active_character_id"),
+                "roster": [{"character_id": r["character_id"], "character_name": r["character_name"],
+                            "level": r.get("character_level", 1), "class": r.get("character_class"),
+                            "race": r.get("character_race")} for r in chars["roster"]],
+                "transferred": [{"character_id": r["character_id"], "character_name": r["character_name"],
+                                 "destination_campaign_id": r.get("transferred_to"),
+                                 "departure_key": r.get("departure_key")}
+                                for r in chars.get("retired_characters", [])
+                                if isinstance(r, dict) and r.get("status") == "transferred"]}
+
+    def get_character_sheet(self, character_id: str):
+        """Inspect one committed PC, including private historical provenance."""
+        self._refresh()
+        if not self.active_campaign or not character_id:
+            raise ValueError("Explicit campaign and character ID required")
+        return deepcopy(self._pc_record(character_id))
+
+    def get_character_departure(self, departure_key: str):
+        self._refresh()
+        if not self.active_campaign:
+            raise ValueError("No active campaign")
+        return deepcopy(self.active_campaign.get("character_departures", {}).get(departure_key))
+
+    def export_character(self, character_id: str):
+        """Read a checksummed portable sheet from committed state; never write."""
+        from dm_engine.character_portability import export_character
+        self._refresh()
+        if not self.active_campaign or not character_id:
+            raise ValueError("Explicit campaign and character ID required")
+        return export_character(self.active_campaign, self._pc_record(character_id), self._factory())
+
+    def preview_character_import(self, passport: dict, *, allow_custom_culture=False):
+        """Validate destination compatibility without making a character or writing."""
+        from dm_engine.character_portability import prepare_import
+        self._refresh()
+        row = prepare_import(self.active_campaign, self._factory(), passport,
+                             allow_custom_culture=allow_custom_culture)
+        return {"character_id": row["character_id"], "name": row["character_name"],
+                "level": row["character_level"], "xp_total": row["xp_tracker"]["xp_total"],
+                "origin": row["portability"]["origin"], "passport_digest": passport["digest"],
+                "destination_campaign_id": self.active_campaign_id, "compatible": True}
+
+    @campaign_write
+    def import_character(self, passport: dict, *, make_active=True, allow_custom_culture=False):
+        """Import a trusted passport once, as an atomic destination turn."""
+        from dm_engine.character_portability import verify_packet, prepare_import, stamp_import
+        if type(make_active) is not bool or type(allow_custom_culture) is not bool:
+            raise ValueError("Import options must be booleans")
+        packet = verify_packet(passport)
+        receipts = self.active_campaign.setdefault("character_imports", {})
+        key = packet["digest"]
+        if key in receipts:
+            prior = receipts[key]
+            if prior["make_active"] != make_active or prior["allow_custom_culture"] != allow_custom_culture:
+                raise StateConflict("Character passport already imported with different options")
+            return {**deepcopy(prior), "already_imported": True}
+        row = stamp_import(prepare_import(self.active_campaign, self._factory(), packet,
+                                         allow_custom_culture=allow_custom_culture))
+        cid = row["character_id"]
+        characters = self.active_campaign["characters"]
+        characters["roster"].append(row)
+        if make_active or characters.get("active_character_id") is None:
+            characters["active_character_id"] = cid
+            self.active_character_id, self.active_character = cid, row
+        # Preserve the original allocation proof under the new instance ID.
+        history = row["prior_campaign_history"]
+        if history and history[-1].get("allocation_audit") is not None:
+            self.active_campaign.setdefault("ability_score_allocation", {})[cid] = deepcopy(history[-1]["allocation_audit"])
+        receipt = {"character_id": cid, "character_name": row["character_name"],
+                   "level": row["character_level"], "xp_total": row["xp_tracker"]["xp_total"],
+                   "origin": deepcopy(packet["origin"]), "source": deepcopy(packet["source"]),
+                   "passport_digest": key, "mode": packet["mode"], "make_active": make_active,
+                   "allow_custom_culture": allow_custom_culture, "already_imported": False}
+        receipts[key] = receipt
+        return deepcopy(receipt)
+
+    @campaign_write
+    def depart_character(self, departure_key: str, character_id: str, destination_campaign_id: str,
+                         *, expected_export_digest: str):
+        """Explicit one-way handoff: archive the source instance and issue a
+        destination-bound passport in the SAME durable source commit.
+
+        The destination import is a separate retryable turn, never a claimed
+        cross-file atomic transaction. Caller preflights the intended target.
+        """
+        from dm_engine.character_portability import export_character, identifier
+        identifier(departure_key, "departure key")
+        identifier(character_id, "character ID")
+        identifier(destination_campaign_id, "destination campaign ID")
+        identifier(expected_export_digest, "preflight passport digest")
+        req = {"character_id": character_id, "destination_campaign_id": destination_campaign_id,
+               "expected_export_digest": expected_export_digest}
+        departures = self.active_campaign.setdefault("character_departures", {})
+        if departure_key in departures:
+            prior = departures[departure_key]
+            if prior["request"] != req:
+                raise StateConflict("Departure key already used for a different transfer")
+            return {**deepcopy(prior), "already_departed": True}
+        row = self._pc_record(character_id)
+        current = export_character(self.active_campaign, row, self._factory())
+        if current["digest"] != expected_export_digest:
+            raise StateConflict("Source character or revision changed; export and preflight again")
+        passport = export_character(self.active_campaign, row, self._factory(), mode="transfer",
+                                    destination_id=destination_campaign_id)
+        characters = self.active_campaign["characters"]
+        # Historical references keep their old local ID, and the full sheet is
+        # retained for audit; the character is no longer a playable source PC.
+        archived = deepcopy(row)
+        archived.update(status="transferred", transferred_to=destination_campaign_id,
+                        departure_key=departure_key)
+        characters.setdefault("retired_characters", []).append(archived)
+        characters["roster"].remove(row)
+        if characters.get("active_character_id") == character_id:
+            replacement = next(iter(characters["roster"]), None)
+            self.active_character = replacement
+            self.active_character_id = replacement["character_id"] if replacement else None
+            characters["active_character_id"] = self.active_character_id
+        receipt = {"request": req, "passport": passport, "already_departed": False}
+        departures[departure_key] = receipt
+        return deepcopy(receipt)
+
     @campaign_write
     def set_active_character(self, character_id: str):
         """Set active character.
@@ -946,7 +1073,10 @@ class CampaignModeManager:
         elif self.active_campaign["settings"].get("rules_version",DEFAULT_RULES_VERSION)==DEFAULT_RULES_VERSION:
             known=[d for d in gs.get("mechanical_dungeons",{}).values()
                    if d.get("schema_version")==2 and d["region_id"]==region_id]
-            known_text="; ".join(f"{d['name']} [{d['key']}]" for d in known[-8:]) or "none"
+            active_ids={r["character_id"] for r in self.active_campaign["characters"]["roster"]}
+            known_text="; ".join(f"{d['name']} [{d['key']}]" +
+                                 (" (historical: party departed)" if not set(d["party_ids"]) <= active_ids else "")
+                                 for d in known[-8:]) or "none"
             dungeon_context=("## Dungeon discovery (GM-only)\n"
                 "For a meaningful new exploration opportunity, use /dungeonroll <stable-event-key>; "
                 "do not reroll a miss or prepopulate the world. /dungeonenter <key> enters a discovered site. "
@@ -1228,7 +1358,7 @@ class CampaignModeManager:
     def start_dungeon_encounter(self, dungeon_key: str, room: int, **options):
         return self._mechanical_transaction("dungeon_encounter", dungeon_key, room, **options)
 
-    _TURN_METHODS = frozenset({"create_character","set_active_character","add_session","add_plot_hook","complete_plot_hook",
+    _TURN_METHODS = frozenset({"create_character","import_character","depart_character","set_active_character","add_session","add_plot_hook","complete_plot_hook",
         "add_npc_relationship","add_faction_reputation","set_game_time","set_world_flag","set_current_region",
         "claim_container_loot","discover_dungeon","generate_dungeon","enter_dungeon","move_dungeon","leave_dungeon",
         "rest_dungeon","note_dungeon","generate_named_npc","start_regional_encounter","resolve_combat_action",
