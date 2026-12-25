@@ -44,6 +44,15 @@ def require_keys(value, *, allowed, required=()):
         raise ValueError(f"Unexpected fields {sorted(extras)}; missing fields {sorted(missing)}")
 
 
+def player_guide(manager):
+    from dm_engine.player_guide import PlayerGuide
+    campaign=manager.active_campaign or {}
+    settings=campaign.get("settings",{})
+    region=campaign.get("game_state",{}).get("current_region") or settings.get("starting_region")
+    return PlayerGuide(manager.get_world_catalog(),manager.language_roster,
+                       region_id=region,hybrids=settings.get("hybrid_species_enabled",True))
+
+
 def do_read(manager, request):
     require_keys(request, allowed=("method", "args", "kwargs"), required=("method",))
     method = request["method"]
@@ -77,6 +86,8 @@ def do_read(manager, request):
         "item_rule": rules.get_item,
         "receipt": manager.get_turn_receipt,
     }
+    if method == "player_options":
+        return player_guide(manager).choices(*args, **kwargs)
     if method not in handlers:
         raise ValueError(f"Unsupported read method: {method}")
     return handlers[method](*args, **kwargs)
@@ -88,6 +99,9 @@ def run(cli):
         raise ValueError("Root must contain a Pliny toolkit checkout or isolated copy of its templates and data")
     request = request_object()
     manager = CampaignModeManager(root)
+    if cli.command == "options" and cli.campaign is None:
+        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id"), required=("category",))
+        return {"ok": True, "result": player_guide(manager).choices(**request)}
     if cli.command in {"list", "create"}:
         if cli.campaign is not None:
             raise ValueError("--campaign is only for an existing campaign")
@@ -112,6 +126,9 @@ def run(cli):
         if type(budget) is not int or not 50 <= budget <= 50000:
             raise ValueError("budget_tokens must be an integer in 50..50000")
         result = manager.get_turn_context(budget_tokens=budget)
+    elif cli.command == "options":
+        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id"), required=("category",))
+        result = player_guide(manager).choices(**request)
     elif cli.command == "read":
         result = do_read(manager, request)
     elif cli.command == "turn":
@@ -128,7 +145,7 @@ def run(cli):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("list", "create", "status", "context", "read", "turn"))
+    parser.add_argument("command", choices=("list", "create", "status", "context", "read", "turn", "options"))
     parser.add_argument("--campaign", help="Exact campaign ID, not its display name")
     parser.add_argument("--root", help="Optional explicit engine data/template root (use a disposable root for tests)")
     cli = parser.parse_args()
