@@ -6,3 +6,5 @@
 - For development, work in a disposable checkout or synthetic campaign root. Do not alter the user's existing campaigns, config, or in-progress play unless explicitly requested. Never edit a live save directly. `docs/CAMPAIGN_AUTHORITY.md` describes the versioned authority and turn contract.
 - Run `uv run python -m pytest -q`, `uv run python scripts/validate_rules_data.py`, and relevant real agent playtest scenarios for mechanical changes. The engine's persisted state and receipts, not a model's narrative memory, determine gameplay truth.
 - Keep the canon skill at `.agents/skills/pliny-dm/SKILL.md`; regenerate mirrors with `uv run python scripts/sync_agent_skills.py --write`, and verify with no flags. Do not separately customize the mirrors.
+
+- **Maintainer feedback:** follow the skill's agent-only reporting workflow and [agent feedback guide](docs/AGENT_FEEDBACK.md). Send authorized, sanitized reproducible bugs, missing functionality and usability feedback as freeform text via `scripts/pliny_feedback.py`. No raw campaign data, credentials, or automatic telemetry; this is separate from gameplay and multiplayer.
