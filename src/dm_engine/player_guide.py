@@ -185,7 +185,10 @@ class PlayerGuide:
                     resolution=action["resolution"];dice=action["damage_dice"];reach=action["range_ft"]
                     if resolution=="healing":
                         effect=f"Restores {dice} plus the caster's magic ability modifier hit points to one {'beast' if action.get('target_filter')=='beast' else 'ally'}."
-                    elif resolution=="temporary_hp":effect=f"Grants one ally {dice} temporary hit points."
+                    elif resolution=="temporary_hp":
+                        effect=(f"Grants one ally {dice} temporary hit points that absorb damage rather than heal wounds. "
+                                f"The protection lasts up to {action['duration_rounds']} combat rounds and ends when the encounter ends. "
+                                "Temporary hit points do not stack; a new roll replaces the existing buffer only if it is larger.")
                     elif resolution=="automatic_damage":effect=f"Creates {action['missiles']} darts for {dice} {action['damage_type']} damage each, all directed at one foe without an attack roll."
                     else:effect=f"Deals {dice} {action['damage_type']} damage to one foe on a failed {title(action['save_ability'])} save"+(", half on success." if action["half_on_save"] else ".")
                     effect+=f" Range: {reach} feet. The encounter rules resolve this directly."

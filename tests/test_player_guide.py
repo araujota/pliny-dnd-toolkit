@@ -85,6 +85,13 @@ def test_spell_and_subclass_availability_exactly_matches_factory(guide):
     with pytest.raises(ValueError,match="not yet available"):guide.choices("spell",class_id="miles",subclass_id="eldritch_knight",level=1)
     blast=guide.choices("spell",option_id="ignis_orbis")["options"][0]
     assert "one foe" in blast["gameplay"] # do not promise the authored area effect
+    lotus=guide.choices("spell",class_id="pontifex",level=1,option_id="custos_lotus")["options"][0]
+    assert not lotus["available"] and lotus["spell_level"]==4
+    actual=factory.spell_actions(["custos_lotus"],"wisdom")["custos_lotus"]
+    assert f"{actual['duration_rounds']} combat rounds" in lotus["gameplay"]
+    for detail in ("rather than heal wounds","ends when the encounter ends","do not stack","only if it is larger"):
+        assert detail in lotus["gameplay"]
+
 
 
 def test_gear_and_patron_do_not_imply_unimplemented_or_free_powers(guide):
