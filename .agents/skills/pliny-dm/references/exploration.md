@@ -1,0 +1,5 @@
+# Dungeons and exploration
+
+- **Discovery:** roll `discover_dungeon` once for a meaningful new exploration opportunity using a stable event key. Respect a miss; don't reroll because a player asks again about the same opportunity. Use `generate_dungeon` only for a deliberately established GM site, not to prepopulate the world or override a miss. The generated name, type, size, frozen encounters and chest grades are ground truth. Never invent cell links or repopulate an explored room.
+
+- **Inside a dungeon:** use `enter_dungeon`, then `read dungeon_room` and the automatic context each decision. The full `dungeon_map` is GM-only. Navigate `move_dungeon` over saved adjacent links; reject impossible paths without creating new ones. Record durable cell events using `note_dungeon`. Use `start_dungeon_encounter` for that exact cell; do not start arbitrary replacements. Retreat/disengage through legal prior links, resume the same fight with saved HP and initiative. `rest_dungeon` is subject to expedition rules; outside long rest requires a real exit after exploration. Exit via the actual entrance, not a narrative teleport.

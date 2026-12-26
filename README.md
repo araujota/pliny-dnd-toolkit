@@ -2,6 +2,8 @@
 
 A Python toolkit for running text adventures in a fantasy version of the Roman world inspired by Pliny the Elder. It includes the game engine, rules, world data, XP and leveling, character creation, and campaign management. A human or a separate AI assistant provides narration.
 
+See [class mechanics and subclass coverage](docs/CLASS_SYSTEMS.md) for resource pools, companion commands, omens, regional projects and the DM procedure.
+
 ## Start a campaign
 
 Use Python 3.14 or newer. The launcher uses the checkout containing the script, so you can clone into any directory. If your target directory already exists, back it up before installing.
@@ -84,10 +86,18 @@ and API/CLI examples. New content is in the regular rules and world data
 rather than a separate narration-only document. Use `/catalog bible <region_id>`,
 `/search book <terms>`, and `/regional <kind>` to query it.
 
+### Equipment and workshops
+
+See [regional workshops](.agents/skills/pliny-dm/references/workshops.md) for local starting kits, finite stock, Artifex and Alchemist recipes, charged boss gear and recovery. The [regional register](openspec/changes/equip-regional-workshops/register.md) pairs each fictional workshop with its sources. Use `kit_region` for a local kit or `equipment` for individually selected possessions.
+
+### Regional spellbook and bestiary
+
+The [regional index](openspec/changes/expand-regional-magic-and-beasts/README.md) links each of 32 regions to two new creatures, three new spells and their sources. The catalog contains 156 creature profiles and 145 Plinian spells. Read the [casting and counterplay guide](.agents/skills/pliny-dm/references/magic.md) for scene inputs, combat saves, ongoing effects and DM rulings. The [class matrix](openspec/changes/expand-regional-magic-and-beasts/class-matrix.md) identifies the 20 shared additions and their recipients. The other 76 have one eligible class each.
+
 ### Regional encounters and persistent named opponents
 
 See [Regional Combat](docs/REGIONAL_COMBAT.md) for named player-equivalent
-NPCs, 90 creature profiles, deterministic regional encounters, typed combat
+NPCs, 156 creature profiles, deterministic regional encounters, typed combat
 actions, dungeon sites and one-time body/cache rewards. The campaign CLI and
 Python manager expose the same persistent state.
 
@@ -104,3 +114,9 @@ Use `/dungeonroll <stable-event-key>` at meaningful adventure exploration opport
 ### Agent feedback and bug reports
 
 Agents running Pliny can submit authorized, sanitized freeform bug reports, functionality requests and usability feedback to the hosted maintainer inbox using `scripts/pliny_feedback.py`. See [the feedback guide](docs/AGENT_FEEDBACK.md). Reporting is separate from campaign state and does not require multiplayer.
+
+## Development planning
+
+OpenSpec is optional for gameplay. For planning, use Node 22.20+ and run `npm ci` at the repository root. Run `npm run openspec -- list` to see active work and `npm run openspec -- validate improve-dm-readiness --strict` to verify the DM proposal. Codex workflows are installed under .agents/skills.
+
+Start with the [feedback index](openspec/changes/improve-dm-readiness/coverage.md), [implementation queue](openspec/changes/improve-dm-readiness/tasks.md) and [live DM trials](openspec/changes/improve-dm-readiness/live-play.md). The [Spec Kit plan](specs/001-dm-readiness/plan.md) describes the implementation sequence. Review [verification progress](openspec/changes/improve-dm-readiness/verification-progress.md) and [synthetic trial evidence](openspec/changes/improve-dm-readiness/trials/index.md) before closing a gate. Trial logs contain synthetic GM information and should stay outside the playing agent’s context.

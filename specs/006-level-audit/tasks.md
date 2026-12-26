@@ -1,0 +1,3 @@
+- [x] Exercise 42 paths and 840 level snapshots
+- [x] Compare decision policy, grants, combat and resources
+- [x] Record counterexamples and balance limits in a reproducible report

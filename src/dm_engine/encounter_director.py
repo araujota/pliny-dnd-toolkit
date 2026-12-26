@@ -60,16 +60,39 @@ class EncounterDirector:
 
     def actor(self,actor_id:str)->CharacterState:
         if actor_id in self.actors: return CharacterState.from_dict(self.actors[actor_id])
-        row=self._pc(actor_id)
+        try:
+            row = self._pc(actor_id)
+        except ValueError:
+            if actor_id in self.campaign.get("npc_registry", {}):
+                raise ValueError("Narrative identity only. Use campaign_recall for testimony or "
+                                 "local_inquiry for place-specific knowledge. No mechanical sheet.") from None
+            raise
         return self.factory.player(self.cid,row,self.region)
 
-    def _save_actor(self, actor:CharacterState):
+    def _save_actor(self, actor:CharacterState, *, account_healing=True):
+        if actor.hp_current <= 0 or STOP_CONDITIONS.intersection(actor.conditions):
+            from dm_engine.regional_magic import release
+            release(self.gs, actor.id)
+        if account_healing and any(w["target"] == actor.id and w["remaining"]
+                                   for w in self.gs.get("weapon_wounds", {}).values()):
+            from dm_engine.regional_magic import recover
+            recover(self.gs,actor.id,actor.hp_current-self.actor(actor.id).hp_current)
         if actor.character_type=="npc":
             self.actors[actor.id]=actor.to_dict()
         else:
             row=self._pc(actor.id)
-            row["hp_current"]=actor.hp_current
-            row["hp_max"]=actor.hp_max
+            if actor.profile.get("wild_shape"):
+                row["wild_shape"]["hp"] = actor.hp_current
+            else:
+                row.pop("wild_shape",None)
+                row["hp_current"]=actor.hp_current
+                row["hp_max"]=actor.hp_max
+            for field in ("is_dead","is_stable","death_save_successes","death_save_failures"):
+                row[field]=getattr(actor,field)
+            if actor.profile.get("captured_by"):
+                row["captured_by"]=actor.profile["captured_by"]
+            else:
+                row.pop("captured_by",None)
             row["temp_hp"]=actor.temp_hp
             row["spell_slots"]={str(k):list(v) for k,v in actor.spell_slots.items()}
             row["conditions"]=deepcopy(actor.conditions)
@@ -83,23 +106,62 @@ class EncounterDirector:
                 thrown={a["requires_equipped"] for a in actor.actions.values() if a.get("consumes_weapon") and a["requires_equipped"] not in actor.equipment}
                 row["equipment"]=[entry for entry in row.get("equipment",[]) if (entry if isinstance(entry,str) else entry.get("item_id") if isinstance(entry,dict) else None) not in thrown]
 
-    def named(self,key:str,*,level:int,race_id=None,class_id=None,subclass_id=None,name=None)->dict:
+    def named(self,key:str,*,level:int,race_id=None,class_id=None,subclass_id=None,name=None,
+              role=None,culture_id=None,faction_id=None,patron_id=None,spells=None,clothing=None,
+              armor_cap=None,equipment=None,weapon_ids=None,unarmed=False,treasure_policy="regional",motive=None)->dict:
+        from dm_engine.named_build import validate
+        if not isinstance(key,str) or not key.strip():
+            raise ValueError("Stable NPC key required")
+        registry=self.campaign.get("npc_registry",{})
+        narrative=registry.get(key,{})
+        if key in self.actors:
+            raise ValueError("Use the original NPC generation key, not an actor ID")
+        if narrative.get("name"):
+            if name is not None and name!=narrative["name"]:
+                raise ValueError("name conflicts with recorded NPC")
+            prior_request=self.actors.get(narrative.get("actor_id"),{}).get("profile",{}).get("generation_request",{})
+            if "name" not in prior_request or prior_request["name"] is not None:
+                name=narrative["name"]
+        if culture_id is not None:
+            if race_id is not None and race_id!=culture_id:
+                raise ValueError("culture_id conflicts with race_id")
+            race_id=culture_id
+        if role=="temple_priest":
+            if class_id not in (None,"pontifex"):
+                raise ValueError("temple_priest role requires class_id pontifex")
+            class_id="pontifex"
+        facts={k:deepcopy(v) for k,v in dict(role=role,culture_id=culture_id,faction_id=faction_id,
+               patron_id=patron_id,spells=spells,clothing=clothing,armor_cap=armor_cap,equipment=equipment,
+               weapon_ids=weapon_ids,motive=motive).items() if v is not None}
+        if unarmed is not False:facts["unarmed"]=unarmed
+        if treasure_policy!="regional":facts["treasure_policy"]=treasure_policy
+        validate(facts,self.world.region_bible(self.region))
         request={"region_id":self.region,"level":level,"race_id":race_id,"class_id":class_id,"subclass_id":subclass_id,"name":name}
+        request.update(facts)
         id=stable_id("npc",self.cid,key)
+        if narrative.get("actor_id",id)!=id:
+            raise ValueError("Narrative identity already bound")
         if id in self.actors:
             existing=self.actors[id]
             if existing["profile"].get("generation_request")!=request:
-                raise ValueError("Named character key already used for another build")
+                prior=existing["profile"].get("generation_request",{})
+                fields=sorted(k for k in set(prior)|set(request) if prior.get(k)!=request.get(k))
+                raise ValueError(f"Named character key already used for another build. Changed fields {fields}")
             return deepcopy(existing)
-        npc=self.factory.generate_named(self.cid,self.region,key,seed=self.seed,level=level,
+        from dm_engine.named_build import build
+        npc=build(self.factory,self.cid,self.region,key,seed=self.seed,level=level,
             race_id=race_id,class_id=class_id,subclass_id=subclass_id,name=name,
-            allow_hybrids=self.campaign["settings"].get("hybrid_species_enabled",True))
+            allow_hybrids=self.campaign["settings"].get("hybrid_species_enabled",True),facts=facts)
+        npc.profile.update({k:facts[k] for k in ("role","clothing","motive","patron_id","faction_id") if k in facts})
         # Freeze the actual purse, regional gems and possible magic rewards at
         # generation, rather than generating unrelated equipment on defeat.
-        treasure=self.loot.roll_enemy_loot(level,self.region,"named-purse",npc.id,strict_region=True)
+        treasure=(LootResult() if treasure_policy=="none" else
+                  self.loot.roll_enemy_loot(level,self.region,"named-purse",npc.id,strict_region=True))
         treasure.items=[]
         npc.profile["carried_treasure"]=treasure.to_dict()
         npc.profile["generation_request"]=request
+        if narrative or facts:
+            self.campaign.setdefault("npc_registry",{}).setdefault(key,{"name":npc.name})["actor_id"]=id
         self._save_actor(npc)
         return npc.to_dict()
 
@@ -150,6 +212,7 @@ class EncounterDirector:
     def start(self,key:str,*,player_ids:list[str]|None=None,count:int|None=None,difficulty:str="standard",
               creature_specs:list[dict]|None=None,named_ids:list[str]|None=None,
               location_id:str|None=None,allow_nonhostile:bool=False,
+              action_profiles:bool=False,lair_miles:dict|None=None,
               _prepared_ids:list[str]|None=None,_dungeon_key:str|None=None,_dungeon_cell:str|None=None,
               _budget_override:int|None=None)->dict:
         if not isinstance(key,str) or not key.strip(): raise ValueError("Stable encounter key required")
@@ -174,6 +237,10 @@ class EncounterDirector:
             location=self.world.lookup("location",location_id)
             if self.region not in location["region_ids"]: raise ValueError("Location not in current region")
         request={"region":self.region,"player_ids":player_ids,"count":count,"difficulty":difficulty,"creature_specs":creature_specs,"named_ids":named_ids,"location_id":location_id,"allow_nonhostile":allow_nonhostile}
+        if type(action_profiles) is not bool or (lair_miles is not None and (not action_profiles or not isinstance(lair_miles,dict))):
+            raise ValueError("Enable action_profiles for lair distances")
+        if action_profiles:
+            request.update(action_profiles=True,lair_miles=deepcopy(lair_miles or {}))
         if key in self.encounters:
             if self.encounters[key]["request"]!=request: raise ValueError("Encounter key already used for another setup")
             return deepcopy(self.encounters[key])
@@ -183,6 +250,8 @@ class EncounterDirector:
         players=[self.factory.player(self.cid,self._pc(pid),self.region) for pid in player_ids]
         if (_prepared_ids is None and any(p.hp_current<=0 for p in players)) or all(p.hp_current<=0 for p in players):
             raise ValueError("No eligible party for new combat")
+        if any(p.profile.get("captured_by") for p in players):
+            raise ValueError("Rescue captive party members before combat")
         budget=self._budget(players,difficulty) if _budget_override is None else _budget_override
         selected_count=count
         if selected_count is None and _prepared_ids is None:
@@ -196,7 +265,7 @@ class EncounterDirector:
         enemies=[]
         for id in named_ids:
             npc=self.actor(id)
-            if npc.character_type!="npc" or npc.profile.get("kind")!="named" or npc.region_id!=self.region or npc.hp_current<=0 or npc.profile.get("dungeon_key"):
+            if npc.character_type!="npc" or npc.profile.get("kind")!="named" or npc.region_id!=self.region or npc.hp_current<=0 or npc.profile.get("dungeon_key") or npc.profile.get("surrendered") or npc.profile.get("captured_by"):
                 raise ValueError("Named opponent is not an available living NPC in this region")
             enemies.append(npc)
         if _prepared_ids is not None:
@@ -228,9 +297,20 @@ class EncounterDirector:
             entry["difficulty_warning"]="Explicit composition exceeds estimated budget; named-character XP is heuristic; adjudicate difficulty."
         else:
             entry["difficulty_warning"]=None
+        profiles = {}
+        if action_profiles:
+            for a in enemies:
+                cid = a.profile.get("creature_id")
+                rules = self.world.lookup("creature",cid).get("action_profile") if cid else None
+                if rules:
+                    profiles[a.id] = dict(action_profile=rules,profile_id=cid,lair_miles=(lair_miles or {}).get(cid))
+            for cid,miles in (lair_miles or {}).items():
+                if (type(miles) not in (float,int) or not math.isfinite(miles) or miles < 0
+                    or not any(a.id in profiles and a.profile["creature_id"] == cid for a in enemies)):
+                    raise ValueError("Lair requires a profiled local creature and nonnegative miles")
         engine=self._engine(entry,False)
         state=engine.start_combat(stable_id("enc",self.cid,key),self.cid,[
-            {"character_id":a.id,"side":"pc" if a.character_type=="pc" else "npc","dex_modifier":modifier(a.ability_scores.dexterity),"hp_at_start":a.hp_current} for a in all_actors])
+            {"character_id":a.id,"side":"pc" if a.character_type=="pc" else "npc","dex_modifier":modifier(a.ability_scores.dexterity),"hp_at_start":a.hp_current,**profiles.get(a.id,{})} for a in all_actors])
         # A dungeon's original party stays fixed even when some members are
         # downed in a previous room. Never let a zero-HP actor take a turn.
         for a in all_actors:
@@ -255,6 +335,8 @@ class EncounterDirector:
         if level is None:
             level=min(20,max(3,round(sum(p.level for p in players)/len(players))+2))
         npc=self.named(f"{key}:boss",level=level,race_id=race_id,class_id=class_id,subclass_id=subclass_id,name=name)
+        from dm_engine.workshops import issue
+        issue(self,self.actor(npc["id"]))
         specs=[]
         if bodyguards:
             # Authored boss may exceed party budget; avoid pretending additional
@@ -305,27 +387,94 @@ class EncounterDirector:
         if effect and effect["encounter_id"]==encounter_id and effect["expiry_round"]<=round_no:
             actor.temp_hp=0;actor.profile.pop("temp_hp_effect",None)
 
-    def action(self,key:str,action_key:str,actor_id:str,target_id:str,action_id:str,*,distance_ft:int)->dict:
+    def resolve_defeat(self,target,engine,state):
+        reborn=False
+        if target.hp_current==0 and target.profile.get("rebirth_fraction") and not target.profile.get("rebirth_used"):
+            target.hp_current=max(1,int(target.hp_max*target.profile["rebirth_fraction"]))
+            target.profile["rebirth_used"]=True
+            reborn=True
+        if target.hp_current==0 and state is not None:
+            # Defeat is a combat state, not a forced declaration of historical
+            # death. The narrator determines surrender/dispersal/death.
+            engine.mark_defeated(state.id,target.id)
+            if state.status=="active" and state.current_combatant.is_defeated:
+                from dm_engine.battlefield import end_turn
+                departing=state.current_combatant.character_id
+                engine.advance_turn(state.id)
+                e=next(entry for entry in self.encounters.values() if entry["state"]["id"]==state.id)
+                end_turn(e,state,departing)
+        return reborn
+
+    def settle(self,e,state,receipt):
+        """One encounter outcome path for typed actions and adjudications."""
+        # Defeat can advance initiative before the damaged actor is saved.
+        # Compare the persisted round here, after all actor writes have landed.
+        self._expire_round(e, state)
+        from dm_engine.battlefield import cleanup
+        cleanup(e,state,self,STOP_CONDITIONS)
+        from dm_engine.ongoing import prune
+        prune(self,e,state)
+        receipt["encounter_status"]=state.status
+        e["state"]=state.to_dict()
+        # Freeze rewards at defeat. No player owns the items before a lawful claim.
+        for member in state.combatants:
+            if member.side!="npc" or not member.is_defeated or member.character_id in e.get("exits",{}):
+                continue
+            pending=e.setdefault("defeated_loot",{})
+            if member.character_id in pending:
+                continue
+            defeated=self.actor(member.character_id)
+            if defeated.hp_current==0 and defeated.profile.get("kind")=="creature":
+                pending[defeated.id]=self.loot.roll_creature_loot(
+                    defeated,state.id,accessible_remains=True).to_dict()
+        if state.status=="completed":
+            for member in state.combatants:
+                combatant=self.actor(member.character_id)
+                combatant.conditions={k:v for k,v in combatant.conditions.items() if v.get("encounter_id")!=state.id}
+                if combatant.profile.get("temp_hp_effect",{}).get("encounter_id")==state.id:
+                    combatant.temp_hp=0;combatant.profile.pop("temp_hp_effect",None)
+                self._save_actor(combatant)
+        if state.status=="completed":
+            from dm_engine.campaign_progression import victory_xp
+            xp= victory_xp(self.campaign,e,self.actor)
+            if xp:receipt["xp_award"]=deepcopy(xp)
+        if e.get("dungeon_key"):
+            self.dungeon().sync(self.dungeons[e["dungeon_key"]]["cells"][e["dungeon_cell"]])
+
+    def action(self,key:str,action_key:str,actor_id:str,target_id:str,action_id:str,*,distance_ft:int,nonlethal=False,_reaction=False,_companion=None)->dict:
         e=self.encounters[key]
         fingerprint={"actor_id":actor_id,"target_id":target_id,"action_id":action_id,"distance_ft":distance_ft}
+        if type(nonlethal)!=bool:
+            raise ValueError("Nonlethal must be boolean")
+        if nonlethal:
+            fingerprint["nonlethal"]=True
         if not isinstance(action_key,str) or not action_key.strip(): raise ValueError("Stable action key required")
+        if action_key.startswith("companion:") and _companion is None:
+            raise ValueError("Reserved companion key")
+        if action_key.startswith("opportunity:") and not _reaction:
+            raise ValueError("Reserved reaction key")
+        if _reaction:
+            fingerprint["reaction"]=True
         if action_key in e["action_receipts"]:
             saved=e["action_receipts"][action_key]
             if saved["request"]!=fingerprint: raise ValueError("Action key already used for another action")
             return {**deepcopy(saved),"already_applied":True}
         engine=self._engine(e);state=engine.load_encounter(e["state"]["id"])
         assert state is not None
-        if state.status!="active" or state.current_combatant is None or state.current_combatant.character_id!=actor_id:
+        if state.status!="active" or state.current_combatant is None or (not _reaction and state.current_combatant.character_id!=actor_id):
             raise ValueError("It is not that actor's live turn")
         participants={c.character_id:c for c in state.combatants}
         if target_id not in participants: raise ValueError("Target not in encounter")
         actor=self.actor(actor_id);target=actor if target_id==actor_id else self.actor(target_id)
         self._condition_cleanup(actor,state.current_round,state.id)
         self._condition_cleanup(target,state.current_round,state.id)
-        if actor.hp_current<=0 or participants[actor_id].is_defeated or STOP_CONDITIONS.intersection(actor.conditions):
+        if actor.profile.get("captured_by") or actor.hp_current<=0 or participants[actor_id].is_defeated or STOP_CONDITIONS.intersection(actor.conditions):
             raise ValueError("Actor cannot take combat actions")
-        spec=actor.actions.get(action_id)
+        spec=_companion or actor.actions.get(action_id)
         if spec is None: raise ValueError("Action is not implemented or available to actor")
+        if nonlethal and (spec["resolution"]!="single_attack_roll" or spec["range_ft"]!=5
+                          or spec.get("source")=="spell" or spec.get("ammo_item_id")):
+            raise ValueError("Nonlethal capture requires a melee strike")
         if spec.get("requires_equipped") and (spec["requires_equipped"] not in actor.equipment or
                 actor.character_type=="npc" and not any(x.get("item_id")==spec["requires_equipped"] and x.get("quantity",0)>0 for x in actor.inventory)):
             raise ValueError("Weapon not equipped")
@@ -339,19 +488,26 @@ class EncounterDirector:
             raise ValueError("Required ammunition or thrown weapon not available")
         same_side=participants[actor_id].side==participants[target_id].side
         if same_side!=healing: raise ValueError("Attack must target opposing side; healing targets allies")
-        if target.hp_current<=0 or participants[target_id].is_defeated: raise ValueError("Defeated target; revival is not part of this action")
+        if target.hp_current<=0 or participants[target_id].is_defeated:
+            if (spec["resolution"]!="healing" or target.is_dead or target.character_type!="pc"
+                    or target.hp_current!=0 or target.profile.get("captured_by")):
+                raise ValueError("Defeated target; revival is not part of this action")
         turn_key=f"{state.current_round}:{actor_id}"
-        usage=e["turn_usage"].get(turn_key,{"count":0,"mode":None})
+        usage={"count":0,"mode":None} if _reaction or _companion else e["turn_usage"].get(turn_key,{"count":0,"mode":None})
         weapon=spec.get("source")=="weapon"
         allowance=actor.attacks_per_turn if weapon else 1
         if usage["count"]>=allowance or usage["count"] and (usage["mode"]!="weapon" or not weapon):
             raise ValueError("Action economy exhausted")
         use_key=f"{actor_id}:{action_id}"
-        if spec.get("uses_per_encounter") is not None and e["action_uses"].get(use_key,0)>=spec["uses_per_encounter"]:
+        from dm_engine.action_profiles import expend, close_windows
+        profile = state.profiles.get(actor_id)
+        expend(profile, action_id)
+        close_windows(state)
+        if not (profile and action_id in profile["rules"]["recharge_abilities"]) and spec.get("uses_per_encounter") is not None and e["action_uses"].get(use_key,0)>=spec["uses_per_encounter"]:
             raise ValueError("Signature ability uses exhausted")
         level=spec.get("slot_level")
         if level and actor.spell_slots.get(level,(0,0))[0]<=0: raise ValueError("No spell slot remaining")
-        rng=RNGService(self.seed);stream=f"action:{state.id}:{state.current_round}:{actor_id}:{action_id}:{usage['count']}"
+        rng=RNGService(self.seed);stream=("surge:" if turn_key in e.get("surges",[]) else "")+f"{'reaction' if _reaction else 'action'}:{state.id}:{state.current_round}:{actor_id}:{action_id}:{usage['count']}"
         scores=actor.ability_scores.to_dict();tscores=target.ability_scores.to_dict()
         raw=0;effect=False;roll_info={};resolution=spec["resolution"]
         # World effects are part of the action receipt, not separate narrative
@@ -377,14 +533,27 @@ class EncounterDirector:
                     changes["patron_id"]=patron;changes["patron_delta"]=result.final_damage-value;value=result.final_damage
             if changes:roll_info["world_modifiers"]=changes
             return value
+        from dm_engine.battlefield import defenses
+        from dm_engine.class_systems import adjust
+        cover,dodging,helped=defenses(e,actor_id,target_id,distance_ft,resolution=="single_attack_roll")
+        if actor.profile.get("follow_up") and weapon and usage["count"] and cover==2:
+            cover=0
+            roll_info["follow_up"]=True
+        if e.get("battlefield"):
+            roll_info["tactics"]=dict(cover=cover,dodge=dodging,help=helped)
         if resolution=="single_attack_roll":
             roll=rng.roll_d20(stream+":hit")
             # Basic deterministic condition rules; mutually cancelling adv/disadv.
             disadv=bool({"poisoned","blinded","frightened","prone","restrained"}&actor.conditions.keys()) or ("prone" in target.conditions and distance_ft>5)
             adv=bool({"blinded","restrained","stunned","paralyzed"}&target.conditions.keys()) or ("prone" in target.conditions and distance_ft<=5)
+            if spec["range_ft"] > 5 and any(p.get("profile_id")=="harpy_of_stymphalus" and p["regional_effect"] for p in state.profiles.values()):
+                disadv=True
+                roll_info["regional_wind"]=True
+            disadv=disadv or dodging
+            adv=adv or helped
             if disadv!=adv:
                 other=rng.roll_d20(stream+":adv");roll=max(roll,other) if adv else min(roll,other)
-            attack=resolve_attack(roll,modifier(scores[spec["attack_ability"]])+spec.get("proficiency_bonus",actor.proficiency_bonus),target.ac)
+            attack=resolve_attack(roll,adjust(self.gs,key,actor_id,target_id,action_id,spec,"attack",roll_info,distance_ft)+modifier(scores[spec["attack_ability"]])+spec.get("proficiency_bonus",actor.proficiency_bonus),target.ac+cover)
             if roll>=actor.profile.get("critical_threshold",20) and roll!=1 and spec.get("source")=="weapon":
                 attack=replace(attack,outcome=Outcome.CRITICAL_SUCCESS,narrative_hooks=("improved critical",))
             roll_info["attack"]=asdict(attack)
@@ -395,7 +564,17 @@ class EncounterDirector:
         elif resolution=="saving_throw":
             dc=spec.get("save_dc") or 8+actor.proficiency_bonus+modifier(scores[spec.get("ability_dc") or spec["casting_ability"]])
             if affinity:dc+=affinity.dc_modifier
-            save=resolve_saving_throw((rng.roll_d20(stream+":save"),),modifier(tscores[spec["save_ability"]]),dc)
+            dex=spec["save_ability"]=="dexterity"
+            rolls=(rng.roll_d20(stream+":save"),)
+            ward = (spec["save_ability"]=="intelligence" and spec.get("condition_on_failure")=="stunned"
+                    and any(p.get("profile_id")=="sphinx_of_giza" and p["regional_effect"] for p in state.profiles.values()))
+            if ward:
+                roll_info["regional_ward"]=True
+            if (dex and dodging) or ward:
+                rolls+=(rng.roll_d20(stream+":dodge"),)
+            extra=adjust(self.gs,key,target_id,actor_id,action_id,spec,"save",roll_info,distance_ft)
+            if spec["save_ability"]=="constitution" and target.profile.get("training",{}).get("specialty")=="endurance":extra+=2
+            save=resolve_saving_throw(rolls,extra+modifier(tscores[spec["save_ability"]])+(cover if dex else 0),dc,advantage=(dex and dodging) or ward)
             effect=save.outcome==Outcome.FAILURE
             roll_info["save"]=asdict(save)
             if effect or spec.get("half_on_save"):
@@ -421,19 +600,49 @@ class EncounterDirector:
                 target.profile["temp_hp_effect"]={"encounter_id":state.id,"expiry_round":state.current_round+spec["duration_rounds"]}
         elif healing:
             target.hp_current=min(target.hp_max,target.hp_current+raw)
+            if before==0 and target.hp_current:
+                from dm_engine.survival import reset
+                reset(target)
+                participants[target_id].is_defeated=False
         else:
-            typ=spec.get("damage_type")
-            adjusted=0 if typ in target.immunities else raw
-            if typ in target.resistances and typ not in target.vulnerabilities: adjusted//=2
-            if typ in target.vulnerabilities and typ not in target.resistances: adjusted*=2
-            absorbed=min(target.temp_hp,adjusted)
-            target.temp_hp-=absorbed;target.hp_current=max(0,target.hp_current-adjusted+absorbed)
-            if target.temp_hp==0: target.profile.pop("temp_hp_effect",None)
+            from dm_engine.actor_effects import damage
+            from dm_engine.ongoing import check
+            if effect:
+                raw+=spec.get("aspect_damage",0)
+                raw+=adjust(self.gs,key,actor_id,target_id,action_id,spec,"hit",roll_info,distance_ft)
+            palm=roll_info.get("techniques",{}).get("quivering_palm")
+            if palm:
+                dc=8+actor.proficiency_bonus+modifier(scores["wisdom"])
+                save=resolve_saving_throw((rng.roll_d20(stream+":palm"),),modifier(tscores["constitution"]),dc)
+                roll_info["palm_save"]=asdict(save)
+                raw+=palm if save.outcome==Outcome.FAILURE else palm//2
+            raw=adjust(self.gs,key,target_id,actor_id,action_id,spec,"defend",roll_info,distance_ft,spec.get("damage_type"),raw)
+            adjusted=damage(target,raw,spec.get("damage_type"))
+            save=check(self,e,target,adjusted,"action:"+action_key)
+            if save:
+                roll_info["concentration"]=save
+            if "stunning_strike" in roll_info.get("techniques",{}) and target.hp_current>0:
+                dc=8+actor.proficiency_bonus+modifier(scores["wisdom"])
+                stun=resolve_saving_throw((rng.roll_d20(stream+":stun"),),modifier(tscores["constitution"]),dc)
+                roll_info["stun_save"]=asdict(stun)
+                if stun.outcome==Outcome.FAILURE and "stunned" not in target.conditions:
+                    target.conditions["stunned"]=dict(encounter_id=state.id,expiry_round=state.current_round+2,source="stunning_strike")
+            if effect and spec.get("venom") and target.hp_current>0:
+                from dm_engine.ongoing import envenom
+                roll_info["venom"]=envenom(self,e,target,spec["venom"],stream)
             if effect and spec.get("condition_on_failure") and target.hp_current>0:
                 condition=spec["condition_on_failure"]
                 # Conditions last through one complete round after application.
                 if condition not in target.conditions or target.conditions[condition].get("encounter_id")==state.id:
                     target.conditions[condition]={"encounter_id":state.id,"expiry_round":state.current_round+spec.get("condition_rounds",1)+1,"source":action_id}
+        if spec.get("source")=="preparation":
+            dose=next(i for i in actor.inventory if i["item_id"]==action_id and i.get("preparation")
+                      and i["quantity"]>0 and not i.get("owner_id"))
+            roll_info["consumed"]=dose["instance_id"]
+            actor.inventory.remove(dose)
+        if spec.get("source")=="relic":
+            from dm_engine.workshops import discharge
+            roll_info["relic"]=discharge(actor,action_id)
         if level:
             current,maximum=actor.spell_slots[level];actor.spell_slots[level]=(current-1,maximum)
         if consumes:
@@ -442,40 +651,91 @@ class EncounterDirector:
                 actor.inventory.remove(stock)
                 if spec.get("consumes_weapon") and consumes in actor.equipment:
                     actor.equipment.remove(consumes)
-        e["turn_usage"][turn_key]={"count":usage["count"]+1,"mode":"weapon" if weapon else "single"}
+        if not _reaction and not _companion:
+            e["turn_usage"][turn_key]={"count":usage["count"]+1,"mode":"weapon" if weapon else "single"}
         e["action_uses"][use_key]=e["action_uses"].get(use_key,0)+1
-        reborn=False
-        if target.hp_current==0 and target.profile.get("rebirth_fraction") and not target.profile.get("rebirth_used"):
-            target.hp_current=max(1,int(target.hp_max*target.profile["rebirth_fraction"]))
-            target.profile["rebirth_used"]=True
-            reborn=True
-        if target.hp_current==0:
-            # Defeat is a combat state, not a forced declaration of historical
-            # death. The narrator determines surrender/dispersal/death.
-            engine.mark_defeated(state.id,target.id)
+        reborn=self.resolve_defeat(target,engine,state)
+        wound_ref = None
+        if weapon and spec.get("requires_equipped") and before > target.hp_current and not target.profile.get("form_ended"):
+            item = spec["requires_equipped"]
+            stock_rows = [v for v in actor.inventory if v.get("item_id") == item]
+            if len(stock_rows) == 1 and stock_rows[0].get("quantity", 1) == 1:
+                instance = stock_rows[0].get("instance_id") or f"{actor_id}:{item}:{key}:{action_key}"
+                wound_ref = dict(strike=f"{key}:{action_key}", weapon=instance)
+                self.gs.setdefault("weapon_wounds", {})[wound_ref["strike"]] = dict(
+                    target=target_id, weapon=instance, remaining=before-target.hp_current, rounds=14400)
+        if nonlethal and target.hp_current==0:
+            target.is_stable=True
+            target.profile["captured_by"]=actor_id
+            e.setdefault("exits",{})[target_id]="capture"
         self._save_actor(actor)
         if target is not actor:self._save_actor(target)
-        e["state"]=state.to_dict()
-        if state.status=="completed":
-            for member in state.combatants:
-                combatant=self.actor(member.character_id)
-                combatant.conditions={k:v for k,v in combatant.conditions.items() if v.get("encounter_id")!=state.id}
-                if combatant.profile.get("temp_hp_effect",{}).get("encounter_id")==state.id:
-                    combatant.temp_hp=0;combatant.profile.pop("temp_hp_effect",None)
-                self._save_actor(combatant)
         receipt={"request":fingerprint,"round":state.current_round,"raw":raw,"hp_before":before,"hp_after":target.hp_current,
                  "temp_hp_before":temp_before,"temp_hp_after":target.temp_hp,"rolls":roll_info,"defeated":target.hp_current==0,
                  "encounter_status":state.status,"reborn":reborn,"already_applied":False}
-        if state.status=="completed":
-            from dm_engine.campaign_progression import victory_xp
-            xp= victory_xp(self.campaign,e,self.actor)
-            if xp:receipt["xp_award"]=deepcopy(xp)
+        if wound_ref:
+            receipt["wound"] = wound_ref
+        if nonlethal and target.hp_current==0:
+            receipt["outcome"]="capture"
+        if target.profile.get("form_ended"):
+            receipt["form_ended"] = target.profile["form_ended"]
+        self.settle(e,state,receipt)
         e["action_receipts"][action_key]=receipt
-        if e.get("dungeon_key"):
-            self.dungeon().sync(self.dungeons[e["dungeon_key"]]["cells"][e["dungeon_cell"]])
         e["events"].append({"event_type":"action_resolved","payload":deepcopy(receipt)})
         # Normalize enum values so identical receipt is returned after reload.
         return json.loads(json.dumps(receipt))
+
+    def profile_option(self,key,event_key,actor_id,kind,index):
+        from dm_engine.action_profiles import select
+        from dm_engine.combat import EncounterState
+        e=self.encounters[key]
+        request=dict(actor_id=actor_id,kind=kind,index=index)
+        if not isinstance(event_key,str) or not event_key.strip() or type(index) is not int:
+            raise ValueError("Stable event key and integer index required")
+        saved=e.get("profile_receipts",{}).get(event_key)
+        if saved:
+            if saved["request"]!=request:
+                raise ValueError("Profile event key conflict")
+            return {**deepcopy(saved),"already_applied":True}
+        state=EncounterState.from_dict(e["state"])
+        if state.status!="active" or not any(c.character_id==actor_id and not c.is_defeated for c in state.combatants):
+            raise ValueError("Inactive profile owner")
+        actor=self.actor(actor_id)
+        self._condition_cleanup(actor,state.current_round,state.id)
+        if actor.hp_current<=0 or STOP_CONDITIONS.intersection(actor.conditions):
+            raise ValueError("Incapacitated profile owner")
+        option=select(state,actor_id,kind,index)
+        if kind=="recharge":
+            turn=f"{state.current_round}:{actor_id}"
+            if option["ability"] in actor.actions or e["turn_usage"].get(turn,{}).get("count"):
+                raise ValueError("Use resolve_combat_action for typed abilities or wait for an unused action")
+            e["turn_usage"][turn]={"count":1,"mode":"single"}
+        receipt=dict(request=request,**option,requires_dm_adjudication=True,already_applied=False)
+        e["state"]=state.to_dict()
+        e.setdefault("profile_receipts",{})[event_key]=receipt
+        e["events"].append(dict(event_type="profile_option",payload=deepcopy(receipt)))
+        return deepcopy(receipt)
+
+    def tactic(self,*args,**kwargs):
+        from dm_engine.encounter_tactics import tactic
+        return tactic(self,*args,**kwargs)
+
+    def advance_after_exit(self,e,engine,state):
+        from dm_engine.battlefield import end_turn
+        departing=state.current_combatant.character_id
+        engine.advance_turn(state.id)
+        end_turn(e,state,departing)
+        self._expire_round(e, state)
+        e["state"] = state.to_dict()
+
+    def _expire_round(self, e, state):
+        if state.current_round > e["state"]["current_round"]:
+            from dm_engine.wild_shape import tick
+            tick(self.campaign,1)
+            for member in state.combatants:
+                actor = self.actor(member.character_id)
+                self._condition_cleanup(actor,state.current_round,state.id)
+                self._save_actor(actor)
 
     def advance(self,key:str,turn_key:str,*,actor_id:str,round_no:int)->dict:
         e=self.encounters[key]
@@ -488,8 +748,14 @@ class EncounterDirector:
         engine=self._engine(e);state=engine.load_encounter(e["state"]["id"])
         if state.status!="active" or state.current_combatant.character_id!=actor_id or state.current_round!=round_no:
             raise ValueError("Stale or invalid turn")
-        engine.advance_turn(state.id);e["state"]=state.to_dict()
+        from dm_engine.ongoing import tick
+        ticks=tick(self,e,engine,state,actor_id)
+        if state.status=="active" and state.current_combatant.character_id==actor_id:
+            self.advance_after_exit(e,engine,state)
         receipt={"request":req,"state":state.to_dict(),"already_applied":False}
+        if ticks:
+            receipt["ticks"]=ticks
+            self.settle(e,state,receipt)
         e["turn_receipts"][turn_key]=receipt
         return deepcopy(receipt)
 
@@ -500,6 +766,7 @@ class EncounterDirector:
             return self.dungeon().retreat(e)
         engine=self._engine(e);state=engine.end_combat(e["state"]["id"])
         e["state"]=state.to_dict()
+        e.pop("ongoing",None)
         # Remove only temporary encounter conditions after disengagement.
         for id in e["party_ids"]+e["enemy_ids"]:
             actor=self.actor(id);actor.conditions={k:v for k,v in actor.conditions.items() if v.get("encounter_id")!=state.id}
@@ -512,25 +779,30 @@ class EncounterDirector:
         e=self.encounters[key]
         if enemy_id not in e["enemy_ids"] or recipient_id not in e["party_ids"]:
             raise ValueError("Opponent and recipient must belong to encounter")
-        if enemy_id in self.claims: return {**deepcopy(self.claims[enemy_id]),"already_claimed":True}
+        if enemy_id in self.claims:
+            prior=self.claims[enemy_id]
+            if prior["recipient_id"]!=recipient_id or prior.get("encounter_key")!=key:
+                raise ValueError("Another recipient already claimed those goods")
+            return {**deepcopy(prior),"already_claimed":True}
         if e.get("dungeon_key"):
             dungeon,cursor,cell=self.dungeon()._current(e["dungeon_key"])
             if cell["id"]!=e["dungeon_cell"]: raise ValueError("Return to the defeated enemy's cell")
         elif self.gs.get("active_dungeon"): raise ValueError("Leave the current dungeon before outdoor loot")
         if self.region!=e["region_id"]: raise ValueError("Return to encounter region to recover loot")
         if e["state"]["status"]!="completed": raise ValueError("Finish encounter before recovering loot")
-        if not accessible_remains: raise ValueError("Narrator must establish access to the remnant or possessions")
+        if accessible_remains is not True: raise ValueError("Narrator must establish access to the remnant or possessions")
         actor=self.actor(enemy_id)
         defeated=next(c["is_defeated"] for c in e["state"]["combatants"] if c["character_id"]==enemy_id)
+        if enemy_id in e.get("exits",{}): raise ValueError("No remains for a nonfatal exit")
         if actor.hp_current!=0 or not defeated: raise ValueError("Enemy is not defeated")
-        if self.actor(recipient_id).hp_current<=0: raise ValueError("Recipient must be able to recover loot")
+        if self.actor(recipient_id).hp_current<=0 or self._pc(recipient_id).get("captured_by"): raise ValueError("Recipient must be able to recover loot")
         if actor.profile.get("kind")=="creature":
-            loot=self.loot.roll_creature_loot(actor,e["state"]["id"],accessible_remains=True)
+            frozen=e.get("defeated_loot",{}).get(enemy_id)
+            loot=(LootResult.from_dict(deepcopy(frozen)) if frozen is not None else
+                  self.loot.roll_creature_loot(actor,e["state"]["id"],accessible_remains=True))
         else:
-            loot=LootResult.from_dict(deepcopy(actor.profile.get("carried_treasure",{})))
-            loot.items=deepcopy(actor.inventory)
-            actor.inventory=[];actor.equipment=[];actor.profile["carried_treasure"]={}
-            self._save_actor(actor)
+            from dm_engine.custody import strip_named
+            loot=strip_named(self,actor)
         recipient=self._pc(recipient_id)
         summary=add_loot_to_character(recipient,loot)
         receipt={"encounter_key":key,"enemy_id":enemy_id,"recipient_id":recipient_id,"region_id":e["region_id"],"loot":loot.to_dict(),"summary":summary,"already_claimed":False}

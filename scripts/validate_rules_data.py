@@ -19,6 +19,8 @@ from pathlib import Path
 from typing import Any
 
 PROJECT_ROOT = Path(__file__).parent.parent
+if __name__ == "__main__":
+    sys.path.insert(0, str(PROJECT_ROOT / "src"))
 RULES_DIR = PROJECT_ROOT / "data" / "rules"
 WORLD_DIR = PROJECT_ROOT / "data" / "world"
 
@@ -293,6 +295,12 @@ def validate_encounter_data(errors: list[str]) -> None:
             for action_id,action in c["actions"].items():
                 if action["resolution"] not in {"single_attack_roll","saving_throw"} or not re.fullmatch(r"\d+d(4|6|8|10|12|20|100)",action["damage_dice"]) or action["range_ft"]<0:
                     raise ValueError(f"invalid {action_id} action/dice")
+                if "venom" in action:
+                    venom=action["venom"]
+                    if (not c.get("venom_note") or not c.get("source_refs") or action["resolution"]!="single_attack_roll"
+                            or set(venom)!={"dc","damage","rounds"} or any(type(n)!=int for n in venom.values())
+                            or not 1<=venom["dc"]<=30 or not 1<=venom["damage"]<=400 or not 1<=venom["rounds"]<=10):
+                        raise ValueError(f"invalid venom adaptation {action_id}")
                 if action["resolution"]=="single_attack_roll" and (action["attack_ability"] not in abilities or action["damage_ability"] not in abilities):
                     raise ValueError(f"invalid {action_id} ability")
                 if action["resolution"]=="saving_throw" and (action["save_ability"] not in abilities or action.get("condition_on_failure") not in conditions|{None}):
@@ -342,11 +350,177 @@ def validate_dungeon_types(errors: list[str]) -> None:
         errors.append("Dungeon types: need a regional type for every region and common types")
 
 
+def validate_catalog_reviews(region, pack, catalog, anchors, errors, comparisons=None):
+    """A historical motif is specific to one reachable regional record."""
+    for kind, entries in pack.get("catalog_reviews", {}).items():
+        if kind not in {"creature", "magic_item", "item", "people", "patron", "spell"} or not isinstance(entries, dict):
+            errors.append(f"Unsupported catalog review in {region}: {kind}")
+            continue
+        reachable = {row["id"] for row in catalog.regional_content(region, kind)}
+        for identifier, review in entries.items():
+            basis = {"patron": "patron_basis", "magic_item": "magic_basis"}.get(kind)
+            if basis and isinstance(review, dict) and review.get(basis) == "comparison only":
+                keys = review.get("comparison_ids")
+                if (set(review) != {basis, "comparison_ids", "evidence_limit"} or identifier not in reachable
+                        or "caution_only" in review or not isinstance(keys, list) or not keys
+                        or not all(isinstance(k, str) and (comparisons or {}).get(k) == region for k in keys)
+                        or len(set(keys)) != len(keys) or not isinstance(review.get("evidence_limit"), str)
+                        or not review["evidence_limit"].strip()):
+                    errors.append(f"Invalid {kind} comparison {region}/{identifier}")
+                continue
+            keys = review.get("evidence_ids") if isinstance(review, dict) else None
+            if (identifier not in reachable or not isinstance(keys, list) or not keys
+                    or not all(isinstance(k, str) and anchors.get(k) == region for k in keys)
+                    or len(set(keys)) != len(keys)
+                    or "comparison_ids" in review or "magic_basis" in review
+                    or ("patron_basis" in review and (kind != "patron" or review["patron_basis"] != "fictional figure"))
+                    or ("caution_only" in review and (kind != "item" or type(review["caution_only"]) is not bool))
+                    or not isinstance(review.get("evidence_limit"), str)
+                    or not review["evidence_limit"].strip()):
+                errors.append(f"Invalid regional review {region}/{kind}/{identifier}")
+
+
+def validate_regional_evidence(errors: list[str]) -> None:
+    """Check authored links and evidence metadata independently of narrative text."""
+    bible = load_json(WORLD_DIR / "research_bible.json")
+    creatures = load_json(WORLD_DIR / "natural_history.json")["creatures"]
+    routes = load_json(WORLD_DIR / "routes.json")
+    from dm_engine.dossier_review import COMPARISONS, FIELDS, PLAY_CLASSES, verified_fields
+
+    register = load_json(WORLD_DIR / "regional_evidence.json")
+    claims = register["claims"]
+    ids = set()
+    for claim in claims:
+        key = claim.get("id")
+        region = claim.get("region_id")
+        if not key or key in ids or region not in bible["regions_79"] or not key.startswith(region + "-"):
+            errors.append(f"Invalid or duplicate regional evidence ID {key}")
+        ids.add(key)
+        if claim.get("as_of_year") != 79 or not str(claim.get("url", "")).startswith("https://"):
+            errors.append(f"Invalid date or locator for {key}")
+        for field in ("place", "author", "edition", "passage", "source_date", "tradition",
+                      "detail", "uncertainty", "fictional_viewpoint", "reviewer"):
+            if not isinstance(claim.get(field), str) or not claim[field].strip():
+                errors.append(f"Regional evidence {key} missing {field}")
+        if claim.get("classification") not in PLAY_CLASSES | COMPARISONS:
+            errors.append(f"Unclassified regional evidence {key}")
+    if set(register.get("paragraph_reviews", {})) != set(bible["regions_79"]):
+        errors.append("Paragraph review coverage must match all dossiers")
+    for region, links in register.get("paragraph_reviews", {}).items():
+        dossier = bible["regions_79"].get(region)
+        if not dossier or set(verified_fields(dossier, claims, links)) != set(FIELDS):
+            errors.append(f"Stale or incomplete paragraph review for {region}")
+    locations = bible["locations"]
+    anchors = {c["id"]: c["region_id"] for c in claims if c.get("classification") in PLAY_CLASSES}
+    from dm_engine.world_catalog import WorldCatalog
+    catalog = WorldCatalog(WORLD_DIR.parent)
+    comparisons = {c["id"]: c["region_id"] for c in claims if c.get("classification") in COMPARISONS}
+    spells = load_json(RULES_DIR / "pliny_spells.json")["spells"]
+    for sid, spell in spells.items():
+        if "regional" not in spell:
+            continue
+        rule = spell["regional"]
+        home = rule.get("region")
+        locations_for_spell = [k for k, p in bible["regions_79"].items() if sid in p["spell_ids"]]
+        if (locations_for_spell != [home] or home not in bible["regions_79"]
+                or not bible["regions_79"][home]["catalog_reviews"].get("spell", {}).get(sid)
+                or len(spell.get("pliny_refs", [])) < 2 or not spell["pliny_refs"][1].startswith("https://")
+                or any(not rule.get(k) for k in ("operation", "target", "counter", "family"))
+                or any(type(rule.get(k)) is not int or rule[k]<0 for k in ("minutes","magnitude","range_ft"))):
+            errors.append(f"Missing or invalid regional spell rule or placement {sid}")
+    for region, pack in bible["regions_79"].items():
+        validate_catalog_reviews(region, pack, catalog, anchors, errors, comparisons)
+        for identifier in pack["location_ids"]:
+            place = locations.get(identifier, {})
+            keys = place.get("evidence_ids", [])
+            if place.get("evidence_status", "").startswith("invented"):
+                if keys:
+                    errors.append(f"Fictional location claims historical evidence {identifier}")
+                continue
+            if not keys or not all(anchors.get(k) == region for k in keys):
+                errors.append(f"Missing or foreign location evidence for {identifier}")
+    served = set()
+    for key, row in routes.items():
+        endpoints = row.get("endpoints")
+        if (not isinstance(endpoints, list) or len(endpoints) != 2
+                or any(not isinstance(p, str) or p not in locations for p in endpoints)
+                or endpoints[0] == endpoints[1]):
+            errors.append(f"Route {key} needs two distinct known locations")
+            continue
+        served.update(endpoints)
+        if type(row.get("hours")) is not int or row["hours"] <= 0:
+            errors.append(f"Route {key} needs positive whole hours")
+        flags = row.get("blocked_by")
+        if not isinstance(flags, list) or not all(isinstance(f, str) and f.strip() for f in flags):
+            errors.append(f"Route {key} needs a list of blocking flags")
+        for field in ("mode", "source", "url", "uncertainty", "requires"):
+            if not isinstance(row.get(field), str) or not row[field].strip():
+                errors.append(f"Route {key} missing {field}")
+    for region, pack in bible["regions_79"].items():
+        if not served.intersection(pack["location_ids"]):
+            errors.append(f"No departure for {region}")
+    seen = set()
+    for claim in load_json(WORLD_DIR / "fauna_evidence.json")["claims"]:
+        key = claim.get("id")
+        region = claim.get("region_id")
+        cid = claim.get("creature_id")
+        if not key or key in seen:
+            errors.append(f"Missing or duplicate fauna evidence ID {key}")
+        seen.add(key)
+        creature = creatures.get(cid, {})
+        if (region not in creature.get("region_ids", [])
+                or key not in creature.get("source_refs", [])
+                or cid not in bible["regions_79"].get(region, {}).get("creature_ids", [])):
+            errors.append(f"Unlinked fauna evidence {key}")
+        for field in ("place", "author", "edition", "passage", "url", "source_date", "tradition",
+                      "classification", "detail", "uncertainty", "adaptation", "reviewer"):
+            if not isinstance(claim.get(field), str) or not claim[field].strip():
+                errors.append(f"Fauna evidence {key} missing {field}")
+        if (type(claim.get("from_year")) is not int or type(claim.get("through_year")) is not int
+                or claim["from_year"] > claim["through_year"]):
+            errors.append(f"Invalid date range for fauna evidence {key}")
+
+
+def validate_mastery(errors):
+    from dm_engine.class_systems import BASE, PATHS
+    from dm_engine.mastery import PASSIVE, active
+
+    data=load_json(RULES_DIR/"mastery.json")
+    progression=load_json(RULES_DIR/"progression.json")
+    paths=progression["subclass_definitions"]
+    for cls,subs in paths.items():
+        schedule=progression["class_features"].get(cls,{})
+        if set(schedule)!={f"level_{level}" for level in range(1,21)} or cls not in data["classes"]:
+            errors.append(f"Incomplete class schedule for {cls}")
+            continue
+        base=data["classes"][cls]
+        for sub,definition in subs.items():
+            expected=[(int(key.split("_")[1]),name) for key,names in definition.items() if key.endswith("_features") for name in names]
+            mapped=data["paths"].get(sub,[])
+            if expected!=[(x["level"],x["title"]) for x in mapped]:
+                errors.append(f"Missing or stale milestone for {sub}")
+            if min(lvl for lvl,_ in expected) not in progression["leveling_rules"]["subclass_selection_levels"][cls]:
+                errors.append(f"Wrong unlock for {sub}")
+            for x in base["features"]+mapped:
+                rule=x["rule"]
+                if rule in PASSIVE or rule.startswith("action."):
+                    continue
+                if rule.startswith("@"):
+                    if rule[1:] not in (BASE.get(cls,{})|PATHS.get(sub,{})):
+                        errors.append(f"Missing technique {sub}/{rule}")
+                    continue
+                try:
+                    active(rule,x["level"],base["skills"])
+                except ValueError as exc:
+                    errors.append(f"{sub} {exc}")
+
+
 def main() -> int:
     """Run all validations. Returns 0 on success, 1 on failure."""
     errors: list[str] = []
 
     validate_classes(errors)
+    validate_mastery(errors)
     validate_spells(errors)
     validate_items(errors)
     validate_patrons(errors)
@@ -354,6 +528,7 @@ def main() -> int:
     validate_loot(errors)
     validate_encounter_data(errors)
     validate_dungeon_types(errors)
+    validate_regional_evidence(errors)
 
     if errors:
         print(f"VALIDATION FAILED: {len(errors)} error(s)")

@@ -930,133 +930,34 @@
         "aethiopia_kush",
         "india_trade"
       ],
-      "language": "Unknown (Pliny doesn't specify)",
-      "religion": "Animistic - worship sun and moon. Some say they worship one-eyed gods.",
-      "social_structure": "Tribal - led by eldest one-eyed individual. Value eye-sharpness. Other tribes view them as cursed or blessed.",
-      "appearance": "Single eye in center of forehead. Otherwise normal human appearance. Height 4-5 feet. Dark skin. Some say they have enhanced senses to compensate for lost depth perception.",
-      "warfare": {
-        "weapons": [
-          "Spears",
-          "bows",
-          "clubs"
-        ],
-        "tactics": "Ambush predators - use terrain, avoid open ground. Enhanced hearing compensates for lost depth perception. Fight in groups.",
-        "notable_traits": [
-          "Enhanced hearing",
-          "Enhanced smell",
-          "Poor depth perception (disadvantage on ranged attacks beyond 30 ft)"
-        ]
-      },
-      "economy": "Hunters-gatherers. Trade with neighboring tribes for metal tools. Some work as scouts or spies (one eye is unusual, memorable).",
-      "customs": {
-        "greeting": "Touch foreheads (where eye is) - sign of trust",
-        "funerary": "Buried with eye covered (to protect them in afterlife)",
-        "coming_of_age": "Hunt alone in wilderness for 3 days and return (proves capability)",
-        "marriage": "Arranged between tribes. One-eyed marry one-eyed (or sometimes normals - controversial)."
-      },
-      "relations_with_rome": "Rome views them as curiosities or portents. Some kept in menageries. Some enslaved. Some venerated as seers (one eye sees truth).",
-      "famous_individuals": [
-        {
-          "name": "Teiresias (legend)",
-          "description": "Greek prophet who was turned into a woman and back, gaining prophetic powers. Some link Monopyres to Teiresias legend."
-        }
-      ],
-      "cultural_traits_with_gameplay_effects": {
-        "enhanced_senses": "+2 Wisdom (Perception), advantage on Survival checks relying on hearing or smell",
-        "poor_depth_perception": "Disadvantage on ranged attack rolls beyond 30 ft",
-        "outsider_perspective": "+1 Persuasion when dealing with other outsider races (understand being different)",
-        "seer_potential": "Can cast 'detect magic' once per day (belief-based, natural magic)"
-      },
-      "naming_conventions": {
-        "male": "Single name, often descriptive (e.g., 'Sharp Ear', 'Dark Eye')",
-        "female": "Single name, often descriptive (e.g., 'Bright Eye', 'Moon See')",
-        "note": "No family names. Names describe individual traits."
-      },
+      "evidence_status": "Fictional playable marvel",
       "pliny_references": [
-        "Natural History 7.16"
+        "Natural History 7.10. Pliny relays a tale of Arimaspi with one eye in the middle of the forehead."
       ],
+      "economy": "The game invents the Monopyres and their placement. A northern analogy cannot identify them with Arimaspi or establish a local population.",
       "campaign_hooks": [
-        "Monopyres scout hired for expedition - enhanced senses useful but expensive",
-        "Monopyres tribe threatened - rescue or negotiate passage",
-        "Monopyres as seers - their prophecy is sought by Romans",
-        "Monopyres as outcasts - other tribes view them as cursed",
-        "Monopyres as slaves - captured by slavers, rescue mission",
-        "Monopyres as spies - one eye is unusual, memorable for infiltration"
+        "A jeweller asks who first gave the stranger that name.",
+        "A scribe offers payment for a first-person correction to a traveller’s account."
       ],
-      "magical_potential": {
-        "innate_magic": "Seer magic - their single eye sees truth, magic, deception. Can detect lies, illusions, magical concealment.",
-        "ritual_use": "Monopyres parts used in divination rituals. Their eye used in truth serums, see invisibility potions.",
-        "spell_alternative": "Can cast 'detect magic' or 'see invisibility' once per day (belief-based, natural magic)."
-      }
+      "magical_potential": "Resolve only abilities on the character sheet or in applicable rules."
     },
     "gymnosophistae": {
       "id": "gymnosophistae",
       "name": "Gymnosophistae",
-      "name_en": "Naked Philosophers",
+      "name_en": "Indian ascetics in Greek and Roman accounts",
       "region_ids": [
         "india_trade"
       ],
-      "language": "Sanskrit (Indian), some know Greek",
-      "religion": "Hindu or Buddhist - ascetic tradition. Renounce material world, pursue spiritual knowledge.",
-      "social_structure": "Guru-disciple lineage. Live in forests, near rivers. Value knowledge, detachment, asceticism. Some live near royal courts as advisors.",
-      "appearance": "Naked (no clothing - renounce material possessions). Shaven heads. Some mark bodies with ash or sandalwood. Lean from ascetic practices. Ageless appearance (legend says).",
-      "warfare": {
-        "weapons": [
-          "None (pacifists)"
-        ],
-        "tactics": "Avoid combat. Use wisdom, negotiation, spiritual power. Some know magic (yoga, meditation).",
-        "notable_traits": [
-          "Pacifist",
-          "Magical potential (yoga, meditation)",
-          "Ageless appearance (legend)"
-        ]
-      },
-      "economy": "Renounce wealth. Live on alms from villagers. Some wealthy patrons support them. Teach for free (knowledge is not commodity).",
-      "customs": {
-        "greeting": "Press palms together (namaste) - sign of respect",
-        "funerary": "Cremated (release soul from body). Ashes scattered in river.",
-        "coming_of_age": "Leave family, live in forest, study with guru for 12 years",
-        "marriage": "Some remain celibate (ascetic), some marry (householder philosophers)."
-      },
-      "relations_with_rome": "Rome views them with curiosity and respect. Some emperors (like Alexander in legend) sought their wisdom. Some view them as frauds or dangerous (undermine Roman values).",
-      "famous_individuals": [
-        {
-          "name": "Calanus (legend)",
-          "description": "Gymnosophist who accompanied Alexander. Walked into fire at death (self-immolation). Alexander tried to stop him."
-        },
-        {
-          "name": "Iarchas (legend)",
-          "description": "Gymnosophist who advised Indian kings. Expert in dreams, omens."
-        }
-      ],
-      "cultural_traits_with_gameplay_effects": {
-        "ascetic_discipline": "Resistance to poison and disease (advantage on CON saves), can go without food/water for 3 days",
-        "meditation": "Can meditate for hours without moving. Advantage on WIS saves while meditating.",
-        "ageless_appearance": "Appears younger than actual age. Can pass off as younger (or older).",
-        "spiritual_power": "Can cast 'bless' or 'curse' once per day (belief-based, natural magic). Some know yoga magic."
-      },
-      "naming_conventions": {
-        "male": "Sanskrit name, often philosophical (e.g., 'Atman' (soul), 'Brahman' (absolute), 'Yoga' (union))",
-        "female": "Sanskrit name, often philosophical (e.g., 'Shakti' (power), 'Maya' (illusion), 'Karma' (action))",
-        "note": "No family names. Names describe spiritual qualities or goals."
-      },
+      "evidence_status": "Reported philosophical background",
       "pliny_references": [
-        "Natural History 7.13",
-        "7.14"
+        "Natural History 7.22. Pliny describes Indian sages standing from sunrise to sunset, alternating feet on hot sand."
       ],
+      "economy": "A Roman account of a practice supplies a philosophical background, no uniform faith, caste, language or supernatural gift.",
       "campaign_hooks": [
-        "Gymnosophist advisor sought by king - political influence",
-        "Gymnosophist trial - accused of undermining Roman values",
-        "Gymnosophist as spy - naked philosophers move unseen",
-        "Gymnosophist as healer - their knowledge of herbs is valuable",
-        "Gymnosophist as magical teacher - learn yoga magic from them",
-        "Gymnosophist as omen - their appearance near city predicts spiritual awakening"
+        "An interpreter asks which teacher the visitor wishes to hear.",
+        "A scribe offers payment for a first-person correction to a traveller’s account."
       ],
-      "magical_potential": {
-        "innate_magic": "Yoga magic - control body functions (hold breath, stop heart, control temperature). Meditation magic (clairvoyance, prophecy). Ascetic magic (resist poison, disease, extreme temperatures).",
-        "ritual_use": "Gymnosophist teachings used in spiritual rituals. Their mantras used in meditation magic. Their ash used in purification rituals.",
-        "spell_alternative": "Can cast 'bless', 'curse', 'detect thought' once per day (belief-based, natural magic). Some know yoga magic (homebrew spells)."
-      }
+      "magical_potential": "Resolve only abilities on the character sheet or in applicable rules."
     },
     "sciapodes": {
       "id": "sciapodes",
@@ -1066,58 +967,16 @@
         "aethiopia_kush",
         "india_trade"
       ],
-      "language": "Unknown (Pliny doesn't specify)",
-      "religion": "Animistic - worship sun. Use foot as shade (solar worship symbol).",
-      "social_structure": "Tribal - led by eldest. Share shade (foot) communally. Value cooperation, hospitality. View solitary peoples as strange (inefficient, weak).",
-      "appearance": "One enormous foot (3-4 feet long) used as sunshade. Normal human body. Lie on backs to shade themselves. Strong legs. Height 4-5 feet. Dark skin.",
-      "warfare": {
-        "weapons": [
-          "Clubs",
-          "slings"
-        ],
-        "tactics": "Avoid combat - use speed and shade to escape. If forced to fight, use foot as club (1d6 bludgeoning). Can shade allies to protect them from ranged attacks (arrows).",
-        "notable_traits": [
-          "Sun shade (protection from heat, light attacks)",
-          "Shadow travel (move through sand without tracks)",
-          "Musical footwork (foot-tapping communication)"
-        ]
-      },
-      "economy": "Hunters-gatherers. Trade shade (their foot) for food or water. Some work as guides (know desert routes). Some as performers (musical footwork).",
-      "customs": {
-        "greeting": "Tap foot on ground - sign of trust",
-        "funerary": "Buried with foot covered (to protect them in afterlife)",
-        "coming_of_age": "Cross desert alone using only foot-shade (proves capability)",
-        "marriage": "Arranged between tribes. Shade-sharing is important (economic and social)."
-      },
-      "relations_with_rome": "Rome views them as curiosities or portents. Some kept in menageries. Some enslaved. Some venerated as sun-worshippers.",
-      "famous_individuals": [],
-      "cultural_traits_with_gameplay_effects": {
-        "sun_shade": "Can provide shade for up to 6 creatures within 10 ft. Grants advantage on CON saves against extreme heat. Can't attack while providing shade.",
-        "shadow_travel": "Can travel across desert without leaving tracks. Can move through sand at half speed without sinking.",
-        "musical_footwork": "Can tap foot to create rhythmic sounds (up to 1 mile away in quiet conditions). Can communicate simple messages via foot-tapping code.",
-        "heat_resistance": "Resistance to fire damage. Advantage on saves against extreme heat."
-      },
-      "naming_conventions": {
-        "male": "Single name, often descriptive (e.g., 'Big Foot', 'Shade Giver', 'Sand Walker')",
-        "female": "Single name, often descriptive (e.g., 'Shadow', 'Sun Shade', 'Desert Singer')",
-        "note": "No family names. Names describe individual traits or abilities."
-      },
+      "evidence_status": "Fictional playable marvel",
       "pliny_references": [
-        "Natural History 7.16"
+        "Natural History 7.23. Pliny credits Ctesias with a tale of swift one-legged jumpers, the Monocoli or Umbrella-feet, who lie back in the shade of their foot."
       ],
+      "economy": "Sciapodes are a fictional playable marvel. The tale establishes no local community or individual power.",
       "campaign_hooks": [
-        "Sciapodes guide hired for desert crossing - expensive but worth it",
-        "Sciapodes tribe threatened - rescue or negotiate passage",
-        "Sciapodes as performers - musical footwork entertains Romans",
-        "Sciapodes as outcasts - other tribes view them as strange",
-        "Sciapodes as slaves - captured by slavers, rescue mission",
-        "Sciapodes as guides - know desert routes, shade sources"
+        "A porter offers a shaded bench and asks whether the traveller wants company.",
+        "A scribe offers payment for a first-person correction to a traveller’s account."
       ],
-      "magical_potential": {
-        "innate_magic": "Shade magic - their foot can provide magical shade that protects from sun, heat, and even light-based attacks. Their foot-tapping can communicate over long distances.",
-        "ritual_use": "Sciapodes parts used in shade-making rituals. Their foot used in sun protection magic.",
-        "spell_alternative": "Can cast 'protect from sun' (homebrew spell) once per day by extending foot (provides shade for 1 hour)."
-      }
+      "magical_potential": "Resolve only abilities on the character sheet or in applicable rules."
     },
     "narbonenses": {
       "id": "narbonenses",

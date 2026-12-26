@@ -177,7 +177,7 @@ def test_catalog_creature_enters_real_combat(tmp_path):
 
 def test_character_context_has_saved_inventory_spells_and_wealth(manager):
     manager.create_campaign("Context")
-    manager.create_character("Julia", "miles", "romani", ability_scores=ALLOCATION,
+    manager.create_character("Julia", "pontifex", "romani", ability_scores=ALLOCATION,
                              equipment=["gladius"], spells=["salus_vulnerantis"])
     manager.claim_container_loot("box1", "small_chest")
     context = manager.get_turn_context()

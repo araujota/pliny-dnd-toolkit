@@ -95,3 +95,19 @@ def test_invalid_destination_or_report_id(sink):
     assert call("http://example.com/feedback", b"report")[0] == 1
     assert call(url+"?other=1", b"report")[0] == 1
     assert not received
+
+
+def test_logical_reports_exact_byte_limit_and_admin_boundary(sink):
+    url,received=sink
+    title="Synthetic inventory bug. Expected one spear. Saw two after reload.\n".encode()
+    first=title+"λ".encode()*((16384-len(title))//2)
+    first=first.ljust(16384,b" ")
+    second="Synthetic travel bug. Expected one crossing. Saw two after reload. 舟".encode()
+    assert call(url,first+second)[0]==1 and not received
+    other="00000000-0000-4000-8000-000000000002"
+    assert call(url,first)[0]==call(url,second,other)[0]==0
+    assert call(url,first)[1]["duplicate"] and call(url,second,other)[1]["duplicate"]
+    assert received=={ID:first,other:second}
+    status=subprocess.run([sys.executable,str(SCRIPT),"--endpoint",url,"--status",ID],
+                          input=b"",capture_output=True)
+    assert status.returncode!=0 and b"unrecognized arguments" in status.stderr

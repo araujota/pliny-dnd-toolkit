@@ -7,6 +7,8 @@ whose turn it is.
 
 from __future__ import annotations
 
+from copy import deepcopy
+from dm_engine import action_profiles
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
@@ -40,6 +42,8 @@ class EncounterState:
     current_turn_index: int = 0
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
+    profiles: dict = field(default_factory=dict)
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "id": self.id,
@@ -58,6 +62,7 @@ class EncounterState:
             ],
             "current_round": self.current_round,
             "current_turn_index": self.current_turn_index,
+            "profiles": deepcopy(self.profiles),
             "created_at": self.created_at,
         }
 
@@ -69,6 +74,7 @@ class EncounterState:
             status=data.get("status", "active"),
             current_round=data.get("current_round", 1),
             current_turn_index=data.get("current_turn_index", 0),
+            profiles=deepcopy(data.get("profiles", {})),
             created_at=data.get("created_at", datetime.now(timezone.utc).isoformat()),
         )
         encounter.combatants = [
@@ -150,6 +156,12 @@ class CombatEngine:
             current_turn_index=0,
         )
 
+        for spec in combatant_specs:
+            if spec.get("action_profile"):
+                encounter.profiles[spec["character_id"]] = action_profiles.initialize(
+                    spec["action_profile"], spec.get("lair_miles"))
+                encounter.profiles[spec["character_id"]]["profile_id"] = spec.get("profile_id")
+        action_profiles.boundary(encounter, self._rng)
         self._encounters[encounter_id] = encounter
 
         # Emit event
@@ -184,6 +196,8 @@ class CombatEngine:
         if encounter.status == "completed":
             return None
 
+        previous = encounter.current_combatant
+        old_round = encounter.current_round
         # Skip defeated combatants, emitting a round boundary when wrapping.
         for _ in range(len(encounter.combatants)):
             encounter.current_turn_index += 1
@@ -198,6 +212,7 @@ class CombatEngine:
                 )
             current = encounter.current_combatant
             if current is not None and not current.is_defeated:
+                action_profiles.boundary(encounter, self._rng, previous.character_id if previous else None, old_round)
                 return current
         self.end_combat(encounter_id)
         return None

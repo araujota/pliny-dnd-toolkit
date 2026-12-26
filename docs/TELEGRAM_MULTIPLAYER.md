@@ -242,3 +242,19 @@ References: [Convex HTTP actions](https://docs.convex.dev/functions/http-actions
 [Telegram webhook](https://core.telegram.org/bots/api#setwebhook),
 [Telegram deep linking](https://core.telegram.org/bots/features#deep-linking),
 [Hermes API runs](https://hermesagent.com/docs/user-guide/features/api-server).
+
+### Missing acknowledgment from Hermes
+
+A successful wake needs a nonempty printable string in `run_id` and no reported error. An empty or rejected response leaves the sealed window pending. The watcher retries the same job with the same per-window key. With `--once`, the command reports an error and exits so the supervisor can retry. Never open a replacement window or change a player’s response to recover a lost acknowledgment. A run ID acknowledges dispatch only. Check committed step receipts before publishing outcomes. See the [Hermes run creation and replay contract](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/api-server.md#post-v1runs).
+
+## Confirming publication after an interruption
+
+Use `scripts/pliny_agent.py status --campaign ID` for local campaign identity and revision. Use `scripts/pliny_multiplayer.py status --campaign ID` for readiness on an enabled host. Neither is a method inside a read request.
+
+Private host status includes local_progress with window_id, state, revision and committed steps ordered by revision. Each step has step_key, revision and receipt_key. Use the latter with the private bridge receipt read. Do not send step keys, operations or receipt contents to players. When all effects are already committed, publish the outcome without another mechanical step. A changed seal blocks recovery. Stop and reconcile rather than opening a replacement window.
+
+A successful publish confirms the room, window, published state, final revision and exact committed narration. An incomplete or mismatched reply leaves delivery unconfirmed. Check the host status and retry publication with the identical saved text and window ID. Keep the original step receipt. Acknowledgment covers relay acceptance only. It cannot certify that a Telegram client displayed the message.
+
+The connector checks the relay’s UTF-16 limits before saving a prompt or publication. A supplementary character such as a wave emoji counts as two units. A rejected overlength draft can be shortened before its first commit. A committed narration cannot be edited during retry.
+
+Before committing narration, the connector checks the sealed prompt, mapped seats, base revision and responses against the resolved decision. It checks them again in the publication reply and on resumed status reads. If a published decision differs or disappears, keep its receipts and stop. Do not admit another player or open a new decision until the original host and relay agree. If the relay still has the matching sealed decision, the watcher can finish delivery using the saved narration. The 4,000 UTF-16 unit intention limit applies to owner replies and all sealed responses.

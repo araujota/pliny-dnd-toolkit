@@ -268,7 +268,7 @@ class EconomyMutator:
         """
         # Apply regional price modifier
         if region_id:
-            price_cp = self._apply_price_modifier(price_cp, region_id)
+            price_cp = self._apply_price_modifier(price_cp, region_id, item_id)
 
         if price_cp < 0:
             raise ValueError(f"Price cannot be negative: {price_cp}")
@@ -313,7 +313,7 @@ class EconomyMutator:
             raise ValueError("Value must be a nonnegative integer")
         # Apply regional price modifier
         if region_id:
-            value_cp = self._apply_price_modifier(value_cp, region_id)
+            value_cp = self._apply_price_modifier(value_cp, region_id, item_id)
 
         # Apply haggle (50% of value)
         if haggle:
@@ -335,20 +335,10 @@ class EconomyMutator:
 
         return value_cp
 
-    def _apply_price_modifier(self, price_cp: int, region_id: str) -> int:
+    def _apply_price_modifier(self, price_cp: int, region_id: str, item_id: str | None = None) -> int:
         """Apply regional price modifier to a price."""
-        # Load loot tables to get price modifiers
-        loot_tables_path = Path(__file__).parent.parent.parent / "data" / "world" / "loot_tables.json"
-        loot_tables = json.loads(loot_tables_path.read_text(encoding="utf-8"))
-
-        regional_themes = loot_tables.get("regional_loot_themes", {})
-        region_theme = regional_themes.get(region_id)
-
-        if region_theme:
-            modifier = region_theme.get("price_modifier", 1.0)
-            return int(price_cp * modifier)
-
-        return price_cp
+        from dm_engine.payments import price
+        return price(price_cp,region_id,item_id=item_id)["adjusted_price_cp"]
 
     def get_wealth_summary(self) -> str:
         """Get a human-readable summary of wealth."""

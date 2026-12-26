@@ -111,7 +111,7 @@
         2
       ],
       "pontifex": [
-        2
+        1
       ],
       "sagittarius": [
         3
@@ -244,7 +244,7 @@
           "Survivor"
         ],
         "level_10_features": [
-          "Superior Critical",
+          "Precision of the Arena",
           "Ruthless"
         ],
         "level_15_features": [
@@ -334,7 +334,7 @@
           "Portent"
         ],
         "level_6_features": [
-          "The All-Seeer",
+          "The All-Seer",
           "Expert Divination"
         ],
         "level_10_features": [
@@ -420,7 +420,7 @@
           "Divine Strike"
         ],
         "level_8_features": [
-          "Divical Strike Improvement",
+          "Divine Strike Improvement",
           "Cloak of Shadows"
         ],
         "level_17_features": [
@@ -567,11 +567,11 @@
         ],
         "level_11_features": [
           "Alchemical Adept",
-          "Rightious Tool"
+          "Righteous Tool"
         ],
         "level_15_features": [
           "Alchemical Master",
-          "Rightious Tool Improvement"
+          "Righteous Tool Improvement"
         ]
       },
       "battle_smith": {
@@ -583,15 +583,15 @@
         ],
         "level_6_features": [
           "Arcane Right",
-          "Rightious Tool"
+          "Righteous Tool"
         ],
         "level_11_features": [
-          "Rightious Tool Improvement",
+          "Righteous Tool Improvement",
           "Arcane Mastery"
         ],
         "level_15_features": [
           "Arcane Right Improvement",
-          "Rightious Tool Mastery"
+          "Righteous Tool Mastery"
         ]
       },
       "armorer": {
@@ -602,16 +602,16 @@
           "Armor Module"
         ],
         "level_6_features": [
-          "Rightious Tool",
+          "Righteous Tool",
           "Module Improvement"
         ],
         "level_11_features": [
           "Armor Mastery",
-          "Rightious Tool Mastery"
+          "Righteous Tool Mastery"
         ],
         "level_15_features": [
           "Armor Right",
-          "Rightious Tool Mastery"
+          "Righteous Tool Mastery"
         ]
       }
     },
@@ -698,7 +698,7 @@
           "Retribution"
         ],
         "level_15_features": [
-          "Persistant Rage",
+          "Persistent Rage",
           "Improved Brutal Critical"
         ]
       },
@@ -1022,33 +1022,34 @@
     "monachus": {
       "level_1": {
         "features": [
-          "Unarmored Defense",
+          "Discipline",
           "Martial Arts",
-          "Ki"
+          "Ki",
+          "Unarmored Defense",
+          "Flurry",
+          "Patient Defense"
         ],
         "hit_die": "d8",
         "proficiency_bonus": 2
       },
       "level_2": {
         "features": [
-          "Ki-Empowered Strikes",
-          "Unarmored Movement"
+          "Quiet Breath"
         ],
         "hit_die": "d8",
         "proficiency_bonus": 2
       },
       "level_3": {
         "features": [
-          "Monastic Tradition",
-          "Open Hand Technique"
+          "Choose tradition",
+          "Exercitatio d4"
         ],
         "hit_die": "d8",
         "proficiency_bonus": 2
       },
       "level_4": {
         "features": [
-          "Ability Score Improvement",
-          "Slow Fall"
+          "Ability Score Improvement"
         ],
         "hit_die": "d8",
         "proficiency_bonus": 2
@@ -1057,41 +1058,148 @@
         "features": [
           "Extra Attack",
           "Stunning Strike",
-          "Ki-Empowered Strikes"
+          "Proficiency +3"
         ],
         "hit_die": "d8",
         "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Iron Palm"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Centered Body"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Perfect Stillness"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Concord of Humors"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
       }
     },
     "miles": {
       "level_1": {
         "features": [
           "Fighting Style",
-          "Second Wind"
+          "Second Wind",
+          "Rally",
+          "Discipline"
         ],
         "hit_die": "d10",
         "proficiency_bonus": 2
       },
       "level_2": {
         "features": [
-          "Action Surge",
-          "Combat Superiority"
+          "Guard of the Eagle",
+          "Action Surge"
         ],
         "hit_die": "d10",
         "proficiency_bonus": 2
       },
       "level_3": {
         "features": [
-          "Martial Archetype",
-          "Additional Fighting Style"
+          "Choose tradition",
+          "Exercitatio d4"
         ],
         "hit_die": "d10",
         "proficiency_bonus": 2
       },
       "level_4": {
         "features": [
-          "Ability Score Improvement",
-          "Remarkable Athlete"
+          "Ability Score Improvement"
         ],
         "hit_die": "d10",
         "proficiency_bonus": 2
@@ -1099,10 +1207,1882 @@
       "level_5": {
         "features": [
           "Extra Attack",
-          "Indomitable"
+          "Indomitable",
+          "Proficiency +3"
         ],
         "hit_die": "d10",
         "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Line Breaker"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Tribune"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Extra Attack",
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Testudo"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Eagle of Rome",
+          "Extra Attack"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 6
+      }
+    },
+    "rerum_investigator": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Spellcasting",
+          "Arcane Recovery",
+          "Research"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Field Notes",
+          "Choose tradition"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Exercitatio d4"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Proficiency +3"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Experiment"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Counterproof"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Recall Formula"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Summa Naturae"
+        ],
+        "hit_die": "d6",
+        "proficiency_bonus": 6
+      }
+    },
+    "pontifex": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Spellcasting",
+          "Choose tradition"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Votive Rite",
+          "Channel Sanctuary"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Exercitatio d4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Proficiency +3"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Aegis"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Lustration"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Intercession"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Pax Deorum"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      }
+    },
+    "sagittarius": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Spellcasting",
+          "Track"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Sure Aim"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Choose tradition",
+          "Exercitatio d4"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Extra Attack",
+          "Proficiency +3"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Ambush"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Trail Sign"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Quarry"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Arrows of Diana"
+        ],
+        "hit_die": "d10",
+        "proficiency_bonus": 6
+      }
+    },
+    "custos": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Cunning Hide",
+          "Sneak Attack"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Feint"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Choose tradition",
+          "Exercitatio d4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Proficiency +3"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Evade"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Disguise"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Escape"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Unseen Hand"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      }
+    },
+    "artifex": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Spellcasting",
+          "Workshop"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Temper"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Choose tradition",
+          "Exercitatio d4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Proficiency +3"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Artisans Eye"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Alloy"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Perfect Tools"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Forge of Vulcan"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      }
+    },
+    "augeo": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Spellcasting",
+          "Herbal Aid"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Green Balm",
+          "Wild Shape",
+          "Choose tradition"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Exercitatio d4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Proficiency +3"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Root Shield"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Renew"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Sanctuary"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Breath of Tellus"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      }
+    },
+    "auctor": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Unarmored Defense",
+          "Rage"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Battle Cry"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Choose tradition",
+          "Exercitatio d4"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Extra Attack",
+          "Proficiency +3"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Iron Hide"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Vengeance"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Endure"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Furor Invictus"
+        ],
+        "hit_die": "d12",
+        "proficiency_bonus": 6
+      }
+    },
+    "auctor_bardus": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Spellcasting",
+          "Inspire"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Cadence"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Choose tradition",
+          "Exercitatio d4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Proficiency +3"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Refrain"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Hymn"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Chorus"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Voice of Orpheus"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      }
+    },
+    "mercator": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Broker",
+          "Appraise"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Bargain"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Choose tradition",
+          "Exercitatio d4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Proficiency +3"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Caravan Guard"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6",
+          "Caravan Escort"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Patronage"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Seal of Mercury"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10",
+          "Caravan Escort Veteran"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12",
+          "Caravan Escort Captain"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Prince of Ports"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      }
+    },
+    "colonus": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Lay Plot",
+          "Gather Yield",
+          "Forage"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Poultice"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Choose tradition",
+          "Exercitatio d4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Proficiency +3"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Hedge"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6",
+          "Village Levy"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Granary"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Common Defense"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10",
+          "Village Levy Veteran"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12",
+          "Village Levy Captain"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Blessing of Ceres"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      }
+    },
+    "alchemist": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Spellcasting",
+          "Workshop"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Salve"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Choose tradition",
+          "Exercitatio d4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Proficiency +3"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Reagent"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Distill"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Sublimate"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Great Work"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      }
+    },
+    "augur": {
+      "level_1": {
+        "features": [
+          "Discipline",
+          "Spellcasting",
+          "Read Sky"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_2": {
+        "features": [
+          "Auspice"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_3": {
+        "features": [
+          "Choose tradition",
+          "Exercitatio d4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_4": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 2
+      },
+      "level_5": {
+        "features": [
+          "Proficiency +3"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_6": {
+        "features": [
+          "Warning"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_7": {
+        "features": [
+          "Exercitatio d6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_8": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 3
+      },
+      "level_9": {
+        "features": [
+          "Proficiency +4"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_10": {
+        "features": [
+          "Eclipse"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_11": {
+        "features": [
+          "Exercitatio d8",
+          "Specialty"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_12": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 4
+      },
+      "level_13": {
+        "features": [
+          "Proficiency +5"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_14": {
+        "features": [
+          "Favor"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_15": {
+        "features": [
+          "Exercitatio d10"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_16": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 5
+      },
+      "level_17": {
+        "features": [
+          "Proficiency +6"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_18": {
+        "features": [
+          "Exercitatio d12"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_19": {
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
+      },
+      "level_20": {
+        "features": [
+          "Voice of Fate"
+        ],
+        "hit_die": "d8",
+        "proficiency_bonus": 6
       }
     }
   },

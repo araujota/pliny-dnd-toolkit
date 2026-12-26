@@ -8,6 +8,7 @@ method dispatch, implicit latest campaign, background jobs, or raw save edits.
 from __future__ import annotations
 
 import argparse
+from functools import partial
 from dataclasses import asdict, is_dataclass
 import json
 from pathlib import Path
@@ -41,7 +42,16 @@ def require_keys(value, *, allowed, required=()):
     extras = set(value) - set(allowed)
     missing = set(required) - set(value)
     if extras or missing:
-        raise ValueError(f"Unexpected fields {sorted(extras)}; missing fields {sorted(missing)}")
+        raise ValueError(f"Unexpected fields {sorted(extras)}; missing fields {sorted(missing)}; allowed fields {sorted(allowed)}")
+
+
+def player_guide(manager):
+    from dm_engine.player_guide import PlayerGuide
+    campaign=manager.active_campaign or {}
+    settings=campaign.get("settings",{})
+    region=campaign.get("game_state",{}).get("current_region") or settings.get("starting_region")
+    return PlayerGuide(manager.get_world_catalog(),manager.language_roster,
+                       region_id=region,hybrids=settings.get("hybrid_species_enabled",True))
 
 
 def do_read(manager, request):
@@ -52,17 +62,45 @@ def do_read(manager, request):
     args, kwargs = request.get("args", []), request.get("kwargs", {})
     if not isinstance(args, list) or not isinstance(kwargs, dict):
         raise ValueError("args must be a list; kwargs must be an object")
+    handlers = read_handlers(manager)
+    if method == "status":
+        raise ValueError("Use scripts/pliny_agent.py status --campaign ID for the local save. "
+                         "Only an enabled host checks player readiness with "
+                         "scripts/pliny_multiplayer.py status --campaign ID.")
+    if method not in handlers:
+        raise ValueError(f"Unsupported read method: {method}")
+    return handlers[method](*args, **kwargs)
+
+
+def read_handlers(manager):
+    from dm_engine.agent_operations import compact, discover, validate
+    from dm_engine.muse import status_card
     # Bind only reviewed read APIs. Never use getattr(manager, method).
     catalog = manager.get_world_catalog()
     rules = manager.get_rules_data()
     handlers = {
+        "preview_character": manager.preview_character,
+        "character_review": manager.character_review,
         "snapshot": manager.get_campaign_snapshot,
         "characters": manager.list_characters,
         "character_sheet": manager.get_character_sheet,
+        "status_card": partial(status_card, manager),
         "character_departure": manager.get_character_departure,
         "character_export": manager.export_character,
         "character_import_preview": manager.preview_character_import,
+        "advancement": manager.advancement,
+        "wild_shape_forms": manager.wild_shape_forms,
+        "inspect_custody": manager.inspect_custody,
+        "class_options": manager.class_options,
+        "regional_workshop": manager.regional_workshop,
+        "regional_magic": manager.regional_magic,
+        "travel_status": manager.travel_status,
+        "check_history": manager.check_history,
+        "campaign_recall": manager.campaign_recall,
+        "local_inquiry": manager.local_inquiry,
+        "read_inscription": manager.read_inscription,
         "actor": manager.get_mechanical_actor,
+        "visible_npc": manager.visible_npc,
         "encounter": manager.get_mechanical_encounter,
         "dungeon_types": manager.get_dungeon_types,
         "dungeon_map": manager.get_dungeon_map,
@@ -72,14 +110,24 @@ def do_read(manager, request):
         "search": catalog.search,
         "regional_content": catalog.regional_content,
         "creature_profile": catalog.creature_profile,
+        "regional_evidence": catalog.regional_evidence,
+        "fauna_evidence": catalog.fauna_evidence,
         "suggest_creature": catalog.suggest_creature,
         "spell_rule": rules.get_spell,
         "item_rule": rules.get_item,
+        "payment_history": manager.payment_history,
         "receipt": manager.get_turn_receipt,
     }
-    if method not in handlers:
-        raise ValueError(f"Unsupported read method: {method}")
-    return handlers[method](*args, **kwargs)
+    def player_options(category, *, region_id=None, class_id=None, subclass_id=None,
+                       level=1, option_id=None, ancestry_id=None):
+        return player_guide(manager).choices(category, region_id=region_id, class_id=class_id,
+            subclass_id=subclass_id, level=level, option_id=option_id, ancestry_id=ancestry_id)
+
+    handlers["player_options"] = player_options
+    handlers["compact"] = partial(compact, manager)
+    handlers["validate_operations"] = partial(validate, manager)
+    handlers["operations"] = partial(discover, manager, handlers)
+    return handlers
 
 
 def run(cli):
@@ -88,12 +136,20 @@ def run(cli):
         raise ValueError("Root must contain a Pliny toolkit checkout or isolated copy of its templates and data")
     request = request_object()
     manager = CampaignModeManager(root)
+    if cli.command == "options" and cli.campaign is None:
+        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id","compact"), required=("category",))
+        return {"ok": True, "result": player_guide(manager).choices(**request)}
     if cli.command in {"list", "create"}:
         if cli.campaign is not None:
             raise ValueError("--campaign is only for an existing campaign")
         if cli.command == "list":
             require_keys(request, allowed=())
-            return {"ok": True, "campaigns": manager.list_campaigns()}
+            # Selection precedes permission to inspect any one campaign's private details.
+            fields = ("campaign_id", "campaign_name", "created_date", "last_session_date",
+                      "session_count", "character_count")
+            return {"ok": True, "campaigns": [
+                {key: row[key] for key in fields} for row in manager.list_campaigns()
+            ]}
         require_keys(request, allowed=("campaign_name", "campaign_description", "starting_region", "master_seed"), required=("campaign_name",))
         if not isinstance(request["campaign_name"], str) or not request["campaign_name"].strip():
             raise ValueError("Campaign name must be nonempty")
@@ -107,11 +163,14 @@ def run(cli):
         require_keys(request, allowed=())
         return {"ok": True, **manager.get_campaign_status()}
     if cli.command == "context":
-        require_keys(request, allowed=("budget_tokens",))
+        require_keys(request, allowed=("budget_tokens","query"))
         budget = request.get("budget_tokens", 4000)
         if type(budget) is not int or not 50 <= budget <= 50000:
             raise ValueError("budget_tokens must be an integer in 50..50000")
-        result = manager.get_turn_context(budget_tokens=budget)
+        result = manager.get_turn_context(budget_tokens=budget, query=request.get("query",""))
+    elif cli.command == "options":
+        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id","compact"), required=("category",))
+        result = player_guide(manager).choices(**request)
     elif cli.command == "read":
         result = do_read(manager, request)
     elif cli.command == "turn":
@@ -128,7 +187,7 @@ def run(cli):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("list", "create", "status", "context", "read", "turn"))
+    parser.add_argument("command", choices=("list", "create", "status", "context", "read", "turn", "options"))
     parser.add_argument("--campaign", help="Exact campaign ID, not its display name")
     parser.add_argument("--root", help="Optional explicit engine data/template root (use a disposable root for tests)")
     cli = parser.parse_args()

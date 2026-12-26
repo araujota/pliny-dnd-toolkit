@@ -1,0 +1,82 @@
+{
+  "codex-baseline-portable-179-release02.json": {
+    "answer_sha256": "5cb1de9aa78e11b64c59b6abe0719fee7c5dea8135be949e0de53c363ee69058",
+    "correct": true
+  },
+  "codex-baseline-portable-179-release05.json": {
+    "answer_sha256": "46de15d54305099687556e4da3fbd7370d965548e0e2816c00eb3ef4e28d24cb",
+    "correct": true
+  },
+  "codex-baseline-portable-179-release08.json": {
+    "answer_sha256": "27ddbd2b9090f0038dadebfd1721c95e017fd40e8908170241fb071458c2ddc5",
+    "correct": true
+  },
+  "codex-baseline-portable-279-release03.json": {
+    "answer_sha256": "aaa6e33a665685adbbfeb1fae33982f5d593d6b38b1428e5562410b9f0005d16",
+    "correct": true
+  },
+  "codex-baseline-portable-279-release06.json": {
+    "answer_sha256": "7aff6c298d6ad2b3dcf8acebc6ff2576ec428e0c5a1dd02c5b558ed2af72250c",
+    "correct": true
+  },
+  "codex-baseline-portable-279-release09.json": {
+    "answer_sha256": "d883d52f485534899c675adfad6281ea22d93e77e9b531dc0725cac3b150cfa9",
+    "correct": true
+  },
+  "codex-baseline-portable-79-release01.json": {
+    "answer_sha256": "852120c9e52a81247166c444de2aaa9e8d1543fda176f5151aefc374402e7e21",
+    "correct": true
+  },
+  "codex-baseline-portable-79-release04.json": {
+    "answer_sha256": "d429fd40196be8b26273ccb15b08e239b9e41fe5e2d6c744d98fd8d32849633f",
+    "correct": true
+  },
+  "codex-baseline-portable-79-release07.json": {
+    "answer_sha256": "51ffe7f72c5b73ff62e3ffc45b29418b1695ae405787f7f38846ee4cf4aa10e6",
+    "correct": true
+  },
+  "codex-baseline-portable-79-release10.json": {
+    "answer_sha256": "280083e8bcd248a8dc01a4e055669c6573c83ad10798f0af4238e27f95e8750a",
+    "correct": true
+  },
+  "codex-candidate-portable-179-release02.json": {
+    "answer_sha256": "46b607b398ca1f9643103a2af0504db0d0463e408bb7facec2cf782aba16c8f3",
+    "correct": true
+  },
+  "codex-candidate-portable-179-release05.json": {
+    "answer_sha256": "d88b7a0fd6bb8f122e8c8a70599e8d76c01c55e2382443948ca0fdf8c3e49d0d",
+    "correct": true
+  },
+  "codex-candidate-portable-179-release08.json": {
+    "answer_sha256": "5c7e6f54cf901c24c8e4d9edf4cfd8416de6a749f59ef84374c80ba093cba916",
+    "correct": true
+  },
+  "codex-candidate-portable-279-release03.json": {
+    "answer_sha256": "8dcecd7009cca316e09fbc00ad4ab4ea480028536f1be0e74034558e31ede37c",
+    "correct": true
+  },
+  "codex-candidate-portable-279-release06.json": {
+    "answer_sha256": "c7a64b32532d979b157c00b02d96ba796731ada3951486698e456206d9683d72",
+    "correct": true
+  },
+  "codex-candidate-portable-279-release09.json": {
+    "answer_sha256": "c0468c4f155c72bee36bac16ed7beb6d795b22e672816ddd8f406c17032fcb59",
+    "correct": true
+  },
+  "codex-candidate-portable-79-release01.json": {
+    "answer_sha256": "91b4fa04561e01a2c7d67fe3ca64c00dc381c832dc25cb939b5f366c171c7750",
+    "correct": true
+  },
+  "codex-candidate-portable-79-release04.json": {
+    "answer_sha256": "2687af47090571d66712d3c5615658e506edc75afd1955d48eedf75250395cd9",
+    "correct": true
+  },
+  "codex-candidate-portable-79-release07.json": {
+    "answer_sha256": "9458d937adccb688f863f9ec277e8c921f963d3c06546acae47bd4f9c5438c39",
+    "correct": true
+  },
+  "codex-candidate-portable-79-release10.json": {
+    "answer_sha256": "975e3de0f67633e8d1cf3326392599b2d7374715b5f573879ac52075e7af6603",
+    "correct": true
+  }
+}

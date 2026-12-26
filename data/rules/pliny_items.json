@@ -231,6 +231,1427 @@
       "pliny_refs": [
         "Regional ancient archery tradition; game statistics"
       ]
+    },
+    "work_achaea_guard": {
+      "display_name": "Leaf-point spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "achaea",
+      "flavor": "Leaf-point spear from the Delphic tripod workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_achaea_knife": {
+      "display_name": "Olive pruning knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "achaea",
+      "flavor": "Olive pruning knife from the Delphic tripod workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_achaea_ranged": {
+      "display_name": "Isthmian sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "achaea",
+      "flavor": "Isthmian sling from the Delphic tripod workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_aegyptus_guard": {
+      "display_name": "Delta reed spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "aegyptus",
+      "flavor": "Delta reed spear from the Eye of the Nile workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_aegyptus_knife": {
+      "display_name": "Papyrus cutter",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "aegyptus",
+      "flavor": "Papyrus cutter from the Eye of the Nile workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_aegyptus_ranged": {
+      "display_name": "River bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "aegyptus",
+      "flavor": "River bow from the Eye of the Nile workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_insularum_graeciae_guard": {
+      "display_name": "Island boarding pike",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "insularum_graeciae",
+      "flavor": "Island boarding pike from the Cretan thread workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_insularum_graeciae_knife": {
+      "display_name": "Sailmaker blade",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "insularum_graeciae",
+      "flavor": "Sailmaker blade from the Cretan thread workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_insularum_graeciae_ranged": {
+      "display_name": "Cycladic sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "insularum_graeciae",
+      "flavor": "Cycladic sling from the Cretan thread workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_magna_graecia_guard": {
+      "display_name": "Strait harpoon",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "magna_graecia",
+      "flavor": "Strait harpoon from the Messene whirlpool workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_magna_graecia_knife": {
+      "display_name": "Dyer blade",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "magna_graecia",
+      "flavor": "Dyer blade from the Messene whirlpool workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_magna_graecia_ranged": {
+      "display_name": "Ferry sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "magna_graecia",
+      "flavor": "Ferry sling from the Messene whirlpool workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_italia_guard": {
+      "display_name": "Campanian guard sword",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "italia",
+      "flavor": "Campanian guard sword from the Avernian bronze workshop. A fictional design for this setting.",
+      "base_id": "longsword",
+      "damage_dice": "1d8",
+      "damage_type": "slashing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_italia_knife": {
+      "display_name": "Vine hook",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "italia",
+      "flavor": "Vine hook from the Avernian bronze workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_italia_ranged": {
+      "display_name": "Lake sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "italia",
+      "flavor": "Lake sling from the Avernian bronze workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_gallia_narbonensis_guard": {
+      "display_name": "Barge pole spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Barge pole spear from the Rhône towpath workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_gallia_narbonensis_knife": {
+      "display_name": "Vintage blade",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Vintage blade from the Rhône towpath workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_gallia_narbonensis_ranged": {
+      "display_name": "Vineyard sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Vineyard sling from the Rhône towpath workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_gallia_lugdunensis_guard": {
+      "display_name": "Mint guard sword",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Mint guard sword from the Confluence die workshop. A fictional design for this setting.",
+      "base_id": "longsword",
+      "damage_dice": "1d8",
+      "damage_type": "slashing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_gallia_lugdunensis_knife": {
+      "display_name": "Coin scraper",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Coin scraper from the Confluence die workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_gallia_lugdunensis_ranged": {
+      "display_name": "Riverbank sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Riverbank sling from the Confluence die workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_gallia_belgica_guard": {
+      "display_name": "Crossing spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "gallia_belgica",
+      "flavor": "Crossing spear from the Ash and brine workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_gallia_belgica_knife": {
+      "display_name": "Wood knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "gallia_belgica",
+      "flavor": "Wood knife from the Ash and brine workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_gallia_belgica_ranged": {
+      "display_name": "Ford sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "gallia_belgica",
+      "flavor": "Ford sling from the Ash and brine workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_gallia_aquitania_guard": {
+      "display_name": "Pass spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "gallia_aquitania",
+      "flavor": "Pass spear from the Mountain spring workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_gallia_aquitania_knife": {
+      "display_name": "Cloth knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "gallia_aquitania",
+      "flavor": "Cloth knife from the Mountain spring workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_gallia_aquitania_ranged": {
+      "display_name": "Hill sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "gallia_aquitania",
+      "flavor": "Hill sling from the Mountain spring workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_hispania_tarraconensis_guard": {
+      "display_name": "Mine guard sword",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Mine guard sword from the Moonlit channel workshop. A fictional design for this setting.",
+      "base_id": "longsword",
+      "damage_dice": "1d8",
+      "damage_type": "slashing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_hispania_tarraconensis_knife": {
+      "display_name": "Survey blade",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Survey blade from the Moonlit channel workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_hispania_tarraconensis_ranged": {
+      "display_name": "Terrace sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Terrace sling from the Moonlit channel workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_hispania_lusitania_guard": {
+      "display_name": "Cape lance",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "hispania_lusitania",
+      "flavor": "Cape lance from the Turning tide workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_hispania_lusitania_knife": {
+      "display_name": "Shell knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "hispania_lusitania",
+      "flavor": "Shell knife from the Turning tide workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_hispania_lusitania_ranged": {
+      "display_name": "Estuary sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "hispania_lusitania",
+      "flavor": "Estuary sling from the Turning tide workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_britannia_guard": {
+      "display_name": "Fen spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "britannia",
+      "flavor": "Fen spear from the Spring steam workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_britannia_knife": {
+      "display_name": "Jet carver",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "britannia",
+      "flavor": "Jet carver from the Spring steam workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_britannia_ranged": {
+      "display_name": "Downland sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "britannia",
+      "flavor": "Downland sling from the Spring steam workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_germania_magna_guard": {
+      "display_name": "Forest lance",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "germania_magna",
+      "flavor": "Forest lance from the Amber strand workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_germania_magna_knife": {
+      "display_name": "Hide scraper",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "germania_magna",
+      "flavor": "Hide scraper from the Amber strand workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_germania_magna_ranged": {
+      "display_name": "Woodland bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "germania_magna",
+      "flavor": "Woodland bow from the Amber strand workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_germania_inferior_guard": {
+      "display_name": "Reedbank spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "germania_inferior",
+      "flavor": "Reedbank spear from the Forked Rhine workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_germania_inferior_knife": {
+      "display_name": "Rigging knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "germania_inferior",
+      "flavor": "Rigging knife from the Forked Rhine workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_germania_inferior_ranged": {
+      "display_name": "Delta bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "germania_inferior",
+      "flavor": "Delta bow from the Forked Rhine workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_mauretania_tingitana_guard": {
+      "display_name": "Garden javelin",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Garden javelin from the Lixus coil workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_mauretania_tingitana_knife": {
+      "display_name": "Branch blade",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Branch blade from the Lixus coil workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_mauretania_tingitana_ranged": {
+      "display_name": "Ridge sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Ridge sling from the Lixus coil workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_numidia_guard": {
+      "display_name": "Rider lance",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "numidia",
+      "flavor": "Rider lance from the Royal hide workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_numidia_knife": {
+      "display_name": "Skinning knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "numidia",
+      "flavor": "Skinning knife from the Royal hide workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_numidia_ranged": {
+      "display_name": "Pasture sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "numidia",
+      "flavor": "Pasture sling from the Royal hide workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_africa_proconsularis_guard": {
+      "display_name": "Citadel spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "africa_proconsularis",
+      "flavor": "Citadel spear from the Punic bead workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_africa_proconsularis_knife": {
+      "display_name": "Glass scoring knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "africa_proconsularis",
+      "flavor": "Glass scoring knife from the Punic bead workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_africa_proconsularis_ranged": {
+      "display_name": "Harbour sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "africa_proconsularis",
+      "flavor": "Harbour sling from the Punic bead workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_africa_byzacium_guard": {
+      "display_name": "Granary spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "africa_byzacium",
+      "flavor": "Granary spear from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_africa_byzacium_knife": {
+      "display_name": "Reaping hook",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "africa_byzacium",
+      "flavor": "Reaping hook from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_africa_byzacium_ranged": {
+      "display_name": "Field sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "africa_byzacium",
+      "flavor": "Field sling from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_cyrenaica_guard": {
+      "display_name": "Temple lance",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "cyrenaica",
+      "flavor": "Temple lance from the Last silphium workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_cyrenaica_knife": {
+      "display_name": "Herb knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "cyrenaica",
+      "flavor": "Herb knife from the Last silphium workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_cyrenaica_ranged": {
+      "display_name": "Plateau bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "cyrenaica",
+      "flavor": "Plateau bow from the Last silphium workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_iudaea_guard": {
+      "display_name": "Grove spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "iudaea",
+      "flavor": "Grove spear from the Sealed palm workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_iudaea_knife": {
+      "display_name": "Date knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "iudaea",
+      "flavor": "Date knife from the Sealed palm workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_iudaea_ranged": {
+      "display_name": "Valley sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "iudaea",
+      "flavor": "Valley sling from the Sealed palm workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_syria_guard": {
+      "display_name": "Pool spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "syria",
+      "flavor": "Pool spear from the Mabog fin workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_syria_knife": {
+      "display_name": "Resin blade",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "syria",
+      "flavor": "Resin blade from the Mabog fin workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_syria_ranged": {
+      "display_name": "Courtyard bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "syria",
+      "flavor": "Courtyard bow from the Mabog fin workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_asia_minor_guard": {
+      "display_name": "Bronze guard sword",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "asia_minor",
+      "flavor": "Bronze guard sword from the Silver hive workshop. A fictional design for this setting.",
+      "base_id": "longsword",
+      "damage_dice": "1d8",
+      "damage_type": "slashing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_asia_minor_knife": {
+      "display_name": "Wax knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "asia_minor",
+      "flavor": "Wax knife from the Silver hive workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_asia_minor_ranged": {
+      "display_name": "Sanctuary bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "asia_minor",
+      "flavor": "Sanctuary bow from the Silver hive workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_bithynia_guard": {
+      "display_name": "Deck pike",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "bithynia",
+      "flavor": "Deck pike from the Narrow keel workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_bithynia_knife": {
+      "display_name": "Caulking blade",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "bithynia",
+      "flavor": "Caulking blade from the Narrow keel workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_bithynia_ranged": {
+      "display_name": "Headland sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "bithynia",
+      "flavor": "Headland sling from the Narrow keel workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_galatia_guard": {
+      "display_name": "Market spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "galatia",
+      "flavor": "Market spear from the Pessinus wheel workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_galatia_knife": {
+      "display_name": "Trader blade",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "galatia",
+      "flavor": "Trader blade from the Pessinus wheel workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_galatia_ranged": {
+      "display_name": "Hillfort sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "galatia",
+      "flavor": "Hillfort sling from the Pessinus wheel workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_cappadocia_guard": {
+      "display_name": "Valley spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "cappadocia",
+      "flavor": "Valley spear from the Cubic salt workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_cappadocia_knife": {
+      "display_name": "Salt wedge knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "cappadocia",
+      "flavor": "Salt wedge knife from the Cubic salt workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_cappadocia_ranged": {
+      "display_name": "Plateau sling",
+      "category": "simple_ranged",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "cappadocia",
+      "flavor": "Plateau sling from the Cubic salt workshop. A fictional design for this setting.",
+      "base_id": "sling",
+      "range": "30/120",
+      "properties": [
+        "ammunition"
+      ],
+      "damage_dice": "1d4",
+      "damage_type": "bludgeoning"
+    },
+    "work_armenia_minor_guard": {
+      "display_name": "Escort lance",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "armenia_minor",
+      "flavor": "Escort lance from the Barded horse workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_armenia_minor_knife": {
+      "display_name": "Harness knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "armenia_minor",
+      "flavor": "Harness knife from the Barded horse workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_armenia_minor_ranged": {
+      "display_name": "Frontier bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "armenia_minor",
+      "flavor": "Frontier bow from the Barded horse workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_mesopotamia_rome_guard": {
+      "display_name": "Reedboat spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Reedboat spear from the Moon brick workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_mesopotamia_rome_knife": {
+      "display_name": "Brick trimming blade",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Brick trimming blade from the Moon brick workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_mesopotamia_rome_ranged": {
+      "display_name": "Canal bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Canal bow from the Moon brick workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_parthia_core_guard": {
+      "display_name": "Cavalry lance",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "parthia_core",
+      "flavor": "Cavalry lance from the Three pillars workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_parthia_core_knife": {
+      "display_name": "Tent blade",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "parthia_core",
+      "flavor": "Tent blade from the Three pillars workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_parthia_core_ranged": {
+      "display_name": "Rider bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "parthia_core",
+      "flavor": "Rider bow from the Three pillars workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_sarmatia_guard": {
+      "display_name": "Steppe lance",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "sarmatia",
+      "flavor": "Steppe lance from the Hide armour workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_sarmatia_knife": {
+      "display_name": "Hide awl knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "sarmatia",
+      "flavor": "Hide awl knife from the Hide armour workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_sarmatia_ranged": {
+      "display_name": "Steppe bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "sarmatia",
+      "flavor": "Steppe bow from the Hide armour workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_india_trade_guard": {
+      "display_name": "Quay lance",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "india_trade",
+      "flavor": "Quay lance from the Lotus rail workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_india_trade_knife": {
+      "display_name": "Spice knife",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "india_trade",
+      "flavor": "Spice knife from the Lotus rail workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_india_trade_ranged": {
+      "display_name": "Pilot bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "india_trade",
+      "flavor": "Pilot bow from the Lotus rail workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_serica_trade_guard": {
+      "display_name": "Caravan spear",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "serica_trade",
+      "flavor": "Caravan spear from the Silk spiral workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_serica_trade_knife": {
+      "display_name": "Silk cutter",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "serica_trade",
+      "flavor": "Silk cutter from the Silk spiral workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_serica_trade_ranged": {
+      "display_name": "Relay bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "serica_trade",
+      "flavor": "Relay bow from the Silk spiral workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
+    },
+    "work_aethiopia_kush_guard": {
+      "display_name": "Court lance",
+      "category": "martial_melee",
+      "value_cp": 450,
+      "weight": 3,
+      "workshop": "aethiopia_kush",
+      "flavor": "Court lance from the Double lion workshop. A fictional design for this setting.",
+      "base_id": "spear",
+      "damage_dice": "1d8",
+      "damage_type": "piercing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "work_aethiopia_kush_knife": {
+      "display_name": "Plaque blade",
+      "category": "simple_melee",
+      "value_cp": 80,
+      "weight": 1,
+      "workshop": "aethiopia_kush",
+      "flavor": "Plaque blade from the Double lion workshop. A fictional design for this setting.",
+      "base_id": "dagger",
+      "damage_dice": "1d4",
+      "damage_type": "slashing",
+      "properties": [
+        "light",
+        "finesse"
+      ]
+    },
+    "work_aethiopia_kush_ranged": {
+      "display_name": "Red plain bow",
+      "category": "simple_ranged",
+      "value_cp": 250,
+      "weight": 2,
+      "workshop": "aethiopia_kush",
+      "flavor": "Red plain bow from the Double lion workshop. A fictional design for this setting.",
+      "base_id": "shortbow",
+      "range": "80/320",
+      "properties": [
+        "ammunition",
+        "two-handed"
+      ],
+      "damage_dice": "1d6",
+      "damage_type": "piercing"
     }
   },
   "equipment": {
@@ -326,6 +1747,1719 @@
       "pliny_refs": [
         "Regional ancient shield traditions; game statistics"
       ]
+    },
+    "preparation_veil": {
+      "display_name": "Ink of the Hidden Moon",
+      "category": "preparation",
+      "value_cp": 100,
+      "weight": 0.2,
+      "craft_only": true,
+      "action": {
+        "name": "Ink of the Hidden Moon",
+        "source": "preparation",
+        "resolution": "saving_throw",
+        "damage_dice": "2d4",
+        "damage_type": "cold",
+        "range_ft": 20,
+        "target_count": 1,
+        "save_dc": 13,
+        "save_ability": "dexterity",
+        "condition_on_failure": "restrained",
+        "condition_rounds": 1,
+        "duration_rounds": 10,
+        "half_on_save": false
+      },
+      "flavor": "Ink of the Hidden Moon is a fictional, single-use workshop preparation."
+    },
+    "preparation_flash": {
+      "display_name": "Amber Afterimage",
+      "category": "preparation",
+      "value_cp": 100,
+      "weight": 0.2,
+      "craft_only": true,
+      "action": {
+        "name": "Amber Afterimage",
+        "source": "preparation",
+        "resolution": "saving_throw",
+        "damage_dice": "2d4",
+        "damage_type": "lightning",
+        "range_ft": 20,
+        "target_count": 1,
+        "save_dc": 13,
+        "save_ability": "constitution",
+        "condition_on_failure": "blinded",
+        "condition_rounds": 1,
+        "duration_rounds": 10,
+        "half_on_save": false
+      },
+      "flavor": "Amber Afterimage is a fictional, single-use workshop preparation."
+    },
+    "preparation_aegis": {
+      "display_name": "White Salt Aegis",
+      "category": "preparation",
+      "value_cp": 100,
+      "weight": 0.2,
+      "craft_only": true,
+      "action": {
+        "name": "White Salt Aegis",
+        "source": "preparation",
+        "resolution": "temporary_hp",
+        "damage_dice": "2d6",
+        "damage_type": "force",
+        "range_ft": 5,
+        "target_count": 1,
+        "save_dc": 13,
+        "save_ability": "dexterity",
+        "condition_on_failure": null,
+        "condition_rounds": 1,
+        "duration_rounds": 10,
+        "half_on_save": false
+      },
+      "flavor": "White Salt Aegis is a fictional, single-use workshop preparation."
+    },
+    "work_achaea_coat": {
+      "display_name": "Olympic quilt",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "achaea",
+      "flavor": "Olympic quilt from the Delphic tripod workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_achaea_reinforced": {
+      "display_name": "Reinforced olympic quilt",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "achaea",
+      "flavor": "Reinforced olympic quilt from the Delphic tripod workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_achaea_shield": {
+      "display_name": "Bronze-rimmed round shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "achaea",
+      "flavor": "Bronze-rimmed round shield from the Delphic tripod workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_achaea_tool0": {
+      "display_name": "Oil strainer",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "achaea",
+      "flavor": "Oil strainer from the Delphic tripod workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_achaea_tool1": {
+      "display_name": "Tripod stand",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "achaea",
+      "flavor": "Tripod stand from the Delphic tripod workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_achaea_tool2": {
+      "display_name": "Stadium measure",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "achaea",
+      "flavor": "Stadium measure from the Delphic tripod workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_aegyptus_coat": {
+      "display_name": "Flax corselet",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "aegyptus",
+      "flavor": "Flax corselet from the Eye of the Nile workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_aegyptus_reinforced": {
+      "display_name": "Reinforced flax corselet",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "aegyptus",
+      "flavor": "Reinforced flax corselet from the Eye of the Nile workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_aegyptus_shield": {
+      "display_name": "Painted hide oval shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "aegyptus",
+      "flavor": "Painted hide oval shield from the Eye of the Nile workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_aegyptus_tool0": {
+      "display_name": "Scribal palette",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "aegyptus",
+      "flavor": "Scribal palette from the Eye of the Nile workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_aegyptus_tool1": {
+      "display_name": "Reed pen case",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "aegyptus",
+      "flavor": "Reed pen case from the Eye of the Nile workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_aegyptus_tool2": {
+      "display_name": "Sheet press",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "aegyptus",
+      "flavor": "Sheet press from the Eye of the Nile workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_insularum_graeciae_coat": {
+      "display_name": "Sailcloth vest",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "insularum_graeciae",
+      "flavor": "Sailcloth vest from the Cretan thread workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_insularum_graeciae_shield": {
+      "display_name": "Spiral buckler shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "insularum_graeciae",
+      "flavor": "Spiral buckler shield from the Cretan thread workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_insularum_graeciae_tool0": {
+      "display_name": "Thread reel",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "insularum_graeciae",
+      "flavor": "Thread reel from the Cretan thread workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_insularum_graeciae_tool1": {
+      "display_name": "Amphora sling",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "insularum_graeciae",
+      "flavor": "Amphora sling from the Cretan thread workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_insularum_graeciae_tool2": {
+      "display_name": "Ship lamp",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "insularum_graeciae",
+      "flavor": "Ship lamp from the Cretan thread workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_magna_graecia_coat": {
+      "display_name": "Madder quilt",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "magna_graecia",
+      "flavor": "Madder quilt from the Messene whirlpool workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_magna_graecia_shield": {
+      "display_name": "Red wave round shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "magna_graecia",
+      "flavor": "Red wave round shield from the Messene whirlpool workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_magna_graecia_tool0": {
+      "display_name": "Dye strainer",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "magna_graecia",
+      "flavor": "Dye strainer from the Messene whirlpool workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_magna_graecia_tool1": {
+      "display_name": "Sounding weight",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "magna_graecia",
+      "flavor": "Sounding weight from the Messene whirlpool workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_magna_graecia_tool2": {
+      "display_name": "Net needle",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "magna_graecia",
+      "flavor": "Net needle from the Messene whirlpool workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_italia_coat": {
+      "display_name": "Bronze scale vest",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "italia",
+      "flavor": "Bronze scale vest from the Avernian bronze workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_italia_reinforced": {
+      "display_name": "Reinforced bronze scale vest",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "italia",
+      "flavor": "Reinforced bronze scale vest from the Avernian bronze workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_italia_shield": {
+      "display_name": "Embossed oval shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "italia",
+      "flavor": "Embossed oval shield from the Avernian bronze workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_italia_tool0": {
+      "display_name": "Balance pan",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "italia",
+      "flavor": "Balance pan from the Avernian bronze workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_italia_tool1": {
+      "display_name": "Wax stylus",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "italia",
+      "flavor": "Wax stylus from the Avernian bronze workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_italia_tool2": {
+      "display_name": "Oil lamp",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "italia",
+      "flavor": "Oil lamp from the Avernian bronze workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_gallia_narbonensis_coat": {
+      "display_name": "Towrope vest",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Towrope vest from the Rhône towpath workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_gallia_narbonensis_shield": {
+      "display_name": "Canal board shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Canal board shield from the Rhône towpath workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_gallia_narbonensis_tool0": {
+      "display_name": "Towing harness",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Towing harness from the Rhône towpath workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_gallia_narbonensis_tool1": {
+      "display_name": "Grape basket",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Grape basket from the Rhône towpath workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_gallia_narbonensis_tool2": {
+      "display_name": "Depth pole",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Depth pole from the Rhône towpath workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_gallia_lugdunensis_coat": {
+      "display_name": "Mint guard jerkin",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Mint guard jerkin from the Confluence die workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_gallia_lugdunensis_shield": {
+      "display_name": "Confluence boss shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Confluence boss shield from the Confluence die workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_gallia_lugdunensis_tool0": {
+      "display_name": "Coin balance",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Coin balance from the Confluence die workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_gallia_lugdunensis_tool1": {
+      "display_name": "Die holder",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Die holder from the Confluence die workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_gallia_lugdunensis_tool2": {
+      "display_name": "Inspection lamp",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Inspection lamp from the Confluence die workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_gallia_belgica_coat": {
+      "display_name": "Salt-worker coat",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "gallia_belgica",
+      "flavor": "Salt-worker coat from the Ash and brine workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_gallia_belgica_shield": {
+      "display_name": "Ashwood oval shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "gallia_belgica",
+      "flavor": "Ashwood oval shield from the Ash and brine workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_gallia_belgica_tool0": {
+      "display_name": "Brine ladle",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "gallia_belgica",
+      "flavor": "Brine ladle from the Ash and brine workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_gallia_belgica_tool1": {
+      "display_name": "Evaporation pan",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "gallia_belgica",
+      "flavor": "Evaporation pan from the Ash and brine workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_gallia_belgica_tool2": {
+      "display_name": "Wood basket",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "gallia_belgica",
+      "flavor": "Wood basket from the Ash and brine workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_gallia_aquitania_coat": {
+      "display_name": "Folded wool coat",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "gallia_aquitania",
+      "flavor": "Folded wool coat from the Mountain spring workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_gallia_aquitania_shield": {
+      "display_name": "Fleece-lined round shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "gallia_aquitania",
+      "flavor": "Fleece-lined round shield from the Mountain spring workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_gallia_aquitania_tool0": {
+      "display_name": "Weaving comb",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "gallia_aquitania",
+      "flavor": "Weaving comb from the Mountain spring workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_gallia_aquitania_tool1": {
+      "display_name": "Spring jug",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "gallia_aquitania",
+      "flavor": "Spring jug from the Mountain spring workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_gallia_aquitania_tool2": {
+      "display_name": "Pack frame",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "gallia_aquitania",
+      "flavor": "Pack frame from the Mountain spring workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_hispania_tarraconensis_coat": {
+      "display_name": "Miner quilt",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Miner quilt from the Moonlit channel workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_hispania_tarraconensis_shield": {
+      "display_name": "Channel buckler shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Channel buckler shield from the Moonlit channel workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_hispania_tarraconensis_tool0": {
+      "display_name": "Gradient cord",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Gradient cord from the Moonlit channel workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_hispania_tarraconensis_tool1": {
+      "display_name": "Channel level",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Channel level from the Moonlit channel workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_hispania_tarraconensis_tool2": {
+      "display_name": "Ore hammer",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Ore hammer from the Moonlit channel workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_hispania_lusitania_coat": {
+      "display_name": "Tidewatch vest",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "hispania_lusitania",
+      "flavor": "Tidewatch vest from the Turning tide workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_hispania_lusitania_shield": {
+      "display_name": "Foam crest round shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "hispania_lusitania",
+      "flavor": "Foam crest round shield from the Turning tide workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_hispania_lusitania_tool0": {
+      "display_name": "Tide staff",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "hispania_lusitania",
+      "flavor": "Tide staff from the Turning tide workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_hispania_lusitania_tool1": {
+      "display_name": "Stone tongs",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "hispania_lusitania",
+      "flavor": "Stone tongs from the Turning tide workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_hispania_lusitania_tool2": {
+      "display_name": "Float line",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "hispania_lusitania",
+      "flavor": "Float line from the Turning tide workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_britannia_coat": {
+      "display_name": "Wool guard coat",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "britannia",
+      "flavor": "Wool guard coat from the Spring steam workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_britannia_reinforced": {
+      "display_name": "Reinforced wool guard coat",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "britannia",
+      "flavor": "Reinforced wool guard coat from the Spring steam workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_britannia_shield": {
+      "display_name": "Spring disc shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "britannia",
+      "flavor": "Spring disc shield from the Spring steam workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_britannia_tool0": {
+      "display_name": "Lead plummet",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "britannia",
+      "flavor": "Lead plummet from the Spring steam workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_britannia_tool1": {
+      "display_name": "Hot pool dipper",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "britannia",
+      "flavor": "Hot pool dipper from the Spring steam workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_britannia_tool2": {
+      "display_name": "Polishing cloth",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "britannia",
+      "flavor": "Polishing cloth from the Spring steam workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_germania_magna_coat": {
+      "display_name": "Fur mantle",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "germania_magna",
+      "flavor": "Fur mantle from the Amber strand workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_germania_magna_reinforced": {
+      "display_name": "Reinforced fur mantle",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "germania_magna",
+      "flavor": "Reinforced fur mantle from the Amber strand workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_germania_magna_shield": {
+      "display_name": "Hide round shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "germania_magna",
+      "flavor": "Hide round shield from the Amber strand workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_germania_magna_tool0": {
+      "display_name": "Amber cloth",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "germania_magna",
+      "flavor": "Amber cloth from the Amber strand workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_germania_magna_tool1": {
+      "display_name": "Hide awl",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "germania_magna",
+      "flavor": "Hide awl from the Amber strand workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_germania_magna_tool2": {
+      "display_name": "Honey strainer",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "germania_magna",
+      "flavor": "Honey strainer from the Amber strand workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_germania_inferior_coat": {
+      "display_name": "Flax jacket",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "germania_inferior",
+      "flavor": "Flax jacket from the Forked Rhine workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_germania_inferior_shield": {
+      "display_name": "Plaited oval shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "germania_inferior",
+      "flavor": "Plaited oval shield from the Forked Rhine workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_germania_inferior_tool0": {
+      "display_name": "Flax comb",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "germania_inferior",
+      "flavor": "Flax comb from the Forked Rhine workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_germania_inferior_tool1": {
+      "display_name": "Sail needle",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "germania_inferior",
+      "flavor": "Sail needle from the Forked Rhine workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_germania_inferior_tool2": {
+      "display_name": "Ferry rope",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "germania_inferior",
+      "flavor": "Ferry rope from the Forked Rhine workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_mauretania_tingitana_coat": {
+      "display_name": "Climber wrap",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Climber wrap from the Lixus coil workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_mauretania_tingitana_shield": {
+      "display_name": "Coiled cane disc shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Coiled cane disc shield from the Lixus coil workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_mauretania_tingitana_tool0": {
+      "display_name": "Fruit hook",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Fruit hook from the Lixus coil workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_mauretania_tingitana_tool1": {
+      "display_name": "Climbing cord",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Climbing cord from the Lixus coil workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_mauretania_tingitana_tool2": {
+      "display_name": "Orchard basket",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Orchard basket from the Lixus coil workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_numidia_coat": {
+      "display_name": "Tied hide coat",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "numidia",
+      "flavor": "Tied hide coat from the Royal hide workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_numidia_reinforced": {
+      "display_name": "Reinforced tied hide coat",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "numidia",
+      "flavor": "Reinforced tied hide coat from the Royal hide workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_numidia_shield": {
+      "display_name": "Hide buckler shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "numidia",
+      "flavor": "Hide buckler shield from the Royal hide workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_numidia_tool0": {
+      "display_name": "Cloak pin",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "numidia",
+      "flavor": "Cloak pin from the Royal hide workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_numidia_tool1": {
+      "display_name": "Halter loop",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "numidia",
+      "flavor": "Halter loop from the Royal hide workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_numidia_tool2": {
+      "display_name": "Leather punch",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "numidia",
+      "flavor": "Leather punch from the Royal hide workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_africa_proconsularis_coat": {
+      "display_name": "Beaded vest",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "africa_proconsularis",
+      "flavor": "Beaded vest from the Punic bead workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_africa_proconsularis_shield": {
+      "display_name": "Byrsa round shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "africa_proconsularis",
+      "flavor": "Byrsa round shield from the Punic bead workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_africa_proconsularis_tool0": {
+      "display_name": "Bead drill",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "africa_proconsularis",
+      "flavor": "Bead drill from the Punic bead workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_africa_proconsularis_tool1": {
+      "display_name": "Thread gauge",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "africa_proconsularis",
+      "flavor": "Thread gauge from the Punic bead workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_africa_proconsularis_tool2": {
+      "display_name": "Glass tray",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "africa_proconsularis",
+      "flavor": "Glass tray from the Punic bead workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_africa_byzacium_coat": {
+      "display_name": "Stalk quilt",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "africa_byzacium",
+      "flavor": "Stalk quilt from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_africa_byzacium_shield": {
+      "display_name": "Sheaf board shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "africa_byzacium",
+      "flavor": "Sheaf board shield from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_africa_byzacium_tool0": {
+      "display_name": "Grain measure",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "africa_byzacium",
+      "flavor": "Grain measure from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_africa_byzacium_tool1": {
+      "display_name": "Press lever",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "africa_byzacium",
+      "flavor": "Press lever from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_africa_byzacium_tool2": {
+      "display_name": "Seed sieve",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "africa_byzacium",
+      "flavor": "Seed sieve from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_cyrenaica_coat": {
+      "display_name": "Sun cloak",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "cyrenaica",
+      "flavor": "Sun cloak from the Last silphium workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_cyrenaica_shield": {
+      "display_name": "Laurel disc shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "cyrenaica",
+      "flavor": "Laurel disc shield from the Last silphium workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_cyrenaica_tool0": {
+      "display_name": "Resin scale",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "cyrenaica",
+      "flavor": "Resin scale from the Last silphium workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_cyrenaica_tool1": {
+      "display_name": "Specimen case",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "cyrenaica",
+      "flavor": "Specimen case from the Last silphium workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_cyrenaica_tool2": {
+      "display_name": "Shade screen",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "cyrenaica",
+      "flavor": "Shade screen from the Last silphium workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_iudaea_coat": {
+      "display_name": "Palm quilt",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "iudaea",
+      "flavor": "Palm quilt from the Sealed palm workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_iudaea_shield": {
+      "display_name": "Palm weave oval shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "iudaea",
+      "flavor": "Palm weave oval shield from the Sealed palm workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_iudaea_tool0": {
+      "display_name": "Seal roller",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "iudaea",
+      "flavor": "Seal roller from the Sealed palm workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_iudaea_tool1": {
+      "display_name": "Deed jar",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "iudaea",
+      "flavor": "Deed jar from the Sealed palm workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_iudaea_tool2": {
+      "display_name": "Harvest rope",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "iudaea",
+      "flavor": "Harvest rope from the Sealed palm workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_syria_coat": {
+      "display_name": "Scale jacket",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "syria",
+      "flavor": "Scale jacket from the Mabog fin workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_syria_reinforced": {
+      "display_name": "Reinforced scale jacket",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "syria",
+      "flavor": "Reinforced scale jacket from the Mabog fin workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_syria_shield": {
+      "display_name": "Fish scale disc shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "syria",
+      "flavor": "Fish scale disc shield from the Mabog fin workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_syria_tool0": {
+      "display_name": "Feeding cup",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "syria",
+      "flavor": "Feeding cup from the Mabog fin workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_syria_tool1": {
+      "display_name": "Resin spatula",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "syria",
+      "flavor": "Resin spatula from the Mabog fin workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_syria_tool2": {
+      "display_name": "Balance cord",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "syria",
+      "flavor": "Balance cord from the Mabog fin workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_asia_minor_coat": {
+      "display_name": "Hive scale coat",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "asia_minor",
+      "flavor": "Hive scale coat from the Silver hive workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_asia_minor_reinforced": {
+      "display_name": "Reinforced hive scale coat",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "asia_minor",
+      "flavor": "Reinforced hive scale coat from the Silver hive workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_asia_minor_shield": {
+      "display_name": "Bee boss shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "asia_minor",
+      "flavor": "Bee boss shield from the Silver hive workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_asia_minor_tool0": {
+      "display_name": "Wax mould",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "asia_minor",
+      "flavor": "Wax mould from the Silver hive workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_asia_minor_tool1": {
+      "display_name": "Coin tray",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "asia_minor",
+      "flavor": "Coin tray from the Silver hive workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_asia_minor_tool2": {
+      "display_name": "Comb press",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "asia_minor",
+      "flavor": "Comb press from the Silver hive workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_bithynia_coat": {
+      "display_name": "Deck guard vest",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "bithynia",
+      "flavor": "Deck guard vest from the Narrow keel workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_bithynia_shield": {
+      "display_name": "Timber round shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "bithynia",
+      "flavor": "Timber round shield from the Narrow keel workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_bithynia_tool0": {
+      "display_name": "Ship adze",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "bithynia",
+      "flavor": "Ship adze from the Narrow keel workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_bithynia_tool1": {
+      "display_name": "Plank clamp",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "bithynia",
+      "flavor": "Plank clamp from the Narrow keel workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_bithynia_tool2": {
+      "display_name": "Pilot line",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "bithynia",
+      "flavor": "Pilot line from the Narrow keel workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_galatia_coat": {
+      "display_name": "Market quilt",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "galatia",
+      "flavor": "Market quilt from the Pessinus wheel workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_galatia_reinforced": {
+      "display_name": "Reinforced market quilt",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "galatia",
+      "flavor": "Reinforced market quilt from the Pessinus wheel workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_galatia_shield": {
+      "display_name": "Wheel boss shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "galatia",
+      "flavor": "Wheel boss shield from the Pessinus wheel workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_galatia_tool0": {
+      "display_name": "Portable scale",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "galatia",
+      "flavor": "Portable scale from the Pessinus wheel workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_galatia_tool1": {
+      "display_name": "Wheel chock",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "galatia",
+      "flavor": "Wheel chock from the Pessinus wheel workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_galatia_tool2": {
+      "display_name": "Cloth rule",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "galatia",
+      "flavor": "Cloth rule from the Pessinus wheel workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_cappadocia_coat": {
+      "display_name": "Temple felt",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "cappadocia",
+      "flavor": "Temple felt from the Cubic salt workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_cappadocia_shield": {
+      "display_name": "Clanging disc shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "cappadocia",
+      "flavor": "Clanging disc shield from the Cubic salt workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_cappadocia_tool0": {
+      "display_name": "Salt scoop",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "cappadocia",
+      "flavor": "Salt scoop from the Cubic salt workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_cappadocia_tool1": {
+      "display_name": "Crystal box",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "cappadocia",
+      "flavor": "Crystal box from the Cubic salt workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_cappadocia_tool2": {
+      "display_name": "Procession bell",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "cappadocia",
+      "flavor": "Procession bell from the Cubic salt workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_armenia_minor_coat": {
+      "display_name": "Rider scales",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "armenia_minor",
+      "flavor": "Rider scales from the Barded horse workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_armenia_minor_reinforced": {
+      "display_name": "Reinforced rider scales",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "armenia_minor",
+      "flavor": "Reinforced rider scales from the Barded horse workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_armenia_minor_shield": {
+      "display_name": "Bridle disc shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "armenia_minor",
+      "flavor": "Bridle disc shield from the Barded horse workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_armenia_minor_tool0": {
+      "display_name": "Barding punch",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "armenia_minor",
+      "flavor": "Barding punch from the Barded horse workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_armenia_minor_tool1": {
+      "display_name": "Buckle gauge",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "armenia_minor",
+      "flavor": "Buckle gauge from the Barded horse workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_armenia_minor_tool2": {
+      "display_name": "Hoof pick",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "armenia_minor",
+      "flavor": "Hoof pick from the Barded horse workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_mesopotamia_rome_coat": {
+      "display_name": "Reed vest",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Reed vest from the Moon brick workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_mesopotamia_rome_shield": {
+      "display_name": "Reed round shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Reed round shield from the Moon brick workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_mesopotamia_rome_tool0": {
+      "display_name": "Brick mould",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Brick mould from the Moon brick workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_mesopotamia_rome_tool1": {
+      "display_name": "Reed mallet",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Reed mallet from the Moon brick workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_mesopotamia_rome_tool2": {
+      "display_name": "Measuring rod",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Measuring rod from the Moon brick workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_parthia_core_coat": {
+      "display_name": "Winter scales",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "parthia_core",
+      "flavor": "Winter scales from the Three pillars workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_parthia_core_reinforced": {
+      "display_name": "Reinforced winter scales",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "parthia_core",
+      "flavor": "Reinforced winter scales from the Three pillars workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_parthia_core_shield": {
+      "display_name": "Pillar boss shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "parthia_core",
+      "flavor": "Pillar boss shield from the Three pillars workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_parthia_core_tool0": {
+      "display_name": "Tent peg set",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "parthia_core",
+      "flavor": "Tent peg set from the Three pillars workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_parthia_core_tool1": {
+      "display_name": "Column gauge",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "parthia_core",
+      "flavor": "Column gauge from the Three pillars workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_parthia_core_tool2": {
+      "display_name": "Pack saddle",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "parthia_core",
+      "flavor": "Pack saddle from the Three pillars workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_sarmatia_coat": {
+      "display_name": "Laced rawhide",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "sarmatia",
+      "flavor": "Laced rawhide from the Hide armour workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_sarmatia_reinforced": {
+      "display_name": "Reinforced laced rawhide",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "sarmatia",
+      "flavor": "Reinforced laced rawhide from the Hide armour workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_sarmatia_shield": {
+      "display_name": "Rawhide oval shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "sarmatia",
+      "flavor": "Rawhide oval shield from the Hide armour workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_sarmatia_tool0": {
+      "display_name": "Scale cutter",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "sarmatia",
+      "flavor": "Scale cutter from the Hide armour workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_sarmatia_tool1": {
+      "display_name": "Memorial lamp",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "sarmatia",
+      "flavor": "Memorial lamp from the Hide armour workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_sarmatia_tool2": {
+      "display_name": "Stitching frame",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "sarmatia",
+      "flavor": "Stitching frame from the Hide armour workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_india_trade_coat": {
+      "display_name": "Lotus quilt",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "india_trade",
+      "flavor": "Lotus quilt from the Lotus rail workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_india_trade_reinforced": {
+      "display_name": "Reinforced lotus quilt",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "india_trade",
+      "flavor": "Reinforced lotus quilt from the Lotus rail workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_india_trade_shield": {
+      "display_name": "Petal disc shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "india_trade",
+      "flavor": "Petal disc shield from the Lotus rail workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_india_trade_tool0": {
+      "display_name": "Pepper measure",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "india_trade",
+      "flavor": "Pepper measure from the Lotus rail workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_india_trade_tool1": {
+      "display_name": "Cargo balance",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "india_trade",
+      "flavor": "Cargo balance from the Lotus rail workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_india_trade_tool2": {
+      "display_name": "Carving chisel",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "india_trade",
+      "flavor": "Carving chisel from the Lotus rail workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_serica_trade_coat": {
+      "display_name": "Silk padded coat",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "serica_trade",
+      "flavor": "Silk padded coat from the Silk spiral workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_serica_trade_reinforced": {
+      "display_name": "Reinforced silk padded coat",
+      "category": "medium_armor",
+      "value_cp": 2200,
+      "weight": 26,
+      "workshop": "serica_trade",
+      "flavor": "Reinforced silk padded coat from the Silk spiral workshop. A fictional design for this setting.",
+      "base_id": "scale_mail",
+      "ac_bonus": 14
+    },
+    "work_serica_trade_shield": {
+      "display_name": "Spiral boss shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "serica_trade",
+      "flavor": "Spiral boss shield from the Silk spiral workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_serica_trade_tool0": {
+      "display_name": "Silk reel",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "serica_trade",
+      "flavor": "Silk reel from the Silk spiral workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_serica_trade_tool1": {
+      "display_name": "Mirror cloth",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "serica_trade",
+      "flavor": "Mirror cloth from the Silk spiral workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_serica_trade_tool2": {
+      "display_name": "Pattern board",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "serica_trade",
+      "flavor": "Pattern board from the Silk spiral workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
+    },
+    "work_aethiopia_kush_coat": {
+      "display_name": "Lion quilt",
+      "category": "light_armor",
+      "value_cp": 350,
+      "weight": 7,
+      "workshop": "aethiopia_kush",
+      "flavor": "Lion quilt from the Double lion workshop. A fictional design for this setting.",
+      "base_id": "leather_armor",
+      "ac_bonus": 11
+    },
+    "work_aethiopia_kush_shield": {
+      "display_name": "Twin face round shield",
+      "category": "armor",
+      "value_cp": 380,
+      "weight": 5,
+      "workshop": "aethiopia_kush",
+      "flavor": "Twin face round shield from the Double lion workshop. A fictional design for this setting.",
+      "base_id": "shield",
+      "ac_bonus": 2
+    },
+    "work_aethiopia_kush_tool0": {
+      "display_name": "Relief chisel",
+      "category": "adventuring_gear",
+      "value_cp": 45,
+      "weight": 1,
+      "workshop": "aethiopia_kush",
+      "flavor": "Relief chisel from the Double lion workshop. A fictional design for this setting.",
+      "craft_role": "fabrication"
+    },
+    "work_aethiopia_kush_tool1": {
+      "display_name": "Tablet case",
+      "category": "adventuring_gear",
+      "value_cp": 65,
+      "weight": 2,
+      "workshop": "aethiopia_kush",
+      "flavor": "Tablet case from the Double lion workshop. A fictional design for this setting.",
+      "craft_role": "reagent"
+    },
+    "work_aethiopia_kush_tool2": {
+      "display_name": "Grain scoop",
+      "category": "adventuring_gear",
+      "value_cp": 85,
+      "weight": 3,
+      "workshop": "aethiopia_kush",
+      "flavor": "Grain scoop from the Double lion workshop. A fictional design for this setting.",
+      "craft_role": "finishing"
     }
   },
   "trade_goods": {
@@ -679,7 +3813,7 @@
       "value_cp": 1100,
       "weight": 0.2,
       "exclusive_creature_id": "monoceros",
-      "description": "Fictional collectible associated only with Unicorn (Rhinoceros); recovered from an accessible remnant, not automatic proof of a kill.",
+      "description": "Fictional collectible associated only with Unicorn (Monoceros); recovered from an accessible remnant, not automatic proof of a kill.",
       "source_refs": [],
       "evidence_status": "game_adaptation"
     },
@@ -1488,6 +4622,1158 @@
       "value_cp": 1,
       "weight": 0.1,
       "description": "One game sling stone."
+    },
+    "work_achaea_goods0": {
+      "display_name": "Prize oil flask",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "achaea",
+      "flavor": "Prize oil flask from the Delphic tripod workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_achaea_goods1": {
+      "display_name": "Olive press cake",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "achaea",
+      "flavor": "Olive press cake from the Delphic tripod workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_achaea_goods2": {
+      "display_name": "Laurel cord",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "achaea",
+      "flavor": "Laurel cord from the Delphic tripod workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_achaea_goods3": {
+      "display_name": "Clay lamp",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "achaea",
+      "flavor": "Clay lamp from the Delphic tripod workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_aegyptus_goods0": {
+      "display_name": "Papyrus sheets",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "aegyptus",
+      "flavor": "Papyrus sheets from the Eye of the Nile workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_aegyptus_goods1": {
+      "display_name": "Flax tow",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "aegyptus",
+      "flavor": "Flax tow from the Eye of the Nile workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_aegyptus_goods2": {
+      "display_name": "Glass inlay",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "aegyptus",
+      "flavor": "Glass inlay from the Eye of the Nile workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_aegyptus_goods3": {
+      "display_name": "Ink cakes",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "aegyptus",
+      "flavor": "Ink cakes from the Eye of the Nile workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_insularum_graeciae_goods0": {
+      "display_name": "Island wine",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "insularum_graeciae",
+      "flavor": "Island wine from the Cretan thread workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_insularum_graeciae_goods1": {
+      "display_name": "Spindle whorl",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "insularum_graeciae",
+      "flavor": "Spindle whorl from the Cretan thread workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_insularum_graeciae_goods2": {
+      "display_name": "Wool skein",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "insularum_graeciae",
+      "flavor": "Wool skein from the Cretan thread workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_insularum_graeciae_goods3": {
+      "display_name": "Resin stopper",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "insularum_graeciae",
+      "flavor": "Resin stopper from the Cretan thread workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_magna_graecia_goods0": {
+      "display_name": "Red fleece",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "magna_graecia",
+      "flavor": "Red fleece from the Messene whirlpool workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_magna_graecia_goods1": {
+      "display_name": "Brine crock",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "magna_graecia",
+      "flavor": "Brine crock from the Messene whirlpool workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_magna_graecia_goods2": {
+      "display_name": "Purple selvedge",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "magna_graecia",
+      "flavor": "Purple selvedge from the Messene whirlpool workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_magna_graecia_goods3": {
+      "display_name": "Shell buttons",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "magna_graecia",
+      "flavor": "Shell buttons from the Messene whirlpool workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_italia_goods0": {
+      "display_name": "Bronze blank",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "italia",
+      "flavor": "Bronze blank from the Avernian bronze workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_italia_goods1": {
+      "display_name": "Marble dust",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "italia",
+      "flavor": "Marble dust from the Avernian bronze workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_italia_goods2": {
+      "display_name": "Oil lees",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "italia",
+      "flavor": "Oil lees from the Avernian bronze workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_italia_goods3": {
+      "display_name": "Vine cuttings",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "italia",
+      "flavor": "Vine cuttings from the Avernian bronze workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_gallia_narbonensis_goods0": {
+      "display_name": "Vine ties",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Vine ties from the Rhône towpath workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_gallia_narbonensis_goods1": {
+      "display_name": "Pitch jar",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Pitch jar from the Rhône towpath workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_gallia_narbonensis_goods2": {
+      "display_name": "Wine lees",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Wine lees from the Rhône towpath workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_gallia_narbonensis_goods3": {
+      "display_name": "Planked crate",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "gallia_narbonensis",
+      "flavor": "Planked crate from the Rhône towpath workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_gallia_lugdunensis_goods0": {
+      "display_name": "Planchet stack",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Planchet stack from the Confluence die workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_gallia_lugdunensis_goods1": {
+      "display_name": "Clay seals",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Clay seals from the Confluence die workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_gallia_lugdunensis_goods2": {
+      "display_name": "Bronze filings",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Bronze filings from the Confluence die workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_gallia_lugdunensis_goods3": {
+      "display_name": "Wax blocks",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "gallia_lugdunensis",
+      "flavor": "Wax blocks from the Confluence die workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_gallia_belgica_goods0": {
+      "display_name": "Ash sack",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "gallia_belgica",
+      "flavor": "Ash sack from the Ash and brine workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_gallia_belgica_goods1": {
+      "display_name": "Salt loaf",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "gallia_belgica",
+      "flavor": "Salt loaf from the Ash and brine workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_gallia_belgica_goods2": {
+      "display_name": "Split billets",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "gallia_belgica",
+      "flavor": "Split billets from the Ash and brine workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_gallia_belgica_goods3": {
+      "display_name": "Hide ties",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "gallia_belgica",
+      "flavor": "Hide ties from the Ash and brine workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_gallia_aquitania_goods0": {
+      "display_name": "Cloak cloth",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "gallia_aquitania",
+      "flavor": "Cloak cloth from the Mountain spring workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_gallia_aquitania_goods1": {
+      "display_name": "Warp yarn",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "gallia_aquitania",
+      "flavor": "Warp yarn from the Mountain spring workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_gallia_aquitania_goods2": {
+      "display_name": "Spring salts",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "gallia_aquitania",
+      "flavor": "Spring salts from the Mountain spring workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_gallia_aquitania_goods3": {
+      "display_name": "Tallow block",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "gallia_aquitania",
+      "flavor": "Tallow block from the Mountain spring workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_hispania_tarraconensis_goods0": {
+      "display_name": "Washed gravel",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Washed gravel from the Moonlit channel workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_hispania_tarraconensis_goods1": {
+      "display_name": "Ore sample",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Ore sample from the Moonlit channel workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_hispania_tarraconensis_goods2": {
+      "display_name": "Pine wedges",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Pine wedges from the Moonlit channel workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_hispania_tarraconensis_goods3": {
+      "display_name": "Survey stakes",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "hispania_tarraconensis",
+      "flavor": "Survey stakes from the Moonlit channel workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_hispania_lusitania_goods0": {
+      "display_name": "River sand",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "hispania_lusitania",
+      "flavor": "River sand from the Turning tide workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_hispania_lusitania_goods1": {
+      "display_name": "Cork floats",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "hispania_lusitania",
+      "flavor": "Cork floats from the Turning tide workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_hispania_lusitania_goods2": {
+      "display_name": "Shell chips",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "hispania_lusitania",
+      "flavor": "Shell chips from the Turning tide workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_hispania_lusitania_goods3": {
+      "display_name": "Coiled line",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "hispania_lusitania",
+      "flavor": "Coiled line from the Turning tide workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_britannia_goods0": {
+      "display_name": "Lead weight",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "britannia",
+      "flavor": "Lead weight from the Spring steam workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_britannia_goods1": {
+      "display_name": "Jet offcuts",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "britannia",
+      "flavor": "Jet offcuts from the Spring steam workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_britannia_goods2": {
+      "display_name": "Wool roll",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "britannia",
+      "flavor": "Wool roll from the Spring steam workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_britannia_goods3": {
+      "display_name": "Wax votive",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "britannia",
+      "flavor": "Wax votive from the Spring steam workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_germania_magna_goods0": {
+      "display_name": "Amber chips",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "germania_magna",
+      "flavor": "Amber chips from the Amber strand workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_germania_magna_goods1": {
+      "display_name": "Fur panel",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "germania_magna",
+      "flavor": "Fur panel from the Amber strand workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_germania_magna_goods2": {
+      "display_name": "Honey cake",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "germania_magna",
+      "flavor": "Honey cake from the Amber strand workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_germania_magna_goods3": {
+      "display_name": "Hide thong",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "germania_magna",
+      "flavor": "Hide thong from the Amber strand workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_germania_inferior_goods0": {
+      "display_name": "Flax hanks",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "germania_inferior",
+      "flavor": "Flax hanks from the Forked Rhine workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_germania_inferior_goods1": {
+      "display_name": "Sail patches",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "germania_inferior",
+      "flavor": "Sail patches from the Forked Rhine workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_germania_inferior_goods2": {
+      "display_name": "Reed bundles",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "germania_inferior",
+      "flavor": "Reed bundles from the Forked Rhine workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_germania_inferior_goods3": {
+      "display_name": "Linen thread",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "germania_inferior",
+      "flavor": "Linen thread from the Forked Rhine workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_mauretania_tingitana_goods0": {
+      "display_name": "Fruit pulp",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Fruit pulp from the Lixus coil workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_mauretania_tingitana_goods1": {
+      "display_name": "Tree gum",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Tree gum from the Lixus coil workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_mauretania_tingitana_goods2": {
+      "display_name": "Bark strips",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Bark strips from the Lixus coil workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_mauretania_tingitana_goods3": {
+      "display_name": "Cane rods",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "mauretania_tingitana",
+      "flavor": "Cane rods from the Lixus coil workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_numidia_goods0": {
+      "display_name": "Goat hides",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "numidia",
+      "flavor": "Goat hides from the Royal hide workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_numidia_goods1": {
+      "display_name": "Sinew cord",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "numidia",
+      "flavor": "Sinew cord from the Royal hide workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_numidia_goods2": {
+      "display_name": "Leather scraps",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "numidia",
+      "flavor": "Leather scraps from the Royal hide workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_numidia_goods3": {
+      "display_name": "Pack straps",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "numidia",
+      "flavor": "Pack straps from the Royal hide workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_africa_proconsularis_goods0": {
+      "display_name": "Eye beads",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "africa_proconsularis",
+      "flavor": "Eye beads from the Punic bead workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_africa_proconsularis_goods1": {
+      "display_name": "Glass rods",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "africa_proconsularis",
+      "flavor": "Glass rods from the Punic bead workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_africa_proconsularis_goods2": {
+      "display_name": "Leather strips",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "africa_proconsularis",
+      "flavor": "Leather strips from the Punic bead workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_africa_proconsularis_goods3": {
+      "display_name": "Thread spools",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "africa_proconsularis",
+      "flavor": "Thread spools from the Punic bead workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_africa_byzacium_goods0": {
+      "display_name": "Seed wheat",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "africa_byzacium",
+      "flavor": "Seed wheat from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_africa_byzacium_goods1": {
+      "display_name": "Chaff bales",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "africa_byzacium",
+      "flavor": "Chaff bales from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_africa_byzacium_goods2": {
+      "display_name": "Olive pulp",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "africa_byzacium",
+      "flavor": "Olive pulp from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_africa_byzacium_goods3": {
+      "display_name": "Press mats",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "africa_byzacium",
+      "flavor": "Press mats from the Hundredfold furrow workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_cyrenaica_goods0": {
+      "display_name": "Plant drawings",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "cyrenaica",
+      "flavor": "Plant drawings from the Last silphium workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_cyrenaica_goods1": {
+      "display_name": "Sealed resin",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "cyrenaica",
+      "flavor": "Sealed resin from the Last silphium workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_cyrenaica_goods2": {
+      "display_name": "Olive paste",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "cyrenaica",
+      "flavor": "Olive paste from the Last silphium workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_cyrenaica_goods3": {
+      "display_name": "Clay labels",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "cyrenaica",
+      "flavor": "Clay labels from the Last silphium workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_iudaea_goods0": {
+      "display_name": "Date cakes",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "iudaea",
+      "flavor": "Date cakes from the Sealed palm workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_iudaea_goods1": {
+      "display_name": "Palm fiber",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "iudaea",
+      "flavor": "Palm fiber from the Sealed palm workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_iudaea_goods2": {
+      "display_name": "Sealing clay",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "iudaea",
+      "flavor": "Sealing clay from the Sealed palm workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_iudaea_goods3": {
+      "display_name": "Reed mats",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "iudaea",
+      "flavor": "Reed mats from the Sealed palm workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_syria_goods0": {
+      "display_name": "Ring blanks",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "syria",
+      "flavor": "Ring blanks from the Mabog fin workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_syria_goods1": {
+      "display_name": "Fish feed",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "syria",
+      "flavor": "Fish feed from the Mabog fin workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_syria_goods2": {
+      "display_name": "Imported resin",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "syria",
+      "flavor": "Imported resin from the Mabog fin workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_syria_goods3": {
+      "display_name": "Stone beads",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "syria",
+      "flavor": "Stone beads from the Mabog fin workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_asia_minor_goods0": {
+      "display_name": "Honeycomb",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "asia_minor",
+      "flavor": "Honeycomb from the Silver hive workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_asia_minor_goods1": {
+      "display_name": "Silver blank",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "asia_minor",
+      "flavor": "Silver blank from the Silver hive workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_asia_minor_goods2": {
+      "display_name": "Wool fringe",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "asia_minor",
+      "flavor": "Wool fringe from the Silver hive workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_asia_minor_goods3": {
+      "display_name": "Bronze pin",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "asia_minor",
+      "flavor": "Bronze pin from the Silver hive workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_bithynia_goods0": {
+      "display_name": "Cut timber",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "bithynia",
+      "flavor": "Cut timber from the Narrow keel workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_bithynia_goods1": {
+      "display_name": "Hull pegs",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "bithynia",
+      "flavor": "Hull pegs from the Narrow keel workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_bithynia_goods2": {
+      "display_name": "Caulking fiber",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "bithynia",
+      "flavor": "Caulking fiber from the Narrow keel workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_bithynia_goods3": {
+      "display_name": "Wood tar",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "bithynia",
+      "flavor": "Wood tar from the Narrow keel workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_galatia_goods0": {
+      "display_name": "Bronze bands",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "galatia",
+      "flavor": "Bronze bands from the Pessinus wheel workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_galatia_goods1": {
+      "display_name": "Pack fleece",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "galatia",
+      "flavor": "Pack fleece from the Pessinus wheel workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_galatia_goods2": {
+      "display_name": "Market tokens",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "galatia",
+      "flavor": "Market tokens from the Pessinus wheel workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_galatia_goods3": {
+      "display_name": "Leather hinges",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "galatia",
+      "flavor": "Leather hinges from the Pessinus wheel workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_cappadocia_goods0": {
+      "display_name": "Rock salt",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "cappadocia",
+      "flavor": "Rock salt from the Cubic salt workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_cappadocia_goods1": {
+      "display_name": "Crystal fragments",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "cappadocia",
+      "flavor": "Crystal fragments from the Cubic salt workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_cappadocia_goods2": {
+      "display_name": "Felt rolls",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "cappadocia",
+      "flavor": "Felt rolls from the Cubic salt workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_cappadocia_goods3": {
+      "display_name": "Bell fittings",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "cappadocia",
+      "flavor": "Bell fittings from the Cubic salt workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_armenia_minor_goods0": {
+      "display_name": "Iron scales",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "armenia_minor",
+      "flavor": "Iron scales from the Barded horse workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_armenia_minor_goods1": {
+      "display_name": "Harness buckles",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "armenia_minor",
+      "flavor": "Harness buckles from the Barded horse workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_armenia_minor_goods2": {
+      "display_name": "Saddle pads",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "armenia_minor",
+      "flavor": "Saddle pads from the Barded horse workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_armenia_minor_goods3": {
+      "display_name": "Rein leather",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "armenia_minor",
+      "flavor": "Rein leather from the Barded horse workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_mesopotamia_rome_goods0": {
+      "display_name": "Stamped brick",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Stamped brick from the Moon brick workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_mesopotamia_rome_goods1": {
+      "display_name": "Cut reeds",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Cut reeds from the Moon brick workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_mesopotamia_rome_goods2": {
+      "display_name": "Clay slip",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Clay slip from the Moon brick workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_mesopotamia_rome_goods3": {
+      "display_name": "Boat lashings",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "mesopotamia_rome",
+      "flavor": "Boat lashings from the Moon brick workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_parthia_core_goods0": {
+      "display_name": "Felt panels",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "parthia_core",
+      "flavor": "Felt panels from the Three pillars workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_parthia_core_goods1": {
+      "display_name": "Caravan cord",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "parthia_core",
+      "flavor": "Caravan cord from the Three pillars workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_parthia_core_goods2": {
+      "display_name": "Stone chips",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "parthia_core",
+      "flavor": "Stone chips from the Three pillars workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_parthia_core_goods3": {
+      "display_name": "Inscribed clay",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "parthia_core",
+      "flavor": "Inscribed clay from the Three pillars workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_sarmatia_goods0": {
+      "display_name": "Rawhide plates",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "sarmatia",
+      "flavor": "Rawhide plates from the Hide armour workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_sarmatia_goods1": {
+      "display_name": "Waxed thread",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "sarmatia",
+      "flavor": "Waxed thread from the Hide armour workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_sarmatia_goods2": {
+      "display_name": "Tie strips",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "sarmatia",
+      "flavor": "Tie strips from the Hide armour workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_sarmatia_goods3": {
+      "display_name": "Horsehair",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "sarmatia",
+      "flavor": "Horsehair from the Hide armour workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_india_trade_goods0": {
+      "display_name": "Pepper sacks",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "india_trade",
+      "flavor": "Pepper sacks from the Lotus rail workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_india_trade_goods1": {
+      "display_name": "Carved petals",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "india_trade",
+      "flavor": "Carved petals from the Lotus rail workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_india_trade_goods2": {
+      "display_name": "Wood blocks",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "india_trade",
+      "flavor": "Wood blocks from the Lotus rail workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_india_trade_goods3": {
+      "display_name": "Imported beads",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "india_trade",
+      "flavor": "Imported beads from the Lotus rail workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_serica_trade_goods0": {
+      "display_name": "Silk thread",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "serica_trade",
+      "flavor": "Silk thread from the Silk spiral workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_serica_trade_goods1": {
+      "display_name": "Mirror blanks",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "serica_trade",
+      "flavor": "Mirror blanks from the Silk spiral workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_serica_trade_goods2": {
+      "display_name": "Bronze knobs",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "serica_trade",
+      "flavor": "Bronze knobs from the Silk spiral workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_serica_trade_goods3": {
+      "display_name": "Patterned trim",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "serica_trade",
+      "flavor": "Patterned trim from the Silk spiral workshop. A fictional design for this setting.",
+      "grade": 3
+    },
+    "work_aethiopia_kush_goods0": {
+      "display_name": "Carved plaques",
+      "category": "trade_good",
+      "value_cp": 30,
+      "weight": 1,
+      "workshop": "aethiopia_kush",
+      "flavor": "Carved plaques from the Double lion workshop. A fictional design for this setting.",
+      "grade": 0
+    },
+    "work_aethiopia_kush_goods1": {
+      "display_name": "Sorghum sacks",
+      "category": "trade_good",
+      "value_cp": 45,
+      "weight": 2,
+      "workshop": "aethiopia_kush",
+      "flavor": "Sorghum sacks from the Double lion workshop. A fictional design for this setting.",
+      "grade": 1
+    },
+    "work_aethiopia_kush_goods2": {
+      "display_name": "Glass fragments",
+      "category": "trade_good",
+      "value_cp": 60,
+      "weight": 3,
+      "workshop": "aethiopia_kush",
+      "flavor": "Glass fragments from the Double lion workshop. A fictional design for this setting.",
+      "grade": 2
+    },
+    "work_aethiopia_kush_goods3": {
+      "display_name": "Stone flakes",
+      "category": "trade_good",
+      "value_cp": 75,
+      "weight": 4,
+      "workshop": "aethiopia_kush",
+      "flavor": "Stone flakes from the Double lion workshop. A fictional design for this setting.",
+      "grade": 3
     }
   }
 }

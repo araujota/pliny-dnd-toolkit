@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change dm-engine-phase1-core. Update Purpose after archive.
+Retain ordered, append-only SQLite events and snapshot boundaries for auditing and replaying campaign mutations.
 
 ## Requirements
 

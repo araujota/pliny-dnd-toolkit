@@ -10,9 +10,9 @@
 
 ## Integration
 - [x] Create `src/dm_engine/loot_integration.py` — Helper functions: roll_loot_for_defeated_enemies, add_loot_to_character, buy_item_from_campaign, sell_item_from_inventory, get_character_wealth_summary
-- [ ] Wire loot into combat resolution — post-combat automatic loot roll for defeated enemies (requires campaign persistence integration)
-- [ ] Wire wealth into character state — `wealth` field in CharacterState dataclass, inventory entries for non-coin items
-- [ ] Add money tracking to campaign persistence — serialize/deserialize wealth in campaign JSON (campaign_mode_manager.py)
+- [x] Wire loot into combat resolution — post-combat automatic loot roll for defeated enemies (requires campaign persistence integration)
+- [x] Wire wealth into character state — `wealth` field in CharacterState dataclass, inventory entries for non-coin items
+- [x] Add money tracking to campaign persistence — serialize/deserialize wealth in campaign JSON (campaign_mode_manager.py)
 
 ## Tests
 - [x] Smoke test: loot generation determinism (same seed → same loot) — test_loot_and_economy.py

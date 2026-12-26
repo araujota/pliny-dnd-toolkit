@@ -33,6 +33,22 @@ def check(name,f):
  except Exception as e:
   status='GAME_OUTCOME' if 'party defeated (game outcome)' in str(e) else 'SKIP_GAME_OUTCOME' if 'no survivor after expedition' in str(e) else 'FAIL'
   record(name,status,f'{type(e).__name__}: {e}');traces.append({'case':name,'traceback':traceback.format_exc()})
+def expedition_lost(manager):
+    """Require the original play report and the saved roster to agree on defeat."""
+    report = json.loads((BASE / 'results.json').read_text())
+    outcomes = {row['name']: row['status'] for row in report['checks']}
+    dungeon = outcomes['actual agent-driven dungeon expedition']
+    outdoor = outcomes['outdoor boss, body loot and story completion']
+    if (dungeon, outdoor) not in {('GAME_OUTCOME', 'SKIP_GAME_OUTCOME'), ('PASS', 'GAME_OUTCOME')}:
+        assert (dungeon, outdoor) == ('PASS', 'PASS'), 'Unresolved expedition test failure'
+        return False
+    roster = manager.active_campaign['characters']['roster']
+    assert roster and all(manager.get_mechanical_actor(c['character_id'])['hp_current'] <= 0
+                          for c in roster), 'Defeat report disagrees with survivors'
+    assert manager.get_campaign_status()['completed_plot_hooks'] == 0
+    return True
+
+
 def assert_eq(a,b):
  if a==b:return
  def diff(x,y,path=''):
@@ -114,7 +130,7 @@ def cli():
  return 'launcher from /tmp: campaign/session/context/catalog/region/profile/candidate queries and invalid region'
 check('launcher and live CLI',cli)
 
-m=new('Nile expedition','aegyptus'); c1=pc(m,'Marcus','miles',level=6,character_subclass='battle_master',equipment=['gladius','lorica_hamata','scutum']); c2=pc(m,'Iset','pontifex','aegyptii',level=6,character_subclass='life_domain',ability_scores={'method':'standard_array','base_scores':dict(zip(('strength','dexterity','constitution','intelligence','wisdom','charisma'),(12,13,14,8,15,10)))},equipment=['pugio','lorica_hamata','scutum'],spells=['salus_vulnerantis','lux_solis','ignis_orbis']); c3=pc(m,'Diodoros','rerum_investigator','graeci',level=6,character_subclass='school_of_evocation',ability_scores=CAST_ALLOC,equipment=['dagger'],spells=['ignis_orbis','frigus_salamandrae','magic_missile']); ids=[c['character_id'] for c in (c1,c2,c3)];m.set_active_character(ids[0]);cid=m.active_campaign_id
+m=new('Nile expedition','aegyptus'); c1=pc(m,'Marcus','miles',level=6,character_subclass='battle_master',equipment=['gladius','lorica_hamata','scutum']); c2=pc(m,'Iset','pontifex','aegyptii',level=6,character_subclass='life_domain',ability_scores={'method':'standard_array','base_scores':dict(zip(('strength','dexterity','constitution','intelligence','wisdom','charisma'),(12,13,14,8,15,10)))},equipment=['pugio','lorica_hamata','scutum'],spells=['salus_vulnerantis','lux_solis','humorum_restitutio']); c3=pc(m,'Diodoros','rerum_investigator','graeci',level=6,character_subclass='school_of_evocation',ability_scores=CAST_ALLOC,equipment=['dagger'],spells=['ignis_orbis','frigus_salamandrae','magic_missile']); ids=[c['character_id'] for c in (c1,c2,c3)];m.set_active_character(ids[0]);cid=m.active_campaign_id
 
 def story():
  global m
@@ -123,7 +139,7 @@ check('story and campaign persistence',story)
 check('story grounded in next-turn context',lambda: (assert_eq(all(x in m.get_turn_context(budget_tokens=12000) for x in ['The Missing Scribe','Scribe Petosiris','Local temple','Arrived in Egypt']),True),'story, relationships, faction and session visible')[1])
 
 def catalog():
- counts={k:len(W.ids(k)) for k in ('region','bible','book','source','location','faction','creature','resource','phenomenon','people','hybrid','era','war','patron','language','magic_item','spell','class','dungeon_type')};assert counts['region']==32 and counts['creature']==90
+ counts={k:len(W.ids(k)) for k in ('region','bible','book','source','location','faction','creature','resource','phenomenon','people','hybrid','era','war','patron','language','magic_item','spell','class','dungeon_type')};assert counts['region']==32 and counts['creature']==92
  for region in W.ids('region'):
   m.set_current_region(region);ctx=m.get_turn_context();assert W.region_bible(region);assert ctx;assert W.region_creatures(region);assert len(m.get_dungeon_types())==5
   for k in ('creature','patron','spell','magic_item','item','people','hybrid','location','faction','dungeon_type'):W.regional_content(region,k)
@@ -229,3 +245,5 @@ def replay_equivalence():
 check('legacy replay reproduces spell/move/transfer state',replay_equivalence)
 print('FINAL',Counter(r['status'] for r in rows),COUNTS,flush=True)
 OUT.write_text(json.dumps({'checks':rows,'trace':traces,'metrics':dict(COUNTS)},indent=2,ensure_ascii=False))
+
+if any(r['status']=='FAIL' for r in rows):raise SystemExit(1)

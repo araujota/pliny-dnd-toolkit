@@ -34,6 +34,24 @@ PC_SYNC = {"hp_current":"hp_current", "hp_max":"hp_max", "temp_hp":"temp_hp",
 def json_copy(value):
     return json.loads(json.dumps(value, ensure_ascii=False, allow_nan=False))
 
+def same_json(left, right):
+    """Compare JSON-native data by type and value, ignoring object key order."""
+    if left != right:
+        return False
+    return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(
+        right, sort_keys=True, allow_nan=False)
+
+
+def matches_turn_receipt(receipt, turn_key, expected_revision, operations):
+    """Compare persisted JSON without Python's equivalence of True, 1 and 1.0."""
+    if not isinstance(receipt, dict) or type(expected_revision) is not int:
+        return False
+    expected = dict(turn_key=turn_key, expected_revision=expected_revision,
+                    revision=expected_revision + 1, operations=operations)
+    actual = {key: receipt.get(key) for key in expected}
+    return same_json(actual, expected)
+
+
 def snapshot_digest(data):
     return hashlib.sha256(json.dumps({k:v for k,v in data.items() if k!="state_digest"},sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
 
@@ -148,16 +166,35 @@ def validate_campaign(data):
             if type(hp)is not int or type(maximum)is not int or not 0<=hp<=maximum:raise StateConflict("Invalid persisted HP")
 
 class CampaignRepository:
-    def __init__(self, path: Path | str):
+    def __init__(self, path: Path | str, *, expected_id: str | None = None):
+        self.expected_id = expected_id
         self.path=Path(path)
         self.lock_path=self.path.parent/".locks"/(self.path.name+".lock")
+    def _read_identity(self):
+        if self.expected_id is not None and self.path.is_symlink():
+            raise StateConflict("Campaign selection cannot follow a symbolic link")
+        content = self.path.read_bytes()
+        raw = json.loads(content)
+        if self.expected_id is not None and (not isinstance(raw, dict)
+                                             or raw.get("campaign_id") != self.expected_id):
+            raise StateConflict("Campaign ID does not match the selected file")
+        return content, raw
+
+    def listing_record(self):
+        """Read a single atomic snapshot without migration, binding or config changes."""
+        return self._read_identity()[1]
+
     def _read(self):
-        content=self.path.read_bytes();raw=json.loads(content)
+        content, raw = self._read_identity()
         if raw.get("schema_version")==SCHEMA_VERSION and raw.get("state_digest")!=snapshot_digest(raw):
             raise StateConflict("Campaign file changed outside a committed transaction; preserve the file and reconcile the external edit")
         return content,raw,migrate_campaign(raw)
     def read(self):
-        with _lock(self.lock_path):return self._read()[2]
+        with _lock(self.lock_path):
+            current=self._read()[2]
+            if current.get("retired_transfer"):
+                raise StateConflict("Campaign retired for offline migration")
+            return current
     def create(self, data):
         with _lock(self.lock_path):
             if self.path.exists():raise StateConflict("Campaign already exists")
@@ -175,22 +212,26 @@ class CampaignRepository:
         """
         with _lock(self.lock_path):
             contents,raw,current=self._read()
+            if current.get("retired_transfer"):
+                raise StateConflict("Campaign retired for offline migration")
             if current.get("multiplayer",{}).get("enabled") and not multiplayer:
                 raise StateConflict("Multiplayer is active; use the host connector and sealed decision windows")
             if draft is not None and multiplayer:
                 raise StateConflict("Multiplayer requires explicit committed operations")
             if draft is not None:
-                if baseline is None or json_copy(baseline)!=current:
+                if baseline is None or not same_json(json_copy(baseline), current):
                     raise StateConflict("Campaign changed since local edits; reload and retry the intended mutation")
                 working=json_copy(draft)
             else:working=deepcopy(current)
             result=mutation(working)
             working=json_copy(working)
-            if working.get("campaign_id")!=current.get("campaign_id") or working.get("revision")!=current["revision"] or working.get("schema_version")!=SCHEMA_VERSION:
+            if (working.get("campaign_id") != current.get("campaign_id")
+                    or type(working.get("revision")) is not int or working["revision"] != current["revision"]
+                    or type(working.get("schema_version")) is not int or working["schema_version"] != SCHEMA_VERSION):
                 raise StateConflict("Mutation cannot change campaign identity/schema/revision")
             if working.get("state_digest")!=current.get("state_digest"):raise StateConflict("Mutation cannot change state digest")
             validate_campaign(working)
-            if working!=current or raw.get("schema_version",0)!=SCHEMA_VERSION or "state_digest" not in raw:
+            if not same_json(working, current) or raw.get("schema_version",0)!=SCHEMA_VERSION or "state_digest" not in raw:
                 if raw.get("schema_version",0)!=SCHEMA_VERSION:
                     backup=self.path.parent/".legacy-backups"/(self.path.name+".v0")
                     if backup.exists() and backup.read_bytes()!=contents:

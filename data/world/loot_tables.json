@@ -83,8 +83,10 @@
         "chance_magic": 0.15,
         "magic_rarity_distribution": {
           "common": 0.4,
-          "uncommon": 0.45,
-          "rare": 0.15
+          "uncommon": 0.3,
+          "rare": 0.25,
+          "very_rare": 0.04,
+          "legendary": 0.01
         }
       },
       "gems": {
@@ -403,9 +405,35 @@
         "caculus_brand",
         "ring_of_avidius_cursed"
       ],
-      "price_modifier": 1.2
+      "price_modifier": 1.2,
+      "name": "Italia",
+      "mundane_bias": [
+        "wax_tablets",
+        "bronze_votive_blank",
+        "marble_offcut",
+        "wine_amphora",
+        "olive_oil_jar",
+        "grain_sack",
+        "marble_small"
+      ],
+      "magic_bias": [
+        "lararium_bronze",
+        "papyrus_witness",
+        "magnet_lodestone",
+        "crystal_starlens",
+        "jupiter_iron_ring",
+        "medusa_bronze_shield",
+        "serpent_tooth_pouch",
+        "caculus_brand",
+        "ring_of_avidius_cursed"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "gallia_lugdunensis": {
+      "theme_chance": 0.4,
+      "import_ids": ["amethyst_cup_token", "emerald_of_vitality", "crystal_starlens", "theophrastus_rock"],
+      "import_route": "Game invention for 79 CE. Traders bring portable stones up the Rhone from Massalia to Lugdunum. Petitioners carry them from the altar along petitioners_path. No particular shipment is attested.",
       "trade_goods": [
         "honey_jar",
         "rope_hempen",
@@ -422,9 +450,47 @@
         "druidic_mist_veil",
         "golden_sickle_of_gaul",
         "nemeton_acorn_pendant",
-        "taranis_thunder_ring"
+        "taranis_thunder_ring",
+        "amethyst_cup_token",
+        "emerald_of_vitality",
+        "crystal_starlens",
+        "theophrastus_rock"
       ],
-      "price_modifier": 1.1
+      "price_modifier": 1.1,
+      "name": "Gallia Lugdunensis",
+      "mundane_bias": [
+        "honey_jar",
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "sling"
+      ],
+      "magic_bias": [
+        "oak_vow_torc",
+        "mistletoe_locket",
+        "swallow_stone",
+        "druidic_mist_veil",
+        "golden_sickle_of_gaul",
+        "nemeton_acorn_pendant",
+        "taranis_thunder_ring",
+        "amethyst_cup_token",
+        "emerald_of_vitality",
+        "crystal_starlens",
+        "theophrastus_rock"
+      ],
+      "gem_bias": [
+        "amber_bead",
+        "small_quartz"
+      ],
+      "special_drops": [
+        {
+          "item_id": "golden_sickle_of_gaul",
+          "chance": 0.01,
+          "min_cr": 11
+        }
+      ],
+      "trade_good_price_modifier": 0.9
     },
     "aegyptus": {
       "trade_goods": [
@@ -448,7 +514,40 @@
         "book_of_the_dead_papyrus",
         "isis_knot_bracelet"
       ],
-      "price_modifier": 1.3
+      "price_modifier": 1.3,
+      "name": "Aegyptus",
+      "mundane_bias": [
+        "papyrus_roll",
+        "fine_linen",
+        "glass_bead_string",
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "waterskin"
+      ],
+      "magic_bias": [
+        "faience_ankh",
+        "papyrus_witness",
+        "coral_child_ward",
+        "pearl_of_tides",
+        "nile_sapphire_pendant",
+        "eye_of_horus_amulet",
+        "book_of_the_dead_papyrus",
+        "isis_knot_bracelet"
+      ],
+      "gem_bias": [
+        "emerald_small",
+        "emerald",
+        "semi_precious_glass"
+      ],
+      "special_drops": [
+        {
+          "item_id": "book_of_the_dead_papyrus",
+          "chance": 0.01,
+          "min_cr": 11
+        }
+      ]
     },
     "syria": {
       "trade_goods": [
@@ -469,7 +568,36 @@
         "dove_of_atargatis_statuette",
         "galli_eunuch_dagger"
       ],
-      "price_modifier": 1.2
+      "price_modifier": 1.2,
+      "name": "Syria",
+      "mundane_bias": [
+        "incense",
+        "frankincense_resin",
+        "myrrh_resin",
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger"
+      ],
+      "magic_bias": [
+        "hierapolis_silver_fish",
+        "frankincense_censer",
+        "purple_standard",
+        "sacred_fish_scale",
+        "dove_of_atargatis_statuette",
+        "galli_eunuch_dagger"
+      ],
+      "gem_bias": [
+        "pearl",
+        "semi_precious_glass"
+      ],
+      "special_drops": [
+        {
+          "item_id": "dove_of_atargatis_statuette",
+          "chance": 0.01,
+          "min_cr": 11
+        }
+      ]
     },
     "britannia": {
       "trade_goods": [
@@ -482,7 +610,7 @@
         "dagger",
         "waterskin"
       ],
-      "magic_item_bias": "brittonic_otherworld",
+      "magic_item_bias": "british_game_treasures",
       "magic_item_ids": [
         "sulis_votive_leaf",
         "gagates_seal",
@@ -490,7 +618,36 @@
         "otherworld_apple_branch",
         "mist_thread_spool"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Britannia",
+      "mundane_bias": [
+        "lead_ingot",
+        "jet_bead",
+        "wool_cloth",
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "waterskin"
+      ],
+      "magic_bias": [
+        "sulis_votive_leaf",
+        "gagates_seal",
+        "amber_oath_bead",
+        "otherworld_apple_branch",
+        "mist_thread_spool"
+      ],
+      "gem_bias": [
+        "pearl",
+        "amber_bead"
+      ],
+      "special_drops": [
+        {
+          "item_id": "otherworld_apple_branch",
+          "chance": 0.01,
+          "min_cr": 11
+        }
+      ]
     },
     "hispania_tarraconensis": {
       "trade_goods": [
@@ -512,7 +669,37 @@
         "endovelicus_healing_spring_water",
         "celtiberian_oath_bracelet"
       ],
-      "price_modifier": 1.15
+      "price_modifier": 1.15,
+      "name": "Hispania Tarraconensis",
+      "mundane_bias": [
+        "gold_dust",
+        "cinnabar_pigment",
+        "lead_ingot",
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "sling"
+      ],
+      "magic_bias": [
+        "asturian_gold_nugget",
+        "magnet_lodestone",
+        "gagates_seal",
+        "bandua_warrior_torC",
+        "endovelicus_healing_spring_water",
+        "celtiberian_oath_bracelet"
+      ],
+      "gem_bias": [
+        "small_quartz",
+        "agate_eye"
+      ],
+      "special_drops": [
+        {
+          "item_id": "asturian_gold_nugget",
+          "chance": 0.01,
+          "min_cr": 11
+        }
+      ]
     },
     "asia_minor": {
       "trade_goods": [
@@ -534,7 +721,37 @@
         "pergamon_altar_fragment",
         "golden_fleece_fragment"
       ],
-      "price_modifier": 1.2
+      "price_modifier": 1.2,
+      "name": "Asia Minor",
+      "mundane_bias": [
+        "fine_linen",
+        "purple_dye_lot",
+        "bronze_votive_blank",
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "incense"
+      ],
+      "magic_bias": [
+        "ephesian_bee_seal",
+        "purple_standard",
+        "magnet_lodestone",
+        "artemis_epesia_statuette",
+        "pergamon_altar_fragment",
+        "golden_fleece_fragment"
+      ],
+      "gem_bias": [
+        "agate_eye",
+        "opal"
+      ],
+      "special_drops": [
+        {
+          "item_id": "pergamon_altar_fragment",
+          "chance": 0.01,
+          "min_cr": 11
+        }
+      ]
     },
     "germania_magna": {
       "trade_goods": [
@@ -549,7 +766,21 @@
         "mistletoe_locket",
         "gagates_seal"
       ],
-      "price_modifier": 0.85
+      "price_modifier": 0.85,
+      "name": "Germania Magna",
+      "mundane_bias": [
+        "amber_bead",
+        "furs",
+        "iron_ingot",
+        "honey_jar"
+      ],
+      "magic_bias": [
+        "amber_oath_bead",
+        "mistletoe_locket",
+        "gagates_seal"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "achaea": {
       "trade_goods": [
@@ -574,7 +805,40 @@
         "circe_cup_of_domination",
         "cerberus_tooth_talisman"
       ],
-      "price_modifier": 1.25
+      "price_modifier": 1.25,
+      "name": "Achaea",
+      "mundane_bias": [
+        "olive_oil_jar",
+        "rope_hempen",
+        "torch",
+        "rations",
+        "dagger",
+        "olive_oil"
+      ],
+      "magic_bias": [
+        "asclepian_staff",
+        "torpedo_glass",
+        "amethyst_cup_token",
+        "sapphire_of_divine_favor",
+        "laurel_of_delphi_crown",
+        "eleusinian_mystery_key",
+        "theophrastus_rock",
+        "prometheus_fire_starter",
+        "minotaur_labyrinth_key",
+        "circe_cup_of_domination",
+        "cerberus_tooth_talisman"
+      ],
+      "gem_bias": [
+        "agate_eye",
+        "small_quartz"
+      ],
+      "special_drops": [
+        {
+          "item_id": "cerberus_tooth_talisman",
+          "chance": 0.01,
+          "min_cr": 17
+        }
+      ]
     },
     "gallia_narbonensis": {
       "trade_goods": [
@@ -587,7 +851,21 @@
         "purple_standard",
         "mistletoe_locket"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Gallia Narbonensis",
+      "mundane_bias": [
+        "wine_amphora",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "massaliot_anchor",
+        "purple_standard",
+        "mistletoe_locket"
+      ],
+      "gem_bias": [],
+      "special_drops": [],
+      "trade_good_price_modifier": 0.9
     },
     "gallia_belgica": {
       "trade_goods": [
@@ -600,7 +878,21 @@
         "amber_oath_bead",
         "mistletoe_locket"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Gallia Belgica",
+      "mundane_bias": [
+        "salt_cake",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "cavalry_votive",
+        "amber_oath_bead",
+        "mistletoe_locket"
+      ],
+      "gem_bias": [],
+      "special_drops": [],
+      "trade_good_price_modifier": 0.9
     },
     "gallia_aquitania": {
       "trade_goods": [
@@ -613,7 +905,21 @@
         "mistletoe_locket",
         "gagates_seal"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Gallia Aquitania",
+      "mundane_bias": [
+        "wool_cloth",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "spring_votive",
+        "mistletoe_locket",
+        "gagates_seal"
+      ],
+      "gem_bias": [],
+      "special_drops": [],
+      "trade_good_price_modifier": 0.9
     },
     "hispania_lusitania": {
       "trade_goods": [
@@ -626,7 +932,20 @@
         "gagates_seal",
         "pearl_of_tides"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Hispania Lusitania",
+      "mundane_bias": [
+        "iron_ingot",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "endovelicus_votive",
+        "gagates_seal",
+        "pearl_of_tides"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "africa_proconsularis": {
       "trade_goods": [
@@ -641,7 +960,22 @@
         "purple_standard",
         "coral_child_ward"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Africa Proconsularis",
+      "mundane_bias": [
+        "grain_sack",
+        "fish_sauce_jar",
+        "glass_bead_string",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "caelestis_crescent",
+        "purple_standard",
+        "coral_child_ward"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "iudaea": {
       "trade_goods": [
@@ -654,7 +988,20 @@
         "papyrus_witness",
         "crystal_starlens"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Iudaea",
+      "mundane_bias": [
+        "olive_oil_jar",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "sealed_memory_tablet",
+        "papyrus_witness",
+        "crystal_starlens"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "germania_inferior": {
       "trade_goods": [
@@ -667,7 +1014,20 @@
         "amber_oath_bead",
         "mistletoe_locket"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Germania Inferior",
+      "mundane_bias": [
+        "wool_cloth",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "rhine_river_offering",
+        "amber_oath_bead",
+        "mistletoe_locket"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "mauretania_tingitana": {
       "trade_goods": [
@@ -680,7 +1040,20 @@
         "coral_child_ward",
         "pearl_of_tides"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Mauretania Tingitana",
+      "mundane_bias": [
+        "olive_oil_jar",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "pillars_stone",
+        "coral_child_ward",
+        "pearl_of_tides"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "numidia": {
       "trade_goods": [
@@ -693,7 +1066,20 @@
         "amethyst_cup_token",
         "gagates_seal"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Numidia",
+      "mundane_bias": [
+        "furs",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "lion_votive_claw",
+        "amethyst_cup_token",
+        "gagates_seal"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "africa_byzacium": {
       "trade_goods": [
@@ -706,7 +1092,20 @@
         "purple_standard",
         "coral_child_ward"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Africa Byzacium",
+      "mundane_bias": [
+        "olive_oil_jar",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "terracotta_harvest_lamp",
+        "purple_standard",
+        "coral_child_ward"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "cyrenaica": {
       "trade_goods": [
@@ -719,7 +1118,20 @@
         "amethyst_cup_token",
         "crystal_starlens"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Cyrenaica",
+      "mundane_bias": [
+        "olive_oil_jar",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "silphium_impression",
+        "amethyst_cup_token",
+        "crystal_starlens"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "bithynia": {
       "trade_goods": [
@@ -732,7 +1144,20 @@
         "remora_votive",
         "torpedo_glass"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Bithynia",
+      "mundane_bias": [
+        "timber_bundle",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "propontis_pilot_charm",
+        "remora_votive",
+        "torpedo_glass"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "galatia": {
       "trade_goods": [
@@ -745,7 +1170,20 @@
         "magnet_lodestone",
         "mistletoe_locket"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Galatia",
+      "mundane_bias": [
+        "wool_cloth",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "pessinus_black_pebble",
+        "magnet_lodestone",
+        "mistletoe_locket"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "cappadocia": {
       "trade_goods": [
@@ -758,7 +1196,20 @@
         "gagates_seal",
         "crystal_starlens"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Cappadocia",
+      "mundane_bias": [
+        "salt_cake",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "comana_votive_disk",
+        "gagates_seal",
+        "crystal_starlens"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "armenia_minor": {
       "trade_goods": [
@@ -771,7 +1222,20 @@
         "crystal_starlens",
         "magnet_lodestone"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Armenia Minor",
+      "mundane_bias": [
+        "horse_tack",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "anahit_silver_rosette",
+        "crystal_starlens",
+        "magnet_lodestone"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "mesopotamia_rome": {
       "trade_goods": [
@@ -784,7 +1248,20 @@
         "papyrus_witness",
         "frankincense_censer"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Mesopotamia Rome",
+      "mundane_bias": [
+        "reed_mat",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "star_calendar_tablet",
+        "papyrus_witness",
+        "frankincense_censer"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "parthia_core": {
       "trade_goods": [
@@ -797,7 +1274,20 @@
         "crystal_starlens",
         "frankincense_censer"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Parthia Core",
+      "mundane_bias": [
+        "horse_tack",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "mithra_oath_seal",
+        "crystal_starlens",
+        "frankincense_censer"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "sarmatia": {
       "trade_goods": [
@@ -810,7 +1300,20 @@
         "amber_oath_bead",
         "magnet_lodestone"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Sarmatia",
+      "mundane_bias": [
+        "horse_tack",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "steppe_stag_plaque",
+        "amber_oath_bead",
+        "magnet_lodestone"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "india_trade": {
       "trade_goods": [
@@ -825,7 +1328,22 @@
         "pearl_of_tides",
         "frankincense_censer"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "India Trade",
+      "mundane_bias": [
+        "pepper_pouch",
+        "myrrh_resin",
+        "rock_crystal",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "yaksha_votive",
+        "pearl_of_tides",
+        "frankincense_censer"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "serica_trade": {
       "trade_goods": [
@@ -840,7 +1358,22 @@
         "crystal_starlens",
         "amber_oath_bead"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Serica Trade",
+      "mundane_bias": [
+        "silk_bolt",
+        "glass_bead_string",
+        "rock_crystal",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "han_bronze_mirror",
+        "crystal_starlens",
+        "amber_oath_bead"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "aethiopia_kush": {
       "trade_goods": [
@@ -855,7 +1388,22 @@
         "coral_child_ward",
         "frankincense_censer"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Aethiopia Kush",
+      "mundane_bias": [
+        "sorghum_sack",
+        "glass_bead_string",
+        "frankincense_resin",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "meroitic_lion_plaque",
+        "coral_child_ward",
+        "frankincense_censer"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "insularum_graeciae": {
       "trade_goods": [
@@ -871,7 +1419,23 @@
         "torpedo_glass",
         "pearl_of_tides"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Insularum Graeciae",
+      "mundane_bias": [
+        "wine_amphora",
+        "coral_bead",
+        "fish_sauce_jar",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "delian_votive_dolphin",
+        "remora_votive",
+        "torpedo_glass",
+        "pearl_of_tides"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     },
     "magna_graecia": {
       "trade_goods": [
@@ -887,7 +1451,30 @@
         "torpedo_glass",
         "coral_child_ward"
       ],
-      "price_modifier": 1.0
+      "price_modifier": 1.0,
+      "name": "Magna Graecia",
+      "mundane_bias": [
+        "fish_sauce_jar",
+        "purple_dye_lot",
+        "coral_bead",
+        "rations",
+        "rope_hempen"
+      ],
+      "magic_bias": [
+        "locrian_votive_tablet",
+        "remora_votive",
+        "torpedo_glass",
+        "coral_child_ward"
+      ],
+      "gem_bias": [],
+      "special_drops": []
     }
+  },
+  "default_magic_rarity_distribution": {
+    "common": 0.5,
+    "uncommon": 0.3,
+    "rare": 0.15,
+    "very_rare": 0.04,
+    "legendary": 0.01
   }
 }

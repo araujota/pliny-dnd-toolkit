@@ -167,7 +167,7 @@ def test_all_authored_actions_enter_shared_combat_and_replay_receipts():
             assert restored.actor("hero").hp_current==receipt["hp_after"]
             with pytest.raises(ValueError): restored.action("exercise","action2",id,"hero",action_id,distance_ft=spec["range_ft"])
             executed+=1
-    assert executed==133
+    assert executed==263
 
 
 @pytest.fixture

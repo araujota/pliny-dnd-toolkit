@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change dm-engine-phase1-core. Update Purpose after archive.
+Reconstruct a campaign from a saved snapshot and subsequent events so that retries and recovery reproduce committed outcomes.
 
 ## Requirements
 

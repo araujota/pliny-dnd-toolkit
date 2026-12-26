@@ -76,6 +76,8 @@ class CampaignStateTracker:
         old_hp = char.get('hp_current', 0)
         max_hp = char.get('hp_max', 0)
         
+        if char.get("is_dead") or char.get("wild_shape"):
+            raise ValueError("Cannot change dead or transformed HP through the tracker")
         if type(new_hp)is not int:raise ValueError("HP must be an integer")
         # Clamp HP
         new_hp = max(0, min(new_hp, max_hp))
@@ -95,6 +97,8 @@ class CampaignStateTracker:
                 char['damage_history'] = []
             char['damage_history'].append(damage_event)
         
+        if new_hp>0:
+            char.update(is_stable=False,death_save_successes=0,death_save_failures=0)
         char['hp_current'] = new_hp
         self._save_campaign()
         
@@ -113,11 +117,15 @@ class CampaignStateTracker:
         if not char:
             return {"error": f"Character {character_id} not found"}
         
+        if char.get("is_dead") or char.get("wild_shape"):
+            raise ValueError("Cannot change dead or transformed HP through the tracker")
         if type(amount)is not int or amount<0:raise ValueError("Healing must be a nonnegative integer")
         old_hp = char.get('hp_current', 0)
         max_hp = char.get('hp_max', 0)
         
         new_hp = min(old_hp + amount, max_hp)
+        if new_hp>0:
+            char.update(is_stable=False,death_save_successes=0,death_save_failures=0)
         char['hp_current'] = new_hp
         self._save_campaign()
         

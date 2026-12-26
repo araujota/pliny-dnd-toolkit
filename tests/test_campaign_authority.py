@@ -109,7 +109,12 @@ def test_victory_awards_once_then_level_up_from_real_earned_xp(m):
     assert n.apply_level_up('lv2')['already_applied'];n=reopen(n);assert n.active_character['character_level']==2 and not n.active_character['xp_tracker']['pending_level_up']
     n.award_xp('next',2400,'Completed arc');assert n.active_character['xp_tracker']['level']==4
     with pytest.raises(ValueError):n.apply_level_up('lv4')
-    r=n.apply_level_up('lv4',subclass_id='champion',ability_increases={'strength':2});assert r['new_level']==4 and r['subclass_id']=='champion'
+    assert n.advancement(pid)["eligible_levels"]==[3,4]
+    r=n.apply_level_up("lv3",subclass_id="champion")
+    assert r["new_level"]==3 and r["pending_level_up"]
+    assert n.advancement(pid)["ability_points"]==2
+    with pytest.raises(ValueError):n.apply_level_up("lv4")
+    r=n.apply_level_up('lv4',ability_increases={'strength':2});assert r['new_level']==4 and r['subclass_id']=='champion'
     assert n.get_mechanical_actor(pid)['level']==4 and n.get_mechanical_actor(pid)['subclass_id']=='champion'
 
 def test_projection_alias_ammo_equipment_and_story(m):

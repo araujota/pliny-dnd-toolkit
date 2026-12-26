@@ -29,6 +29,15 @@ POINT_BUY_COSTS = {
 STANDARD_ARRAY = [15, 14, 13, 12, 10, 8]
 
 
+# The catalog uses Latin plurals. Unmapped IDs match progression.json directly.
+ANCESTRY_KEYS = {"aegyptii":"egyptian", "graeci":"greek", "romani":"roman",
+                 "aegyptia":"egyptian", "gaul":"galli"}
+ZERO_BONUS_ANCESTRIES = frozenset("""
+    belgae blemmyes britanni cynocephali empusae etrusci germani gymnosophistae
+    lamiae latini monopyres myrmidons parthi samnites sarmatae sciapodes
+""".split())
+
+
 class AbilityScoreAllocator:
     """Handles ability score allocation for character creation."""
     
@@ -56,7 +65,7 @@ class AbilityScoreAllocator:
             Dict mapping ability names to bonus values
         """
         racial_traits = self.progression_data.get('racial_traits', {})
-        race_data = racial_traits.get(race, {})
+        race_data = racial_traits.get(ANCESTRY_KEYS.get(race, race), {})
         return race_data.get('ability_scores', {})
     
     def get_class_bonuses(self, class_id: str) -> Dict[str, int]:

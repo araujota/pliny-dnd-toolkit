@@ -138,8 +138,8 @@
       "historical_context": "Spoken along trade networks: tin_routes, atlantic_trade."
     },
     "aegyptiaca": {
-      "display_name": "Egyptian (Hieroglyphic/Demotic/Coptic)",
-      "script": "Hieroglyphic (𓂾𓈖𓆑), Demotic (ⴰⵢⵓⵔ), Coptic (ⲁⲃⲃⲁ)",
+      "display_name": "Egyptian (Hieroglyphic/Hieratic/Demotic)",
+      "script": "Hieroglyphic, Hieratic, Demotic",
       "difficulty": "exotic",
       "cultures": [
         "aegyptii",
@@ -150,7 +150,7 @@
         "aethiopia_kush"
       ],
       "sample_text": "𓂾𓈖𓆑 (nfr — 'good/beautiful'), 𓉔𓅱𓃭 (pr-ꜥꜣ 'great house/pharaoh')",
-      "flavor": "The ancient language of Egypt; hieroglyphic for religious texts, Demotic for administration, Coptic (ancestor) for late period.",
+      "flavor": "Distinguish monumental hieroglyphs, hieratic manuscripts and Demotic documents. Literacy in each script is tracked separately.",
       "historical_context": "Spoken along trade networks: incense_route, red_sea_routes, nile_trade."
     },
     "aramaica": {

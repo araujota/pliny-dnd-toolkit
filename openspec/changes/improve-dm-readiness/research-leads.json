@@ -1,0 +1,199 @@
+{
+  "status": "Superseded prose for research only. Do not use as campaign evidence.",
+  "regions": {
+    "gallia_narbonensis": {
+      "historical_baseline": "Narbo is a Mediterranean colony and commercial hinge on the Via Domitia; Greek Massalia and Roman settlements coexist with local kinship networks.",
+      "daily_life": "Amphora seals, vintners' ledgers, river tolls and veterans' land grants tell different stories of who owns a field.",
+      "religion_and_myth": "Local springs and grove sanctuaries coexist with Roman cult and Greek traditions; do not assume all Celts worship an identical pantheon."
+    },
+    "gallia_lugdunensis": {
+      "historical_baseline": "Lugdunum is an imperial administrative and cult center at the confluence; the three Gauls convene there, but countryside loyalties vary.",
+      "daily_life": "A river boat carries ceramic vessels and letters; petitioners crowd the sanctuary altar while smiths fill market stalls.",
+      "religion_and_myth": "Pliny describes Druids gathering oak mistletoe; treat his account of ritual and Roman repression as outsider testimony. A sacred grove is a place of law and memory in the game."
+    },
+    "gallia_belgica": {
+      "historical_baseline": "The aftermath of the Batavian revolt remains fresh along the northern frontier; trade and military recruitment continue across boundaries.",
+      "daily_life": "Salt, wool, leather and ferry traffic pass through towns and marshes. A veteran may speak several languages and still lack local standing.",
+      "religion_and_myth": "Healing water, ancestors and local horse cults are safer anchors than assuming a single Belgic religion. Epona's cult is known from Roman-era evidence; exact village practices are game invention."
+    },
+    "gallia_aquitania": {
+      "historical_baseline": "The Garonne basin and Pyrenean approaches encompass culturally distinct communities; Aquitanian and Celtic names coexist with Roman administration.",
+      "daily_life": "Timber rafting, livestock, vineyards and mountain paths create pockets of prosperity far from colonial forums.",
+      "religion_and_myth": "Mountain and spring dedications suggest local sacred landscapes; the particular guardian in this setting is invented rather than a reconstructed cult."
+    },
+    "italia": {
+      "historical_baseline": "Rome and Campania: Flavian power rests on army, tax and patronage after the civil wars of 69; the new amphitheatre is under construction, not yet inaugurated.",
+      "daily_life": "A client queues at dawn with a wax tablet. In Pompeii a baker pays an oil supplier in small bronze; Misenum's fleet watches the bay.",
+      "religion_and_myth": "Lares and Penates receive household offerings; Cumae's Sibyl belongs to legendary memory, not a routine public oracle. Vulcan and the earth's subterranean fire are distinct ways to interpret tremors."
+    },
+    "hispania_tarraconensis": {
+      "historical_baseline": "The huge eastern and northern province contains former Celtiberian and Cantabrian communities; mines and roads bind the interior to the coast. Vespasian's grant of Latin rights does not make everyone a Roman citizen.",
+      "daily_life": "A mining supervisor checks wax-stamped baskets of ore; at Tarraco, shippers bargain over freight and legal standing.",
+      "religion_and_myth": "Local spring and warrior dedications coexist with Roman deities; Pliny's criticism of greed shapes a landscape of wounded mountains."
+    },
+    "hispania_lusitania": {
+      "historical_baseline": "Emerita Augusta is a veteran colony; western hill communities and estates live with the memory of conquest, not perpetual rebellion.",
+      "daily_life": "Oak pasture, livestock, grain and metalwork; roads lead toward the Atlantic and the Tagus.",
+      "religion_and_myth": "Local gods such as Endovelicus are known epigraphically in the Roman period; healing and underworld aspects are interpretation, not a fixed dogma."
+    },
+    "britannia": {
+      "historical_baseline": "Agricola is governing Britain by this period; forts and local leaders negotiate uneven Roman control. Northern lands are contested, not settled.",
+      "daily_life": "A road passes farmsteads, military supply yards and a wet crossing. Lead and tin move through different networks; interpreters earn their keep.",
+      "religion_and_myth": "Sacred water and grove traditions coexist with new dedications to Roman gods. Later Welsh Arthurian and Annwn literature is not first-century testimony."
+    },
+    "germania_magna": {
+      "historical_baseline": "Beyond Roman Rhine garrisons, many communities and confederations have different relationships to Rome. Captives, envoys and trade cross the river.",
+      "daily_life": "Amber, hides, livestock and imported metal circulate through gift and trade; a household's winter stores matter as much as chiefs.",
+      "religion_and_myth": "Tacitus later reports sacred groves, divination and Nerthus' cult; use these cautiously, not medieval Norse gods or pan-Germanic doctrines."
+    },
+    "germania_inferior": {
+      "historical_baseline": "Use this state as a geographic lower-Rhine district: formal provincial organization is later. The Batavian conflict's aftermath shapes auxiliary recruitment and local trust.",
+      "daily_life": "River barges, clay kilns, forts, tolls and grain depots crowd damp lowlands.",
+      "religion_and_myth": "Local river and maternal divinities coexist with legionary cult; exact sanctuary traditions must be distinguished from later finds."
+    },
+    "mauretania_tingitana": {
+      "historical_baseline": "Tingis and Volubilis connect Roman administration with local Mauri networks; coastal trade and inland autonomy are not the same thing.",
+      "daily_life": "Oil, fish products, livestock and leather are carried along ridges and roads. Atlantic fog can isolate a caravan.",
+      "religion_and_myth": "Local and Punic/Roman cults overlap; Greek stories of Heracles and Antaeus locate wonder near the far west, not a universal Maurian belief."
+    },
+    "numidia": {
+      "historical_baseline": "Numidia in 79 is a geographic and military district, not the later separate province; cities and estates coexist with communities of the interior.",
+      "daily_life": "Pastoral routes, water agreements, grain markets and the legionary network cut across the high plains.",
+      "religion_and_myth": "Local sacred places and Punic/Roman cults survive conquest; lions are real animals and also symbols of power."
+    },
+    "africa_proconsularis": {
+      "historical_baseline": "Carthage is a major Roman colonial and agricultural center; Punic speech and traditions survive beside Latin institutions.",
+      "daily_life": "Estate accounts measure grain, olives and tenant obligations; ships depart for Rome while potters sell stamped lamps.",
+      "religion_and_myth": "Baal Hammon and Tanit have Roman-period transformations, including Saturn and Caelestis; not interchangeable in every household."
+    },
+    "africa_byzacium": {
+      "historical_baseline": "Byzacium is a fertile district of Africa Proconsularis, not an independent Byzacena province in 79.",
+      "daily_life": "Tilled fields, estates, olive mills and ports form a landscape of labor and surplus. A tenant's rent may consume most of a poor harvest.",
+      "religion_and_myth": "Fertility and harvest cults are locally varied; the invented genius of a mill responds to broken sharing customs."
+    },
+    "cyrenaica": {
+      "historical_baseline": "Cyrene belongs to the province of Crete and Cyrenaica; Greek civic traditions meet African hinterlands. Silphium is a famous but declining or lost commodity, not a common herb.",
+      "daily_life": "Highland pasture, olive cultivation and port trade feed cities; alleged silphium samples command dangerous prices.",
+      "religion_and_myth": "Apollo's sanctuary and Libyan traditions coexist; merchants can fraudulently market wonders under the city's reputation."
+    },
+    "aethiopia_kush": {
+      "historical_baseline": "Kush is independent, centered on Meroe. Greco-Roman Aethiopia is a broad outsider term, not a direct synonym for either the modern country or all Kushite lands.",
+      "daily_life": "Nile traffic, ironworking, sorghum, temple complexes and long-distance luxury trade define river towns.",
+      "religion_and_myth": "Apedemak is a specifically Kushite lion-associated god; Amun has a distinct royal cult. Pliny's monstrous peoples are reports, never descriptions of actual Kushites."
+    },
+    "iudaea": {
+      "historical_baseline": "Jerusalem's Temple was destroyed in 70; displaced families, surviving communities, troops and tax officials live with the consequences. Do not present later rabbinic institutions as already uniform.",
+      "daily_life": "Aramaic and Greek documents, oil jars, stone vessels and family burial caves; disputes about land and taxes are deeply personal.",
+      "religion_and_myth": "Jewish monotheistic communities are not a polytheistic patron roster; angels and demons appear in diverse Second Temple literary traditions, not universal beliefs."
+    },
+    "syria": {
+      "historical_baseline": "Antioch anchors the Roman province; Palmyrene merchants and local cities navigate trade between empires; the Nabataean kingdom remains independent.",
+      "daily_life": "Aramaic and Greek contracts, camel loads, textiles, incense and water rights; merchants hire translators and guards.",
+      "religion_and_myth": "Atargatis at Hierapolis and local forms of Hadad/Zeus; Palmyrene Bel and other gods have distinct cults and local identities."
+    },
+    "asia_minor": {
+      "historical_baseline": "The province of Asia is a network of wealthy Greek-speaking cities governed within the imperial order; competition for honors, festivals and benefactors matters.",
+      "daily_life": "Ephesus' harbor, Pergamene craftsmen, inscriptions honoring donors, market associations and rural sanctuaries.",
+      "religion_and_myth": "Artemis of Ephesus is not simply the huntress of mainland poetry; the city's distinctive image and temple are civic as well as religious."
+    },
+    "bithynia": {
+      "historical_baseline": "Bithynia and Pontus is a Black Sea and Propontis province; Nicomedia and Nicaea are rival urban centers. Mountain routes connect to inland traders.",
+      "daily_life": "Wood, shipping, fish and council accounts matter; a storm can interrupt provincial petitions and food.",
+      "religion_and_myth": "Local Zeus, river deities and Greek sanctuary cults have long histories; the Black Sea stories of dangerous straits survive among pilots."
+    },
+    "galatia": {
+      "historical_baseline": "Galatia is a Roman inland province whose Celtic-derived elites, Phrygian neighbors and Greek cities form varied communities.",
+      "daily_life": "Sheep, grain, caravan stations and temple estates share a rough plateau; Ancyra is a civic center with imperial monuments.",
+      "religion_and_myth": "Anatolian Mother cults and local syncretisms coexist with Galatian identities. The goddess at Pessinus is not a generic forest druid."
+    },
+    "cappadocia": {
+      "historical_baseline": "Annexed Cappadocia is an important Roman eastern command, with a military network and long-established inland temple communities.",
+      "daily_life": "Highland herds, trade roads, stone cisterns and mountain passes; snow delays news from the Euphrates.",
+      "religion_and_myth": "At Comana, Ma is a local powerful goddess, associated with martial rites in Greek accounts. Argaeus is a mountain with its own mythic presence."
+    },
+    "armenia_minor": {
+      "historical_baseline": "Lesser Armenia belongs to the shifting Roman frontier system; distinguish it from Greater Armenia, where Tiridates' kingship was recognized under Nero.",
+      "daily_life": "Horses, mountain roads, snow, river fords and diplomatic missions; news arrives slowly across competing jurisdictions.",
+      "religion_and_myth": "Anahit and Iranian-Armenian religious traditions are attested in ancient accounts, but local practices are unevenly known. The setting's guardian is fictional."
+    },
+    "mesopotamia_rome": {
+      "historical_baseline": "Name retained as game map ID only: Mesopotamia is not a Roman province in 79. Parthian, local and client rulers govern much of the territory; Roman influence lies along the western frontier.",
+      "daily_life": "Irrigation, reed boats, clay records, caravans and shifting tolls distinguish river settlements and cities.",
+      "religion_and_myth": "Babylonian astral learning and local cults persist alongside Iranian and Greek influences; avoid depicting all inhabitants as magi."
+    },
+    "parthia_core": {
+      "historical_baseline": "The Arsacid kingdom is an independent peer rival to Rome: elite houses, royal cities, local dynasts and long-distance merchants, not a monolithic Persian province.",
+      "daily_life": "Horse equipment, stamped coin, caravans and city-based crafts; languages and scripts vary.",
+      "religion_and_myth": "Iranian traditions of oath, water and fire coexist with local cults. Mithra is an Iranian figure, not simply the later Roman initiatory Mithras."
+    },
+    "sarmatia": {
+      "historical_baseline": "Steppe communities north of the Black Sea and Danube are mobile and varied; Alans, Iazyges and Roxolani belong to the wider Sarmatian world, not one kingdom.",
+      "daily_life": "Herds, mounted travel, exchange with Greek ports and seasonal camps; burial mounds are family memorials, not empty loot.",
+      "religion_and_myth": "Steppe animal motifs and older Greek reports of Scythian ritual are evidence, not a complete Sarmatian pantheon. A mound guardian is game fiction."
+    },
+    "india_trade": {
+      "historical_baseline": "Pliny knows India through reports and commerce; the game map represents several distant polities and ports, not a Roman district or a single state.",
+      "daily_life": "Monsoon-dependent shipping, pepper, cotton, ivory, pearls and local tolls; Barygaza and Muziris have distinct trade routes.",
+      "religion_and_myth": "Yakshas, nagas and Buddhist stupa culture have early material evidence alongside other contemporary Indian traditions. Treat sacred guardians as beings capable of negotiation."
+    },
+    "serica_trade": {
+      "historical_baseline": "Serica is Pliny's distant exonym, not an accurate survey of China. Eastern Han is a powerful independent empire; intermediaries carry silk west. Direct Roman officials in Han cities are not routine.",
+      "daily_life": "Silk bolts, lacquer, bronze mirrors and jade move through chains of traders; knowledge beyond the exchange frontier is fragmentary.",
+      "religion_and_myth": "Han immortality beliefs and Xiwangmu are locally rooted; later iconography is useful as a marked comparator, not proof of a specific 79 ritual."
+    },
+    "aegyptus": {
+      "historical_baseline": "Egypt is administered by a prefect; Alexandria links Nile grain, desert roads and Red Sea shipping. Temple personnel and villages have distinct obligations and identities.",
+      "daily_life": "Papyri record taxes, petitions and leases; scribes switch Greek and Demotic. Granaries, canals and animal cult centers matter more than deserted pyramids.",
+      "religion_and_myth": "Isis, Sarapis, Horus and local temple gods remain living cults. A sacred animal is not an automatic enemy."
+    },
+    "achaea": {
+      "historical_baseline": "Corinth is a Roman colony with a Greek hinterland; Athens retains prestige and Delphi a famous sanctuary. Provincial elites and city councils are active.",
+      "daily_life": "Isthmian traffic, olive presses, gymnasia, public water and festival crowds provide adventure sites.",
+      "religion_and_myth": "Apollo, Athena, Asclepius, Demeter and local heroes have distinct sanctuaries. Oracles do not resolve every question unambiguously."
+    },
+    "insularum_graeciae": {
+      "historical_baseline": "This is a gameplay area, not one province; Crete has links to Cyrenaica, while other Aegean islands have distinct civic and provincial affiliations.",
+      "daily_life": "Fishing, wine jars, small harbors, sailors waiting on winds and sanctuaries dedicated by seafarers.",
+      "religion_and_myth": "Cretan Minotaur tales, Delian Apollo, island nymphs and Poseidon belong to different places; do not turn every island into a labyrinth."
+    },
+    "magna_graecia": {
+      "historical_baseline": "Greek-founded cities of southern Italy retain layered identities within Roman Italy; use this as a cultural map, not a separate province.",
+      "daily_life": "Southern ports, fisheries, oil presses, Greek inscriptions and Latin administration intermix; sailors weigh the risk of narrow straits.",
+      "religion_and_myth": "Scylla and Charybdis are poetic hazards near the strait, while local hero and Persephone cults retain their own histories."
+    }
+  },
+  "places": {
+    "delphi_apollo": "Ancient oracle, local sanctuary officials and visitors with questions.",
+    "alexandria_serapeum": "Hellenistic sanctuary of Sarapis; exact individual buildings and practices depend on date.",
+    "meroe": "Royal cemeteries, ironworking, temple life and independent rulers; local customs must respect Kushite agency.",
+    "hadrumetum": "Agricultural export and coastal traffic in the Byzacium district.",
+    "carthago": "Imperial grain routes and Punic cultural continuity, craftsmen, merchants and estates.",
+    "euphrates_pass": "Routes between Roman commands and Armenian lands, with varied authority; not a single historical town.",
+    "ephesus_artemision": "Famous sanctuary and civic identity; artisans and visitors travel here.",
+    "nicomedia": "Propontis transport, public works and rivalry among cities.",
+    "aquae_sulis": "Early Roman sanctuary development; later inscriptions give valuable but retrospective cult evidence.",
+    "cappadocian_comana": "Ma's sanctuary known from Strabo; local ritual details should not be overgeneralized.",
+    "cyrene_apollo": "Greek civic religion, cult and mountain landscape.",
+    "pessinus": "Long-established Anatolian Mother sanctuary traditions, local and imperial relationships.",
+    "burdigala": "Garonne trade, craftsmen and hinterland links; avoid assuming later city grandeur.",
+    "durocortorum": "Remi city, roads, market traffic and Roman relationships in the north.",
+    "lugudunum_altar": "Gathering place near Lugdunum for representatives of the three Gauls and provincial civic ceremony.",
+    "narbo_martius": "Road and maritime trade, amphorae, civic magistrates and the Via Domitia.",
+    "noviomagus": "Batavian and Roman military connections; reconstruction following 69-70 varies by settlement.",
+    "rhine_east_bank": "Communities east of the Rhine and their exchanges with imperial garrisons; map is not a single state.",
+    "emerita_augusta": "Bridge, settlement and regional administration in former conquest country.",
+    "las_medulas": "Roman exploitation of northwestern Hispania and water-intensive mining. The workings' exact 79 state varies by place.",
+    "barygaza": "Periplus describes an important port with challenging approaches, pilotage and inland trade.",
+    "delos": "A famous sacred island with changing fortunes since the late Republic; not every former market is still busy.",
+    "misenum": "Fleet supply yards and offices, crews, shipwrights and official orders; Pliny serves as prefect of the fleet at the end of his life.",
+    "caesarea_maritima": "Roman administration alongside varied local communities, shipping and legal disputes.",
+    "locri": "Southern Italian landscape with local Persephone votive traditions and Roman political incorporation.",
+    "volubilis": "Roman municipal life mixed with local hinterland commerce and agriculture.",
+    "harran": "Crossroads associated with the moon cult; eastern political allegiances are complex.",
+    "theveste": "Roads and military supply in the high plains; later urban features should not be assumed.",
+    "ctesiphon": "Tigris corridor alongside Seleucia; royal, commercial and diplomatic traffic.",
+    "borysthenes_routes": "Greek coastal and inland steppe interactions; seasonal camps and varied political groups.",
+    "han_western_routes": "Silk and other goods circulate through many intermediary states and merchants; Roman labels are imprecise.",
+    "palmyra_bel": "A monumental local sanctuary consecrated in the first century; religion and civic commerce coexist."
+  }
+}

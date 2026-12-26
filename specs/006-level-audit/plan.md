@@ -1,0 +1,2 @@
+# Evidence
+Compare progression history on GitHub (8ce2ac1 and 2ee54c5), current data and campaign advancement. Use the 2014 Basic Rules class table as context for separating universal growth from class-specific benefits. Exercise synthetic roster rows with sufficient XP. Record eligibility, action changes, magic and workshop access, and exceptions requiring manual review. Test resource stacking and actual level 20 behavior. No live saves.

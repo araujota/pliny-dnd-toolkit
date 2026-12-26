@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change dm-engine-phase1-core. Update Purpose after archive.
+Resolve game rules with typed, repeatable results that a narrator can explain without changing the underlying roll.
 
 ## Requirements
 

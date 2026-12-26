@@ -8,16 +8,19 @@ spent actions/slots/ammunition, lifecycle events, and loot claims.
 
 ## Creature profiles
 
-All 90 creatures have a documented strength rationale, three rank variants
-(270 stat blocks), an encounter-level range, separate recommended party-level
+All 156 creatures have a documented strength rationale, three rank variants
+(468 stat blocks), an encounter-level range, separate recommended party-level
 range, base and variant CR estimates, HP/AC/ability ranges, movement modes,
 known actions, defenses, XP estimate, and loot tier. These are historical-
 fantasy game estimates, not zoological/historical measurements or exact
 certified D&D CRs. A creature's encounter level is a threat-band label, not a
 class level. Named people have actual class levels instead.
 
-The catalog contains 133 typed creature actions: basic attack rolls plus
-27 bounded saving-throw signature abilities. The original mythic ability
+The catalog contains 263 typed creature actions, comprising 172 attack rolls
+and 91 bounded saving-throw abilities. The [regional casting guide](../.agents/skills/pliny-dm/references/magic.md)
+explains how a player can spend an action to prevent a regional signature
+by exploiting its established weakness. The [regional index](../openspec/changes/expand-regional-magic-and-beasts/README.md)
+links the clues and nonviolent approaches to their sources. The original mythic ability
 descriptions are also retained and clearly labeled narrator-only when they
 lack a typed implementation. Signature abilities are generally single-target,
 once per encounter adaptations. The catoblepas/gorgon gaze isn't automatic

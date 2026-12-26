@@ -21,18 +21,30 @@
         "mercator"
       ],
       "weapons": [
-        "gladius",
-        "spatha",
-        "hasta",
-        "pilum"
+        "work_italia_guard",
+        "work_italia_knife",
+        "work_italia_ranged"
       ],
       "armor": [
-        "lorica_segmentata",
-        "lorica_hamata",
-        "leather_armor"
+        "work_italia_coat",
+        "work_italia_reinforced"
       ],
-      "shield": "scutum",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_italia_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "gladius",
+          "spatha",
+          "hasta",
+          "pilum"
+        ],
+        "armor": [
+          "lorica_segmentata",
+          "lorica_hamata",
+          "leather_armor"
+        ],
+        "shield": "scutum"
+      }
     },
     "gallia_narbonensis": {
       "name_pool": [
@@ -51,16 +63,27 @@
         "artifex"
       ],
       "weapons": [
-        "spatha",
-        "hasta",
-        "gladius"
+        "work_gallia_narbonensis_guard",
+        "work_gallia_narbonensis_knife",
+        "work_gallia_narbonensis_ranged"
       ],
       "armor": [
-        "lorica_hamata",
-        "leather_armor"
+        "work_gallia_narbonensis_coat"
       ],
-      "shield": "scutum",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_gallia_narbonensis_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "spatha",
+          "hasta",
+          "gladius"
+        ],
+        "armor": [
+          "lorica_hamata",
+          "leather_armor"
+        ],
+        "shield": "scutum"
+      }
     },
     "gallia_lugdunensis": {
       "name_pool": [
@@ -78,16 +101,27 @@
         "mercator"
       ],
       "weapons": [
-        "spatha",
-        "hasta",
-        "arcus_simplex"
+        "work_gallia_lugdunensis_guard",
+        "work_gallia_lugdunensis_knife",
+        "work_gallia_lugdunensis_ranged"
       ],
       "armor": [
-        "lorica_hamata",
-        "leather_armor"
+        "work_gallia_lugdunensis_coat"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_gallia_lugdunensis_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "spatha",
+          "hasta",
+          "arcus_simplex"
+        ],
+        "armor": [
+          "lorica_hamata",
+          "leather_armor"
+        ],
+        "shield": "round_shield"
+      }
     },
     "gallia_belgica": {
       "name_pool": [
@@ -105,16 +139,27 @@
         "auctor_bardus"
       ],
       "weapons": [
-        "spatha",
-        "hasta",
-        "arcus_simplex"
+        "work_gallia_belgica_guard",
+        "work_gallia_belgica_knife",
+        "work_gallia_belgica_ranged"
       ],
       "armor": [
-        "lorica_hamata",
-        "leather_armor"
+        "work_gallia_belgica_coat"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_gallia_belgica_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "spatha",
+          "hasta",
+          "arcus_simplex"
+        ],
+        "armor": [
+          "lorica_hamata",
+          "leather_armor"
+        ],
+        "shield": "round_shield"
+      }
     },
     "gallia_aquitania": {
       "name_pool": [
@@ -132,16 +177,27 @@
         "auctor"
       ],
       "weapons": [
-        "hasta",
-        "spatha",
-        "arcus_simplex"
+        "work_gallia_aquitania_guard",
+        "work_gallia_aquitania_knife",
+        "work_gallia_aquitania_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_gallia_aquitania_coat"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_gallia_aquitania_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "hasta",
+          "spatha",
+          "arcus_simplex"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "round_shield"
+      }
     },
     "hispania_tarraconensis": {
       "name_pool": [
@@ -159,16 +215,27 @@
         "mercator"
       ],
       "weapons": [
-        "falcata",
-        "hasta",
-        "sling"
+        "work_hispania_tarraconensis_guard",
+        "work_hispania_tarraconensis_knife",
+        "work_hispania_tarraconensis_ranged"
       ],
       "armor": [
-        "lorica_hamata",
-        "leather_armor"
+        "work_hispania_tarraconensis_coat"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_hispania_tarraconensis_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "falcata",
+          "hasta",
+          "sling"
+        ],
+        "armor": [
+          "lorica_hamata",
+          "leather_armor"
+        ],
+        "shield": "round_shield"
+      }
     },
     "hispania_lusitania": {
       "name_pool": [
@@ -186,16 +253,27 @@
         "colonus"
       ],
       "weapons": [
-        "falcata",
-        "hasta",
-        "sling"
+        "work_hispania_lusitania_guard",
+        "work_hispania_lusitania_knife",
+        "work_hispania_lusitania_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_hispania_lusitania_coat"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_hispania_lusitania_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "falcata",
+          "hasta",
+          "sling"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "round_shield"
+      }
     },
     "africa_proconsularis": {
       "name_pool": [
@@ -214,16 +292,27 @@
         "colonus"
       ],
       "weapons": [
-        "hasta",
-        "gladius",
-        "sling"
+        "work_africa_proconsularis_guard",
+        "work_africa_proconsularis_knife",
+        "work_africa_proconsularis_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_africa_proconsularis_coat"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_africa_proconsularis_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "hasta",
+          "gladius",
+          "sling"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "round_shield"
+      }
     },
     "aegyptus": {
       "name_pool": [
@@ -242,16 +331,28 @@
         "mercator"
       ],
       "weapons": [
-        "hasta",
-        "arcus_simplex",
-        "pugio"
+        "work_aegyptus_guard",
+        "work_aegyptus_knife",
+        "work_aegyptus_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_aegyptus_coat",
+        "work_aegyptus_reinforced"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_aegyptus_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "hasta",
+          "arcus_simplex",
+          "pugio"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "round_shield"
+      }
     },
     "syria": {
       "name_pool": [
@@ -270,16 +371,28 @@
         "miles"
       ],
       "weapons": [
-        "arcus_compositus",
-        "hasta",
-        "spatha"
+        "work_syria_guard",
+        "work_syria_knife",
+        "work_syria_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_syria_coat",
+        "work_syria_reinforced"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_syria_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "arcus_compositus",
+          "hasta",
+          "spatha"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "round_shield"
+      }
     },
     "iudaea": {
       "name_pool": [
@@ -298,15 +411,26 @@
         "sagittarius"
       ],
       "weapons": [
-        "sling",
-        "hasta",
-        "pugio"
+        "work_iudaea_guard",
+        "work_iudaea_knife",
+        "work_iudaea_ranged"
       ],
       "armor": [
-        "leather_armor"
+        "work_iudaea_coat"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_iudaea_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "sling",
+          "hasta",
+          "pugio"
+        ],
+        "armor": [
+          "leather_armor"
+        ],
+        "shield": "round_shield"
+      }
     },
     "asia_minor": {
       "name_pool": [
@@ -325,16 +449,28 @@
         "miles"
       ],
       "weapons": [
-        "xenon_xiphos",
-        "hasta",
-        "arcus_simplex"
+        "work_asia_minor_guard",
+        "work_asia_minor_knife",
+        "work_asia_minor_ranged"
       ],
       "armor": [
-        "lorica_hamata",
-        "leather_armor"
+        "work_asia_minor_coat",
+        "work_asia_minor_reinforced"
       ],
-      "shield": "aspis",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_asia_minor_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "xenon_xiphos",
+          "hasta",
+          "arcus_simplex"
+        ],
+        "armor": [
+          "lorica_hamata",
+          "leather_armor"
+        ],
+        "shield": "aspis"
+      }
     },
     "achaea": {
       "name_pool": [
@@ -353,16 +489,28 @@
         "mercator"
       ],
       "weapons": [
-        "xenon_xiphos",
-        "hasta",
-        "sling"
+        "work_achaea_guard",
+        "work_achaea_knife",
+        "work_achaea_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_achaea_coat",
+        "work_achaea_reinforced"
       ],
-      "shield": "aspis",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_achaea_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "xenon_xiphos",
+          "hasta",
+          "sling"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "aspis"
+      }
     },
     "britannia": {
       "name_pool": [
@@ -381,16 +529,28 @@
         "miles"
       ],
       "weapons": [
-        "hasta",
-        "spatha",
-        "sling"
+        "work_britannia_guard",
+        "work_britannia_knife",
+        "work_britannia_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_britannia_coat",
+        "work_britannia_reinforced"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_britannia_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "hasta",
+          "spatha",
+          "sling"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "round_shield"
+      }
     },
     "germania_magna": {
       "name_pool": [
@@ -409,15 +569,27 @@
         "miles"
       ],
       "weapons": [
-        "hasta",
-        "spatha",
-        "arcus_simplex"
+        "work_germania_magna_guard",
+        "work_germania_magna_knife",
+        "work_germania_magna_ranged"
       ],
       "armor": [
-        "leather_armor"
+        "work_germania_magna_coat",
+        "work_germania_magna_reinforced"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_germania_magna_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "hasta",
+          "spatha",
+          "arcus_simplex"
+        ],
+        "armor": [
+          "leather_armor"
+        ],
+        "shield": "round_shield"
+      }
     },
     "germania_inferior": {
       "name_pool": [
@@ -436,16 +608,27 @@
         "artifex"
       ],
       "weapons": [
-        "hasta",
-        "spatha",
-        "gladius"
+        "work_germania_inferior_guard",
+        "work_germania_inferior_knife",
+        "work_germania_inferior_ranged"
       ],
       "armor": [
-        "lorica_hamata",
-        "leather_armor"
+        "work_germania_inferior_coat"
       ],
-      "shield": "scutum",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_germania_inferior_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "hasta",
+          "spatha",
+          "gladius"
+        ],
+        "armor": [
+          "lorica_hamata",
+          "leather_armor"
+        ],
+        "shield": "scutum"
+      }
     },
     "mauretania_tingitana": {
       "name_pool": [
@@ -464,15 +647,26 @@
         "colonus"
       ],
       "weapons": [
-        "hasta",
-        "arcus_simplex",
-        "sling"
+        "work_mauretania_tingitana_guard",
+        "work_mauretania_tingitana_knife",
+        "work_mauretania_tingitana_ranged"
       ],
       "armor": [
-        "leather_armor"
+        "work_mauretania_tingitana_coat"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_mauretania_tingitana_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "hasta",
+          "arcus_simplex",
+          "sling"
+        ],
+        "armor": [
+          "leather_armor"
+        ],
+        "shield": "round_shield"
+      }
     },
     "numidia": {
       "name_pool": [
@@ -491,16 +685,28 @@
         "colonus"
       ],
       "weapons": [
-        "hasta",
-        "arcus_simplex",
-        "sling"
+        "work_numidia_guard",
+        "work_numidia_knife",
+        "work_numidia_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_numidia_coat",
+        "work_numidia_reinforced"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_numidia_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "hasta",
+          "arcus_simplex",
+          "sling"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "round_shield"
+      }
     },
     "africa_byzacium": {
       "name_pool": [
@@ -519,16 +725,27 @@
         "artifex"
       ],
       "weapons": [
-        "hasta",
-        "sling",
-        "gladius"
+        "work_africa_byzacium_guard",
+        "work_africa_byzacium_knife",
+        "work_africa_byzacium_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_africa_byzacium_coat"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_africa_byzacium_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "hasta",
+          "sling",
+          "gladius"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "round_shield"
+      }
     },
     "cyrenaica": {
       "name_pool": [
@@ -547,16 +764,27 @@
         "sagittarius"
       ],
       "weapons": [
-        "xenon_xiphos",
-        "hasta",
-        "sling"
+        "work_cyrenaica_guard",
+        "work_cyrenaica_knife",
+        "work_cyrenaica_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_cyrenaica_coat"
       ],
-      "shield": "aspis",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_cyrenaica_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "xenon_xiphos",
+          "hasta",
+          "sling"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "aspis"
+      }
     },
     "bithynia": {
       "name_pool": [
@@ -575,16 +803,27 @@
         "rerum_investigator"
       ],
       "weapons": [
-        "xenon_xiphos",
-        "hasta",
-        "arcus_simplex"
+        "work_bithynia_guard",
+        "work_bithynia_knife",
+        "work_bithynia_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_bithynia_coat"
       ],
-      "shield": "aspis",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_bithynia_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "xenon_xiphos",
+          "hasta",
+          "arcus_simplex"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "aspis"
+      }
     },
     "galatia": {
       "name_pool": [
@@ -603,16 +842,28 @@
         "mercator"
       ],
       "weapons": [
-        "spatha",
-        "hasta",
-        "arcus_simplex"
+        "work_galatia_guard",
+        "work_galatia_knife",
+        "work_galatia_ranged"
       ],
       "armor": [
-        "lorica_hamata",
-        "leather_armor"
+        "work_galatia_coat",
+        "work_galatia_reinforced"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_galatia_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "spatha",
+          "hasta",
+          "arcus_simplex"
+        ],
+        "armor": [
+          "lorica_hamata",
+          "leather_armor"
+        ],
+        "shield": "round_shield"
+      }
     },
     "cappadocia": {
       "name_pool": [
@@ -631,16 +882,27 @@
         "sagittarius"
       ],
       "weapons": [
-        "hasta",
-        "arcus_compositus",
-        "xenon_xiphos"
+        "work_cappadocia_guard",
+        "work_cappadocia_knife",
+        "work_cappadocia_ranged"
       ],
       "armor": [
-        "lorica_hamata",
-        "leather_armor"
+        "work_cappadocia_coat"
       ],
-      "shield": "aspis",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_cappadocia_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "hasta",
+          "arcus_compositus",
+          "xenon_xiphos"
+        ],
+        "armor": [
+          "lorica_hamata",
+          "leather_armor"
+        ],
+        "shield": "aspis"
+      }
     },
     "armenia_minor": {
       "name_pool": [
@@ -659,16 +921,28 @@
         "augur"
       ],
       "weapons": [
-        "arcus_compositus",
-        "hasta",
-        "spatha"
+        "work_armenia_minor_guard",
+        "work_armenia_minor_knife",
+        "work_armenia_minor_ranged"
       ],
       "armor": [
-        "lorica_hamata",
-        "leather_armor"
+        "work_armenia_minor_coat",
+        "work_armenia_minor_reinforced"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_armenia_minor_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "arcus_compositus",
+          "hasta",
+          "spatha"
+        ],
+        "armor": [
+          "lorica_hamata",
+          "leather_armor"
+        ],
+        "shield": "round_shield"
+      }
     },
     "mesopotamia_rome": {
       "name_pool": [
@@ -687,16 +961,27 @@
         "sagittarius"
       ],
       "weapons": [
-        "arcus_compositus",
-        "hasta",
-        "pugio"
+        "work_mesopotamia_rome_guard",
+        "work_mesopotamia_rome_knife",
+        "work_mesopotamia_rome_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_mesopotamia_rome_coat"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_mesopotamia_rome_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "arcus_compositus",
+          "hasta",
+          "pugio"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "round_shield"
+      }
     },
     "parthia_core": {
       "name_pool": [
@@ -716,16 +1001,28 @@
         "auctor"
       ],
       "weapons": [
-        "arcus_compositus",
-        "hasta",
-        "spatha"
+        "work_parthia_core_guard",
+        "work_parthia_core_knife",
+        "work_parthia_core_ranged"
       ],
       "armor": [
-        "lorica_hamata",
-        "leather_armor"
+        "work_parthia_core_coat",
+        "work_parthia_core_reinforced"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_parthia_core_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "arcus_compositus",
+          "hasta",
+          "spatha"
+        ],
+        "armor": [
+          "lorica_hamata",
+          "leather_armor"
+        ],
+        "shield": "round_shield"
+      }
     },
     "sarmatia": {
       "name_pool": [
@@ -744,16 +1041,28 @@
         "augeo"
       ],
       "weapons": [
-        "arcus_compositus",
-        "hasta",
-        "spatha"
+        "work_sarmatia_guard",
+        "work_sarmatia_knife",
+        "work_sarmatia_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_sarmatia_coat",
+        "work_sarmatia_reinforced"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_sarmatia_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "arcus_compositus",
+          "hasta",
+          "spatha"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "round_shield"
+      }
     },
     "india_trade": {
       "name_pool": [
@@ -772,15 +1081,27 @@
         "rerum_investigator"
       ],
       "weapons": [
-        "arcus_simplex",
-        "hasta",
-        "pugio"
+        "work_india_trade_guard",
+        "work_india_trade_knife",
+        "work_india_trade_ranged"
       ],
       "armor": [
-        "leather_armor"
+        "work_india_trade_coat",
+        "work_india_trade_reinforced"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_india_trade_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "arcus_simplex",
+          "hasta",
+          "pugio"
+        ],
+        "armor": [
+          "leather_armor"
+        ],
+        "shield": "round_shield"
+      }
     },
     "serica_trade": {
       "name_pool": [
@@ -799,16 +1120,28 @@
         "rerum_investigator"
       ],
       "weapons": [
-        "arcus_compositus",
-        "hasta",
-        "spatha"
+        "work_serica_trade_guard",
+        "work_serica_trade_knife",
+        "work_serica_trade_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_serica_trade_coat",
+        "work_serica_trade_reinforced"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_serica_trade_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "arcus_compositus",
+          "hasta",
+          "spatha"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "round_shield"
+      }
     },
     "aethiopia_kush": {
       "name_pool": [
@@ -827,15 +1160,26 @@
         "artifex"
       ],
       "weapons": [
-        "arcus_simplex",
-        "hasta",
-        "pugio"
+        "work_aethiopia_kush_guard",
+        "work_aethiopia_kush_knife",
+        "work_aethiopia_kush_ranged"
       ],
       "armor": [
-        "leather_armor"
+        "work_aethiopia_kush_coat"
       ],
-      "shield": "round_shield",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_aethiopia_kush_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "arcus_simplex",
+          "hasta",
+          "pugio"
+        ],
+        "armor": [
+          "leather_armor"
+        ],
+        "shield": "round_shield"
+      }
     },
     "insularum_graeciae": {
       "name_pool": [
@@ -854,16 +1198,27 @@
         "rerum_investigator"
       ],
       "weapons": [
-        "xenon_xiphos",
-        "hasta",
-        "sling"
+        "work_insularum_graeciae_guard",
+        "work_insularum_graeciae_knife",
+        "work_insularum_graeciae_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_insularum_graeciae_coat"
       ],
-      "shield": "aspis",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_insularum_graeciae_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "xenon_xiphos",
+          "hasta",
+          "sling"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "aspis"
+      }
     },
     "magna_graecia": {
       "name_pool": [
@@ -882,16 +1237,27 @@
         "artifex"
       ],
       "weapons": [
-        "xenon_xiphos",
-        "gladius",
-        "hasta"
+        "work_magna_graecia_guard",
+        "work_magna_graecia_knife",
+        "work_magna_graecia_ranged"
       ],
       "armor": [
-        "leather_armor",
-        "lorica_hamata"
+        "work_magna_graecia_coat"
       ],
-      "shield": "aspis",
-      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character."
+      "shield": "work_magna_graecia_shield",
+      "name_note": "Historically inspired name elements or transliterations, not identification of a historical individual. A generated epithet distinguishes the fictional character.",
+      "imports": {
+        "weapons": [
+          "xenon_xiphos",
+          "gladius",
+          "hasta"
+        ],
+        "armor": [
+          "leather_armor",
+          "lorica_hamata"
+        ],
+        "shield": "aspis"
+      }
     }
   },
   "classes": {

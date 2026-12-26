@@ -1,0 +1,1040 @@
+{
+  "achaea": {
+    "motif": "Delphic tripod",
+    "evidence_ids": [
+      "achaea-prize-oil",
+      "achaea-oracle"
+    ],
+    "stock": {
+      "work_achaea_guard": 2,
+      "work_achaea_knife": 2,
+      "work_achaea_ranged": 2,
+      "work_achaea_coat": 2,
+      "work_achaea_reinforced": 1,
+      "work_achaea_shield": 2,
+      "work_achaea_tool0": 2,
+      "work_achaea_tool1": 2,
+      "work_achaea_tool2": 2,
+      "work_achaea_goods0": 6,
+      "work_achaea_goods1": 6,
+      "work_achaea_goods2": 6,
+      "work_achaea_goods3": 6
+    },
+    "relics": [
+      "work_achaea_pin",
+      "work_achaea_bracer",
+      "work_achaea_staff",
+      "work_achaea_mantle",
+      "work_achaea_diadem",
+      "work_achaea_blade",
+      "work_achaea_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "aegyptus": {
+    "motif": "Eye of the Nile",
+    "evidence_ids": [
+      "aegyptus-paper",
+      "aegyptus-wedjat"
+    ],
+    "stock": {
+      "work_aegyptus_guard": 2,
+      "work_aegyptus_knife": 2,
+      "work_aegyptus_ranged": 2,
+      "work_aegyptus_coat": 2,
+      "work_aegyptus_reinforced": 1,
+      "work_aegyptus_shield": 2,
+      "work_aegyptus_tool0": 2,
+      "work_aegyptus_tool1": 2,
+      "work_aegyptus_tool2": 2,
+      "work_aegyptus_goods0": 6,
+      "work_aegyptus_goods1": 6,
+      "work_aegyptus_goods2": 6,
+      "work_aegyptus_goods3": 6
+    },
+    "relics": [
+      "work_aegyptus_pin",
+      "work_aegyptus_bracer",
+      "work_aegyptus_staff",
+      "work_aegyptus_mantle",
+      "work_aegyptus_diadem",
+      "work_aegyptus_blade",
+      "work_aegyptus_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "insularum_graeciae": {
+    "motif": "Cretan thread",
+    "evidence_ids": [
+      "insularum_graeciae-labyrinth",
+      "insularum_graeciae-island-wines"
+    ],
+    "stock": {
+      "work_insularum_graeciae_guard": 2,
+      "work_insularum_graeciae_knife": 2,
+      "work_insularum_graeciae_ranged": 2,
+      "work_insularum_graeciae_coat": 2,
+      "work_insularum_graeciae_shield": 2,
+      "work_insularum_graeciae_tool0": 2,
+      "work_insularum_graeciae_tool1": 2,
+      "work_insularum_graeciae_tool2": 2,
+      "work_insularum_graeciae_goods0": 6,
+      "work_insularum_graeciae_goods1": 6,
+      "work_insularum_graeciae_goods2": 6,
+      "work_insularum_graeciae_goods3": 6
+    },
+    "relics": [
+      "work_insularum_graeciae_pin",
+      "work_insularum_graeciae_bracer",
+      "work_insularum_graeciae_staff",
+      "work_insularum_graeciae_mantle",
+      "work_insularum_graeciae_diadem",
+      "work_insularum_graeciae_blade",
+      "work_insularum_graeciae_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "magna_graecia": {
+    "motif": "Messene whirlpool",
+    "evidence_ids": [
+      "magna_graecia-tarentine-red",
+      "magna_graecia-strait"
+    ],
+    "stock": {
+      "work_magna_graecia_guard": 2,
+      "work_magna_graecia_knife": 2,
+      "work_magna_graecia_ranged": 2,
+      "work_magna_graecia_coat": 2,
+      "work_magna_graecia_shield": 2,
+      "work_magna_graecia_tool0": 2,
+      "work_magna_graecia_tool1": 2,
+      "work_magna_graecia_tool2": 2,
+      "work_magna_graecia_goods0": 6,
+      "work_magna_graecia_goods1": 6,
+      "work_magna_graecia_goods2": 6,
+      "work_magna_graecia_goods3": 6
+    },
+    "relics": [
+      "work_magna_graecia_pin",
+      "work_magna_graecia_bracer",
+      "work_magna_graecia_staff",
+      "work_magna_graecia_mantle",
+      "work_magna_graecia_diadem",
+      "work_magna_graecia_blade",
+      "work_magna_graecia_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "italia": {
+    "motif": "Avernian bronze",
+    "evidence_ids": [
+      "italia-campanian-bronze",
+      "italia-avernus"
+    ],
+    "stock": {
+      "work_italia_guard": 2,
+      "work_italia_knife": 2,
+      "work_italia_ranged": 2,
+      "work_italia_coat": 2,
+      "work_italia_reinforced": 1,
+      "work_italia_shield": 2,
+      "work_italia_tool0": 2,
+      "work_italia_tool1": 2,
+      "work_italia_tool2": 2,
+      "work_italia_goods0": 6,
+      "work_italia_goods1": 6,
+      "work_italia_goods2": 6,
+      "work_italia_goods3": 6
+    },
+    "relics": [
+      "work_italia_pin",
+      "work_italia_bracer",
+      "work_italia_staff",
+      "work_italia_mantle",
+      "work_italia_diadem",
+      "work_italia_blade",
+      "work_italia_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "gallia_narbonensis": {
+    "motif": "Rhône towpath",
+    "evidence_ids": [
+      "gallia_narbonensis-rhone-canal",
+      "gallia_narbonensis-vineyards"
+    ],
+    "stock": {
+      "work_gallia_narbonensis_guard": 2,
+      "work_gallia_narbonensis_knife": 2,
+      "work_gallia_narbonensis_ranged": 2,
+      "work_gallia_narbonensis_coat": 2,
+      "work_gallia_narbonensis_shield": 2,
+      "work_gallia_narbonensis_tool0": 2,
+      "work_gallia_narbonensis_tool1": 2,
+      "work_gallia_narbonensis_tool2": 2,
+      "work_gallia_narbonensis_goods0": 6,
+      "work_gallia_narbonensis_goods1": 6,
+      "work_gallia_narbonensis_goods2": 6,
+      "work_gallia_narbonensis_goods3": 6
+    },
+    "relics": [
+      "work_gallia_narbonensis_pin",
+      "work_gallia_narbonensis_bracer",
+      "work_gallia_narbonensis_staff",
+      "work_gallia_narbonensis_mantle",
+      "work_gallia_narbonensis_diadem",
+      "work_gallia_narbonensis_blade",
+      "work_gallia_narbonensis_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "gallia_lugdunensis": {
+    "motif": "Confluence die",
+    "evidence_ids": [
+      "gallia_lugdunensis-altar",
+      "gallia_lugdunensis-mint"
+    ],
+    "stock": {
+      "work_gallia_lugdunensis_guard": 2,
+      "work_gallia_lugdunensis_knife": 2,
+      "work_gallia_lugdunensis_ranged": 2,
+      "work_gallia_lugdunensis_coat": 2,
+      "work_gallia_lugdunensis_shield": 2,
+      "work_gallia_lugdunensis_tool0": 2,
+      "work_gallia_lugdunensis_tool1": 2,
+      "work_gallia_lugdunensis_tool2": 2,
+      "work_gallia_lugdunensis_goods0": 6,
+      "work_gallia_lugdunensis_goods1": 6,
+      "work_gallia_lugdunensis_goods2": 6,
+      "work_gallia_lugdunensis_goods3": 6
+    },
+    "relics": [
+      "work_gallia_lugdunensis_pin",
+      "work_gallia_lugdunensis_bracer",
+      "work_gallia_lugdunensis_staff",
+      "work_gallia_lugdunensis_mantle",
+      "work_gallia_lugdunensis_diadem",
+      "work_gallia_lugdunensis_blade",
+      "work_gallia_lugdunensis_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "gallia_belgica": {
+    "motif": "Ash and brine",
+    "evidence_ids": [
+      "gallia_belgica-brine-wood",
+      "gallia_belgica-crossing"
+    ],
+    "stock": {
+      "work_gallia_belgica_guard": 2,
+      "work_gallia_belgica_knife": 2,
+      "work_gallia_belgica_ranged": 2,
+      "work_gallia_belgica_coat": 2,
+      "work_gallia_belgica_shield": 2,
+      "work_gallia_belgica_tool0": 2,
+      "work_gallia_belgica_tool1": 2,
+      "work_gallia_belgica_tool2": 2,
+      "work_gallia_belgica_goods0": 6,
+      "work_gallia_belgica_goods1": 6,
+      "work_gallia_belgica_goods2": 6,
+      "work_gallia_belgica_goods3": 6
+    },
+    "relics": [
+      "work_gallia_belgica_pin",
+      "work_gallia_belgica_bracer",
+      "work_gallia_belgica_staff",
+      "work_gallia_belgica_mantle",
+      "work_gallia_belgica_diadem",
+      "work_gallia_belgica_blade",
+      "work_gallia_belgica_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "gallia_aquitania": {
+    "motif": "Mountain spring",
+    "evidence_ids": [
+      "gallia_aquitania-gallic-cloaks",
+      "gallia_aquitania-pyrenees"
+    ],
+    "stock": {
+      "work_gallia_aquitania_guard": 2,
+      "work_gallia_aquitania_knife": 2,
+      "work_gallia_aquitania_ranged": 2,
+      "work_gallia_aquitania_coat": 2,
+      "work_gallia_aquitania_shield": 2,
+      "work_gallia_aquitania_tool0": 2,
+      "work_gallia_aquitania_tool1": 2,
+      "work_gallia_aquitania_tool2": 2,
+      "work_gallia_aquitania_goods0": 6,
+      "work_gallia_aquitania_goods1": 6,
+      "work_gallia_aquitania_goods2": 6,
+      "work_gallia_aquitania_goods3": 6
+    },
+    "relics": [
+      "work_gallia_aquitania_pin",
+      "work_gallia_aquitania_bracer",
+      "work_gallia_aquitania_staff",
+      "work_gallia_aquitania_mantle",
+      "work_gallia_aquitania_diadem",
+      "work_gallia_aquitania_blade",
+      "work_gallia_aquitania_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "hispania_tarraconensis": {
+    "motif": "Moonlit channel",
+    "evidence_ids": [
+      "hispania_tarraconensis-channels",
+      "hispania_tarraconensis-moon"
+    ],
+    "stock": {
+      "work_hispania_tarraconensis_guard": 2,
+      "work_hispania_tarraconensis_knife": 2,
+      "work_hispania_tarraconensis_ranged": 2,
+      "work_hispania_tarraconensis_coat": 2,
+      "work_hispania_tarraconensis_shield": 2,
+      "work_hispania_tarraconensis_tool0": 2,
+      "work_hispania_tarraconensis_tool1": 2,
+      "work_hispania_tarraconensis_tool2": 2,
+      "work_hispania_tarraconensis_goods0": 6,
+      "work_hispania_tarraconensis_goods1": 6,
+      "work_hispania_tarraconensis_goods2": 6,
+      "work_hispania_tarraconensis_goods3": 6
+    },
+    "relics": [
+      "work_hispania_tarraconensis_pin",
+      "work_hispania_tarraconensis_bracer",
+      "work_hispania_tarraconensis_staff",
+      "work_hispania_tarraconensis_mantle",
+      "work_hispania_tarraconensis_diadem",
+      "work_hispania_tarraconensis_blade",
+      "work_hispania_tarraconensis_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "hispania_lusitania": {
+    "motif": "Turning tide",
+    "evidence_ids": [
+      "hispania_lusitania-tide",
+      "hispania_lusitania-cape"
+    ],
+    "stock": {
+      "work_hispania_lusitania_guard": 2,
+      "work_hispania_lusitania_knife": 2,
+      "work_hispania_lusitania_ranged": 2,
+      "work_hispania_lusitania_coat": 2,
+      "work_hispania_lusitania_shield": 2,
+      "work_hispania_lusitania_tool0": 2,
+      "work_hispania_lusitania_tool1": 2,
+      "work_hispania_lusitania_tool2": 2,
+      "work_hispania_lusitania_goods0": 6,
+      "work_hispania_lusitania_goods1": 6,
+      "work_hispania_lusitania_goods2": 6,
+      "work_hispania_lusitania_goods3": 6
+    },
+    "relics": [
+      "work_hispania_lusitania_pin",
+      "work_hispania_lusitania_bracer",
+      "work_hispania_lusitania_staff",
+      "work_hispania_lusitania_mantle",
+      "work_hispania_lusitania_diadem",
+      "work_hispania_lusitania_blade",
+      "work_hispania_lusitania_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "britannia": {
+    "motif": "Spring steam",
+    "evidence_ids": [
+      "britannia-bath",
+      "britannia-mendip-lead"
+    ],
+    "stock": {
+      "work_britannia_guard": 2,
+      "work_britannia_knife": 2,
+      "work_britannia_ranged": 2,
+      "work_britannia_coat": 2,
+      "work_britannia_reinforced": 1,
+      "work_britannia_shield": 2,
+      "work_britannia_tool0": 2,
+      "work_britannia_tool1": 2,
+      "work_britannia_tool2": 2,
+      "work_britannia_goods0": 6,
+      "work_britannia_goods1": 6,
+      "work_britannia_goods2": 6,
+      "work_britannia_goods3": 6
+    },
+    "relics": [
+      "work_britannia_pin",
+      "work_britannia_bracer",
+      "work_britannia_staff",
+      "work_britannia_mantle",
+      "work_britannia_diadem",
+      "work_britannia_blade",
+      "work_britannia_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "germania_magna": {
+    "motif": "Amber strand",
+    "evidence_ids": [
+      "germania_magna-amber",
+      "germania_magna-hide-cloaks"
+    ],
+    "stock": {
+      "work_germania_magna_guard": 2,
+      "work_germania_magna_knife": 2,
+      "work_germania_magna_ranged": 2,
+      "work_germania_magna_coat": 2,
+      "work_germania_magna_reinforced": 1,
+      "work_germania_magna_shield": 2,
+      "work_germania_magna_tool0": 2,
+      "work_germania_magna_tool1": 2,
+      "work_germania_magna_tool2": 2,
+      "work_germania_magna_goods0": 6,
+      "work_germania_magna_goods1": 6,
+      "work_germania_magna_goods2": 6,
+      "work_germania_magna_goods3": 6
+    },
+    "relics": [
+      "work_germania_magna_pin",
+      "work_germania_magna_bracer",
+      "work_germania_magna_staff",
+      "work_germania_magna_mantle",
+      "work_germania_magna_diadem",
+      "work_germania_magna_blade",
+      "work_germania_magna_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "germania_inferior": {
+    "motif": "Forked Rhine",
+    "evidence_ids": [
+      "germania_inferior-rhine-flax",
+      "germania_inferior-delta"
+    ],
+    "stock": {
+      "work_germania_inferior_guard": 2,
+      "work_germania_inferior_knife": 2,
+      "work_germania_inferior_ranged": 2,
+      "work_germania_inferior_coat": 2,
+      "work_germania_inferior_shield": 2,
+      "work_germania_inferior_tool0": 2,
+      "work_germania_inferior_tool1": 2,
+      "work_germania_inferior_tool2": 2,
+      "work_germania_inferior_goods0": 6,
+      "work_germania_inferior_goods1": 6,
+      "work_germania_inferior_goods2": 6,
+      "work_germania_inferior_goods3": 6
+    },
+    "relics": [
+      "work_germania_inferior_pin",
+      "work_germania_inferior_bracer",
+      "work_germania_inferior_staff",
+      "work_germania_inferior_mantle",
+      "work_germania_inferior_diadem",
+      "work_germania_inferior_blade",
+      "work_germania_inferior_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "mauretania_tingitana": {
+    "motif": "Lixus coil",
+    "evidence_ids": [
+      "mauretania_tingitana-garden",
+      "mauretania_tingitana-atlas-mountain"
+    ],
+    "stock": {
+      "work_mauretania_tingitana_guard": 2,
+      "work_mauretania_tingitana_knife": 2,
+      "work_mauretania_tingitana_ranged": 2,
+      "work_mauretania_tingitana_coat": 2,
+      "work_mauretania_tingitana_shield": 2,
+      "work_mauretania_tingitana_tool0": 2,
+      "work_mauretania_tingitana_tool1": 2,
+      "work_mauretania_tingitana_tool2": 2,
+      "work_mauretania_tingitana_goods0": 6,
+      "work_mauretania_tingitana_goods1": 6,
+      "work_mauretania_tingitana_goods2": 6,
+      "work_mauretania_tingitana_goods3": 6
+    },
+    "relics": [
+      "work_mauretania_tingitana_pin",
+      "work_mauretania_tingitana_bracer",
+      "work_mauretania_tingitana_staff",
+      "work_mauretania_tingitana_mantle",
+      "work_mauretania_tingitana_diadem",
+      "work_mauretania_tingitana_blade",
+      "work_mauretania_tingitana_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "numidia": {
+    "motif": "Royal hide",
+    "evidence_ids": [
+      "numidia-skin-cloaks",
+      "numidia-kings"
+    ],
+    "stock": {
+      "work_numidia_guard": 2,
+      "work_numidia_knife": 2,
+      "work_numidia_ranged": 2,
+      "work_numidia_coat": 2,
+      "work_numidia_reinforced": 1,
+      "work_numidia_shield": 2,
+      "work_numidia_tool0": 2,
+      "work_numidia_tool1": 2,
+      "work_numidia_tool2": 2,
+      "work_numidia_goods0": 6,
+      "work_numidia_goods1": 6,
+      "work_numidia_goods2": 6,
+      "work_numidia_goods3": 6
+    },
+    "relics": [
+      "work_numidia_pin",
+      "work_numidia_bracer",
+      "work_numidia_staff",
+      "work_numidia_mantle",
+      "work_numidia_diadem",
+      "work_numidia_blade",
+      "work_numidia_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "africa_proconsularis": {
+    "motif": "Punic bead",
+    "evidence_ids": [
+      "africa_proconsularis-punic-bead",
+      "africa_proconsularis-byrsa"
+    ],
+    "stock": {
+      "work_africa_proconsularis_guard": 2,
+      "work_africa_proconsularis_knife": 2,
+      "work_africa_proconsularis_ranged": 2,
+      "work_africa_proconsularis_coat": 2,
+      "work_africa_proconsularis_shield": 2,
+      "work_africa_proconsularis_tool0": 2,
+      "work_africa_proconsularis_tool1": 2,
+      "work_africa_proconsularis_tool2": 2,
+      "work_africa_proconsularis_goods0": 6,
+      "work_africa_proconsularis_goods1": 6,
+      "work_africa_proconsularis_goods2": 6,
+      "work_africa_proconsularis_goods3": 6
+    },
+    "relics": [
+      "work_africa_proconsularis_pin",
+      "work_africa_proconsularis_bracer",
+      "work_africa_proconsularis_staff",
+      "work_africa_proconsularis_mantle",
+      "work_africa_proconsularis_diadem",
+      "work_africa_proconsularis_blade",
+      "work_africa_proconsularis_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "africa_byzacium": {
+    "motif": "Hundredfold furrow",
+    "evidence_ids": [
+      "africa_byzacium-wheat-yield",
+      "africa_byzacium-olive-press"
+    ],
+    "stock": {
+      "work_africa_byzacium_guard": 2,
+      "work_africa_byzacium_knife": 2,
+      "work_africa_byzacium_ranged": 2,
+      "work_africa_byzacium_coat": 2,
+      "work_africa_byzacium_shield": 2,
+      "work_africa_byzacium_tool0": 2,
+      "work_africa_byzacium_tool1": 2,
+      "work_africa_byzacium_tool2": 2,
+      "work_africa_byzacium_goods0": 6,
+      "work_africa_byzacium_goods1": 6,
+      "work_africa_byzacium_goods2": 6,
+      "work_africa_byzacium_goods3": 6
+    },
+    "relics": [
+      "work_africa_byzacium_pin",
+      "work_africa_byzacium_bracer",
+      "work_africa_byzacium_staff",
+      "work_africa_byzacium_mantle",
+      "work_africa_byzacium_diadem",
+      "work_africa_byzacium_blade",
+      "work_africa_byzacium_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "cyrenaica": {
+    "motif": "Last silphium",
+    "evidence_ids": [
+      "cyrenaica-silphium",
+      "cyrenaica-apollo"
+    ],
+    "stock": {
+      "work_cyrenaica_guard": 2,
+      "work_cyrenaica_knife": 2,
+      "work_cyrenaica_ranged": 2,
+      "work_cyrenaica_coat": 2,
+      "work_cyrenaica_shield": 2,
+      "work_cyrenaica_tool0": 2,
+      "work_cyrenaica_tool1": 2,
+      "work_cyrenaica_tool2": 2,
+      "work_cyrenaica_goods0": 6,
+      "work_cyrenaica_goods1": 6,
+      "work_cyrenaica_goods2": 6,
+      "work_cyrenaica_goods3": 6
+    },
+    "relics": [
+      "work_cyrenaica_pin",
+      "work_cyrenaica_bracer",
+      "work_cyrenaica_staff",
+      "work_cyrenaica_mantle",
+      "work_cyrenaica_diadem",
+      "work_cyrenaica_blade",
+      "work_cyrenaica_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "iudaea": {
+    "motif": "Sealed palm",
+    "evidence_ids": [
+      "iudaea-jericho",
+      "iudaea-sealed-deed"
+    ],
+    "stock": {
+      "work_iudaea_guard": 2,
+      "work_iudaea_knife": 2,
+      "work_iudaea_ranged": 2,
+      "work_iudaea_coat": 2,
+      "work_iudaea_shield": 2,
+      "work_iudaea_tool0": 2,
+      "work_iudaea_tool1": 2,
+      "work_iudaea_tool2": 2,
+      "work_iudaea_goods0": 6,
+      "work_iudaea_goods1": 6,
+      "work_iudaea_goods2": 6,
+      "work_iudaea_goods3": 6
+    },
+    "relics": [
+      "work_iudaea_pin",
+      "work_iudaea_bracer",
+      "work_iudaea_staff",
+      "work_iudaea_mantle",
+      "work_iudaea_diadem",
+      "work_iudaea_blade",
+      "work_iudaea_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "syria": {
+    "motif": "Mabog fin",
+    "evidence_ids": [
+      "syria-mabog",
+      "syria-fish"
+    ],
+    "stock": {
+      "work_syria_guard": 2,
+      "work_syria_knife": 2,
+      "work_syria_ranged": 2,
+      "work_syria_coat": 2,
+      "work_syria_reinforced": 1,
+      "work_syria_shield": 2,
+      "work_syria_tool0": 2,
+      "work_syria_tool1": 2,
+      "work_syria_tool2": 2,
+      "work_syria_goods0": 6,
+      "work_syria_goods1": 6,
+      "work_syria_goods2": 6,
+      "work_syria_goods3": 6
+    },
+    "relics": [
+      "work_syria_pin",
+      "work_syria_bracer",
+      "work_syria_staff",
+      "work_syria_mantle",
+      "work_syria_diadem",
+      "work_syria_blade",
+      "work_syria_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "asia_minor": {
+    "motif": "Silver hive",
+    "evidence_ids": [
+      "asia_minor-bee-coin",
+      "asia_minor-didyma-bronze"
+    ],
+    "stock": {
+      "work_asia_minor_guard": 2,
+      "work_asia_minor_knife": 2,
+      "work_asia_minor_ranged": 2,
+      "work_asia_minor_coat": 2,
+      "work_asia_minor_reinforced": 1,
+      "work_asia_minor_shield": 2,
+      "work_asia_minor_tool0": 2,
+      "work_asia_minor_tool1": 2,
+      "work_asia_minor_tool2": 2,
+      "work_asia_minor_goods0": 6,
+      "work_asia_minor_goods1": 6,
+      "work_asia_minor_goods2": 6,
+      "work_asia_minor_goods3": 6
+    },
+    "relics": [
+      "work_asia_minor_pin",
+      "work_asia_minor_bracer",
+      "work_asia_minor_staff",
+      "work_asia_minor_mantle",
+      "work_asia_minor_diadem",
+      "work_asia_minor_blade",
+      "work_asia_minor_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "bithynia": {
+    "motif": "Narrow keel",
+    "evidence_ids": [
+      "bithynia-ship-timber",
+      "bithynia-narrows"
+    ],
+    "stock": {
+      "work_bithynia_guard": 2,
+      "work_bithynia_knife": 2,
+      "work_bithynia_ranged": 2,
+      "work_bithynia_coat": 2,
+      "work_bithynia_shield": 2,
+      "work_bithynia_tool0": 2,
+      "work_bithynia_tool1": 2,
+      "work_bithynia_tool2": 2,
+      "work_bithynia_goods0": 6,
+      "work_bithynia_goods1": 6,
+      "work_bithynia_goods2": 6,
+      "work_bithynia_goods3": 6
+    },
+    "relics": [
+      "work_bithynia_pin",
+      "work_bithynia_bracer",
+      "work_bithynia_staff",
+      "work_bithynia_mantle",
+      "work_bithynia_diadem",
+      "work_bithynia_blade",
+      "work_bithynia_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "galatia": {
+    "motif": "Pessinus wheel",
+    "evidence_ids": [
+      "galatia-agdistis",
+      "galatia-tavium"
+    ],
+    "stock": {
+      "work_galatia_guard": 2,
+      "work_galatia_knife": 2,
+      "work_galatia_ranged": 2,
+      "work_galatia_coat": 2,
+      "work_galatia_reinforced": 1,
+      "work_galatia_shield": 2,
+      "work_galatia_tool0": 2,
+      "work_galatia_tool1": 2,
+      "work_galatia_tool2": 2,
+      "work_galatia_goods0": 6,
+      "work_galatia_goods1": 6,
+      "work_galatia_goods2": 6,
+      "work_galatia_goods3": 6
+    },
+    "relics": [
+      "work_galatia_pin",
+      "work_galatia_bracer",
+      "work_galatia_staff",
+      "work_galatia_mantle",
+      "work_galatia_diadem",
+      "work_galatia_blade",
+      "work_galatia_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "cappadocia": {
+    "motif": "Cubic salt",
+    "evidence_ids": [
+      "cappadocia-salt-cubes",
+      "cappadocia-ma"
+    ],
+    "stock": {
+      "work_cappadocia_guard": 2,
+      "work_cappadocia_knife": 2,
+      "work_cappadocia_ranged": 2,
+      "work_cappadocia_coat": 2,
+      "work_cappadocia_shield": 2,
+      "work_cappadocia_tool0": 2,
+      "work_cappadocia_tool1": 2,
+      "work_cappadocia_tool2": 2,
+      "work_cappadocia_goods0": 6,
+      "work_cappadocia_goods1": 6,
+      "work_cappadocia_goods2": 6,
+      "work_cappadocia_goods3": 6
+    },
+    "relics": [
+      "work_cappadocia_pin",
+      "work_cappadocia_bracer",
+      "work_cappadocia_staff",
+      "work_cappadocia_mantle",
+      "work_cappadocia_diadem",
+      "work_cappadocia_blade",
+      "work_cappadocia_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "armenia_minor": {
+    "motif": "Barded horse",
+    "evidence_ids": [
+      "armenia_minor-armoured-horses",
+      "armenia_minor-anaitis"
+    ],
+    "stock": {
+      "work_armenia_minor_guard": 2,
+      "work_armenia_minor_knife": 2,
+      "work_armenia_minor_ranged": 2,
+      "work_armenia_minor_coat": 2,
+      "work_armenia_minor_reinforced": 1,
+      "work_armenia_minor_shield": 2,
+      "work_armenia_minor_tool0": 2,
+      "work_armenia_minor_tool1": 2,
+      "work_armenia_minor_tool2": 2,
+      "work_armenia_minor_goods0": 6,
+      "work_armenia_minor_goods1": 6,
+      "work_armenia_minor_goods2": 6,
+      "work_armenia_minor_goods3": 6
+    },
+    "relics": [
+      "work_armenia_minor_pin",
+      "work_armenia_minor_bracer",
+      "work_armenia_minor_staff",
+      "work_armenia_minor_mantle",
+      "work_armenia_minor_diadem",
+      "work_armenia_minor_blade",
+      "work_armenia_minor_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "mesopotamia_rome": {
+    "motif": "Moon brick",
+    "evidence_ids": [
+      "mesopotamia_rome-reed-boats",
+      "mesopotamia_rome-harran-brick"
+    ],
+    "stock": {
+      "work_mesopotamia_rome_guard": 2,
+      "work_mesopotamia_rome_knife": 2,
+      "work_mesopotamia_rome_ranged": 2,
+      "work_mesopotamia_rome_coat": 2,
+      "work_mesopotamia_rome_shield": 2,
+      "work_mesopotamia_rome_tool0": 2,
+      "work_mesopotamia_rome_tool1": 2,
+      "work_mesopotamia_rome_tool2": 2,
+      "work_mesopotamia_rome_goods0": 6,
+      "work_mesopotamia_rome_goods1": 6,
+      "work_mesopotamia_rome_goods2": 6,
+      "work_mesopotamia_rome_goods3": 6
+    },
+    "relics": [
+      "work_mesopotamia_rome_pin",
+      "work_mesopotamia_rome_bracer",
+      "work_mesopotamia_rome_staff",
+      "work_mesopotamia_rome_mantle",
+      "work_mesopotamia_rome_diadem",
+      "work_mesopotamia_rome_blade",
+      "work_mesopotamia_rome_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "parthia_core": {
+    "motif": "Three pillars",
+    "evidence_ids": [
+      "parthia_core-winter",
+      "parthia_core-susa-hall"
+    ],
+    "stock": {
+      "work_parthia_core_guard": 2,
+      "work_parthia_core_knife": 2,
+      "work_parthia_core_ranged": 2,
+      "work_parthia_core_coat": 2,
+      "work_parthia_core_reinforced": 1,
+      "work_parthia_core_shield": 2,
+      "work_parthia_core_tool0": 2,
+      "work_parthia_core_tool1": 2,
+      "work_parthia_core_tool2": 2,
+      "work_parthia_core_goods0": 6,
+      "work_parthia_core_goods1": 6,
+      "work_parthia_core_goods2": 6,
+      "work_parthia_core_goods3": 6
+    },
+    "relics": [
+      "work_parthia_core_pin",
+      "work_parthia_core_bracer",
+      "work_parthia_core_staff",
+      "work_parthia_core_mantle",
+      "work_parthia_core_diadem",
+      "work_parthia_core_blade",
+      "work_parthia_core_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "sarmatia": {
+    "motif": "Hide armour",
+    "evidence_ids": [
+      "sarmatia-hide-armour",
+      "sarmatia-ancestral-graves"
+    ],
+    "stock": {
+      "work_sarmatia_guard": 2,
+      "work_sarmatia_knife": 2,
+      "work_sarmatia_ranged": 2,
+      "work_sarmatia_coat": 2,
+      "work_sarmatia_reinforced": 1,
+      "work_sarmatia_shield": 2,
+      "work_sarmatia_tool0": 2,
+      "work_sarmatia_tool1": 2,
+      "work_sarmatia_tool2": 2,
+      "work_sarmatia_goods0": 6,
+      "work_sarmatia_goods1": 6,
+      "work_sarmatia_goods2": 6,
+      "work_sarmatia_goods3": 6
+    },
+    "relics": [
+      "work_sarmatia_pin",
+      "work_sarmatia_bracer",
+      "work_sarmatia_staff",
+      "work_sarmatia_mantle",
+      "work_sarmatia_diadem",
+      "work_sarmatia_blade",
+      "work_sarmatia_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "india_trade": {
+    "motif": "Lotus rail",
+    "evidence_ids": [
+      "india_trade-pepper",
+      "india_trade-bharhut"
+    ],
+    "stock": {
+      "work_india_trade_guard": 2,
+      "work_india_trade_knife": 2,
+      "work_india_trade_ranged": 2,
+      "work_india_trade_coat": 2,
+      "work_india_trade_reinforced": 1,
+      "work_india_trade_shield": 2,
+      "work_india_trade_tool0": 2,
+      "work_india_trade_tool1": 2,
+      "work_india_trade_tool2": 2,
+      "work_india_trade_goods0": 6,
+      "work_india_trade_goods1": 6,
+      "work_india_trade_goods2": 6,
+      "work_india_trade_goods3": 6
+    },
+    "relics": [
+      "work_india_trade_pin",
+      "work_india_trade_bracer",
+      "work_india_trade_staff",
+      "work_india_trade_mantle",
+      "work_india_trade_diadem",
+      "work_india_trade_blade",
+      "work_india_trade_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "serica_trade": {
+    "motif": "Silk spiral",
+    "evidence_ids": [
+      "serica_trade-textiles",
+      "serica_trade-knobs-swirls"
+    ],
+    "stock": {
+      "work_serica_trade_guard": 2,
+      "work_serica_trade_knife": 2,
+      "work_serica_trade_ranged": 2,
+      "work_serica_trade_coat": 2,
+      "work_serica_trade_reinforced": 1,
+      "work_serica_trade_shield": 2,
+      "work_serica_trade_tool0": 2,
+      "work_serica_trade_tool1": 2,
+      "work_serica_trade_tool2": 2,
+      "work_serica_trade_goods0": 6,
+      "work_serica_trade_goods1": 6,
+      "work_serica_trade_goods2": 6,
+      "work_serica_trade_goods3": 6
+    },
+    "relics": [
+      "work_serica_trade_pin",
+      "work_serica_trade_bracer",
+      "work_serica_trade_staff",
+      "work_serica_trade_mantle",
+      "work_serica_trade_diadem",
+      "work_serica_trade_blade",
+      "work_serica_trade_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  },
+  "aethiopia_kush": {
+    "motif": "Double lion",
+    "evidence_ids": [
+      "aethiopia_kush-naqa",
+      "aethiopia_kush-king-plaque"
+    ],
+    "stock": {
+      "work_aethiopia_kush_guard": 2,
+      "work_aethiopia_kush_knife": 2,
+      "work_aethiopia_kush_ranged": 2,
+      "work_aethiopia_kush_coat": 2,
+      "work_aethiopia_kush_shield": 2,
+      "work_aethiopia_kush_tool0": 2,
+      "work_aethiopia_kush_tool1": 2,
+      "work_aethiopia_kush_tool2": 2,
+      "work_aethiopia_kush_goods0": 6,
+      "work_aethiopia_kush_goods1": 6,
+      "work_aethiopia_kush_goods2": 6,
+      "work_aethiopia_kush_goods3": 6
+    },
+    "relics": [
+      "work_aethiopia_kush_pin",
+      "work_aethiopia_kush_bracer",
+      "work_aethiopia_kush_staff",
+      "work_aethiopia_kush_mantle",
+      "work_aethiopia_kush_diadem",
+      "work_aethiopia_kush_blade",
+      "work_aethiopia_kush_aegis"
+    ],
+    "craft_reference": "Pliny NH 7.195–196, 200–201, reported inventions and craft families",
+    "craft_url": "https://www.attalus.org/pliny/hn7c.html"
+  }
+}

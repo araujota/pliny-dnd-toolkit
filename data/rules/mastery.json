@@ -1,0 +1,2192 @@
+{
+  "classes": {
+    "miles": {
+      "skills": [
+        "athletics",
+        "intimidation"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Guard of the Eagle",
+          "rule": "guard"
+        },
+        {
+          "level": 6,
+          "title": "Line Breaker",
+          "rule": "weapon"
+        },
+        {
+          "level": 10,
+          "title": "Tribune",
+          "rule": "inspire"
+        },
+        {
+          "level": 14,
+          "title": "Testudo",
+          "rule": "ward"
+        },
+        {
+          "level": 20,
+          "title": "Eagle of Rome",
+          "rule": "god"
+        }
+      ]
+    },
+    "monachus": {
+      "skills": [
+        "acrobatics",
+        "insight"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Quiet Breath",
+          "rule": "resolve"
+        },
+        {
+          "level": 6,
+          "title": "Iron Palm",
+          "rule": "unarmed"
+        },
+        {
+          "level": 10,
+          "title": "Centered Body",
+          "rule": "cleanse"
+        },
+        {
+          "level": 14,
+          "title": "Perfect Stillness",
+          "rule": "guard"
+        },
+        {
+          "level": 20,
+          "title": "Concord of Humors",
+          "rule": "harmony"
+        }
+      ]
+    },
+    "rerum_investigator": {
+      "skills": [
+        "arcana",
+        "investigation"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Field Notes",
+          "rule": "insight"
+        },
+        {
+          "level": 6,
+          "title": "Experiment",
+          "rule": "spell"
+        },
+        {
+          "level": 10,
+          "title": "Counterproof",
+          "rule": "spellward"
+        },
+        {
+          "level": 14,
+          "title": "Recall Formula",
+          "rule": "slot"
+        },
+        {
+          "level": 20,
+          "title": "Summa Naturae",
+          "rule": "overcharge"
+        }
+      ]
+    },
+    "pontifex": {
+      "skills": [
+        "religion",
+        "medicine"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Votive Rite",
+          "rule": "aid"
+        },
+        {
+          "level": 6,
+          "title": "Aegis",
+          "rule": "ward"
+        },
+        {
+          "level": 10,
+          "title": "Lustration",
+          "rule": "cleanse"
+        },
+        {
+          "level": 14,
+          "title": "Intercession",
+          "rule": "save"
+        },
+        {
+          "level": 20,
+          "title": "Pax Deorum",
+          "rule": "supreme"
+        }
+      ]
+    },
+    "sagittarius": {
+      "skills": [
+        "survival",
+        "animal_handling"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Sure Aim",
+          "rule": "accuracy"
+        },
+        {
+          "level": 6,
+          "title": "Ambush",
+          "rule": "weapon"
+        },
+        {
+          "level": 10,
+          "title": "Trail Sign",
+          "rule": "inspire"
+        },
+        {
+          "level": 14,
+          "title": "Quarry",
+          "rule": "mark"
+        },
+        {
+          "level": 20,
+          "title": "Arrows of Diana",
+          "rule": "killer"
+        }
+      ]
+    },
+    "custos": {
+      "skills": [
+        "stealth",
+        "sleight_of_hand"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Feint",
+          "rule": "penalty"
+        },
+        {
+          "level": 6,
+          "title": "Evade",
+          "rule": "dodge"
+        },
+        {
+          "level": 10,
+          "title": "Disguise",
+          "rule": "deceive"
+        },
+        {
+          "level": 14,
+          "title": "Escape",
+          "rule": "escape"
+        },
+        {
+          "level": 20,
+          "title": "Unseen Hand",
+          "rule": "reliable"
+        }
+      ]
+    },
+    "artifex": {
+      "skills": [
+        "investigation",
+        "arcana"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Temper",
+          "rule": "guard"
+        },
+        {
+          "level": 6,
+          "title": "Artisans Eye",
+          "rule": "precision"
+        },
+        {
+          "level": 10,
+          "title": "Alloy",
+          "rule": "weapon"
+        },
+        {
+          "level": 14,
+          "title": "Perfect Tools",
+          "rule": "craft"
+        },
+        {
+          "level": 20,
+          "title": "Forge of Vulcan",
+          "rule": "fire"
+        }
+      ]
+    },
+    "augeo": {
+      "skills": [
+        "nature",
+        "animal_handling"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Green Balm",
+          "rule": "aid"
+        },
+        {
+          "level": 6,
+          "title": "Root Shield",
+          "rule": "guard"
+        },
+        {
+          "level": 10,
+          "title": "Renew",
+          "rule": "cleanse"
+        },
+        {
+          "level": 14,
+          "title": "Sanctuary",
+          "rule": "ward"
+        },
+        {
+          "level": 20,
+          "title": "Breath of Tellus",
+          "rule": "supreme"
+        }
+      ]
+    },
+    "auctor": {
+      "skills": [
+        "athletics",
+        "intimidation"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Battle Cry",
+          "rule": "penalty"
+        },
+        {
+          "level": 6,
+          "title": "Iron Hide",
+          "rule": "guard"
+        },
+        {
+          "level": 10,
+          "title": "Vengeance",
+          "rule": "weapon"
+        },
+        {
+          "level": 14,
+          "title": "Endure",
+          "rule": "save"
+        },
+        {
+          "level": 20,
+          "title": "Furor Invictus",
+          "rule": "god"
+        }
+      ]
+    },
+    "auctor_bardus": {
+      "skills": [
+        "performance",
+        "persuasion"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Cadence",
+          "rule": "accuracy"
+        },
+        {
+          "level": 6,
+          "title": "Refrain",
+          "rule": "save"
+        },
+        {
+          "level": 10,
+          "title": "Hymn",
+          "rule": "aid"
+        },
+        {
+          "level": 14,
+          "title": "Chorus",
+          "rule": "ward"
+        },
+        {
+          "level": 20,
+          "title": "Voice of Orpheus",
+          "rule": "oracle"
+        }
+      ]
+    },
+    "mercator": {
+      "skills": [
+        "persuasion",
+        "insight"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Bargain",
+          "rule": "persuade"
+        },
+        {
+          "level": 6,
+          "title": "Caravan Guard",
+          "rule": "guard"
+        },
+        {
+          "level": 10,
+          "title": "Patronage",
+          "rule": "inspire"
+        },
+        {
+          "level": 14,
+          "title": "Seal of Mercury",
+          "rule": "premium"
+        },
+        {
+          "level": 20,
+          "title": "Prince of Ports",
+          "rule": "reliable"
+        },
+        {
+          "level": 7,
+          "title": "Caravan Escort",
+          "rule": "escort"
+        }
+      ]
+    },
+    "colonus": {
+      "skills": [
+        "nature",
+        "survival"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Poultice",
+          "rule": "aid"
+        },
+        {
+          "level": 6,
+          "title": "Hedge",
+          "rule": "guard"
+        },
+        {
+          "level": 10,
+          "title": "Granary",
+          "rule": "harvest"
+        },
+        {
+          "level": 14,
+          "title": "Common Defense",
+          "rule": "ward"
+        },
+        {
+          "level": 20,
+          "title": "Blessing of Ceres",
+          "rule": "supreme"
+        },
+        {
+          "level": 7,
+          "title": "Village Levy",
+          "rule": "escort"
+        }
+      ]
+    },
+    "alchemist": {
+      "skills": [
+        "arcana",
+        "medicine"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Salve",
+          "rule": "aid"
+        },
+        {
+          "level": 6,
+          "title": "Reagent",
+          "rule": "acid"
+        },
+        {
+          "level": 10,
+          "title": "Distill",
+          "rule": "cleanse"
+        },
+        {
+          "level": 14,
+          "title": "Sublimate",
+          "rule": "transmute"
+        },
+        {
+          "level": 20,
+          "title": "Great Work",
+          "rule": "harmony"
+        }
+      ]
+    },
+    "augur": {
+      "skills": [
+        "religion",
+        "perception"
+      ],
+      "features": [
+        {
+          "level": 2,
+          "title": "Auspice",
+          "rule": "insight"
+        },
+        {
+          "level": 6,
+          "title": "Warning",
+          "rule": "save"
+        },
+        {
+          "level": 10,
+          "title": "Eclipse",
+          "rule": "penalty"
+        },
+        {
+          "level": 14,
+          "title": "Favor",
+          "rule": "accuracy"
+        },
+        {
+          "level": 20,
+          "title": "Voice of Fate",
+          "rule": "oracle"
+        }
+      ]
+    }
+  },
+  "paths": {
+    "path_of_the_four_elements": [
+      {
+        "level": 3,
+        "title": "Elemental Attunement",
+        "rule": "@attune"
+      },
+      {
+        "level": 3,
+        "title": "Transformative Body",
+        "rule": "guard"
+      },
+      {
+        "level": 6,
+        "title": "Elemental Strike",
+        "rule": "@elemental_strike"
+      },
+      {
+        "level": 6,
+        "title": "Purify Humor",
+        "rule": "cleanse"
+      },
+      {
+        "level": 11,
+        "title": "Elemental Mastery",
+        "rule": "spellward"
+      },
+      {
+        "level": 11,
+        "title": "Humoral Balance",
+        "rule": "save"
+      },
+      {
+        "level": 17,
+        "title": "Avatar of the Elements",
+        "rule": "elemental"
+      },
+      {
+        "level": 17,
+        "title": "Perfect Harmony",
+        "rule": "harmony"
+      }
+    ],
+    "path_of_the_open_hand": [
+      {
+        "level": 3,
+        "title": "Open Hand Technique",
+        "rule": "action.open_hand_sweep"
+      },
+      {
+        "level": 3,
+        "title": "Wholeness of Body",
+        "rule": "@wholeness"
+      },
+      {
+        "level": 6,
+        "title": "Purity of Body",
+        "rule": "cleanse"
+      },
+      {
+        "level": 6,
+        "title": "Still Mind",
+        "rule": "resolve"
+      },
+      {
+        "level": 11,
+        "title": "Diamond Soul",
+        "rule": "save"
+      },
+      {
+        "level": 11,
+        "title": "Timeless Body",
+        "rule": "guard"
+      },
+      {
+        "level": 17,
+        "title": "Perfect Form",
+        "rule": "unarmed"
+      },
+      {
+        "level": 17,
+        "title": "Quivering Palm",
+        "rule": "palm"
+      }
+    ],
+    "path_of_the_drunken_master": [
+      {
+        "level": 3,
+        "title": "Drunkard's Tactics",
+        "rule": "@weave"
+      },
+      {
+        "level": 3,
+        "title": "Touch of the Madman",
+        "rule": "@stagger"
+      },
+      {
+        "level": 6,
+        "title": "Drunken Radiance",
+        "rule": "inspire"
+      },
+      {
+        "level": 6,
+        "title": "Heightened Senses",
+        "rule": "perception"
+      },
+      {
+        "level": 11,
+        "title": "Control the Drunken Monkey",
+        "rule": "deceive"
+      },
+      {
+        "level": 11,
+        "title": "Staggering Blow",
+        "rule": "unarmed"
+      },
+      {
+        "level": 17,
+        "title": "Drunken Freedom",
+        "rule": "escape"
+      },
+      {
+        "level": 17,
+        "title": "Empty Body",
+        "rule": "guard"
+      }
+    ],
+    "champion": [
+      {
+        "level": 3,
+        "title": "Improved Critical",
+        "rule": "critical"
+      },
+      {
+        "level": 3,
+        "title": "Remarkable Athlete",
+        "rule": "@remarkable_athlete"
+      },
+      {
+        "level": 7,
+        "title": "Additional Fighting Style",
+        "rule": "style"
+      },
+      {
+        "level": 7,
+        "title": "Survivor",
+        "rule": "heal"
+      },
+      {
+        "level": 10,
+        "title": "Precision of the Arena",
+        "rule": "precision"
+      },
+      {
+        "level": 10,
+        "title": "Ruthless",
+        "rule": "weapon"
+      },
+      {
+        "level": 15,
+        "title": "Superior Critical",
+        "rule": "critical"
+      },
+      {
+        "level": 15,
+        "title": "Invigorating Presence",
+        "rule": "aid"
+      },
+      {
+        "level": 18,
+        "title": "Parry",
+        "rule": "guard"
+      },
+      {
+        "level": 18,
+        "title": "Living Weapon",
+        "rule": "weapon"
+      }
+    ],
+    "battle_master": [
+      {
+        "level": 3,
+        "title": "Combat Superiority",
+        "rule": "@precision_attack"
+      },
+      {
+        "level": 3,
+        "title": "Combat Survival",
+        "rule": "survival"
+      },
+      {
+        "level": 7,
+        "title": "Combat War Caster",
+        "rule": "save"
+      },
+      {
+        "level": 7,
+        "title": "Student of War",
+        "rule": "history"
+      },
+      {
+        "level": 10,
+        "title": "Improved Combat Superiority",
+        "rule": "weapon"
+      },
+      {
+        "level": 10,
+        "title": "Know Your Enemy",
+        "rule": "insight"
+      },
+      {
+        "level": 15,
+        "title": "Relentless",
+        "rule": "guard"
+      },
+      {
+        "level": 15,
+        "title": "Combat Pioneer",
+        "rule": "inspire"
+      },
+      {
+        "level": 18,
+        "title": "Combat Master",
+        "rule": "accuracy"
+      },
+      {
+        "level": 18,
+        "title": "War God",
+        "rule": "god"
+      }
+    ],
+    "eldritch_knight": [
+      {
+        "level": 3,
+        "title": "Spellcasting",
+        "rule": "casting"
+      },
+      {
+        "level": 3,
+        "title": "Weapon Bond",
+        "rule": "@weapon_bond"
+      },
+      {
+        "level": 7,
+        "title": "War Magic",
+        "rule": "spell"
+      },
+      {
+        "level": 7,
+        "title": "Arcane Charge",
+        "rule": "dodge"
+      },
+      {
+        "level": 10,
+        "title": "Eldritch Strike",
+        "rule": "mark"
+      },
+      {
+        "level": 10,
+        "title": "Arcane Sweep",
+        "rule": "weapon"
+      },
+      {
+        "level": 15,
+        "title": "Arcane Thrust",
+        "rule": "precision"
+      },
+      {
+        "level": 15,
+        "title": "Warband",
+        "rule": "aid"
+      },
+      {
+        "level": 18,
+        "title": "Arcane Abjuration",
+        "rule": "spellward"
+      },
+      {
+        "level": 18,
+        "title": "Improved War Magic",
+        "rule": "spell"
+      }
+    ],
+    "school_of_evocation": [
+      {
+        "level": 2,
+        "title": "Evocation Savant",
+        "rule": "arcana"
+      },
+      {
+        "level": 2,
+        "title": "Protocol of the Evoker",
+        "rule": "@focus_evocation"
+      },
+      {
+        "level": 6,
+        "title": "Sculpt Spells",
+        "rule": "ward"
+      },
+      {
+        "level": 6,
+        "title": "Potent Cantrip",
+        "rule": "spell"
+      },
+      {
+        "level": 10,
+        "title": "Empowered Evocation",
+        "rule": "spell"
+      },
+      {
+        "level": 10,
+        "title": "Overchannel",
+        "rule": "overcharge"
+      },
+      {
+        "level": 14,
+        "title": "Magic Momentum",
+        "rule": "slot"
+      },
+      {
+        "level": 14,
+        "title": "Storm of Vengeance",
+        "rule": "thunder"
+      }
+    ],
+    "school_of_divination": [
+      {
+        "level": 2,
+        "title": "Diviner Savant",
+        "rule": "investigation"
+      },
+      {
+        "level": 2,
+        "title": "Portent",
+        "rule": "@portent"
+      },
+      {
+        "level": 6,
+        "title": "The All-Seer",
+        "rule": "perception"
+      },
+      {
+        "level": 6,
+        "title": "Expert Divination",
+        "rule": "slot"
+      },
+      {
+        "level": 10,
+        "title": "Third Eye",
+        "rule": "insight"
+      },
+      {
+        "level": 10,
+        "title": "Prescient Costumer",
+        "rule": "save"
+      },
+      {
+        "level": 14,
+        "title": "The Spies of Fate",
+        "rule": "stealth"
+      },
+      {
+        "level": 14,
+        "title": "Omniscience",
+        "rule": "oracle"
+      }
+    ],
+    "school_of_abjuration": [
+      {
+        "level": 2,
+        "title": "Abjuration Savant",
+        "rule": "arcana"
+      },
+      {
+        "level": 2,
+        "title": "Arcane Ward",
+        "rule": "@arcane_ward"
+      },
+      {
+        "level": 6,
+        "title": "Projected Ward",
+        "rule": "@projected_ward"
+      },
+      {
+        "level": 6,
+        "title": "Nether Path",
+        "rule": "escape"
+      },
+      {
+        "level": 10,
+        "title": "Improved Arcane Ward",
+        "rule": "guard"
+      },
+      {
+        "level": 10,
+        "title": "Spell Resistance",
+        "rule": "spellward"
+      },
+      {
+        "level": 14,
+        "title": "Storm of Retribution",
+        "rule": "thunder"
+      },
+      {
+        "level": 14,
+        "title": "Dimensional Lock",
+        "rule": "seal"
+      }
+    ],
+    "life_domain": [
+      {
+        "level": 1,
+        "title": "Bonus Proficiency",
+        "rule": "medicine"
+      },
+      {
+        "level": 1,
+        "title": "Disciple of Life",
+        "rule": "@disciple_of_life"
+      },
+      {
+        "level": 6,
+        "title": "Blessed Healer",
+        "rule": "heal"
+      },
+      {
+        "level": 6,
+        "title": "Divine Strike",
+        "rule": "weapon"
+      },
+      {
+        "level": 8,
+        "title": "Preserve Life",
+        "rule": "aid"
+      },
+      {
+        "level": 8,
+        "title": "Divine Strike Improvement",
+        "rule": "weapon"
+      },
+      {
+        "level": 17,
+        "title": "Supreme Healing",
+        "rule": "supreme"
+      },
+      {
+        "level": 17,
+        "title": "Divine Progression",
+        "rule": "slot"
+      }
+    ],
+    "light_domain": [
+      {
+        "level": 1,
+        "title": "Bonus Cantrip",
+        "rule": "cantrip"
+      },
+      {
+        "level": 1,
+        "title": "Bonus Proficiency",
+        "rule": "religion"
+      },
+      {
+        "level": 6,
+        "title": "Radiance of the Gods",
+        "rule": "@radiance"
+      },
+      {
+        "level": 6,
+        "title": "Penumbra",
+        "rule": "dodge"
+      },
+      {
+        "level": 8,
+        "title": "Improved Flare",
+        "rule": "penalty"
+      },
+      {
+        "level": 8,
+        "title": "Divine Strike",
+        "rule": "weapon"
+      },
+      {
+        "level": 17,
+        "title": "Corona of Light",
+        "rule": "ward"
+      },
+      {
+        "level": 17,
+        "title": "Flaming Star",
+        "rule": "fire"
+      }
+    ],
+    "trickery_domain": [
+      {
+        "level": 1,
+        "title": "Blessing of the Trickster",
+        "rule": "@blessing"
+      },
+      {
+        "level": 1,
+        "title": "Invoke Duplicity",
+        "rule": "@duplicity"
+      },
+      {
+        "level": 6,
+        "title": "Total Eclipse",
+        "rule": "penalty"
+      },
+      {
+        "level": 6,
+        "title": "Divine Strike",
+        "rule": "weapon"
+      },
+      {
+        "level": 8,
+        "title": "Divine Strike Improvement",
+        "rule": "weapon"
+      },
+      {
+        "level": 8,
+        "title": "Cloak of Shadows",
+        "rule": "stealth"
+      },
+      {
+        "level": 17,
+        "title": "Supreme Illusion",
+        "rule": "deceive"
+      },
+      {
+        "level": 17,
+        "title": "Divine Progression",
+        "rule": "slot"
+      }
+    ],
+    "hunter": [
+      {
+        "level": 3,
+        "title": "Hunter's Lore",
+        "rule": "survival"
+      },
+      {
+        "level": 3,
+        "title": "Hunter's Mark",
+        "rule": "@hunters_mark"
+      },
+      {
+        "level": 7,
+        "title": "Defensive Tactics",
+        "rule": "guard"
+      },
+      {
+        "level": 7,
+        "title": "Extra Attack",
+        "rule": "attacks"
+      },
+      {
+        "level": 11,
+        "title": "Multiattack Defense",
+        "rule": "ward"
+      },
+      {
+        "level": 11,
+        "title": "Speed of the Wind",
+        "rule": "dodge"
+      },
+      {
+        "level": 15,
+        "title": "Ferocious Senses",
+        "rule": "perception"
+      },
+      {
+        "level": 15,
+        "title": "Predator's Strike",
+        "rule": "weapon"
+      }
+    ],
+    "beast_master": [
+      {
+        "level": 3,
+        "title": "Ranger's Companion",
+        "rule": "@bond_beast"
+      },
+      {
+        "level": 3,
+        "title": "Handle Beast",
+        "rule": "animal_handling"
+      },
+      {
+        "level": 7,
+        "title": "Exceptional Training",
+        "rule": "@command_guard"
+      },
+      {
+        "level": 7,
+        "title": "Bestial Fury",
+        "rule": "@command_bite"
+      },
+      {
+        "level": 11,
+        "title": "Bestial Share",
+        "rule": "aid"
+      },
+      {
+        "level": 11,
+        "title": "Share Spells",
+        "rule": "ward"
+      },
+      {
+        "level": 15,
+        "title": "Battle Ready",
+        "rule": "accuracy"
+      },
+      {
+        "level": 15,
+        "title": "Nature's Guardian",
+        "rule": "guard"
+      }
+    ],
+    "fm": [
+      {
+        "level": 3,
+        "title": "Primal Awareness",
+        "rule": "@primal_awareness"
+      },
+      {
+        "level": 3,
+        "title": "Feral Senses",
+        "rule": "perception"
+      },
+      {
+        "level": 7,
+        "title": "Beast Speech",
+        "rule": "animal_handling"
+      },
+      {
+        "level": 7,
+        "title": "Wild Shape",
+        "rule": "shape"
+      },
+      {
+        "level": 11,
+        "title": "Beast Sense",
+        "rule": "insight"
+      },
+      {
+        "level": 11,
+        "title": "Elemental Fury",
+        "rule": "elemental"
+      },
+      {
+        "level": 15,
+        "title": "Beast Shapes",
+        "rule": "shape_limit"
+      },
+      {
+        "level": 15,
+        "title": "Nature's Avatar",
+        "rule": "guard"
+      }
+    ],
+    "thief": [
+      {
+        "level": 3,
+        "title": "Fast Hands",
+        "rule": "@fast_hands"
+      },
+      {
+        "level": 3,
+        "title": "Second-Story Work",
+        "rule": "athletics"
+      },
+      {
+        "level": 9,
+        "title": "Supreme Sneak",
+        "rule": "stealth"
+      },
+      {
+        "level": 9,
+        "title": "Use Magic Device",
+        "rule": "arcana"
+      },
+      {
+        "level": 13,
+        "title": "Thief's Reflexes",
+        "rule": "dodge"
+      },
+      {
+        "level": 13,
+        "title": "Spurt",
+        "rule": "speed"
+      },
+      {
+        "level": 17,
+        "title": "Thief's Reflexes Improvement",
+        "rule": "accuracy"
+      },
+      {
+        "level": 17,
+        "title": "Reliable Talent",
+        "rule": "reliable"
+      }
+    ],
+    "assassin": [
+      {
+        "level": 3,
+        "title": "Bonus Proficiencies",
+        "rule": "stealth"
+      },
+      {
+        "level": 3,
+        "title": "Assassinate",
+        "rule": "@assassinate"
+      },
+      {
+        "level": 9,
+        "title": "Infiltration Expertise",
+        "rule": "@infiltrate"
+      },
+      {
+        "level": 9,
+        "title": "Impostor",
+        "rule": "deception"
+      },
+      {
+        "level": 13,
+        "title": "Impostor Improvement",
+        "rule": "deceive"
+      },
+      {
+        "level": 13,
+        "title": "Death Strike",
+        "rule": "opening"
+      },
+      {
+        "level": 17,
+        "title": "Death Strike Improvement",
+        "rule": "opening"
+      },
+      {
+        "level": 17,
+        "title": "Perfect Killer",
+        "rule": "killer"
+      }
+    ],
+    "arcane_trickster": [
+      {
+        "level": 3,
+        "title": "Spellcasting",
+        "rule": "casting"
+      },
+      {
+        "level": 3,
+        "title": "Mage Hand Legerdemain",
+        "rule": "@legerdemain"
+      },
+      {
+        "level": 9,
+        "title": "Magical Ambush",
+        "rule": "@magical_ambush"
+      },
+      {
+        "level": 9,
+        "title": "Versatile Trickster",
+        "rule": "accuracy"
+      },
+      {
+        "level": 13,
+        "title": "Spell Thievery",
+        "rule": "steal"
+      },
+      {
+        "level": 13,
+        "title": "Invisibility",
+        "rule": "stealth"
+      },
+      {
+        "level": 17,
+        "title": "Spell Thievery Improvement",
+        "rule": "slot"
+      },
+      {
+        "level": 17,
+        "title": "Shadow Escape",
+        "rule": "escape"
+      }
+    ],
+    "alchemist": [
+      {
+        "level": 3,
+        "title": "Alchemical Savant",
+        "rule": "arcana"
+      },
+      {
+        "level": 3,
+        "title": "Experimental Elixir",
+        "rule": "brew"
+      },
+      {
+        "level": 6,
+        "title": "Tool Deed",
+        "rule": "medicine"
+      },
+      {
+        "level": 6,
+        "title": "Chemical Mastery",
+        "rule": "cleanse"
+      },
+      {
+        "level": 11,
+        "title": "Alchemical Adept",
+        "rule": "slot"
+      },
+      {
+        "level": 11,
+        "title": "Righteous Tool",
+        "rule": "craft"
+      },
+      {
+        "level": 15,
+        "title": "Alchemical Master",
+        "rule": "aid"
+      },
+      {
+        "level": 15,
+        "title": "Righteous Tool Improvement",
+        "rule": "craft"
+      }
+    ],
+    "battle_smith": [
+      {
+        "level": 3,
+        "title": "Steel Defender",
+        "rule": "@build_defender"
+      },
+      {
+        "level": 3,
+        "title": "Battle Right",
+        "rule": "accuracy"
+      },
+      {
+        "level": 6,
+        "title": "Arcane Right",
+        "rule": "spell"
+      },
+      {
+        "level": 6,
+        "title": "Righteous Tool",
+        "rule": "craft"
+      },
+      {
+        "level": 11,
+        "title": "Righteous Tool Improvement",
+        "rule": "craft"
+      },
+      {
+        "level": 11,
+        "title": "Arcane Mastery",
+        "rule": "slot"
+      },
+      {
+        "level": 15,
+        "title": "Arcane Right Improvement",
+        "rule": "ward"
+      },
+      {
+        "level": 15,
+        "title": "Righteous Tool Mastery",
+        "rule": "craft"
+      }
+    ],
+    "armorer": [
+      {
+        "level": 3,
+        "title": "Arcane Armorer",
+        "rule": "armor"
+      },
+      {
+        "level": 3,
+        "title": "Armor Module",
+        "rule": "guard"
+      },
+      {
+        "level": 6,
+        "title": "Righteous Tool",
+        "rule": "craft"
+      },
+      {
+        "level": 6,
+        "title": "Module Improvement",
+        "rule": "ward"
+      },
+      {
+        "level": 11,
+        "title": "Armor Mastery",
+        "rule": "armor"
+      },
+      {
+        "level": 11,
+        "title": "Righteous Tool Mastery",
+        "rule": "craft"
+      },
+      {
+        "level": 15,
+        "title": "Armor Right",
+        "rule": "save"
+      },
+      {
+        "level": 15,
+        "title": "Righteous Tool Mastery",
+        "rule": "craft"
+      }
+    ],
+    "circle_of_the_lands": [
+      {
+        "level": 2,
+        "title": "Bonus Cantrip",
+        "rule": "cantrip"
+      },
+      {
+        "level": 2,
+        "title": "Druidic",
+        "rule": "nature"
+      },
+      {
+        "level": 6,
+        "title": "Land's Stride",
+        "rule": "survival"
+      },
+      {
+        "level": 6,
+        "title": "Nature's Veil",
+        "rule": "stealth"
+      },
+      {
+        "level": 10,
+        "title": "Nature's Sanctuary",
+        "rule": "ward"
+      },
+      {
+        "level": 10,
+        "title": "Land's Aid",
+        "rule": "aid"
+      },
+      {
+        "level": 14,
+        "title": "Nature's Voice",
+        "rule": "animal_handling"
+      },
+      {
+        "level": 14,
+        "title": "Land's Avatar",
+        "rule": "guard"
+      }
+    ],
+    "circle_of_the_moon": [
+      {
+        "level": 2,
+        "title": "Wild Shape",
+        "rule": "shape"
+      },
+      {
+        "level": 2,
+        "title": "Circle Forms",
+        "rule": "shape_limit"
+      },
+      {
+        "level": 6,
+        "title": "Circle of the Moon",
+        "rule": "@lunar_mending"
+      },
+      {
+        "level": 6,
+        "title": "Wild Shape Improvement",
+        "rule": "shape_limit"
+      },
+      {
+        "level": 10,
+        "title": "Elemental Wild Shape",
+        "rule": "aspect"
+      },
+      {
+        "level": 10,
+        "title": "Wild Shape Mastery",
+        "rule": "shape_guard"
+      },
+      {
+        "level": 14,
+        "title": "Elemental Mastery",
+        "rule": "aspect_master"
+      },
+      {
+        "level": 14,
+        "title": "Wild Shape Perfection",
+        "rule": "shape_perfect"
+      }
+    ],
+    "circle_of_the_sea": [
+      {
+        "level": 2,
+        "title": "Bonus Cantrip",
+        "rule": "cantrip"
+      },
+      {
+        "level": 2,
+        "title": "Sea Form",
+        "rule": "@sea_form"
+      },
+      {
+        "level": 6,
+        "title": "Sea's Stride",
+        "rule": "athletics"
+      },
+      {
+        "level": 6,
+        "title": "Nature's Veil",
+        "rule": "stealth"
+      },
+      {
+        "level": 10,
+        "title": "Sea's Sanctuary",
+        "rule": "ward"
+      },
+      {
+        "level": 10,
+        "title": "Sea's Aid",
+        "rule": "aid"
+      },
+      {
+        "level": 14,
+        "title": "Sea's Voice",
+        "rule": "animal_handling"
+      },
+      {
+        "level": 14,
+        "title": "Sea's Avatar",
+        "rule": "thunder"
+      }
+    ],
+    "berserker": [
+      {
+        "level": 3,
+        "title": "Feral Instinct",
+        "rule": "perception"
+      },
+      {
+        "level": 3,
+        "title": "Brutal Critical",
+        "rule": "weapon"
+      },
+      {
+        "level": 6,
+        "title": "Reckless Attack",
+        "rule": "reckless"
+      },
+      {
+        "level": 6,
+        "title": "Danger Sense",
+        "rule": "save"
+      },
+      {
+        "level": 10,
+        "title": "Feral Instinct Improvement",
+        "rule": "accuracy"
+      },
+      {
+        "level": 10,
+        "title": "Brutal Critical Improvement",
+        "rule": "weapon"
+      },
+      {
+        "level": 14,
+        "title": "Relentless Rage",
+        "rule": "heal"
+      },
+      {
+        "level": 14,
+        "title": "Retribution",
+        "rule": "weapon"
+      },
+      {
+        "level": 15,
+        "title": "Persistent Rage",
+        "rule": "persistence"
+      },
+      {
+        "level": 15,
+        "title": "Improved Brutal Critical",
+        "rule": "weapon"
+      }
+    ],
+    "totem_warrior": [
+      {
+        "level": 3,
+        "title": "Spirit Seeker",
+        "rule": "@spirit_seeker"
+      },
+      {
+        "level": 3,
+        "title": "Totem Spirit",
+        "rule": "@totem_spirit"
+      },
+      {
+        "level": 6,
+        "title": "Aspect of the Beast",
+        "rule": "athletics"
+      },
+      {
+        "level": 6,
+        "title": "Bestial Communication",
+        "rule": "animal_handling"
+      },
+      {
+        "level": 10,
+        "title": "Spirit Walker",
+        "rule": "survival"
+      },
+      {
+        "level": 10,
+        "title": "Totem Ritual",
+        "rule": "ward"
+      },
+      {
+        "level": 14,
+        "title": "Totem Heart",
+        "rule": "guard"
+      },
+      {
+        "level": 14,
+        "title": "Bestial Fury",
+        "rule": "weapon"
+      }
+    ],
+    "elemental_warrior": [
+      {
+        "level": 3,
+        "title": "Elemental Rage",
+        "rule": "@elemental_rage"
+      },
+      {
+        "level": 3,
+        "title": "Elemental Resistance",
+        "rule": "resistance"
+      },
+      {
+        "level": 6,
+        "title": "Elemental Strike",
+        "rule": "elemental"
+      },
+      {
+        "level": 6,
+        "title": "Elemental Burst",
+        "rule": "thunder"
+      },
+      {
+        "level": 10,
+        "title": "Elemental Mastery",
+        "rule": "spellward"
+      },
+      {
+        "level": 10,
+        "title": "Elemental Shield",
+        "rule": "@elemental_shield"
+      },
+      {
+        "level": 14,
+        "title": "Elemental Avatar",
+        "rule": "guard"
+      },
+      {
+        "level": 14,
+        "title": "Elemental Storm",
+        "rule": "fire"
+      }
+    ],
+    "college_of_lore": [
+      {
+        "level": 3,
+        "title": "Bonus Proficiencies",
+        "rule": "history"
+      },
+      {
+        "level": 3,
+        "title": "Cutting Words",
+        "rule": "@cutting_words"
+      },
+      {
+        "level": 6,
+        "title": "Additional Magical Secrets",
+        "rule": "secret"
+      },
+      {
+        "level": 6,
+        "title": "Peers of Lore",
+        "rule": "inspire"
+      },
+      {
+        "level": 14,
+        "title": "Magical Secrets",
+        "rule": "secret"
+      },
+      {
+        "level": 14,
+        "title": "Peerless Skill",
+        "rule": "reliable"
+      }
+    ],
+    "college_of_valor": [
+      {
+        "level": 3,
+        "title": "Combat Inspiration",
+        "rule": "@combat_inspiration"
+      },
+      {
+        "level": 3,
+        "title": "Martial Training",
+        "rule": "athletics"
+      },
+      {
+        "level": 6,
+        "title": "Blending Strike",
+        "rule": "weapon"
+      },
+      {
+        "level": 6,
+        "title": "Warrior's Gift",
+        "rule": "aid"
+      },
+      {
+        "level": 14,
+        "title": "Battle Inspiration",
+        "rule": "accuracy"
+      },
+      {
+        "level": 14,
+        "title": "Warrior's Resolve",
+        "rule": "save"
+      }
+    ],
+    "college_of_glory": [
+      {
+        "level": 3,
+        "title": "Bonus Proficiencies",
+        "rule": "performance"
+      },
+      {
+        "level": 3,
+        "title": "Warrior's Inspiration",
+        "rule": "@heroic_song"
+      },
+      {
+        "level": 6,
+        "title": "Warrior's Blessing",
+        "rule": "save"
+      },
+      {
+        "level": 6,
+        "title": "Inspiring Performance",
+        "rule": "inspire"
+      },
+      {
+        "level": 14,
+        "title": "Heroic Inspiration",
+        "rule": "accuracy"
+      },
+      {
+        "level": 14,
+        "title": "Legend in Life",
+        "rule": "ward"
+      }
+    ],
+    "merchant": [
+      {
+        "level": 3,
+        "title": "Trade Route Knowledge",
+        "rule": "@appraise"
+      },
+      {
+        "level": 3,
+        "title": "Negotiation Expert",
+        "rule": "@negotiate"
+      },
+      {
+        "level": 7,
+        "title": "Market Insight",
+        "rule": "insight"
+      },
+      {
+        "level": 7,
+        "title": "Negotiation Mastery",
+        "rule": "persuade"
+      },
+      {
+        "level": 15,
+        "title": "Trade Mastery",
+        "rule": "premium"
+      },
+      {
+        "level": 15,
+        "title": "Negotiation Legend",
+        "rule": "reliable"
+      }
+    ],
+    "explorer": [
+      {
+        "level": 3,
+        "title": "Explorer's Knowledge",
+        "rule": "nature"
+      },
+      {
+        "level": 3,
+        "title": "Survival Expert",
+        "rule": "@survey_route"
+      },
+      {
+        "level": 7,
+        "title": "Terrain Mastery",
+        "rule": "athletics"
+      },
+      {
+        "level": 7,
+        "title": "Survival Mastery",
+        "rule": "survival"
+      },
+      {
+        "level": 15,
+        "title": "Explorer Mastery",
+        "rule": "perception"
+      },
+      {
+        "level": 15,
+        "title": "Survival Legend",
+        "rule": "reliable"
+      }
+    ],
+    "scholar": [
+      {
+        "level": 3,
+        "title": "Scholar's Knowledge",
+        "rule": "@consult_records"
+      },
+      {
+        "level": 3,
+        "title": "Research Expert",
+        "rule": "investigation"
+      },
+      {
+        "level": 7,
+        "title": "Knowledge Mastery",
+        "rule": "arcana"
+      },
+      {
+        "level": 7,
+        "title": "Research Mastery",
+        "rule": "history"
+      },
+      {
+        "level": 15,
+        "title": "Scholar Mastery",
+        "rule": "religion"
+      },
+      {
+        "level": 15,
+        "title": "Research Legend",
+        "rule": "reliable"
+      }
+    ],
+    "farmer": [
+      {
+        "level": 3,
+        "title": "Agricultural Knowledge",
+        "rule": "nature"
+      },
+      {
+        "level": 3,
+        "title": "Farming Expert",
+        "rule": "@cultivate"
+      },
+      {
+        "level": 7,
+        "title": "Crop Mastery",
+        "rule": "crop"
+      },
+      {
+        "level": 7,
+        "title": "Farming Mastery",
+        "rule": "survival"
+      },
+      {
+        "level": 15,
+        "title": "Agricultural Mastery",
+        "rule": "harvest"
+      },
+      {
+        "level": 15,
+        "title": "Farming Legend",
+        "rule": "reliable"
+      }
+    ],
+    "settler": [
+      {
+        "level": 3,
+        "title": "Settlement Knowledge",
+        "rule": "@survey_site"
+      },
+      {
+        "level": 3,
+        "title": "Frontier Expert",
+        "rule": "@secure_camp"
+      },
+      {
+        "level": 7,
+        "title": "Colonization Mastery",
+        "rule": "guard"
+      },
+      {
+        "level": 7,
+        "title": "Frontier Mastery",
+        "rule": "survival"
+      },
+      {
+        "level": 15,
+        "title": "Settlement Mastery",
+        "rule": "ward"
+      },
+      {
+        "level": 15,
+        "title": "Frontier Legend",
+        "rule": "reliable"
+      }
+    ],
+    "veteran": [
+      {
+        "level": 3,
+        "title": "Military Knowledge",
+        "rule": "history"
+      },
+      {
+        "level": 3,
+        "title": "Discipline Expert",
+        "rule": "@drill"
+      },
+      {
+        "level": 7,
+        "title": "Combat Mastery",
+        "rule": "weapon"
+      },
+      {
+        "level": 7,
+        "title": "Discipline Mastery",
+        "rule": "save"
+      },
+      {
+        "level": 15,
+        "title": "Military Mastery",
+        "rule": "guard"
+      },
+      {
+        "level": 15,
+        "title": "Discipline Legend",
+        "rule": "reliable"
+      }
+    ],
+    "nigredo": [
+      {
+        "level": 3,
+        "title": "Nigredo Mastery",
+        "rule": "stage"
+      },
+      {
+        "level": 3,
+        "title": "Prima Materia",
+        "rule": "nature"
+      },
+      {
+        "level": 9,
+        "title": "Blackening",
+        "rule": "acid"
+      },
+      {
+        "level": 9,
+        "title": "Corruption",
+        "rule": "penalty"
+      },
+      {
+        "level": 13,
+        "title": "Nigredo Mastery",
+        "rule": "craft"
+      },
+      {
+        "level": 13,
+        "title": "Transformation",
+        "rule": "transmute"
+      },
+      {
+        "level": 17,
+        "title": "Perfect Nigredo",
+        "rule": "acid"
+      },
+      {
+        "level": 17,
+        "title": "Black Perfection",
+        "rule": "guard"
+      }
+    ],
+    "albedo": [
+      {
+        "level": 3,
+        "title": "Albedo Mastery",
+        "rule": "stage"
+      },
+      {
+        "level": 3,
+        "title": "Purification",
+        "rule": "cleanse"
+      },
+      {
+        "level": 9,
+        "title": "Whitening",
+        "rule": "aid"
+      },
+      {
+        "level": 9,
+        "title": "Illumination",
+        "rule": "perception"
+      },
+      {
+        "level": 13,
+        "title": "Albedo Mastery",
+        "rule": "craft"
+      },
+      {
+        "level": 13,
+        "title": "Purification Mastery",
+        "rule": "supreme"
+      },
+      {
+        "level": 17,
+        "title": "Perfect Albedo",
+        "rule": "ward"
+      },
+      {
+        "level": 17,
+        "title": "White Perfection",
+        "rule": "save"
+      }
+    ],
+    "citrinitas": [
+      {
+        "level": 3,
+        "title": "Citrinitas Mastery",
+        "rule": "stage"
+      },
+      {
+        "level": 3,
+        "title": "Solar Infusion",
+        "rule": "fire"
+      },
+      {
+        "level": 9,
+        "title": "Yellowing",
+        "rule": "inspire"
+      },
+      {
+        "level": 9,
+        "title": "Illumination",
+        "rule": "perception"
+      },
+      {
+        "level": 13,
+        "title": "Citrinitas Mastery",
+        "rule": "craft"
+      },
+      {
+        "level": 13,
+        "title": "Solar Mastery",
+        "rule": "spell"
+      },
+      {
+        "level": 17,
+        "title": "Perfect Citrinitas",
+        "rule": "fire"
+      },
+      {
+        "level": 17,
+        "title": "Solar Perfection",
+        "rule": "ward"
+      }
+    ],
+    "egyptian_decan": [
+      {
+        "level": 3,
+        "title": "Decan Reading",
+        "rule": "@decan"
+      },
+      {
+        "level": 3,
+        "title": "Celestial Knowledge",
+        "rule": "religion"
+      },
+      {
+        "level": 9,
+        "title": "Decan Mastery",
+        "rule": "medicine"
+      },
+      {
+        "level": 9,
+        "title": "Celestial Influence",
+        "rule": "inspire"
+      },
+      {
+        "level": 13,
+        "title": "Decan Perfection",
+        "rule": "resolve"
+      },
+      {
+        "level": 13,
+        "title": "Celestial Control",
+        "rule": "oracle"
+      },
+      {
+        "level": 17,
+        "title": "Perfect Decan Reading",
+        "rule": "aid"
+      },
+      {
+        "level": 17,
+        "title": "Celestial Mastery",
+        "rule": "save"
+      }
+    ],
+    "greek_hellenistic": [
+      {
+        "level": 3,
+        "title": "Planetary Reading",
+        "rule": "@horoscope"
+      },
+      {
+        "level": 3,
+        "title": "Horoscope Knowledge",
+        "rule": "insight"
+      },
+      {
+        "level": 9,
+        "title": "Planetary Mastery",
+        "rule": "accuracy"
+      },
+      {
+        "level": 9,
+        "title": "Horoscope Influence",
+        "rule": "inspire"
+      },
+      {
+        "level": 13,
+        "title": "Planetary Perfection",
+        "rule": "save"
+      },
+      {
+        "level": 13,
+        "title": "Horoscope Control",
+        "rule": "oracle"
+      },
+      {
+        "level": 17,
+        "title": "Perfect Planetary Reading",
+        "rule": "accuracy"
+      },
+      {
+        "level": 17,
+        "title": "Horoscope Mastery",
+        "rule": "ward"
+      }
+    ],
+    "chaldean_omen": [
+      {
+        "level": 3,
+        "title": "Omen Reading",
+        "rule": "@foretell"
+      },
+      {
+        "level": 3,
+        "title": "Portent Knowledge",
+        "rule": "perception"
+      },
+      {
+        "level": 9,
+        "title": "Omen Mastery",
+        "rule": "insight"
+      },
+      {
+        "level": 9,
+        "title": "Portent Influence",
+        "rule": "penalty"
+      },
+      {
+        "level": 13,
+        "title": "Omen Perfection",
+        "rule": "resolve"
+      },
+      {
+        "level": 13,
+        "title": "Portent Control",
+        "rule": "oracle"
+      },
+      {
+        "level": 17,
+        "title": "Perfect Omen Reading",
+        "rule": "inspire"
+      },
+      {
+        "level": 17,
+        "title": "Portent Mastery",
+        "rule": "save"
+      }
+    ]
+  }
+}

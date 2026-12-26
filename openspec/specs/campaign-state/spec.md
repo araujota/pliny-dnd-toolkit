@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change dm-engine-phase1-core. Update Purpose after archive.
+Keep character, location, inventory, quest and world state recoverable across sessions and trace each committed change to its event.
 
 ## Requirements
 

@@ -1,0 +1,451 @@
+{
+  "version": 1,
+  "classes": {
+    "miles": [],
+    "rerum_investigator": [
+      "antipathia_maledictum",
+      "caelum_geminum",
+      "contra_magiam",
+      "frigus_salamandrae",
+      "ictus_invisibilia",
+      "ignis_domesticus",
+      "ignis_orbis",
+      "lapis_ignis",
+      "lux_solis",
+      "nubes_han",
+      "scutum_aegis",
+      "signum_aquae",
+      "speculum_imaginis",
+      "fennel_ember",
+      "bead_of_the_furnace",
+      "black_stone_draw",
+      "sun_through_bronze",
+      "keel_arrest",
+      "iron_compass",
+      "mist_of_the_high_springs",
+      "bough_without_ground",
+      "amber_static",
+      "indignant_earth",
+      "pepper_veil",
+      "folded_passage",
+      "bolt_from_below",
+      "throat_of_the_strait",
+      "shoulders_of_atlas",
+      "recumbent_double",
+      "knob_and_swirl"
+    ],
+    "pontifex": [
+      "avis_renascens",
+      "coralium_vigil",
+      "humorum_restitutio",
+      "ignis_domesticus",
+      "lux_solis",
+      "redditus_animae",
+      "salus_vulnerantis",
+      "signum_aquae",
+      "sympathetica_sanatio",
+      "gate_of_many_throats",
+      "knot_of_red_glass",
+      "twin_courts_of_naqa",
+      "ascent_of_the_sick",
+      "precinct_of_anaitis",
+      "water_of_the_hot_spring",
+      "valley_of_two_hosts",
+      "bronze_asylum",
+      "dedication_at_the_foot",
+      "image_aboard",
+      "strength_of_the_offering",
+      "petals_of_the_railing",
+      "refuge_of_leto",
+      "table_of_neighbours",
+      "hearth_without_image",
+      "salt_of_the_new_bowl",
+      "palm_canopy",
+      "brick_of_the_moon_house",
+      "heard_at_cirta",
+      "stone_of_succession",
+      "hall_of_three_invocations"
+    ],
+    "sagittarius": [
+      "ambulare_ventis",
+      "appeal_of_the_fugitive",
+      "bough_without_ground",
+      "cura_iumenti",
+      "divided_current",
+      "earthbound_wings",
+      "flax_telltale",
+      "iron_compass",
+      "linked_barding",
+      "orchard_scent",
+      "palm_canopy",
+      "pilots_wake",
+      "ripple_call",
+      "signum_aquae",
+      "sound_the_narrows",
+      "vestigia_secreta",
+      "weavers_shelter",
+      "white_cloth_catch",
+      "winter_halt"
+    ],
+    "custos": [],
+    "artifex": [
+      "bead_of_the_furnace",
+      "cornu_mutabile",
+      "counterpress",
+      "eye_in_the_bezel",
+      "fennel_ember",
+      "flax_telltale",
+      "gradient_of_gold",
+      "ictus_invisibilia",
+      "ignis_domesticus",
+      "incantatio_echeneidis",
+      "iron_compass",
+      "lapis_magnetis",
+      "lux_solis",
+      "pepper_veil",
+      "saxum_audit",
+      "scutum_aegis",
+      "shoulders_of_atlas",
+      "swarm_mark",
+      "towpath_lever",
+      "unbroken_filament",
+      "weavers_shelter",
+      "witness_of_clay"
+    ],
+    "augeo": [
+      "cura_iumenti",
+      "custos_lotus",
+      "frigus_salamandrae",
+      "fructus_servare",
+      "ignis_domesticus",
+      "salus_vulnerantis",
+      "signum_apis",
+      "signum_aquae",
+      "signum_tempestatis",
+      "tempestas_invocatio",
+      "unda_quies",
+      "vinculum_quercus",
+      "first_furrow",
+      "stream_of_the_precinct",
+      "orchard_scent",
+      "wrestler_of_pelion",
+      "mist_of_the_high_springs",
+      "bough_without_ground",
+      "vine_reader",
+      "flax_telltale",
+      "dark_honeycomb",
+      "reversal_of_the_tagus",
+      "hearth_without_image",
+      "palm_canopy",
+      "strength_from_contact",
+      "ripple_call",
+      "winter_halt",
+      "lake_of_answering_fins"
+    ],
+    "monachus": [],
+    "auctor": [],
+    "auctor_bardus": [
+      "cantus_leucrocottae",
+      "foedus_umbrae",
+      "ignis_domesticus",
+      "limen_memoria",
+      "lux_solis",
+      "memoria_laminae",
+      "nox_cinerea",
+      "salus_vulnerantis",
+      "signum_aquae",
+      "umbra_nereidis",
+      "reverse_the_plaque",
+      "name_a_second_home",
+      "challenge_of_amycus",
+      "march_of_ma",
+      "pulse_of_pessinus",
+      "memory_of_the_stand",
+      "white_cloth_catch",
+      "sixty_voices",
+      "round_of_the_unnamed",
+      "table_of_neighbours",
+      "memory_of_the_plaque",
+      "ripple_call",
+      "appeal_of_the_fugitive",
+      "stone_of_succession",
+      "call_of_the_graves",
+      "chain_of_the_western_queen",
+      "names_of_mabog"
+    ],
+    "mercator": [],
+    "colonus": [],
+    "alchemist": [
+      "amiculum_ambra",
+      "frigus_salamandrae",
+      "ignis_domesticus",
+      "lapis_ignis",
+      "lux_solis",
+      "salus_vulnerantis",
+      "signum_aquae",
+      "fennel_ember",
+      "measure_of_plenty",
+      "bead_of_the_furnace",
+      "black_divining_chip",
+      "orchard_scent",
+      "salt_tessera",
+      "last_sap",
+      "ash_and_brine",
+      "assayers_distance",
+      "pepper_veil",
+      "numbing_contact",
+      "rust_of_the_same_spear",
+      "weeping_bark"
+    ],
+    "augur": [
+      "aqua_memoriae",
+      "defixio_voti",
+      "divinare_venting",
+      "iter_siderum",
+      "lux_solis",
+      "oraculum_piscis",
+      "ritus_planetae",
+      "salus_vulnerantis",
+      "signum_aquae",
+      "signum_tempestatis",
+      "somnium_votivum",
+      "second_meter",
+      "heart_on_the_scale",
+      "sound_the_narrows",
+      "black_divining_chip",
+      "sun_court",
+      "three_names_in_the_smoke",
+      "reckoning_of_three_lights",
+      "doubt_at_the_cape",
+      "consultation_at_avernus",
+      "witness_of_clay",
+      "stones_of_the_fruit",
+      "disputing_tables",
+      "stone_of_succession",
+      "two_names_of_the_sun"
+    ]
+  },
+  "subclasses": {
+    "monachus": {},
+    "miles": {
+      "eldritch_knight": [
+        "frigus_salamandrae",
+        "ictus_invisibilia",
+        "scutum_aegis",
+        "lux_solis",
+        "lapis_ignis",
+        "white_cloth_catch"
+      ]
+    },
+    "rerum_investigator": {
+      "school_of_evocation": [
+        "ignis_orbis",
+        "lapis_ignis",
+        "frigus_salamandrae"
+      ],
+      "school_of_divination": [
+        "signum_aquae",
+        "somnium_votivum",
+        "corona_siderum"
+      ],
+      "school_of_abjuration": [
+        "scutum_aegis",
+        "contra_magiam",
+        "quies_terrae"
+      ]
+    },
+    "pontifex": {
+      "life_domain": [
+        "salus_vulnerantis",
+        "redditus_animae"
+      ],
+      "light_domain": [
+        "lux_solis",
+        "ignis_orbis"
+      ],
+      "trickery_domain": [
+        "nox_cinerea",
+        "speculum_imaginis"
+      ]
+    },
+    "sagittarius": {
+      "beast_master": [
+        "cura_iumenti"
+      ],
+      "fm": [
+        "vestigia_secreta"
+      ]
+    },
+    "custos": {
+      "arcane_trickster": [
+        "ictus_invisibilia",
+        "nox_cinerea",
+        "cantus_leucrocottae",
+        "knob_and_swirl",
+        "unbroken_filament"
+      ]
+    },
+    "artifex": {
+      "alchemist": [
+        "salus_vulnerantis",
+        "humorum_restitutio"
+      ]
+    },
+    "augeo": {
+      "circle_of_the_lands": [
+        "vinculum_quercus",
+        "saxum_audit"
+      ],
+      "circle_of_the_moon": [
+        "cura_iumenti"
+      ],
+      "circle_of_the_sea": [
+        "unda_quies",
+        "umbra_nereidis"
+      ]
+    },
+    "auctor": {},
+    "auctor_bardus": {
+      "college_of_lore": [
+        "memoria_laminae",
+        "somnium_votivum"
+      ],
+      "college_of_glory": [
+        "lux_solis"
+      ]
+    },
+    "mercator": {},
+    "colonus": {},
+    "alchemist": {
+      "nigredo": [
+        "frigus_salamandrae",
+        "nox_cinerea"
+      ],
+      "albedo": [
+        "salus_vulnerantis",
+        "amiculum_ambra"
+      ],
+      "citrinitas": [
+        "lux_solis",
+        "lapis_ignis"
+      ]
+    },
+    "augur": {
+      "egyptian_decan": [
+        "corona_siderum",
+        "somnium_votivum"
+      ],
+      "greek_hellenistic": [
+        "iter_siderum",
+        "memoria_laminae"
+      ],
+      "chaldean_omen": [
+        "signum_tempestatis",
+        "oraculum_piscis"
+      ]
+    }
+  },
+  "grants": {},
+  "limits": {
+    "full": {
+      "cantrips": 2,
+      "leveled": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "half": {
+      "cantrips": 1,
+      "leveled": [
+        0,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8,
+        9,
+        9,
+        10,
+        10,
+        11
+      ]
+    },
+    "third": {
+      "cantrips": 1,
+      "leveled": [
+        0,
+        0,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8
+      ]
+    },
+    "none": {
+      "cantrips": 0,
+      "leveled": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change dm-engine-phase1-core. Update Purpose after archive.
+Keep independent random streams reproducible from the campaign seed so unrelated draws cannot change an established outcome.
 
 ## Requirements
 

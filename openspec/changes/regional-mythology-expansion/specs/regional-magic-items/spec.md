@@ -8,7 +8,11 @@ Magic items grounded in regional mythology contemporary to ~79 CE, expanding the
 
 ### Requirement: Regional magic item structure
 
-Each regional magic item SHALL have:
+Each regional magic item SHALL identify its mechanical effect, regional origin, attunement and value.
+
+#### Scenario: Item fields
+- **WHEN** the engine loads an item
+- **THEN** it supplies all of the following fields
 - `display_name`: item name (English)
 - `rarity`: common, uncommon, rare, very_rare, or legendary
 - `pliny_ref`: citation to Pliny HN Book/Chapter OR regional mythology source contemporary to ~79 CE
@@ -38,7 +42,11 @@ Each regional magic item SHALL have a `pliny_ref` citing:
 
 ### Requirement: Regional coverage
 
-Regional magic items SHALL include items thematically from:
+Regional magic items SHALL represent each of the seven regional traditions.
+
+#### Scenario: Thematic distribution
+- **WHEN** reviewing the regional item roster
+- **THEN** check themes in every group below against contemporary evidence
 - **Gallia**: druidic items (mistletoe, nemeton, sacred springs), Gaulish gods (Taranis, Esus, Cernunnos)
 - **Aegyptus**: Egyptian magic (Isis, Osiris, Horus, Book of the Dead), sacred animals
 - **Graecia**: Greek myths (oracles, mysteries, hero relics, monsters)

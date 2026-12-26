@@ -1,0 +1,2 @@
+# Integration plan
+GitHub progression history 8ce2ac1 and 2ee54c5 and local subclass definitions establish unlocks. Use the 2014 Basic Rules classes (https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes) for resource and rest patterns. Local balance and timing take precedence. Add a declarative PC technique registry, campaign ledger and deterministic dice. Resolve preparations through normal checks and encounter actions, share bonus actions and tick elapsed rounds. Use existing turn authority and documented agent discovery. Review every path via synthetic fixtures.

@@ -1,0 +1,17 @@
+{
+  "note": "These are gameplay thresholds and responses. They do not reconstruct historical law, temple ranks or police practice.",
+  "responses": {
+    "broken_seal": {"reputation": -3, "response": "Ask the keeper to inspect and reseal the document.", "guards": 0},
+    "theft": {"reputation": -10, "response": "Send a guard to question witnesses and request restitution.", "guards": 1},
+    "assault": {"reputation": -20, "response": "Send two guards to protect the injured person and investigate.", "guards": 2}
+  },
+  "scripts": {
+    "aegyptiaca": ["hieroglyphic", "hieratic", "demotic"],
+    "graeca": ["greek"],
+    "latin": ["latin"],
+    "hebraica": ["hebrew"],
+    "aramaica": ["aramaic"]
+  },
+  "tiers": ["none", "basic", "fluent", "scholarly"],
+  "speech": ["none", "conversational", "fluent", "scholarly"]
+}

@@ -27,6 +27,21 @@ If an older Hermes release or a session outside the checkout cannot discover pro
 
 Cloud-hosted agents cannot play a campaign that only exists locally on your PC unless they have authorized access to the checkout and save. Do not use a cloud code-review agent to mutate a real local campaign. These are documented compatibility paths, not a claim that every external harness was installed or independently run by this repository's test suite.
 
+## Player-facing character choices and narration
+
+Use `scripts/pliny_agent.py options` (optionally with `--campaign ID`) for read-only choice guides. It works before a campaign exists. Each row has an internal ID, display name, lore blurb, plain-language gameplay explanation, availability flag and optional region/class context. The same method is accessible as `read` with method `player_options`. Query one category at a time and use the display names and prose, not the JSON. The guide is **not** authorization to grant gear, choose an unavailable spell or invent an unimplemented feature.
+
+```sh
+.venv/bin/python scripts/pliny_agent.py options <<'JSON'
+{"category":"ancestry","region_id":"aegyptus"}
+JSON
+.venv/bin/python scripts/pliny_agent.py options --campaign "$CAMPAIGN_ID" <<'JSON'
+{"category":"subclass","class_id":"miles","level":3}
+JSON
+```
+
+For complete category and filtering details see [the player choice guide](PLAYER_GUIDE.md). The agent should speak as a dungeon master: descriptive world and meaningful tradeoffs, with exact dice, health, prices and limits when useful; no internal IDs or technical status chatter in the player-facing conversation.
+
 ## Shell interface (all runtimes)
 
 Use the already-installed checkout interpreter for gameplay (shown as `.venv/bin/python`; on Windows, substitute `.venv/Scripts/python.exe`). Bare `uv run` can [automatically lock and sync dependencies](https://docs.astral.sh/uv/concepts/projects/sync/#automatic-lock-and-sync); keep dependency installation separate from gameplay.
@@ -61,3 +76,28 @@ Run `uv run python scripts/sync_agent_skills.py` to check native mirrors; only `
 ## Agent-only feedback
 
 All supported agent runtimes can send authorized, sanitized freeform bug reports, feature requests and usability feedback to the shared maintainer inbox, independent of campaign state or multiplayer. See [the feedback guide](AGENT_FEEDBACK.md) and use `scripts/pliny_feedback.py`; never send private saves, transcripts, credentials or identifiers.
+
+## Loading procedures during play
+
+Copy the entire skill directory, including `references/`. The entry contains the required authority checks and the file manifest. Load a procedure only for the decision at hand. Each link resolves from the installed skill directory, even if the shell runs elsewhere. Missing instructions block the affected action.
+
+| Original instructions | Installed procedure |
+|---|---|
+| Establish the session and select the save | session.md |
+| Every state-changing turn, examples and recovery | turns.md |
+| Provisioning, invite, connector and watcher | host.md |
+| Joining, pending seat and reconnect | guest.md |
+| Existing characters, preview and departure | portability.md |
+| Start and build, option guide from PR #4 | characters.md |
+| World, social, time and recovery | world.md |
+| Discovery, navigation and fog | exploration.md |
+| Encounter and turn resolution | combat.md |
+| Treasure, XP and advancement | rewards.md |
+| Presentation from PR #4 and narration boundaries | narration.md |
+| Agent-only feedback, authorization and privacy | feedback.md |
+
+The main entry retains role selection, authority, secrecy and receipt checks. The checker rejects absent, divergent or unlisted procedure files. Review stale files before removing them.
+
+For Muse play by post, follow [the Muse procedure](../.agents/skills/pliny-dm/references/muse.md) and end every player-facing Muse message with an audience-appropriate Character Status Card.
+
+For play by post, see [Muse setup and the status card preview](MUSE.md).
