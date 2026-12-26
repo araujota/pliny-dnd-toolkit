@@ -9,6 +9,7 @@
  */
 
 import type * as delivery from "../delivery.js";
+import type * as feedback from "../feedback.js";
 import type * as http from "../http.js";
 import type * as relay from "../relay.js";
 
@@ -20,6 +21,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   delivery: typeof delivery;
+  feedback: typeof feedback;
   http: typeof http;
   relay: typeof relay;
 }>;

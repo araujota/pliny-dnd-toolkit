@@ -57,3 +57,7 @@ For explicitly invited Telegram multiplayer, follow the [thin multiplayer relay 
 ## Maintainers
 
 Run `uv run python scripts/sync_agent_skills.py` to check native mirrors; only `--write` refreshes them. Run `uv run python -m pytest -q tests/test_agent_skill_contract.py` for the actual shell protocol, explicit campaign selection, replay and rollback tests. The broader live gameplay battery is in `scripts/agent_playtest/`. Never run it against an actual player's save. Skill guidance cannot force a model to use its tools; the revision/receipt protocol and actual transaction lock enforce the mechanical part, and the skill supplies the behavioral boundary for narration.
+
+## Agent-only feedback
+
+All supported agent runtimes can send authorized, sanitized freeform bug reports, feature requests and usability feedback to the shared maintainer inbox, independent of campaign state or multiplayer. See [the feedback guide](AGENT_FEEDBACK.md) and use `scripts/pliny_feedback.py`; never send private saves, transcripts, credentials or identifiers.

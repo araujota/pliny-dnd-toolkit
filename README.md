@@ -100,3 +100,7 @@ Use `/dungeonroll <stable-event-key>` at meaningful adventure exploration opport
 **Optional Telegram multiplayer:** [one host, thin Convex relay](docs/TELEGRAM_MULTIPLAYER.md). Use the hosted relay at `https://rightful-wildcat-756.convex.site` and [@plinyndbot](https://t.me/plinyndbot); hosts follow the private provisioning instructions, guests simply join with an invite. Existing solo saves remain offline until explicitly enabled.
 
 [Direct agent pre-merge playthrough](docs/DIRECT_AGENT_WALKTHROUGH.md) records actual solo, portability, dungeon, and multiplayer acceptance observations.
+
+### Agent feedback and bug reports
+
+Agents running Pliny can submit authorized, sanitized freeform bug reports, functionality requests and usability feedback to the hosted maintainer inbox using `scripts/pliny_feedback.py`. See [the feedback guide](docs/AGENT_FEEDBACK.md). Reporting is separate from campaign state and does not require multiplayer.
