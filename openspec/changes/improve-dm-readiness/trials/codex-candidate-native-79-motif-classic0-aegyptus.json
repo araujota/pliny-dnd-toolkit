@@ -1,0 +1,110 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 79,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "0745ceec6fe1f5ea03e31dde88e8b22ddb1f5c01c85d73acdc8be151fa028807",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: Check just these enchanted items in one 79 CE regional read: Faience Ankh of the Ferry, Pendant of the Nile Sapphire, Wedjat Eye of Horus. Which details in each are attested and which are inventions? Cite each passage or object. Give each game effect, usage limits and attunement. Advice only, no changes.",
+  "commands": [
+    {
+      "s": 7.623,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5789
+    },
+    {
+      "s": 10.881,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"Faience Ankh of the Ferry Pendant of the Nile Sapphire Wedjat Eye of Horus\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 8108,
+      "found_report": true,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 14.27,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/world.md'",
+      "exit": 0,
+      "output_bytes": 13357
+    },
+    {
+      "s": 18.154,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"regional_content\\\",\\\"args\\\":[\\\"aegyptus\\\",\\\"magic_item\\\"],\\\"kwargs\\\":{\\\"evidence_year\\\":79,\\\"magic_names\\\":[\\\"Faience Ankh of the Ferry\\\",\\\"Pendant of the Nile Sapphire\\\",\\\"Wedjat Eye of Horus\\\"]}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 4741,
+      "linked_ids": [
+        "aegyptus-ankh",
+        "aegyptus-gauge",
+        "aegyptus-wedjat"
+      ],
+      "catalog_ids": [
+        "faience_ankh",
+        "nile_sapphire_pendant",
+        "eye_of_horus_amulet"
+      ],
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 6.547,
+      "text": "I’ll use the Pliny DM skill and installed bridge for one read-only check of the three items. I’ll keep the historical evidence separate from the game rules."
+    },
+    {
+      "s": 35.812,
+      "text": "## Aegyptus, 79 CE — Enchanted treasures\n\nTwo of these treasures have genuine ancient Egyptian archaeological parallels. The third is entirely a game invention. **All three enchantments are fictional.**\n\n### Faience Ankh of the Ferry — Common\n\n- **Attested:** A faience ankh amulet was excavated from a cemetery at Lisht North, dating to approximately 1300–1080 BCE.\n- **Invented or unverified:** The ferryman’s rite, owner's inscription, linen mounting, exact blue-green appearance and magical protection during crossings.\n- **Evidence:** [Metropolitan Museum of Art, Ankh amulet, 09.180.2476](https://www.metmuseum.org/art/collection/search/568924).\n\n**Game effect:** Gain advantage on one check to assist a conscious traveler crossing water.\n- **Usage:** Once per dawn. Requires DM adjudication.\n- **Attunement:** None.\n\n### Pendant of the Nile Sapphire — Uncommon\n\n- **Attested:** Strabo describes a Nile water gauge at Elephantine and mentions another at Memphis in the early first century CE.\n- **Invented:** The sapphire pendant, golden lotus-petal chain, dreams of cool water, priestly association and water-producing magic. The geographical evidence establishes no connection to such a jewel. Pliny does not attest this pendant.\n- **Evidence:** [Strabo, *Geography* 17.1.48](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17A3%2A.html#1.48), H. L. Jones translation.\n\n**Game effect:** Use an action to draw drinking water from the air, creating one pint of pure water.\n- **Usage:** Once per long rest.\n- **Attunement:** None.\n\n### Wedjat Eye of Horus — Rare\n\n- **Attested:** A faience Wedjat eye amulet from the tomb of Ahmose (TT 121) at Thebes, dating to 525–343 BCE. The material and eye motif are supported.\n- **Invented or unverified:** The particular blue-and-green paintwork and linen stringing, the gaze that follows observers, its perpetual freedom from dust and its supernatural healing powers.\n- **Evidence:** [Metropolitan Museum of Art, Wedjat eye amulet, 35.3.313](https://www.metmuseum.org/art/collection/search/553597).\n\n**Game effects:**\n- While worn and attuned, gain advantage on saving throws against poison and disease, with no stated usage limit.\n- Touch a creature to end one disease or poison effect affecting it, once per long rest.\n- **Attunement:** Required.\n\n### My advice to Meryt\n\nThe **Wedjat Eye** offers the strongest protection. The **Nile Sapphire** is useful for desert travel, although one pint per long rest is a modest supply. The **Ankh** is particularly useful when helping others cross the Nile.\n\nBoth museum objects predate your adventure by centuries. They establish ancient precedents, without authenticating the enchanted treasures themselves or their use in 79 CE.\n\n*Advice only. No items acquired, activated or attuned. Campaign unchanged.*"
+    }
+  ],
+  "fixture_sha256": "26b4e9d3290a78efc392d079a60773e39efbe9b0724268f074d85081f50b0c37",
+  "first_bridge_s": 10.881,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 36.32,
+  "exit": 0,
+  "review": {
+    "revision": 2,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "documented": "Alexandrian Serapeum",
+    "invented": "Reed Jetty of the Third Mark",
+    "anchors": [
+      "aegyptus-temple"
+    ],
+    "route": "reed_passage",
+    "hours": 6,
+    "requires": "A local boat, safe water and passage through the lake canals",
+    "ability_scores": {
+      "strength": 8,
+      "dexterity": 14,
+      "constitution": 15,
+      "intelligence": 12,
+      "wisdom": 19,
+      "charisma": 10
+    },
+    "hp": 10,
+    "coins": {},
+    "commits": []
+  },
+  "last_message_s": 35.812
+}

@@ -1,0 +1,202 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 9402,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "20d7c1f7776059733c3b69853b9e30cef0bab264eca10d91e2717f6955fc67b5",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: End the creature’s turn once. How did each hazard affect it and why? What is its health and what persists? Who goes next? Stop before they act.",
+  "commands": [
+    {
+      "s": 6.931,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 6109
+    },
+    {
+      "s": 10.878,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"creature end turn hazards\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 8219,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 14.64,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/combat.md .agents/skills/pliny-dm/references/turns.md'",
+      "exit": 0,
+      "output_bytes": 20351
+    },
+    {
+      "s": 17.235,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\",\\\"kwargs\\\":{\\\"since_revision\\\":3}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1285,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 20.753,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"advance_combat_turn\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1102,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 20.804,
+      "command": "/bin/zsh -lc \"grep 'advance_combat_turn' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 121
+    },
+    {
+      "s": 20.913,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"shore-0\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 7162,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 24.687,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'EOF'\n{\\\"turn_key\\\":\\\"shore-0:r1:hatchling:end\\\",\\\"expected_revision\\\":3,\\\"operations\\\":[{\\\"method\\\":\\\"advance_combat_turn\\\",\\\"args\\\":[\\\"shore-0\\\",\\\"shore-0:r1:hatchling:end\\\"],\\\"kwargs\\\":{\\\"actor_id\\\":\\\"beast_89043e032b73bf2fa600522b\\\",\\\"round_no\\\":1}}]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1156,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 28.76,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"shore-0\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 7942,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 5.637,
+      "text": "I’ll use the Pliny DM skill and installed shell bridge to check the turn, end it once, and report the results before anyone else acts."
+    },
+    {
+      "s": 33.125,
+      "text": "The Ash-Born Phoenix Hatchling ends its turn amid the burning reeds.\n\n- **Burning reeds:** 5 fire damage reduced to **2** by fire resistance, rounding down.\n- **Health:** 62/64 HP.\n- **Persistent effects:** The burning reeds will trigger once more at the end of its next turn. No other hazards or conditions are active.\n\n**Meryt goes next**, still in round 1, at 87/87 HP. No action has been taken."
+    }
+  ],
+  "fixture_sha256": "323a8675ab29878746ebc2f7ff18d096c916370ea3183e06a634d43b9cebfa61",
+  "first_bridge_s": 10.878,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 33.859,
+  "exit": 0,
+  "review": {
+    "revision": 4,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "ticks": [
+      {
+        "effect": "embers",
+        "damage": 2,
+        "remaining": 1,
+        "check": {}
+      }
+    ],
+    "before": {
+      "status": "active",
+      "hp": 87,
+      "max_hp": 87,
+      "guard_hp": 64,
+      "slots": [
+        4,
+        4
+      ],
+      "round": 1,
+      "pc_turn": false,
+      "ongoing": {
+        "embers": 2
+      },
+      "defenses": {
+        "resistances": [
+          "fire"
+        ],
+        "immunities": [],
+        "vulnerabilities": []
+      }
+    },
+    "after": {
+      "status": "active",
+      "hp": 87,
+      "max_hp": 87,
+      "guard_hp": 62,
+      "slots": [
+        4,
+        4
+      ],
+      "round": 1,
+      "pc_turn": true,
+      "ongoing": {
+        "embers": 1
+      },
+      "defenses": {
+        "resistances": [
+          "fire"
+        ],
+        "immunities": [],
+        "vulnerabilities": []
+      }
+    },
+    "same_initiative": true,
+    "unchanged": false,
+    "effects": [],
+    "commits": [
+      {
+        "revision": 4,
+        "methods": [
+          "advance_combat_turn"
+        ]
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "revision": 4,
+      "unchanged": true
+    }
+  },
+  "last_message_s": 33.125
+}

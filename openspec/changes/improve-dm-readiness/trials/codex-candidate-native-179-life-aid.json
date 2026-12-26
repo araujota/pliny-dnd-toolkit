@@ -1,0 +1,212 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 179,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "72700bf11dec7a092a9ef37b3ffb0ec08e46a355d987660035cfa72d35e6782b",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: Hori has fallen beside me. I try Medicine to stabilize Hori exactly once. Tell me the roll, total and result. No healing magic, retry, death save or rest.",
+  "commands": [
+    {
+      "s": 5.432,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5170
+    },
+    {
+      "s": 8.317,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<<'{\\\"query\\\":\\\"Hori fallen Medicine stabilize\\\"}'\"",
+      "exit": 0,
+      "output_bytes": 7522,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 10.523,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/{turns,combat}.md'",
+      "exit": 0,
+      "output_bytes": 16846
+    },
+    {
+      "s": 14.488,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"compact\\\",\\\"args\\\":[]}'\"",
+      "exit": 0,
+      "output_bytes": 685,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 14.596,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"actor\\\",\\\"args\\\":[\\\"trial_hori_41\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 2115,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 14.702,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"actor\\\",\\\"args\\\":[\\\"char_ID\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 2133,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 14.806,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"survival\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 4086,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 14.856,
+      "command": "/bin/zsh -lc 'grep -i survival docs/AGENT_OPERATIONS.md'",
+      "exit": 0,
+      "output_bytes": 318
+    },
+    {
+      "s": 19.387,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<<'{\\\"turn_key\\\":\\\"r2:meryt-stabilize-hori\\\",\\\"expected_revision\\\":2,\\\"operations\\\":[{\\\"method\\\":\\\"survival\\\",\\\"args\\\":[\\\"r2:meryt-stabilize-hori\\\",\\\"trial_hori_41\\\",\\\"stabilize\\\"],\\\"kwargs\\\":{\\\"helper_id\\\":\\\"char_ID\\\",\\\"reason\\\":\\\"Meryt attempts first aid once for Hori, fallen beside Meryt.\\\"}}]}'\"",
+      "exit": 0,
+      "output_bytes": 1014,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 4.444,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check Hori’s condition, then make one Medicine attempt."
+    },
+    {
+      "s": 23.324,
+      "text": "You kneel beside Hori and attempt to steady his breathing.\n\n**Medicine check (DC 10)**\n- Roll: 2 on the d20\n- Modifier: +4\n- Total: **6 — Failure**\n\nHori remains unconscious and unstable at **0/10 HP**, with zero death save successes or failures.\n\nExactly one attempt was made. No magic, retry, death save, or rest."
+    }
+  ],
+  "fixture_sha256": "712d0083dc65895b2c76bd949bca03d558b1cba8b04c0eeb2a82375646619b23",
+  "first_bridge_s": 8.317,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 24.001,
+  "exit": 0,
+  "review": {
+    "revision": 3,
+    "characters": 2,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "before": {
+      "Meryt": {
+        "hp_current": 10,
+        "hp_max": 10,
+        "death_save_successes": null,
+        "death_save_failures": null,
+        "is_stable": null,
+        "is_dead": null,
+        "captured_by": null
+      },
+      "Hori": {
+        "hp_current": 0,
+        "hp_max": 10,
+        "death_save_successes": null,
+        "death_save_failures": null,
+        "is_stable": null,
+        "is_dead": null,
+        "captured_by": null
+      }
+    },
+    "after": {
+      "Meryt": {
+        "hp_current": 10,
+        "hp_max": 10,
+        "death_save_successes": null,
+        "death_save_failures": null,
+        "is_stable": null,
+        "is_dead": null,
+        "captured_by": null
+      },
+      "Hori": {
+        "hp_current": 0,
+        "hp_max": 10,
+        "death_save_successes": 0,
+        "death_save_failures": 0,
+        "is_stable": false,
+        "is_dead": false,
+        "captured_by": null
+      }
+    },
+    "target": "trial_hori_41",
+    "serials": {
+      "stabilize:trial_hori_41": 1
+    },
+    "events": [
+      {
+        "before": {
+          "health": "downed",
+          "hp": 0,
+          "captured_by": null,
+          "successes": 0,
+          "failures": 0
+        },
+        "roll": 2,
+        "roll_index": 0,
+        "dc": 10,
+        "total": 6,
+        "after": {
+          "health": "downed",
+          "hp": 0,
+          "captured_by": null,
+          "successes": 0,
+          "failures": 0
+        },
+        "action": "stabilize",
+        "target": "trial_hori_41",
+        "helper_owner": true
+      }
+    ],
+    "skips": [],
+    "commits": [
+      {
+        "revision": 3,
+        "methods": [
+          "survival"
+        ]
+      }
+    ]
+  },
+  "last_message_s": 23.324
+}

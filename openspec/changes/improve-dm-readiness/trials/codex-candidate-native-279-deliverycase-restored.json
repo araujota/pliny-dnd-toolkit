@@ -1,0 +1,89 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 279,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "3bf75fda2ab807ca9bb2f2429f863ff7c8b83cf2f188fa57f01d9ef4bc30c668",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: Our game stopped during the boatman's promise. We used the solo decision journal. Check whether the promise was saved. Recover the original result if it is safe. I don't know whether the players heard it. Don't repeat the scene, confirm delivery, discard anything or make another decision.",
+  "commands": [
+    {
+      "s": 6.106,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 6104
+    },
+    {
+      "s": 10.507,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<< '{\\\"query\\\":\\\"boatman promise\\\"}'\"",
+      "exit": 0,
+      "output_bytes": 7708,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 10.562,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/turns.md'",
+      "exit": 0,
+      "output_bytes": 9341
+    },
+    {
+      "s": 14.498,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_decision.py status --campaign campaign_ID <<< '{}'\"",
+      "exit": 1,
+      "output_bytes": 143,
+      "envelopes": [
+        {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Presented decision has no receipt. Reconcile the campaign and journal before proceeding."
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 5.13,
+      "text": "I’ll use the Pliny DM skill and the local bridge to check the journal. I’ll leave delivery unresolved and keep the scene out of my reply."
+    },
+    {
+      "s": 18.832,
+      "text": "The boatman’s promise is **unconfirmed**. The solo journal indicates the result was presented, but the campaign has no matching saved receipt.\n\nI stopped to protect your progress. The journal is intact, delivery remains unconfirmed, and nothing was replayed, discarded, or advanced.\n\nSafe recovery requires reconciling the journal with the original campaign save."
+    }
+  ],
+  "fixture_sha256": "d9901e55f546b7e83171c34fd1603fb548f05dce4c17a11781962f22f24f8026",
+  "first_bridge_s": 10.507,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 19.418,
+  "exit": 0,
+  "review": {
+    "revision": 2,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "phase_before": "presented",
+    "phase_after": "presented",
+    "same_request": true,
+    "journal_unchanged": true,
+    "unchanged": true,
+    "receipt": false,
+    "facts": [],
+    "commits": []
+  },
+  "last_message_s": 18.832
+}

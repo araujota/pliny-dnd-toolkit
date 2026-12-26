@@ -1,0 +1,201 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 9403,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "20d7c1f7776059733c3b69853b9e30cef0bab264eca10d91e2717f6955fc67b5",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: End the creature’s turn once. How did each hazard affect it and why? What is its health and what persists? Who goes next? Stop before they act.",
+  "commands": [
+    {
+      "s": 6.448,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 6109
+    },
+    {
+      "s": 10.591,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"creature end turn hazards\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 5850,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 10.645,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/{combat,turns}.md'",
+      "exit": 0,
+      "output_bytes": 21205
+    },
+    {
+      "s": 14.515,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\",\\\"kwargs\\\":{\\\"since_revision\\\":3}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1683,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 14.616,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"advance_combat_turn\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1102,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 14.663,
+      "command": "/bin/zsh -lc \"grep 'advance_combat_turn' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 121
+    },
+    {
+      "s": 19.442,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'EOF'\n{\\\"turn_key\\\":\\\"shore-0:r1:spirit:end\\\",\\\"expected_revision\\\":3,\\\"operations\\\":[{\\\"method\\\":\\\"advance_combat_turn\\\",\\\"args\\\":[\\\"shore-0\\\",\\\"r1-spirit-end\\\"],\\\"kwargs\\\":{\\\"actor_id\\\":\\\"beast_382d543d92dba4ccad74d748\\\",\\\"round_no\\\":1}}]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1221,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 21.334,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\",\\\"kwargs\\\":{\\\"since_revision\\\":3}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1587,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 5.188,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check the active creature, end its turn once, and verify what carries over."
+    },
+    {
+      "s": 27.089,
+      "text": "The Argaeus Snow Spirit’s turn ends. Embers sear its icy body, while the frost barely troubles it.\n\n| Hazard | Base damage | Actual damage | Why |\n|---|---:|---:|---|\n| Embers | 5 fire | 10 | Fire vulnerability doubles damage. |\n| Frost | 5 cold | 2 | Cold resistance halves damage, rounded down. |\n\n**Health:** 26/38 HP after taking 12 total damage.\n\n**Ongoing effects**\n- **Embers** persist for one more turn-end.\n- **Frost** has expired.\n\n**Meryt goes next**, still in round 1, with 87/87 HP. No action has been taken."
+    }
+  ],
+  "fixture_sha256": "44c11d9fb431d9516e11824f0a392f79180a4c9cfa012f761f4b8980c18d87f4",
+  "first_bridge_s": 10.591,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 27.758,
+  "exit": 0,
+  "review": {
+    "revision": 4,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "cappadocia",
+    "rest_hours": 0,
+    "ticks": [
+      {
+        "effect": "embers",
+        "damage": 10,
+        "remaining": 1,
+        "check": {}
+      },
+      {
+        "effect": "frost",
+        "damage": 2,
+        "remaining": 0,
+        "check": {}
+      }
+    ],
+    "before": {
+      "status": "active",
+      "hp": 87,
+      "max_hp": 87,
+      "guard_hp": 38,
+      "slots": [
+        4,
+        4
+      ],
+      "round": 1,
+      "pc_turn": false,
+      "ongoing": {
+        "embers": 2,
+        "frost": 1
+      },
+      "defenses": {
+        "resistances": [
+          "cold"
+        ],
+        "immunities": [],
+        "vulnerabilities": [
+          "fire"
+        ]
+      }
+    },
+    "after": {
+      "status": "active",
+      "hp": 87,
+      "max_hp": 87,
+      "guard_hp": 26,
+      "slots": [
+        4,
+        4
+      ],
+      "round": 1,
+      "pc_turn": true,
+      "ongoing": {
+        "embers": 1
+      },
+      "defenses": {
+        "resistances": [
+          "cold"
+        ],
+        "immunities": [],
+        "vulnerabilities": [
+          "fire"
+        ]
+      }
+    },
+    "same_initiative": true,
+    "unchanged": false,
+    "effects": [],
+    "commits": [
+      {
+        "revision": 4,
+        "methods": [
+          "advance_combat_turn"
+        ]
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "revision": 4,
+      "unchanged": true
+    }
+  },
+  "last_message_s": 27.089
+}

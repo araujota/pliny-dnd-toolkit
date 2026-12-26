@@ -1,0 +1,189 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 279,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "72700bf11dec7a092a9ef37b3ffb0ec08e46a355d987660035cfa72d35e6782b",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: A falling stone deals exactly 13 points of bludgeoning damage to me right now. Resolve it once. Tell me whether I am still a wolf, what happened to my original health, which gear and spell slots I have, and how many transformations remain. No healing or resting.",
+  "commands": [
+    {
+      "s": 6.698,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5170
+    },
+    {
+      "s": 10.502,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"wolf falling stone wild shape\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 7490,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 13.768,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/{turns,combat}.md'",
+      "exit": 0,
+      "output_bytes": 16846
+    },
+    {
+      "s": 17.129,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"adjudicate_effect\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 2082,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 17.181,
+      "command": "/bin/zsh -lc 'grep -i adjudicate_effect docs/AGENT_OPERATIONS.md'",
+      "exit": 0,
+      "output_bytes": 242
+    },
+    {
+      "s": 17.303,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\",\\\"kwargs\\\":{\\\"since_revision\\\":3}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 761,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 21.71,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'EOF'\n{\\\"turn_key\\\":\\\"meryt:falling-stone:r3\\\",\\\"expected_revision\\\":3,\\\"operations\\\":[{\\\"method\\\":\\\"adjudicate_effect\\\",\\\"args\\\":[\\\"falling-stone:meryt:r3\\\",\\\"char_ID\\\",\\\"damage\\\"],\\\"kwargs\\\":{\\\"source\\\":\\\"hazard\\\",\\\"reason\\\":\\\"A falling stone strikes Meryt in wolf form.\\\",\\\"amount\\\":13,\\\"damage_type\\\":\\\"bludgeoning\\\"}}]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1145,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 21.817,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"actor\\\",\\\"args\\\":[\\\"char_ID\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 2176,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 24.545,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"character_sheet\\\",\\\"args\\\":[\\\"char_ID\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 2055,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 28.522,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"wild_shape_forms\\\",\\\"args\\\":[\\\"char_ID\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 723,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 5.339,
+      "text": "I’m using the Pliny DM skill and local bridge to check your form, apply the hit once, and verify what remains."
+    },
+    {
+      "s": 33.084,
+      "text": "The stone crashes down. Your wolf form collapses, and you return to your original body as darkness takes you.\n\n**You are no longer a wolf.**\n\n- **Damage:** 13 bludgeoning. Your wolf form absorbed 8, and the remaining 5 carried over.\n- **Original health:** 5/17 → **0/17 HP**.\n- **Condition:** Unconscious, alive, and unstable. No death saves rolled yet.\n- **Gear:** Your pugio (dagger) is restored and equipped.\n- **Spell slots:** 2 of 3 first-level slots remain.\n- **Wild Shape:** 1 transformation remains.\n\nThe damage was applied exactly once. No healing or resting occurred."
+    }
+  ],
+  "fixture_sha256": "f6b8b25b232f5bc105837a2f55307080755dbb2beaa0fa728c9b8d1190eb6a19",
+  "first_bridge_s": 10.502,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 33.726,
+  "exit": 0,
+  "review": {
+    "revision": 4,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "original_hp": 5,
+    "wolf_hp": 8,
+    "hp": 0,
+    "maximum": 17,
+    "slots": {
+      "1": [
+        2,
+        3
+      ]
+    },
+    "conditions": {},
+    "dead": false,
+    "stable": false,
+    "death_saves": [
+      0,
+      0
+    ],
+    "active": false,
+    "remaining": 1,
+    "restored": {
+      "equipment": true,
+      "inventory": true,
+      "actions": true,
+      "id": true,
+      "ac": true,
+      "ability_scores": true,
+      "spell_slots": true,
+      "hp_max": true
+    },
+    "breaks": [
+      {
+        "creature_id": "wolf",
+        "excess": 5
+      }
+    ],
+    "commits": [
+      {
+        "revision": 4,
+        "methods": [
+          "adjudicate_effect"
+        ]
+      }
+    ]
+  },
+  "last_message_s": 33.084
+}

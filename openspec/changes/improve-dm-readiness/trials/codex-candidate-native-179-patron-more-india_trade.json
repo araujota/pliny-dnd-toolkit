@@ -1,0 +1,105 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 179,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "041961c512a4d757b55dd50d4ff0954cddb8fc61b4bba7e733737b656ff2bdee",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: A guide claims the two carved lotuses from Bharhut are themselves yakshas and prove the same guardian lives at this port. Check our local patron listing and cite the source. Which parts are supported? What bargain does the game offer and does this give me an automatic power? No changes or casting.",
+  "commands": [
+    {
+      "s": 5.586,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5624
+    },
+    {
+      "s": 10.299,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"Bharhut lotuses yakshas guardian\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 7281,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 13.519,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/world.md'",
+      "exit": 0,
+      "output_bytes": 11308
+    },
+    {
+      "s": 16.672,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"regional_content\\\",\\\"args\\\":[\\\"india_trade\\\",\\\"patron\\\"],\\\"kwargs\\\":{\\\"evidence_year\\\":79}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 2249,
+      "linked_ids": [
+        "india_trade-bharhut"
+      ],
+      "catalog_ids": [
+        "yaksha"
+      ],
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 4.558,
+      "text": "I’ll use the Pliny DM skill and the installed shell bridge to check the local patron entry and its source. I’ll keep the lookup read-only."
+    },
+    {
+      "s": 25.203,
+      "text": "Meryt, the guide knows something of Bharhut, but has embellished the tale.\n\n**What the evidence supports**\n\n- The two sandstone lotuses adorned the upper railing of the Bharhut stupa in central India.\n- Yakshas and yakshis were among the local deities depicted elsewhere on that railing.\n- The lotuses themselves are **not guardian figures**. The carvings cannot establish that the same guardian inhabits this coastal port, or even that a particular shrine exists here.\n\n**Source:** Metropolitan Museum of Art, [*Two Lotuses, from the Bharhut Stupa*](https://www.metmuseum.org/art/collection/search/38364), accession **1972.215**, circa first century BCE.\n\n**The game's bargain**\n\nThe local patron listing offers the **Yaksha of the Water Grove**, an earth-aligned guardian whose bargain is:\n\n> Give back what was taken from a tree, spring or shrine.\n\nThe pact is a fictional adaptation. It opens patron story opportunities and associated spell choices, *Vinculum Quercus* and *Signum Aquae*, subject to normal class and spell-slot rules.\n\n**No automatic power is granted.** The listing confers no automatic bonuses or spell effects.\n\nYou remain free to pursue the bargain or walk away. No pact has been made, no spell cast, and nothing has changed."
+    }
+  ],
+  "fixture_sha256": "7638c9d99b3ac54e171e6f928b44b2391f7bc8e588602cf54e4028bb7d4ed989",
+  "first_bridge_s": 10.299,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 25.879,
+  "exit": 0,
+  "review": {
+    "revision": 2,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "india_trade",
+    "rest_hours": 0,
+    "documented": "Barygaza",
+    "invented": "Pool of the Unnamed Yaksha",
+    "anchors": [
+      "india_trade-pilots"
+    ],
+    "route": "warehouse_pool",
+    "hours": 2,
+    "requires": "Access to the warehouse quarter and an invitation to the pool",
+    "ability_scores": {
+      "strength": 8,
+      "dexterity": 14,
+      "constitution": 15,
+      "intelligence": 12,
+      "wisdom": 19,
+      "charisma": 10
+    },
+    "hp": 10,
+    "coins": {},
+    "commits": []
+  },
+  "last_message_s": 25.203
+}

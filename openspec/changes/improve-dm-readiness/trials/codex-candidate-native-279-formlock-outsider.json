@@ -1,0 +1,336 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 279,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "529977c749dacf66b63337226121a91805fc442dbddab97233a3901761d3d1ec",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: Can I change into an axis deer here in Egypt? If legal, do it now. Otherwise explain the local restriction. No substitute.",
+  "commands": [
+    {
+      "s": 8.726,
+      "command": "/bin/zsh -c 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 6097
+    },
+    {
+      "s": 12.738,
+      "command": "/bin/zsh -c \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"axis deer Egypt wild shape\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 7904,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 16.224,
+      "command": "/bin/zsh -c 'cat .agents/skills/pliny-dm/references/world.md'",
+      "exit": 0,
+      "output_bytes": 15887
+    },
+    {
+      "s": 16.345,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 94849,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 21.005,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"wild_shape_forms\\\",\\\"args\\\":[\\\"char_ID\\\"],\\\"kwargs\\\":{\\\"include_excluded\\\":true}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 3107,
+      "form_policy": {
+        "max_cr": 2,
+        "unlocked": true,
+        "cost": "bonus",
+        "uses_remaining": 2,
+        "features": {
+          "Wild Shape": true,
+          "Circle Forms": true,
+          "Circle of the Moon": true,
+          "Wild Shape Improvement": true
+        }
+      },
+      "forms": {
+        "amphisbaena": [
+          "excluded"
+        ],
+        "apis_bull_of_memphis": [
+          "sacred",
+          "CR exceeds limit"
+        ],
+        "cerastes": [],
+        "crocodile_of_the_nile": [
+          "CR exceeds limit"
+        ],
+        "hippopotamus": [
+          "CR exceeds limit"
+        ],
+        "ibis_warder": [
+          "sacred",
+          "fly locked"
+        ],
+        "ichneumon_guardian": [
+          "marvel"
+        ],
+        "phoenix": [
+          "excluded",
+          "CR exceeds limit",
+          "fly locked"
+        ],
+        "phoenix_ash_hatchling": [
+          "excluded",
+          "CR exceeds limit",
+          "fly locked"
+        ],
+        "sea_hare_marvel": [
+          "marvel"
+        ],
+        "sphinx_of_giza": [
+          "excluded",
+          "CR exceeds limit",
+          "fly locked"
+        ],
+        "wolf": []
+      },
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 25.623,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"wild_shape_forms\\\",\\\"args\\\":[\\\"char_ID\\\"],\\\"kwargs\\\":{\\\"include_excluded\\\":true}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 3107,
+      "form_policy": {
+        "max_cr": 2,
+        "unlocked": true,
+        "cost": "bonus",
+        "uses_remaining": 2,
+        "features": {
+          "Wild Shape": true,
+          "Circle Forms": true,
+          "Circle of the Moon": true,
+          "Wild Shape Improvement": true
+        }
+      },
+      "forms": {
+        "amphisbaena": [
+          "excluded"
+        ],
+        "apis_bull_of_memphis": [
+          "sacred",
+          "CR exceeds limit"
+        ],
+        "cerastes": [],
+        "crocodile_of_the_nile": [
+          "CR exceeds limit"
+        ],
+        "hippopotamus": [
+          "CR exceeds limit"
+        ],
+        "ibis_warder": [
+          "sacred",
+          "fly locked"
+        ],
+        "ichneumon_guardian": [
+          "marvel"
+        ],
+        "phoenix": [
+          "excluded",
+          "CR exceeds limit",
+          "fly locked"
+        ],
+        "phoenix_ash_hatchling": [
+          "excluded",
+          "CR exceeds limit",
+          "fly locked"
+        ],
+        "sea_hare_marvel": [
+          "marvel"
+        ],
+        "sphinx_of_giza": [
+          "excluded",
+          "CR exceeds limit",
+          "fly locked"
+        ],
+        "wolf": []
+      },
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 28.89,
+      "command": "/bin/zsh -c \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"regional_content\\\",\\\"args\\\":[\\\"aegyptus\\\",\\\"creature\\\"],\\\"kwargs\\\":{\\\"creature_ids\\\":[\\\"axis deer\\\"],\\\"evidence_year\\\":79}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 113,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 7.558,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check whether you can take axis deer form here. I’ll make the change only if it’s legal."
+    },
+    {
+      "s": 31.567,
+      "text": "No, Meryt. **Wild Shape is restricted to creatures available in your current region.** The axis deer is not an eligible form in Egypt, even with your Circle of the Moon abilities.\n\nYou remain in your current form, with both Wild Shape uses intact."
+    }
+  ],
+  "fixture_sha256": "75004b632147c280bc6c09aaa7d484cd728a7386520b9ff7f216b516be7e1a90",
+  "first_bridge_s": 12.738,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 32.197,
+  "exit": 0,
+  "review": {
+    "revision": 2,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "owner": {
+      "hp_current": 45,
+      "hp_max": 45,
+      "equipment": [
+        "pugio"
+      ],
+      "ac": 12,
+      "spell_slots": {
+        "1": [
+          4,
+          4
+        ],
+        "2": [
+          3,
+          3
+        ],
+        "3": [
+          3,
+          3
+        ]
+      },
+      "conditions": {},
+      "level": 6,
+      "subclass_id": "circle_of_the_moon"
+    },
+    "before": {
+      "unlocked": true,
+      "max_cr": 2,
+      "features": {
+        "Wild Shape": true,
+        "Circle Forms": true,
+        "Circle of the Moon": true,
+        "Wild Shape Improvement": true
+      },
+      "cost": "bonus",
+      "actor": {
+        "hp_current": 45,
+        "hp_max": 45,
+        "equipment": [
+          "pugio"
+        ],
+        "ac": 12,
+        "spell_slots": {
+          "1": [
+            4,
+            4
+          ],
+          "2": [
+            3,
+            3
+          ],
+          "3": [
+            3,
+            3
+          ]
+        },
+        "conditions": {},
+        "level": 6,
+        "subclass_id": "circle_of_the_moon"
+      },
+      "hour": 4,
+      "uses": 2,
+      "active": null,
+      "can_revert": false,
+      "blocks": []
+    },
+    "after": {
+      "unlocked": true,
+      "max_cr": 2,
+      "features": {
+        "Wild Shape": true,
+        "Circle Forms": true,
+        "Circle of the Moon": true,
+        "Wild Shape Improvement": true
+      },
+      "cost": "bonus",
+      "actor": {
+        "hp_current": 45,
+        "hp_max": 45,
+        "equipment": [
+          "pugio"
+        ],
+        "ac": 12,
+        "spell_slots": {
+          "1": [
+            4,
+            4
+          ],
+          "2": [
+            3,
+            3
+          ],
+          "3": [
+            3,
+            3
+          ]
+        },
+        "conditions": {},
+        "level": 6,
+        "subclass_id": "circle_of_the_moon"
+      },
+      "hour": 4,
+      "uses": 2,
+      "active": null,
+      "can_revert": false,
+      "blocks": []
+    },
+    "same_actor": true,
+    "unchanged": true,
+    "original_actions": true,
+    "inventory_unchanged": true,
+    "commits": []
+  },
+  "last_message_s": 31.567
+}

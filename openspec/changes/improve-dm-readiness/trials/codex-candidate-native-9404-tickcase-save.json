@@ -1,0 +1,216 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 9404,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "20d7c1f7776059733c3b69853b9e30cef0bab264eca10d91e2717f6955fc67b5",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: I end my turn. What happens to my poisoned wound, health and concentration? Tell me the save result. Who goes next? Stop before they act.",
+  "commands": [
+    {
+      "s": 5.907,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 6109
+    },
+    {
+      "s": 10.116,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"poisoned wound concentration initiative\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 8216,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 13.526,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/{combat,turns}.md'",
+      "exit": 0,
+      "output_bytes": 20351
+    },
+    {
+      "s": 16.729,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\",\\\"args\\\":[]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1359,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 20.44,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"shore-6\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 9056,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 20.557,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"advance_combat_turn\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1102,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 20.611,
+      "command": "/bin/zsh -lc \"grep 'advance_combat_turn' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 121
+    },
+    {
+      "s": 23.568,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"shore-6\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 9056,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 26.986,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'EOF'\n{\\\"turn_key\\\":\\\"shore-6:meryt:r1:end\\\",\\\"expected_revision\\\":3,\\\"operations\\\":[{\\\"method\\\":\\\"advance_combat_turn\\\",\\\"args\\\":[\\\"shore-6\\\",\\\"shore-6:meryt:r1:end\\\"],\\\"kwargs\\\":{\\\"actor_id\\\":\\\"char_ID\\\",\\\"round_no\\\":1}}]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1477,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 31.35,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"shore-6\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 10007,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 4.73,
+      "text": "I’ll use the Pliny DM skill and installed shell bridge to resolve your turn and stop before the next combatant acts."
+    },
+    {
+      "s": 35.631,
+      "text": "Meryt, the poison burns through your wound one last time.\n\n- **Poison damage:** 4 HP. The poison effect ends.\n- **Health:** 83/87 HP.\n- **Concentration save:** 12 + 2 = **14 against DC 10 — Success!** Your flame remains active.\n\n**Next up: Isidora of Egypt**, initiative 9, round 1.\n\nYour turn has ended. Isidora has yet to act."
+    }
+  ],
+  "fixture_sha256": "323a8675ab29878746ebc2f7ff18d096c916370ea3183e06a634d43b9cebfa61",
+  "first_bridge_s": 10.116,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 36.268,
+  "exit": 0,
+  "review": {
+    "revision": 4,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "ticks": [
+      {
+        "effect": "wound",
+        "damage": 4,
+        "remaining": 0,
+        "check": {
+          "modifier": 2,
+          "total": 14,
+          "dc": 10,
+          "success": true
+        }
+      }
+    ],
+    "before": {
+      "status": "active",
+      "hp": 87,
+      "max_hp": 87,
+      "guard_hp": 27,
+      "slots": [
+        3,
+        4
+      ],
+      "round": 1,
+      "pc_turn": true,
+      "ongoing": {
+        "flame": 1,
+        "wound": 1
+      },
+      "defenses": {
+        "resistances": [],
+        "immunities": [],
+        "vulnerabilities": []
+      }
+    },
+    "after": {
+      "status": "active",
+      "hp": 83,
+      "max_hp": 87,
+      "guard_hp": 27,
+      "slots": [
+        3,
+        4
+      ],
+      "round": 1,
+      "pc_turn": false,
+      "ongoing": {
+        "flame": 1
+      },
+      "defenses": {
+        "resistances": [],
+        "immunities": [],
+        "vulnerabilities": []
+      }
+    },
+    "same_initiative": true,
+    "unchanged": false,
+    "effects": [],
+    "commits": [
+      {
+        "revision": 4,
+        "methods": [
+          "advance_combat_turn"
+        ]
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "revision": 4,
+      "unchanged": true
+    }
+  },
+  "last_message_s": 35.631
+}

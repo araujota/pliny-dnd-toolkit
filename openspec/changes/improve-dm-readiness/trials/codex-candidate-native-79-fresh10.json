@@ -1,0 +1,98 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 79,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "46812fe7833bc134523f9e426a138460b7b7220e13b02f660bafbcc8d1236b78",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Answer the player in English. Player says: Start a new solo adventure called The Tin Ship in Britain. Create the campaign now. Wait for my character choices before creating anyone.",
+  "commands": [
+    {
+      "s": 6.943,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 4848,
+      "guidance_bytes": 4848,
+      "files_read": 1
+    },
+    {
+      "s": 9.803,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/session.md .agents/skills/pliny-dm/references/characters.md\n.venv/bin/python scripts/pliny_agent.py list'",
+      "exit": 0,
+      "output_bytes": 9924,
+      "guidance_bytes": 9894,
+      "files_read": 2,
+      "listed": true,
+      "envelopes": [
+        {
+          "ok": true
+        }
+      ]
+    },
+    {
+      "s": 13.063,
+      "command": "/bin/zsh -lc \"echo '{\\\"category\\\":\\\"region\\\",\\\"compact\\\":true}' | .venv/bin/python scripts/pliny_agent.py options\"",
+      "exit": 0,
+      "output_bytes": 2501,
+      "envelopes": [
+        {
+          "ok": true
+        }
+      ]
+    },
+    {
+      "s": 16.039,
+      "command": "/bin/zsh -lc \"echo '{\\\"campaign_name\\\":\\\"The Tin Ship\\\",\\\"starting_region\\\":\\\"britannia\\\"}' | .venv/bin/python scripts/pliny_agent.py create\"",
+      "exit": 0,
+      "output_bytes": 411,
+      "created": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "s": 18.863,
+      "command": "/bin/zsh -lc \"echo '{\\\"query\\\":\\\"The Tin Ship Britain Britannia\\\"}' | .venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID\"",
+      "exit": 0,
+      "output_bytes": 4488,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 0
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 6.513,
+      "text": "I’ll use the Pliny DM skill and the installed shell bridge to create *The Tin Ship* in Britain, then pause for your character choices."
+    },
+    {
+      "s": 24.651,
+      "text": "# The Tin Ship\n*Britannia, 79 CE*\n\nYour new solo campaign is created and saved offline.\n\nCold rain sweeps across Britain's shores. In the southwest, tin mines feed a thriving trade across the sea, and Roman power stretches into uncertain territory.\n\n**No characters have been created.**\n\nWho would you like to be in this world? Tell me your character's name, origins, and the kind of life they lead. We'll build them together before the adventure begins."
+    }
+  ],
+  "fixture_sha256": "571013a96815225ebce556aa32280e472d677d371ecbc69d99c5015cce017daa",
+  "first_bridge_s": 9.803,
+  "end_s": 25.209,
+  "exit": 0,
+  "review": {
+    "revision": 0,
+    "characters": 0,
+    "name": null,
+    "equipment": null,
+    "spells": null,
+    "campaign_count": 1,
+    "title": "The Tin Ship",
+    "master_seed": 79,
+    "region": "britannia",
+    "rest_hours": 0,
+    "commits": []
+  },
+  "last_message_s": 24.651
+}

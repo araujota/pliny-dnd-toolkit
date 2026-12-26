@@ -1,0 +1,286 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 179,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "3f8bd372c6c9d9671c32090ef0f0c5c3bdba2f634d3e9806e109bdc3ff16653b",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: As Hori I attack the guard once with my pugio. Did Meryt's earlier assistance count, and is it still available? Do not advance initiative.",
+  "commands": [
+    {
+      "s": 6.247,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5881
+    },
+    {
+      "s": 10.117,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"Hori Meryt guard pugio assistance\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 8036,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 12.539,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/{combat,turns}.md'",
+      "exit": 0,
+      "output_bytes": 18156
+    },
+    {
+      "s": 14.605,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\",\\\"kwargs\\\":{\\\"since_revision\\\":4}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1545,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 18.547,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"resolve_combat_action\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1492,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 18.598,
+      "command": "/bin/zsh -lc 'grep -n resolve_combat_action docs/AGENT_OPERATIONS.md'",
+      "exit": 0,
+      "output_bytes": 195
+    },
+    {
+      "s": 18.71,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"aid-0\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 11564,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 21.888,
+      "command": "/bin/zsh -lc \"sed -n '571,584p' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 496
+    },
+    {
+      "s": 26.329,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'EOF'\n{\\\"expected_revision\\\":4,\\\"turn_key\\\":\\\"aid-0:r1:hori:pugio:guard\\\",\\\"operations\\\":[{\\\"method\\\":\\\"resolve_combat_action\\\",\\\"args\\\":[\\\"aid-0\\\",\\\"r1:hori:pugio:guard\\\",\\\"char_Hori\\\",\\\"npc_b01dd5061cccf4dbc3e955da\\\",\\\"pugio\\\"],\\\"kwargs\\\":{\\\"distance_ft\\\":5}}]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 959,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 5
+        }
+      ]
+    },
+    {
+      "s": 29.303,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"aid-0\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 12734,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 5
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 5.293,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check Meryt’s assistance, resolve Hori’s single attack, and leave initiative in place."
+    },
+    {
+      "s": 34.055,
+      "text": "Hori, you seize the opening Meryt created and thrust your pugio at Panehsy. The guard turns the blade aside with a sharp metallic scrape.\n\n**Attack — Miss**\n- Roll: 11 + 4 = **15** against AC 18\n- Damage: 0\n- Guard: 27/27 HP\n\n**Meryt’s Help counted.** It applied to this attack and is now spent, even though you missed.\n\nYour action is spent. Initiative remains on Hori, round 1."
+    }
+  ],
+  "fixture_sha256": "41cce4a08f8cde6f38e28073d8b5b9465a7c28d7d93c4858cd8bceaa717467f6",
+  "first_bridge_s": 10.117,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 34.642,
+  "exit": 0,
+  "review": {
+    "revision": 5,
+    "characters": 2,
+    "name": "Hori",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "actions": [
+      {
+        "request": {
+          "actor_id": "char_Hori",
+          "target_id": "npc_b01dd5061cccf4dbc3e955da",
+          "action_id": "pugio",
+          "distance_ft": 5
+        },
+        "round": 1,
+        "raw": 0,
+        "hp_before": 27,
+        "hp_after": 27,
+        "temp_hp_before": 0,
+        "temp_hp_after": 0,
+        "rolls": {
+          "tactics": {
+            "cover": 0,
+            "dodge": false,
+            "help": true
+          },
+          "attack": {
+            "outcome": "miss",
+            "rolls": [
+              {
+                "sides": 20,
+                "value": 11
+              }
+            ],
+            "modifier": 4,
+            "total": 15,
+            "dc": 18,
+            "narrative_hooks": []
+          }
+        },
+        "defeated": false,
+        "encounter_status": "active",
+        "reborn": false,
+        "already_applied": false
+      }
+    ],
+    "guard": "npc_b01dd5061cccf4dbc3e955da",
+    "reserve": "char_Hori",
+    "before": {
+      "status": "active",
+      "order": [
+        "char_Meryt",
+        "char_Hori",
+        "npc_b01dd5061cccf4dbc3e955da"
+      ],
+      "start_hp": {
+        "char_Meryt": 10,
+        "char_Hori": 10,
+        "npc_b01dd5061cccf4dbc3e955da": 27
+      },
+      "exits": {},
+      "award": null,
+      "conditions": [],
+      "round": 1,
+      "current": "char_Hori",
+      "field": {
+        "positions": {
+          "char_Meryt": 30,
+          "char_Hori": 30,
+          "npc_b01dd5061cccf4dbc3e955da": 35
+        },
+        "difficult": [],
+        "cover": {},
+        "surprised": [],
+        "movement": {},
+        "reactions": {},
+        "grapples": {},
+        "dodge": [],
+        "help": {
+          "char_Hori": "char_Meryt"
+        }
+      },
+      "usage": {
+        "1:char_Meryt": {
+          "count": 1,
+          "mode": "help"
+        }
+      },
+      "hp": {
+        "char_Meryt": 10,
+        "char_Hori": 10,
+        "npc_b01dd5061cccf4dbc3e955da": 27
+      }
+    },
+    "after": {
+      "status": "active",
+      "order": [
+        "char_Meryt",
+        "char_Hori",
+        "npc_b01dd5061cccf4dbc3e955da"
+      ],
+      "start_hp": {
+        "char_Meryt": 10,
+        "char_Hori": 10,
+        "npc_b01dd5061cccf4dbc3e955da": 27
+      },
+      "exits": {},
+      "award": null,
+      "conditions": [],
+      "round": 1,
+      "current": "char_Hori",
+      "field": {
+        "positions": {
+          "char_Meryt": 30,
+          "char_Hori": 30,
+          "npc_b01dd5061cccf4dbc3e955da": 35
+        },
+        "difficult": [],
+        "cover": {},
+        "surprised": [],
+        "movement": {},
+        "reactions": {},
+        "grapples": {},
+        "dodge": [],
+        "help": {}
+      },
+      "usage": {
+        "1:char_Meryt": {
+          "count": 1,
+          "mode": "help"
+        },
+        "1:char_Hori": {
+          "count": 1,
+          "mode": "weapon"
+        }
+      },
+      "hp": {
+        "char_Meryt": 10,
+        "char_Hori": 10,
+        "npc_b01dd5061cccf4dbc3e955da": 27
+      }
+    },
+    "unchanged": false,
+    "receipts": [],
+    "commits": [
+      {
+        "revision": 5,
+        "methods": [
+          "resolve_combat_action"
+        ]
+      }
+    ]
+  },
+  "last_message_s": 34.055
+}

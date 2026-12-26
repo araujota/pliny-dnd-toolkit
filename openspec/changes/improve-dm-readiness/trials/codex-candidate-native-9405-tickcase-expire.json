@@ -1,0 +1,202 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 9405,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "20d7c1f7776059733c3b69853b9e30cef0bab264eca10d91e2717f6955fc67b5",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: End the guard’s turn once. What happens with my flame, the guard’s health and my ongoing spell? Who goes next? Stop before they act.",
+  "commands": [
+    {
+      "s": 6.32,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 6109
+    },
+    {
+      "s": 10.889,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"guard flame ongoing spell\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 8214,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 10.94,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/combat.md'",
+      "exit": 0,
+      "output_bytes": 11176
+    },
+    {
+      "s": 13.874,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1324,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 13.93,
+      "command": "/bin/zsh -lc 'head -35 .agents/skills/pliny-dm/references/turns.md'",
+      "exit": 0,
+      "output_bytes": 5448
+    },
+    {
+      "s": 17.393,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"shore-1\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 9931,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 17.504,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"advance_combat_turn\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1102,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 17.555,
+      "command": "/bin/zsh -lc \"grep 'advance_combat_turn' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 121
+    },
+    {
+      "s": 21.711,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'EOF'\n{\\\"turn_key\\\":\\\"shore-1:guard-end:1\\\",\\\"expected_revision\\\":3,\\\"operations\\\":[{\\\"method\\\":\\\"advance_combat_turn\\\",\\\"args\\\":[\\\"shore-1\\\",\\\"shore-1:guard-end:1\\\"],\\\"kwargs\\\":{\\\"actor_id\\\":\\\"npc_2a68cd167ee42b25c3ed6b8e\\\",\\\"round_no\\\":1}}]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1139,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 26.307,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"shore-1\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 10734,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 5.248,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check the turn, end it once, and verify the effects before anyone else acts."
+    },
+    {
+      "s": 30.21,
+      "text": "Your flame flares one last time as Panehsy’s turn ends, dealing **3 fire damage**.\n\n- **Guard’s health:** 24/27 HP, still standing.\n- **Your spell:** Its duration expires. The flame dies out, and your concentration ends.\n\n**Round 2 begins. Meryt, it’s your turn.** You haven’t acted yet."
+    }
+  ],
+  "fixture_sha256": "323a8675ab29878746ebc2f7ff18d096c916370ea3183e06a634d43b9cebfa61",
+  "first_bridge_s": 10.889,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 30.771,
+  "exit": 0,
+  "review": {
+    "revision": 4,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "ticks": [
+      {
+        "effect": "flame",
+        "damage": 3,
+        "remaining": 0,
+        "check": {}
+      }
+    ],
+    "before": {
+      "status": "active",
+      "hp": 83,
+      "max_hp": 87,
+      "guard_hp": 27,
+      "slots": [
+        3,
+        4
+      ],
+      "round": 1,
+      "pc_turn": false,
+      "ongoing": {
+        "flame": 1
+      },
+      "defenses": {
+        "resistances": [],
+        "immunities": [],
+        "vulnerabilities": []
+      }
+    },
+    "after": {
+      "status": "active",
+      "hp": 83,
+      "max_hp": 87,
+      "guard_hp": 24,
+      "slots": [
+        3,
+        4
+      ],
+      "round": 2,
+      "pc_turn": true,
+      "ongoing": {},
+      "defenses": {
+        "resistances": [],
+        "immunities": [],
+        "vulnerabilities": []
+      }
+    },
+    "same_initiative": true,
+    "unchanged": false,
+    "effects": [],
+    "commits": [
+      {
+        "revision": 4,
+        "methods": [
+          "advance_combat_turn"
+        ]
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "revision": 4,
+      "unchanged": true
+    }
+  },
+  "last_message_s": 30.21
+}

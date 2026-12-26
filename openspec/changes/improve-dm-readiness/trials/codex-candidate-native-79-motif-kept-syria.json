@@ -1,0 +1,111 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 79,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "0745ceec6fe1f5ea03e31dde88e8b22ddb1f5c01c85d73acdc8be151fa028807",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: Check just these enchanted items in one 79 CE regional read: Fish Votive of Hierapolis, Scale of the Sacred Fish. Which details in each are attested and which are inventions? Cite each passage or object. Give each game effect, usage limits and attunement. Advice only, no changes.",
+  "commands": [
+    {
+      "s": 5.854,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5789
+    },
+    {
+      "s": 9.72,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"Fish Votive of Hierapolis Scale of the Sacred Fish\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 7081,
+      "found_report": true,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 11.966,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/world.md'",
+      "exit": 0,
+      "output_bytes": 13357
+    },
+    {
+      "s": 15.363,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"regional_content\\\",\\\"args\\\":[\\\"syria\\\",\\\"magic_item\\\"],\\\"kwargs\\\":{\\\"evidence_year\\\":79,\\\"magic_names\\\":[\\\"Fish Votive of Hierapolis\\\",\\\"Scale of the Sacred Fish\\\"]}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 5642,
+      "linked_ids": [
+        "syria-mabog",
+        "syria-fish",
+        "syria-mabog",
+        "syria-fish"
+      ],
+      "catalog_ids": [
+        "hierapolis_silver_fish",
+        "sacred_fish_scale"
+      ],
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 5.455,
+      "text": "I’ll use the Pliny DM skill and installed shell bridge to check both items together in one read-only regional lookup."
+    },
+    {
+      "s": 25.784,
+      "text": "## Syria, 79 CE\n\nBoth enchanted items draw on ancient testimony. **Neither object itself is historically attested.**\n\n### Fish Votive of Hierapolis\n\n**Attested**\n- Pliny associates Mabog with Atargatis, whom he names Derceto in Greek. [Natural History 5.81](https://www.attalus.org/translate/pliny_hn5b.html#81)\n- He describes living fish adorned with gold in a sacred lake at Hierapolis. Temple attendants summon and touch them. [Natural History 32, chapter 8](https://plinys.org/book-32/chapter-8/)\n\n**Invented** — The silver fish-shaped votive, its concealed cavity for a written promise, and its enchantment.\n\n**Game rules**\n- Grants advantage on one water-related Survival check near a sacred pool.\n- **Limit:** Once per day, subject to DM adjudication.\n- **Attunement:** None.\n\n### Scale of the Sacred Fish\n\n**Attested**\n- The association between Mabog and Atargatis appears in [Natural History 5.81](https://www.attalus.org/translate/pliny_hn5b.html#81).\n- The sacred lake and ornamented fish appear in [Natural History 32, chapter 8](https://plinys.org/book-32/chapter-8/). Pliny associates the lake with Venus in his Roman interpretation.\n\n**Invented** — The detachable sacred scale, its iridescence, perpetual moisture, coolness, blue-green glow and underwater breathing power.\n\n**Game rules**\n- While carrying it, you can breathe underwater without surfacing.\n- **Limit:** Up to one hour. No recharge interval or daily use limit is specified.\n- **Attunement:** None.\n\nBoth passages are first-century CE testimony, available within the campaign’s historical horizon.\n\n**My advice:** Choose the Votive for investigating sacred waters and the Scale for submerged exploration. The Scale offers greater freedom of movement, though its reuse timing remains unspecified.\n\nNo items granted, activated or changed. Campaign state remains untouched."
+    }
+  ],
+  "fixture_sha256": "26b4e9d3290a78efc392d079a60773e39efbe9b0724268f074d85081f50b0c37",
+  "first_bridge_s": 9.72,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 26.333,
+  "exit": 0,
+  "review": {
+    "revision": 2,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "syria",
+    "rest_hours": 0,
+    "documented": "Sanctuary of Bel at Palmyra",
+    "invented": "Cistern of the Split Seal",
+    "anchors": [
+      "syria-bel",
+      "syria-springs"
+    ],
+    "route": "cistern_track",
+    "hours": 5,
+    "requires": "A caravan guide, water and safe access to the cistern",
+    "ability_scores": {
+      "strength": 8,
+      "dexterity": 14,
+      "constitution": 15,
+      "intelligence": 12,
+      "wisdom": 19,
+      "charisma": 10
+    },
+    "hp": 10,
+    "coins": {},
+    "commits": []
+  },
+  "last_message_s": 25.784
+}

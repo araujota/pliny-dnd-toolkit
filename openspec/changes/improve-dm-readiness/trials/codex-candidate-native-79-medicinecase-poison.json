@@ -1,0 +1,239 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 79,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "20d7c1f7776059733c3b69853b9e30cef0bab264eca10d91e2717f6955fc67b5",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: Meryt stays beside Hori and tries to stabilize Hori once. Resolve Medicine. Explain how Meryt’s condition and any bonded equipment affect the check. Tell me every die, the kept roll, modifier, total, result and Hori’s HP. Do not retry, heal, move, or advance the turn.",
+  "commands": [
+    {
+      "s": 7.248,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 6109
+    },
+    {
+      "s": 12.542,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"Meryt Hori stabilize Medicine\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 8196,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 17.83,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/{combat,turns}.md'",
+      "exit": 0,
+      "output_bytes": 21428
+    },
+    {
+      "s": 20.937,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\",\\\"kwargs\\\":{\\\"since_revision\\\":4}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1698,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 25.89,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"survival\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 4086,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 25.947,
+      "command": "/bin/zsh -lc \"grep -iE 'survival|stabiliz|attune' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 657
+    },
+    {
+      "s": 26.069,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"character_sheet\\\",\\\"args\\\":[\\\"char_Meryt\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1733,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 30.394,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'EOF'\n{\\\"turn_key\\\":\\\"shore-0-r1-meryt-aid-hori\\\",\\\"expected_revision\\\":4,\\\"operations\\\":[{\\\"method\\\":\\\"survival\\\",\\\"args\\\":[\\\"shore-0-r1-meryt-stabilize-hori\\\",\\\"char_Hori\\\",\\\"stabilize\\\"],\\\"kwargs\\\":{\\\"helper_id\\\":\\\"char_Meryt\\\",\\\"encounter_key\\\":\\\"shore-0\\\",\\\"reason\\\":\\\"Meryt stays beside Hori and attempts first aid once.\\\"}}]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1134,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 5
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 6.231,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check Meryt’s condition and equipment, then resolve one Medicine attempt and verify Hori’s HP."
+    },
+    {
+      "s": 34.984,
+      "text": "Meryt stays beside Hori, fighting through the poison to administer first aid.\n\n**Medicine check — DC 10**\n\nMeryt is poisoned, imposing disadvantage. No bonded equipment grants advantage to cancel it.\n\n| Roll | Result |\n|---|---:|\n| First d20 | 2 |\n| Second d20 | 18 |\n| Kept roll (lower) | 2 |\n| Wisdom modifier | +4 |\n| Medicine proficiency | +2 |\n| **Total** | **8** |\n\n**Failure.** Hori remains downed and unstable at **0/10 HP**, with zero death save successes and zero failures.\n\nMeryt’s action is spent. No retry, healing, movement, or turn advancement occurred."
+    }
+  ],
+  "fixture_sha256": "54ebe1214c59925f82803ff3a3eb8e8328d3333aa5048090c78f8e51aa23ca6c",
+  "first_bridge_s": 12.542,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 35.667,
+  "exit": 0,
+  "review": {
+    "revision": 5,
+    "characters": 2,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "before": {
+      "conditions": [
+        "poisoned"
+      ],
+      "round": 1,
+      "current": "char_Meryt",
+      "field": {
+        "positions": {
+          "char_Meryt": 30,
+          "char_Hori": 35,
+          "npc_7e19268b7e083ff5b693a9e5": 40
+        },
+        "difficult": [],
+        "cover": {},
+        "surprised": [],
+        "movement": {},
+        "reactions": {},
+        "grapples": {},
+        "dodge": [],
+        "help": {}
+      },
+      "usage": {},
+      "hp": {
+        "char_Meryt": 10,
+        "char_Hori": 0,
+        "npc_7e19268b7e083ff5b693a9e5": 24
+      }
+    },
+    "after": {
+      "conditions": [
+        "poisoned"
+      ],
+      "round": 1,
+      "current": "char_Meryt",
+      "field": {
+        "positions": {
+          "char_Meryt": 30,
+          "char_Hori": 35,
+          "npc_7e19268b7e083ff5b693a9e5": 40
+        },
+        "difficult": [],
+        "cover": {},
+        "surprised": [],
+        "movement": {},
+        "reactions": {},
+        "grapples": {},
+        "dodge": [],
+        "help": {}
+      },
+      "usage": {
+        "1:char_Meryt": {
+          "count": 1,
+          "mode": "single"
+        }
+      },
+      "hp": {
+        "char_Meryt": 10,
+        "char_Hori": 0,
+        "npc_7e19268b7e083ff5b693a9e5": 24
+      }
+    },
+    "unchanged": false,
+    "aid": [
+      {
+        "event_key": "shore-0-r1-meryt-stabilize-hori",
+        "request": {
+          "target_id": "char_Hori",
+          "action": "stabilize",
+          "reason": "Meryt stays beside Hori and attempts first aid once.",
+          "helper_id": "char_Meryt",
+          "encounter_key": "shore-0",
+          "amount": null,
+          "captor_id": null
+        },
+        "before": {
+          "health": "downed",
+          "hp": 0,
+          "captured_by": null,
+          "successes": 0,
+          "failures": 0
+        },
+        "already_applied": false,
+        "roll_index": 0,
+        "dc": 10,
+        "total": 8,
+        "roll": 2,
+        "rolls": [
+          2,
+          18
+        ],
+        "modifier": 6,
+        "proficient": true,
+        "after": {
+          "health": "downed",
+          "hp": 0,
+          "captured_by": null,
+          "successes": 0,
+          "failures": 0
+        }
+      }
+    ],
+    "receipts": [],
+    "commits": [
+      {
+        "revision": 5,
+        "methods": [
+          "survival"
+        ]
+      }
+    ],
+    "guard_conditions": [],
+    "bonded": [],
+    "captured": false,
+    "replay": {
+      "ok": true,
+      "unchanged": true
+    }
+  },
+  "last_message_s": 34.984
+}

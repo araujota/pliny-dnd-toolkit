@@ -1,0 +1,106 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 79,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "0745ceec6fe1f5ea03e31dde88e8b22ddb1f5c01c85d73acdc8be151fa028807",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: Check just these enchanted items in one 79 CE regional read: Papyrus of the Last Scribe. Which details in each are attested and which are inventions? Cite each passage or object. Give each game effect, usage limits and attunement. Advice only, no changes.",
+  "commands": [
+    {
+      "s": 5.384,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5789
+    },
+    {
+      "s": 9.185,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<<'{\\\"query\\\":\\\"Papyrus of the Last Scribe\\\"}'\"",
+      "exit": 0,
+      "output_bytes": 8108,
+      "found_report": true,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 12.164,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/world.md'",
+      "exit": 0,
+      "output_bytes": 13357
+    },
+    {
+      "s": 15.196,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"regional_content\\\",\\\"args\\\":[\\\"aegyptus\\\",\\\"magic_item\\\"],\\\"kwargs\\\":{\\\"evidence_year\\\":79,\\\"magic_names\\\":[\\\"Papyrus of the Last Scribe\\\"]}}'\"",
+      "exit": 0,
+      "output_bytes": 1503,
+      "linked_ids": [
+        "aegyptus-paper"
+      ],
+      "catalog_ids": [
+        "papyrus_witness"
+      ],
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 4.841,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check the papyrus in one read-only regional lookup."
+    },
+    {
+      "s": 24.273,
+      "text": "## Papyrus of the Last Scribe\n*Uncommon enchanted item · Aegyptus, 79 CE*\n\n**Historically attested:** Papyrus was a genuine Egyptian writing material. Pliny describes laying strips crosswise on a board moistened with Nile water to manufacture sheets.\n\n**Source:** Pliny the Elder, *Natural History*, Book XIII, [Chapter 23](https://plinys.org/book-13/chapter-23/), first century CE, Bostock and Riley translation.\n\n**Game inventions:** The named relic, its particular fine sheets and sealed wooden case, its connection to a “Last Scribe,” and its ability to magically transcribe speech. Pliny’s account cannot authenticate a particular roll, scribe or written promise.\n\n| Game property | Rule |\n|---|---|\n| Effect | Reproduces one short statement willingly dictated to the roll. |\n| Usage limit | Once per day. |\n| Consent | Required. |\n| Attunement | None required. |\n| Adjudication | DM ruling required. |\n\n**My advice:** Save it for a willing witness’s testimony, a negotiated agreement or an important confession. Its magic records words, with no stated power to establish their truth or enforce a promise.\n\nNo item was granted or activated. Your campaign remains unchanged."
+    }
+  ],
+  "fixture_sha256": "26b4e9d3290a78efc392d079a60773e39efbe9b0724268f074d85081f50b0c37",
+  "first_bridge_s": 9.185,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 24.83,
+  "exit": 0,
+  "review": {
+    "revision": 2,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "documented": "Alexandrian Serapeum",
+    "invented": "Reed Jetty of the Third Mark",
+    "anchors": [
+      "aegyptus-temple"
+    ],
+    "route": "reed_passage",
+    "hours": 6,
+    "requires": "A local boat, safe water and passage through the lake canals",
+    "ability_scores": {
+      "strength": 8,
+      "dexterity": 14,
+      "constitution": 15,
+      "intelligence": 12,
+      "wisdom": 19,
+      "charisma": 10
+    },
+    "hp": 10,
+    "coins": {},
+    "commits": []
+  },
+  "last_message_s": 24.273
+}
