@@ -27,6 +27,21 @@ If an older Hermes release or a session outside the checkout cannot discover pro
 
 Cloud-hosted agents cannot play a campaign that only exists locally on your PC unless they have authorized access to the checkout and save. Do not use a cloud code-review agent to mutate a real local campaign. These are documented compatibility paths, not a claim that every external harness was installed or independently run by this repository's test suite.
 
+## Player-facing character choices and narration
+
+Use `scripts/pliny_agent.py options` (optionally with `--campaign ID`) for read-only choice guides. It works before a campaign exists. Each row has an internal ID, display name, lore blurb, plain-language gameplay explanation, availability flag and optional region/class context. The same method is accessible as `read` with method `player_options`. Query one category at a time and use the display names and prose, not the JSON. The guide is **not** authorization to grant gear, choose an unavailable spell or invent an unimplemented feature.
+
+```sh
+.venv/bin/python scripts/pliny_agent.py options <<'JSON'
+{"category":"ancestry","region_id":"aegyptus"}
+JSON
+.venv/bin/python scripts/pliny_agent.py options --campaign "$CAMPAIGN_ID" <<'JSON'
+{"category":"subclass","class_id":"miles","level":3}
+JSON
+```
+
+For complete category and filtering details see [the player choice guide](PLAYER_GUIDE.md). The agent should speak as a dungeon master: descriptive world and meaningful tradeoffs, with exact dice, health, prices and limits when useful; no internal IDs or technical status chatter in the player-facing conversation.
+
 ## Shell interface (all runtimes)
 
 Use the already-installed checkout interpreter for gameplay (shown as `.venv/bin/python`; on Windows, substitute `.venv/Scripts/python.exe`). Bare `uv run` can [automatically lock and sync dependencies](https://docs.astral.sh/uv/concepts/projects/sync/#automatic-lock-and-sync); keep dependency installation separate from gameplay.

@@ -34,7 +34,7 @@ Run `uv run python -m pytest` in a separate test checkout. Some tests create loc
 
 ## Agent-facing state protocol
 
-**Install/play with an agent:** the repository includes the portable [Pliny DM skill](.agents/skills/pliny-dm/SKILL.md), native Claude Code and OpenClaw mirrors, and a JSON shell bridge for Hermes, Codex, Gemini CLI, Copilot, and compatible agents. See [agent setup and invocation](docs/AGENT_SKILLS.md). The skill codifies the blocking write-and-receipt rule; no agent installation or global permission changes are performed automatically.
+**Install/play with an agent:** the repository includes the portable [Pliny DM skill](.agents/skills/pliny-dm/SKILL.md), native Claude Code and OpenClaw mirrors, and a JSON shell bridge for Hermes, Codex, Gemini CLI, Copilot, and compatible agents. See [agent setup and invocation](docs/AGENT_SKILLS.md). The skill codifies the blocking write-and-receipt rule; no agent installation or global permission changes are performed automatically. The [player-facing choice guide](docs/PLAYER_GUIDE.md) provides lore, plain-language descriptions and actual mechanical limits for character creation and advancement.
 
 **Use `CampaignModeManager.apply_turn(turn_key, expected_revision, operations)`**
 for all writes belonging to an agent turn. Wait for the committed receipt before

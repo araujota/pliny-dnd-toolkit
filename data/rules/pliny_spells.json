@@ -110,8 +110,7 @@
       "school": "abjuration",
       "elemental_descriptor": "balanced",
       "pliny_refs": [
-        "Book 28 (anti-magic rituals, averting evils)",
-        "Book 40 (sympathetic countermeasures)"
+        "Book 28 (anti-magic rituals, averting evils)"
       ],
       "casting_time": "1 reaction",
       "range": "60 feet",
@@ -238,8 +237,7 @@
       "elemental_descriptor": "earth",
       "pliny_refs": [
         "Book 8 (antipathies in nature, lyncx on diamond)",
-        "Book 28 (curses, evil eye, averting harm)",
-        "Book 40 (antipathetic substances)"
+        "Book 28 (curses, evil eye, averting harm)"
       ],
       "casting_time": "1 action",
       "range": "30 feet",
