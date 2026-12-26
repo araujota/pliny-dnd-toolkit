@@ -11,11 +11,11 @@
       "book_7_chapters": [
         {
           "chapter": "7.1-15",
-          "topic": "Human marvels - one-eyed people (Monopyres), dog-headed men (Cynocephali), headless men (Blemmyes), shadow-feet (Sciapodes)"
+          "topic": "Section 10 reports the northern Arimaspi. Monopyres are a separate game invention."
         },
         {
           "chapter": "7.16-35",
-          "topic": "Hybrid births - accounts of half-human, half-animal offspring, often resulting from union between human and divine or animal"
+          "topic": "Section 22 describes Indian sages. Section 23 relates the Umbrella-feet story adapted for the playable Sciapodes."
         },
         {
           "chapter": "7.36-59",
@@ -238,7 +238,7 @@
       "name_en": "Shadow-Feet People",
       "type": "humanoid",
       "category": "hybrid_species",
-      "pliny_description": "Pliny (Book 7.16): 'The Sciapodes have one large foot which they use as a shield against the sun... they lie on their backs and shade themselves with their foot.' Actually likely people using large palm leaves as sunshades, misinterpreted as 'shadow-feet'.",
+      "pliny_description": "Natural History 7.23, paraphrase. Pliny credits Ctesias with a tale of swift one-legged jumpers, the Monocoli or Umbrella-feet, who lie back in the shade of their foot. The playable society and traits are fictional.",
       "habitat": {
         "primary_regions": [
           "aethiopia_kush",

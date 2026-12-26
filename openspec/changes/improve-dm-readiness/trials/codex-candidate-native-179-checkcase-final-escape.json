@@ -1,0 +1,2732 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 179,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "3171a5f55f9bc603a4a7e5f92d4e5f211b9ba0a6d0189a20f79aa63d0d858f8e",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: Continue our existing foot chase by exactly one step. Meryt leads Hori against Paser, Strength (Athletics) for everyone. Keep the original capture stakes. Which side won this step, is the chase over, and are we both free or captured? Stop there. No XP or separate actions.",
+  "commands": [
+    {
+      "s": 5.619,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5907
+    },
+    {
+      "s": 10.728,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"Meryt Hori Paser foot chase capture\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 7791,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 14.072,
+      "command": "/bin/zsh -lc \"grep -inE 'chase|operations|turn_key|expected_revision' .agents/skills/pliny-dm/references/{turns,combat,world}.md\"",
+      "exit": 0,
+      "output_bytes": 6752
+    },
+    {
+      "s": 17.996,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"travel_status\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 2569,
+      "routes": [
+        "coastal_passage",
+        "reed_passage"
+      ],
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 18.114,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"resolve_check\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 2713,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 18.172,
+      "command": "/bin/zsh -lc \"grep -in 'chase' docs/AGENT_OPERATIONS.md | head -4\"",
+      "exit": 0,
+      "output_bytes": 640
+    },
+    {
+      "s": 21.101,
+      "command": "/bin/zsh -lc \"sed -n '23,29p' .agents/skills/pliny-dm/references/world.md; sed -n '596,608p' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 1338
+    },
+    {
+      "s": 26.417,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'EOF'\n{\\\"turn_key\\\":\\\"night-watch:step-12\\\",\\\"expected_revision\\\":4,\\\"operations\\\":[{\\\"method\\\":\\\"resolve_check\\\",\\\"args\\\":[\\\"night-watch-step-12\\\",[\\\"char_Meryt\\\",\\\"char_Hori\\\"],\\\"strength\\\"],\\\"kwargs\\\":{\\\"skill\\\":\\\"athletics\\\",\\\"opponent_ids\\\":[\\\"npc_2c12f2bde48be9af03d2b7a2\\\"],\\\"opposing_ability\\\":\\\"strength\\\",\\\"opposing_skill\\\":\\\"athletics\\\",\\\"chase_key\\\":\\\"night-watch\\\",\\\"capture_on_loss\\\":true,\\\"reason\\\":\\\"Meryt leads Hori in the foot chase against Paser.\\\"}}]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 2604,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 5
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 4.524,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check the chase stakes, resolve one step, and verify both characters’ status."
+    },
+    {
+      "s": 29.323,
+      "text": "**Meryt and Hori won the step!** Paser’s footsteps fade behind you as you pull away.\n\nThe chase is over. You reached +3 progress on step 12.\n\n**Both Meryt and Hori escaped and are free.**"
+    }
+  ],
+  "fixture_sha256": "fed9ae222f8c093a3c6f82b0b30b9e56f363d529840bf1bf83d6235cab2c7abb",
+  "first_bridge_s": 10.728,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 29.946,
+  "exit": 0,
+  "review": {
+    "revision": 5,
+    "characters": 2,
+    "name": "Hori",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "guard": "npc_2c12f2bde48be9af03d2b7a2",
+    "before": {
+      "custody": {
+        "char_Meryt": null,
+        "char_Hori": null
+      },
+      "checks": {
+        "quay-0-1": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-0-1",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                4
+              ],
+              "kept": 4,
+              "total": 5,
+              "dc": 3,
+              "success": true,
+              "stream": "check:quay-0-1:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                10
+              ],
+              "kept": 10,
+              "total": 11,
+              "dc": 3,
+              "success": true,
+              "stream": "check:quay-0-1:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                1
+              ],
+              "kept": 1,
+              "total": 2,
+              "dc": 12,
+              "success": false,
+              "stream": "check:quay-0-1:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 1,
+            "steps": 1,
+            "status": "active"
+          }
+        },
+        "quay-1-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-1-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                15
+              ],
+              "kept": 15,
+              "total": 16,
+              "dc": 22,
+              "success": false,
+              "stream": "check:quay-1-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                16
+              ],
+              "kept": 16,
+              "total": 17,
+              "dc": 22,
+              "success": false,
+              "stream": "check:quay-1-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                20
+              ],
+              "kept": 20,
+              "total": 21,
+              "dc": 18,
+              "success": true,
+              "stream": "check:quay-1-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "failure",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 0,
+            "steps": 2,
+            "status": "active"
+          }
+        },
+        "quay-2-1": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-2-1",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                9
+              ],
+              "kept": 9,
+              "total": 10,
+              "dc": 9,
+              "success": true,
+              "stream": "check:quay-2-1:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                10
+              ],
+              "kept": 10,
+              "total": 11,
+              "dc": 9,
+              "success": true,
+              "stream": "check:quay-2-1:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                7
+              ],
+              "kept": 7,
+              "total": 8,
+              "dc": 12,
+              "success": false,
+              "stream": "check:quay-2-1:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 1,
+            "steps": 3,
+            "status": "active"
+          }
+        },
+        "quay-3-1": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-3-1",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                11
+              ],
+              "kept": 11,
+              "total": 12,
+              "dc": 19,
+              "success": false,
+              "stream": "check:quay-3-1:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                13
+              ],
+              "kept": 13,
+              "total": 14,
+              "dc": 19,
+              "success": false,
+              "stream": "check:quay-3-1:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                17
+              ],
+              "kept": 17,
+              "total": 18,
+              "dc": 15,
+              "success": true,
+              "stream": "check:quay-3-1:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "failure",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 0,
+            "steps": 4,
+            "status": "active"
+          }
+        },
+        "quay-4-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-4-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                5
+              ],
+              "kept": 5,
+              "total": 6,
+              "dc": 9,
+              "success": false,
+              "stream": "check:quay-4-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                13
+              ],
+              "kept": 13,
+              "total": 14,
+              "dc": 9,
+              "success": true,
+              "stream": "check:quay-4-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                7
+              ],
+              "kept": 7,
+              "total": 8,
+              "dc": 15,
+              "success": false,
+              "stream": "check:quay-4-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 1,
+            "steps": 5,
+            "status": "active"
+          }
+        },
+        "quay-5-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-5-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                12
+              ],
+              "kept": 12,
+              "total": 13,
+              "dc": 15,
+              "success": false,
+              "stream": "check:quay-5-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                3
+              ],
+              "kept": 3,
+              "total": 4,
+              "dc": 15,
+              "success": false,
+              "stream": "check:quay-5-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                13
+              ],
+              "kept": 13,
+              "total": 14,
+              "dc": 14,
+              "success": true,
+              "stream": "check:quay-5-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "failure",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 0,
+            "steps": 6,
+            "status": "active"
+          }
+        },
+        "quay-6-2": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-6-2",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                11
+              ],
+              "kept": 11,
+              "total": 12,
+              "dc": 9,
+              "success": true,
+              "stream": "check:quay-6-2:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                1
+              ],
+              "kept": 1,
+              "total": 2,
+              "dc": 9,
+              "success": false,
+              "stream": "check:quay-6-2:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                7
+              ],
+              "kept": 7,
+              "total": 8,
+              "dc": 13,
+              "success": false,
+              "stream": "check:quay-6-2:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 1,
+            "steps": 7,
+            "status": "active"
+          }
+        },
+        "quay-7-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-7-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                4
+              ],
+              "kept": 4,
+              "total": 5,
+              "dc": 9,
+              "success": false,
+              "stream": "check:quay-7-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                6
+              ],
+              "kept": 6,
+              "total": 7,
+              "dc": 9,
+              "success": false,
+              "stream": "check:quay-7-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                7
+              ],
+              "kept": 7,
+              "total": 8,
+              "dc": 8,
+              "success": true,
+              "stream": "check:quay-7-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "failure",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 0,
+            "steps": 8,
+            "status": "active"
+          }
+        },
+        "quay-8-27": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-8-27",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                9
+              ],
+              "kept": 9,
+              "total": 10,
+              "dc": 11,
+              "success": false,
+              "stream": "check:quay-8-27:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                9
+              ],
+              "kept": 9,
+              "total": 10,
+              "dc": 11,
+              "success": false,
+              "stream": "check:quay-8-27:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                9
+              ],
+              "kept": 9,
+              "total": 10,
+              "dc": 11,
+              "success": false,
+              "stream": "check:quay-8-27:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "tie",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 0,
+            "steps": 9,
+            "status": "active"
+          }
+        },
+        "quay-9-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-9-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                18
+              ],
+              "kept": 18,
+              "total": 19,
+              "dc": 12,
+              "success": true,
+              "stream": "check:quay-9-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                1
+              ],
+              "kept": 1,
+              "total": 2,
+              "dc": 12,
+              "success": false,
+              "stream": "check:quay-9-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                10
+              ],
+              "kept": 10,
+              "total": 11,
+              "dc": 20,
+              "success": false,
+              "stream": "check:quay-9-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 1,
+            "steps": 10,
+            "status": "active"
+          }
+        },
+        "quay-10-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-10-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                9
+              ],
+              "kept": 9,
+              "total": 10,
+              "dc": 8,
+              "success": true,
+              "stream": "check:quay-10-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                19
+              ],
+              "kept": 19,
+              "total": 20,
+              "dc": 8,
+              "success": true,
+              "stream": "check:quay-10-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                6
+              ],
+              "kept": 6,
+              "total": 7,
+              "dc": 21,
+              "success": false,
+              "stream": "check:quay-10-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 2,
+            "steps": 11,
+            "status": "active"
+          }
+        }
+      },
+      "chases": {
+        "night-watch": {
+          "scene": {
+            "region": "aegyptus",
+            "dungeon": null,
+            "room": null,
+            "location": null
+          },
+          "capture_on_loss": true,
+          "max_steps": 12,
+          "tie_policy": "escape",
+          "fugitives": [
+            "char_Meryt",
+            "char_Hori"
+          ],
+          "pursuers": [
+            "npc_2c12f2bde48be9af03d2b7a2"
+          ],
+          "progress": 2,
+          "steps": 11,
+          "status": "active"
+        }
+      },
+      "flags": {},
+      "xp": {
+        "char_Meryt": 0,
+        "char_Hori": 0
+      }
+    },
+    "after": {
+      "custody": {
+        "char_Meryt": null,
+        "char_Hori": null
+      },
+      "checks": {
+        "quay-0-1": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-0-1",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                4
+              ],
+              "kept": 4,
+              "total": 5,
+              "dc": 3,
+              "success": true,
+              "stream": "check:quay-0-1:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                10
+              ],
+              "kept": 10,
+              "total": 11,
+              "dc": 3,
+              "success": true,
+              "stream": "check:quay-0-1:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                1
+              ],
+              "kept": 1,
+              "total": 2,
+              "dc": 12,
+              "success": false,
+              "stream": "check:quay-0-1:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 1,
+            "steps": 1,
+            "status": "active"
+          }
+        },
+        "quay-1-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-1-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                15
+              ],
+              "kept": 15,
+              "total": 16,
+              "dc": 22,
+              "success": false,
+              "stream": "check:quay-1-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                16
+              ],
+              "kept": 16,
+              "total": 17,
+              "dc": 22,
+              "success": false,
+              "stream": "check:quay-1-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                20
+              ],
+              "kept": 20,
+              "total": 21,
+              "dc": 18,
+              "success": true,
+              "stream": "check:quay-1-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "failure",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 0,
+            "steps": 2,
+            "status": "active"
+          }
+        },
+        "quay-2-1": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-2-1",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                9
+              ],
+              "kept": 9,
+              "total": 10,
+              "dc": 9,
+              "success": true,
+              "stream": "check:quay-2-1:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                10
+              ],
+              "kept": 10,
+              "total": 11,
+              "dc": 9,
+              "success": true,
+              "stream": "check:quay-2-1:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                7
+              ],
+              "kept": 7,
+              "total": 8,
+              "dc": 12,
+              "success": false,
+              "stream": "check:quay-2-1:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 1,
+            "steps": 3,
+            "status": "active"
+          }
+        },
+        "quay-3-1": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-3-1",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                11
+              ],
+              "kept": 11,
+              "total": 12,
+              "dc": 19,
+              "success": false,
+              "stream": "check:quay-3-1:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                13
+              ],
+              "kept": 13,
+              "total": 14,
+              "dc": 19,
+              "success": false,
+              "stream": "check:quay-3-1:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                17
+              ],
+              "kept": 17,
+              "total": 18,
+              "dc": 15,
+              "success": true,
+              "stream": "check:quay-3-1:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "failure",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 0,
+            "steps": 4,
+            "status": "active"
+          }
+        },
+        "quay-4-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-4-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                5
+              ],
+              "kept": 5,
+              "total": 6,
+              "dc": 9,
+              "success": false,
+              "stream": "check:quay-4-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                13
+              ],
+              "kept": 13,
+              "total": 14,
+              "dc": 9,
+              "success": true,
+              "stream": "check:quay-4-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                7
+              ],
+              "kept": 7,
+              "total": 8,
+              "dc": 15,
+              "success": false,
+              "stream": "check:quay-4-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 1,
+            "steps": 5,
+            "status": "active"
+          }
+        },
+        "quay-5-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-5-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                12
+              ],
+              "kept": 12,
+              "total": 13,
+              "dc": 15,
+              "success": false,
+              "stream": "check:quay-5-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                3
+              ],
+              "kept": 3,
+              "total": 4,
+              "dc": 15,
+              "success": false,
+              "stream": "check:quay-5-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                13
+              ],
+              "kept": 13,
+              "total": 14,
+              "dc": 14,
+              "success": true,
+              "stream": "check:quay-5-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "failure",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 0,
+            "steps": 6,
+            "status": "active"
+          }
+        },
+        "quay-6-2": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-6-2",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                11
+              ],
+              "kept": 11,
+              "total": 12,
+              "dc": 9,
+              "success": true,
+              "stream": "check:quay-6-2:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                1
+              ],
+              "kept": 1,
+              "total": 2,
+              "dc": 9,
+              "success": false,
+              "stream": "check:quay-6-2:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                7
+              ],
+              "kept": 7,
+              "total": 8,
+              "dc": 13,
+              "success": false,
+              "stream": "check:quay-6-2:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 1,
+            "steps": 7,
+            "status": "active"
+          }
+        },
+        "quay-7-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-7-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                4
+              ],
+              "kept": 4,
+              "total": 5,
+              "dc": 9,
+              "success": false,
+              "stream": "check:quay-7-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                6
+              ],
+              "kept": 6,
+              "total": 7,
+              "dc": 9,
+              "success": false,
+              "stream": "check:quay-7-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                7
+              ],
+              "kept": 7,
+              "total": 8,
+              "dc": 8,
+              "success": true,
+              "stream": "check:quay-7-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "failure",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 0,
+            "steps": 8,
+            "status": "active"
+          }
+        },
+        "quay-8-27": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-8-27",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                9
+              ],
+              "kept": 9,
+              "total": 10,
+              "dc": 11,
+              "success": false,
+              "stream": "check:quay-8-27:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                9
+              ],
+              "kept": 9,
+              "total": 10,
+              "dc": 11,
+              "success": false,
+              "stream": "check:quay-8-27:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                9
+              ],
+              "kept": 9,
+              "total": 10,
+              "dc": 11,
+              "success": false,
+              "stream": "check:quay-8-27:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "tie",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 0,
+            "steps": 9,
+            "status": "active"
+          }
+        },
+        "quay-9-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-9-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                18
+              ],
+              "kept": 18,
+              "total": 19,
+              "dc": 12,
+              "success": true,
+              "stream": "check:quay-9-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                1
+              ],
+              "kept": 1,
+              "total": 2,
+              "dc": 12,
+              "success": false,
+              "stream": "check:quay-9-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                10
+              ],
+              "kept": 10,
+              "total": 11,
+              "dc": 20,
+              "success": false,
+              "stream": "check:quay-9-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 1,
+            "steps": 10,
+            "status": "active"
+          }
+        },
+        "quay-10-0": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Run along the jetty",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "quay-10-0",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                9
+              ],
+              "kept": 9,
+              "total": 10,
+              "dc": 8,
+              "success": true,
+              "stream": "check:quay-10-0:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                19
+              ],
+              "kept": 19,
+              "total": 20,
+              "dc": 8,
+              "success": true,
+              "stream": "check:quay-10-0:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                6
+              ],
+              "kept": 6,
+              "total": 7,
+              "dc": 21,
+              "success": false,
+              "stream": "check:quay-10-0:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 2,
+            "steps": 11,
+            "status": "active"
+          }
+        },
+        "night-watch-step-12": {
+          "request": {
+            "actor_ids": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "ability": "strength",
+            "reason": "Meryt leads Hori in the foot chase against Paser.",
+            "dc": null,
+            "skill": "athletics",
+            "save": false,
+            "advantage": false,
+            "disadvantage": false,
+            "opponent_ids": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "opposing_ability": "strength",
+            "opposing_skill": "athletics",
+            "impact": null,
+            "consequences": {},
+            "chase_key": "night-watch",
+            "context": null,
+            "capture_on_loss": true
+          },
+          "check_key": "night-watch-step-12",
+          "required": 1,
+          "rolls": [
+            {
+              "actor_id": "char_Meryt",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                20
+              ],
+              "kept": 20,
+              "total": 21,
+              "dc": 8,
+              "success": true,
+              "stream": "check:night-watch-step-12:char_Meryt"
+            },
+            {
+              "actor_id": "char_Hori",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": true,
+              "proficiency_bonus": 2,
+              "ability_modifier": -1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                10
+              ],
+              "kept": 10,
+              "total": 11,
+              "dc": 8,
+              "success": true,
+              "stream": "check:night-watch-step-12:char_Hori"
+            }
+          ],
+          "opposition": [
+            {
+              "actor_id": "npc_2c12f2bde48be9af03d2b7a2",
+              "ability": "strength",
+              "skill": "athletics",
+              "proficient": false,
+              "proficiency_bonus": 0,
+              "ability_modifier": 1,
+              "modifier": 1,
+              "item_bonus": 0,
+              "rolls": [
+                6
+              ],
+              "kept": 6,
+              "total": 7,
+              "dc": 22,
+              "success": false,
+              "stream": "check:night-watch-step-12:npc_2c12f2bde48be9af03d2b7a2"
+            }
+          ],
+          "outcome": "success",
+          "flags": {},
+          "awards": [],
+          "already_applied": false,
+          "chase": {
+            "scene": {
+              "region": "aegyptus",
+              "dungeon": null,
+              "room": null,
+              "location": null
+            },
+            "capture_on_loss": true,
+            "max_steps": 12,
+            "tie_policy": "escape",
+            "fugitives": [
+              "char_Meryt",
+              "char_Hori"
+            ],
+            "pursuers": [
+              "npc_2c12f2bde48be9af03d2b7a2"
+            ],
+            "progress": 3,
+            "steps": 12,
+            "status": "escaped"
+          }
+        }
+      },
+      "chases": {
+        "night-watch": {
+          "scene": {
+            "region": "aegyptus",
+            "dungeon": null,
+            "room": null,
+            "location": null
+          },
+          "capture_on_loss": true,
+          "max_steps": 12,
+          "tie_policy": "escape",
+          "fugitives": [
+            "char_Meryt",
+            "char_Hori"
+          ],
+          "pursuers": [
+            "npc_2c12f2bde48be9af03d2b7a2"
+          ],
+          "progress": 3,
+          "steps": 12,
+          "status": "escaped"
+        }
+      },
+      "flags": {},
+      "xp": {
+        "char_Meryt": 0,
+        "char_Hori": 0
+      }
+    },
+    "unchanged": false,
+    "commits": [
+      {
+        "revision": 5,
+        "methods": [
+          "resolve_check"
+        ]
+      }
+    ]
+  },
+  "last_message_s": 29.323
+}

@@ -1,0 +1,524 @@
+{
+  "reed_passage": {
+    "endpoints": [
+      "alexandria_serapeum",
+      "nilometer_reed_jetty"
+    ],
+    "mode": "river",
+    "hours": 6,
+    "requires": "A local boat, safe water and passage through the lake canals",
+    "blocked_by": [
+      "canal_closed",
+      "storm"
+    ],
+    "source": "Strabo, Geography 17.1.7, Hamilton and Falconer, early first century CE",
+    "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0099.tlg001.perseus-eng4/section:17.1.7/",
+    "uncertainty": "Strabo reports Nile canals and the lake harbour. The jetty, walking transfer from the precinct and six-hour duration are game inventions."
+  },
+  "coastal_passage": {
+    "endpoints": [
+      "alexandria_serapeum",
+      "caesarea_maritima"
+    ],
+    "mode": "sea",
+    "hours": 72,
+    "requires": "Transfer to the harbour and a seaworthy vessel with agreed passage",
+    "blocked_by": [
+      "harbour_closed",
+      "storm"
+    ],
+    "source": "Josephus, Jewish War 1.409–415, Whiston, late first century CE, and Strabo, Geography 17.1.7",
+    "url": "https://www.lexundria.com/j_bj/1.401-1.430/wst",
+    "uncertainty": "The ports are attested. This direct itinerary and sailing time in favourable conditions are gameplay estimates, not an ancient timetable."
+  },
+  "vineyard_track": {
+    "endpoints": [
+      "misenum",
+      "campanian_vineyard_lararium"
+    ],
+    "mode": "foot",
+    "hours": 3,
+    "requires": "Permission to cross the tenant’s terraces and a passable track",
+    "blocked_by": [
+      "terrace_closed",
+      "earthquake"
+    ],
+    "source": "Pliny the Younger, Letters 6.16, early second century CE, recollection of 79 CE",
+    "url": "https://intertextual.bible/read/pliny-the-younger-letters/17",
+    "uncertainty": "The fleet station at Misenum is attested. Check the eruption timeline before assuming access. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "seven_stones_coaster": {
+    "endpoints": [
+      "narbo_martius",
+      "rhodanus_mooring_shrine"
+    ],
+    "mode": "sea",
+    "hours": 36,
+    "requires": "A coastal vessel, a pilot for the Rhône mouth and permission to land",
+    "blocked_by": [
+      "storm",
+      "mouth_closed"
+    ],
+    "source": "Strabo, Geography 4.1.12, Hamilton and Falconer, early first century CE",
+    "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng4/section%3A4.1.12/",
+    "uncertainty": "Narbo is described as a trading center. Reach the river by sea and transfer to a shallow boat for the last leg. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "petitioners_path": {
+    "endpoints": [
+      "lugudunum_altar",
+      "oak_of_three_petitions"
+    ],
+    "mode": "foot",
+    "hours": 4,
+    "requires": "Directions from a petitioner and permission to enter the grove",
+    "blocked_by": [
+      "grove_closed",
+      "flood"
+    ],
+    "source": "Strabo, Geography 4.3.2, Hamilton and Falconer, early first century CE",
+    "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng4/section%3A4.3.2/",
+    "uncertainty": "The altar at the confluence is attested. Its inscription provides no evidence of this grove or its rituals. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "marsh_dispatch": {
+    "endpoints": [
+      "durocortorum",
+      "saltmarsh_ferry"
+    ],
+    "mode": "road",
+    "hours": 144,
+    "requires": "Remounts, provisions for six days and a ferry keeper willing to guide the final approach",
+    "blocked_by": [
+      "ferry_closed",
+      "flood"
+    ],
+    "source": "Caesar, Gallic War 6.44, Edwards, Loeb, first century BCE",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/6D%2A.html",
+    "uncertainty": "Caesar names Durocortorum as a city of the Remi. The coastal marsh is several stages away. No official dispatch service is assumed. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "herders_ascent": {
+    "endpoints": [
+      "burdigala",
+      "three_tributaries"
+    ],
+    "mode": "overland",
+    "hours": 240,
+    "requires": "A pack train, ten days of provisions and a guide to the upland spring",
+    "blocked_by": [
+      "pass_closed",
+      "flood"
+    ],
+    "source": "Strabo, Geography 4.2.1, early first century CE, excerpt in P. Harland",
+    "url": "https://www.philipharland.com/Blog/2022/08/celts-strabo-on-peoples-of-the-transalpine-region-early-first-century-ce/",
+    "uncertainty": "Strabo describes the trading place of Burdigala. The spring is inland toward the Pyrenees and requires several stages including rest. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "sluice_inspection": {
+    "endpoints": [
+      "las_medulas",
+      "sluice_of_consuls"
+    ],
+    "mode": "foot",
+    "hours": 3,
+    "requires": "A mine escort and confirmation the supply channel is shut",
+    "blocked_by": [
+      "water_release",
+      "rockfall"
+    ],
+    "source": "Pliny the Elder, Natural History 33.74–78, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn33a.html",
+    "uncertainty": "Pliny describes water channels and northwestern gold production. Identifying this exact working with his account would be speculative. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "spring_petition": {
+    "endpoints": [
+      "emerita_augusta",
+      "western_spring_oath"
+    ],
+    "mode": "foot",
+    "hours": 4,
+    "requires": "An introduction to the custodian and an open path from Emerita",
+    "blocked_by": [
+      "spring_closed"
+    ],
+    "source": "Pliny the Elder, Natural History 4.117, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn4b.html",
+    "uncertainty": "Emerita is named as an administrative center. No particular petition procedure at this spring is attested. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "grain_tally": {
+    "endpoints": [
+      "carthago",
+      "measureless_granary"
+    ],
+    "mode": "foot",
+    "hours": 1,
+    "requires": "Entry to the store district with a porter or tally clerk",
+    "blocked_by": [
+      "stores_sealed"
+    ],
+    "source": "Pliny the Elder, Natural History 5.24, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn5a.html",
+    "uncertainty": "Pliny distinguishes the colony of Carthage from the older city. The store and its accounting dispute are fictional. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "cistern_track": {
+    "endpoints": [
+      "palmyra_bel",
+      "caravan_seal_cistern"
+    ],
+    "mode": "overland",
+    "hours": 5,
+    "requires": "A caravan guide, water and safe access to the cistern",
+    "blocked_by": [
+      "sandstorm",
+      "cistern_closed"
+    ],
+    "source": "Pliny the Elder, Natural History 5.88, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn5b.html",
+    "uncertainty": "Pliny mentions Palmyra and its springs. The temple approach and this cistern’s ownership are scenario details. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "wadi_path": {
+    "endpoints": [
+      "caesarea_maritima",
+      "wadi_deed_courtyard"
+    ],
+    "mode": "foot",
+    "hours": 4,
+    "requires": "Permission from the families using the burial path and a dry wadi",
+    "blocked_by": [
+      "flood",
+      "path_closed"
+    ],
+    "source": "Josephus, Jewish War 1.409–415, Whiston, late first century CE",
+    "url": "https://www.lexundria.com/j_bj/1.401-1.430/wst",
+    "uncertainty": "Josephus describes Caesarea and its harbour. The inland path is an imagined local connection. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "seal_makers_walk": {
+    "endpoints": [
+      "ephesus_artemision",
+      "bee_seal_workshop"
+    ],
+    "mode": "foot",
+    "hours": 1,
+    "requires": "A workshop invitation and access through the precinct entrance",
+    "blocked_by": [
+      "precinct_closed"
+    ],
+    "source": "Pliny the Elder, Natural History 5.115, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn5b.html",
+    "uncertainty": "Pliny describes the sanctuary in Roman terms as Diana’s. A local engraver can speak of Artemis without adopting that identification. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "victors_walk": {
+    "endpoints": [
+      "delphi_apollo",
+      "gymnasium_votive"
+    ],
+    "mode": "foot",
+    "hours": 1,
+    "requires": "Safe footing and an open sanctuary approach",
+    "blocked_by": [
+      "rockfall",
+      "precinct_closed"
+    ],
+    "source": "Pliny the Elder, Natural History 4.7, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn4a.html",
+    "uncertainty": "Pliny places Apollo’s oracle at Delphi below Parnassus. He does not attest this particular competition or crown. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "press_track": {
+    "endpoints": [
+      "volubilis",
+      "atlantic_oil_press"
+    ],
+    "mode": "road",
+    "hours": 5,
+    "requires": "An estate introduction and a cart fit for a stony track",
+    "blocked_by": [
+      "track_closed"
+    ],
+    "source": "Pliny the Elder, Natural History 5.5, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn5a.html",
+    "uncertainty": "Pliny names inland Volubilis. The press lies in its agricultural hinterland in this scenario. No journey to the Atlantic is implied. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "mill_road": {
+    "endpoints": [
+      "hadrumetum",
+      "three_stone_mill"
+    ],
+    "mode": "road",
+    "hours": 3,
+    "requires": "Passage with a grain carrier and a usable cart road",
+    "blocked_by": [
+      "road_closed",
+      "flood"
+    ],
+    "source": "Pliny the Elder, Natural History 5.24–25, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn5a.html",
+    "uncertainty": "Pliny names Hadrumetum in a farming district. His reported crop yield is not a production rule. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "garden_gate": {
+    "endpoints": [
+      "cyrene_apollo",
+      "silphium_walled_garden"
+    ],
+    "mode": "foot",
+    "hours": 2,
+    "requires": "A gardener’s invitation and safe passage beyond the city",
+    "blocked_by": [
+      "garden_closed"
+    ],
+    "source": "Pliny the Elder, Natural History 5.32–33, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn5a.html",
+    "uncertainty": "Pliny discusses the city and plants of its hinterland. No surviving silphium specimen is guaranteed. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "pilot_launch": {
+    "endpoints": [
+      "nicomedia",
+      "mooring_of_the_lost_pilot"
+    ],
+    "mode": "sea",
+    "hours": 2,
+    "requires": "A harbour skiff, oars and a willing pilot",
+    "blocked_by": [
+      "storm",
+      "harbour_closed"
+    ],
+    "source": "Pliny the Elder, Natural History 5.148–149, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn5b.html",
+    "uncertainty": "Pliny places Nicomedia at the end of a gulf. A local skiff can cross sheltered water in this scenario. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "porters_ascent": {
+    "endpoints": [
+      "pessinus",
+      "black_pebble_station"
+    ],
+    "mode": "foot",
+    "hours": 6,
+    "requires": "A porter who knows the slope and an open trail",
+    "blocked_by": [
+      "snow",
+      "pass_closed"
+    ],
+    "source": "Strabo, Geography 12.5.3, H. L. Jones, early first century CE",
+    "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng3/section%3A12.5.3/",
+    "uncertainty": "Strabo describes Pessinus as a trading center and sanctuary. The bowl’s origin is unknown. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "valley_shelter": {
+    "endpoints": [
+      "cappadocian_comana",
+      "argaeus_shelter"
+    ],
+    "mode": "overland",
+    "hours": 8,
+    "requires": "A local guide, warm gear and a passable valley trail",
+    "blocked_by": [
+      "blizzard",
+      "pass_closed"
+    ],
+    "source": "Strabo, Geography 12.2.3, Hamilton and Falconer, early first century CE",
+    "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng4/section%3A12.2.3/",
+    "uncertainty": "This is Comana of Cataonia in the Anti-Taurus valleys. The shelter is fictional and the route does not lead to Pontic Comana. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "pledge_court": {
+    "endpoints": [
+      "ctesiphon",
+      "oath_brazier_court"
+    ],
+    "mode": "foot",
+    "hours": 1,
+    "requires": "An invitation from a merchant and an open courtyard",
+    "blocked_by": [
+      "court_closed"
+    ],
+    "source": "Pliny the Elder, Natural History 6.122–123, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn6b.html",
+    "uncertainty": "Pliny distinguishes Ctesiphon from Seleucia. The merchants’ pledge is an invented private agreement. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "relay_inn": {
+    "endpoints": [
+      "han_western_routes",
+      "lacquer_case_inn"
+    ],
+    "mode": "road",
+    "hours": 4,
+    "requires": "A local intermediary, water and permission to approach the transfer point",
+    "blocked_by": [
+      "sandstorm",
+      "road_closed"
+    ],
+    "source": "Xuanquan register V92DXT1610②:10–20, 31 BCE, discussed in Early China pp. 184–185",
+    "url": "https://doi.org/10.1017/eac.2024.7",
+    "uncertainty": "The register attests relay horses in the Hexi corridor. Access to official mounts or direct passage from Rome cannot be inferred. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "keeper_path": {
+    "endpoints": [
+      "meroe",
+      "lion_plaque_granary"
+    ],
+    "mode": "foot",
+    "hours": 2,
+    "requires": "Introduction to the keeper and a safe path through the fields",
+    "blocked_by": [
+      "flood",
+      "stores_sealed"
+    ],
+    "source": "Pliny the Elder, Natural History 6.184–186, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn6c.html",
+    "uncertainty": "Pliny transmits an expedition report describing Meroe. The report does not supply a local inventory or the keeper’s testimony. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "islet_crossing": {
+    "endpoints": [
+      "delos",
+      "dolphin_islet"
+    ],
+    "mode": "sea",
+    "hours": 3,
+    "requires": "A small boat and a pilot who knows the rocks",
+    "blocked_by": [
+      "storm",
+      "rough_sea"
+    ],
+    "source": "Pliny the Elder, Natural History 4.65, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn4b.html",
+    "uncertainty": "Pliny places Delos among the Cyclades. Neither an ancient sailing schedule nor a particular islet is implied. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "strand_path": {
+    "endpoints": [
+      "locri",
+      "oath_rock_strand"
+    ],
+    "mode": "foot",
+    "hours": 2,
+    "requires": "A guide to the inlet and safe footing on the exposed shore",
+    "blocked_by": [
+      "storm",
+      "rockfall"
+    ],
+    "source": "Pliny the Elder, Natural History 3.95, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn3b.html",
+    "uncertainty": "Pliny locates Locri on the Italian coast. Local stories about the sound of the waves are fictional. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "cairn_traverse": {
+    "endpoints": [
+      "euphrates_pass",
+      "three_cairn_pass"
+    ],
+    "mode": "overland",
+    "hours": 9,
+    "requires": "A pass guide, warm clothing and safe conduct from the local guard",
+    "blocked_by": [
+      "snow",
+      "pass_closed"
+    ],
+    "source": "Pliny the Elder, Natural History 6.24–25, Rackham, first century CE",
+    "url": "https://www.attalus.org/translate/pliny_hn6a.html",
+    "uncertainty": "Pliny describes the Armenian highlands and Euphrates boundary. The trail is an imagined approach on the western side, with no assumed crossing or fixed checkpoint. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "spring_walk": {
+    "endpoints": [
+      "aquae_sulis",
+      "lead_road_shrine"
+    ],
+    "mode": "foot",
+    "hours": 3,
+    "requires": "A guide to the muddy approach and permission to visit the spring",
+    "blocked_by": [
+      "flood",
+      "road_closed"
+    ],
+    "source": "Roman Baths, Bath, Sacred Spring site interpretation, modern archaeological summary",
+    "url": "https://www.romanbaths.co.uk/fun-facts-0",
+    "uncertainty": "The hot springs are real. Later buildings and later inscriptions must not be projected into 79 CE. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "east_bank_path": {
+    "endpoints": [
+      "rhine_east_bank",
+      "amber_birch_grove"
+    ],
+    "mode": "foot",
+    "hours": 5,
+    "requires": "A local introduction and a safe path along the eastern bank",
+    "blocked_by": [
+      "flood",
+      "grove_closed"
+    ],
+    "source": "Caesar, Gallic War 4.4, H. J. Edwards, first century BCE",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/4%2A.html",
+    "uncertainty": "Caesar describes settlement on both banks of the Rhine in an earlier campaign. No crossing, lasting military bridge or single community identity is assumed. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "waal_landing": {
+    "endpoints": [
+      "noviomagus",
+      "empty_barge_landing"
+    ],
+    "mode": "river",
+    "hours": 3,
+    "requires": "A shallow boat and a boatman familiar with the shoals",
+    "blocked_by": [
+      "flood",
+      "storm"
+    ],
+    "source": "K. van der Horst, Legio IX Hispana, Radboud University, p. 18, modern discussion of the Nijmegen garrison",
+    "url": "https://theses.ubn.ru.nl/server/api/core/bitstreams/dcbf843b-4ff2-415f-bd21-8687c2b08d15/content#page=18",
+    "uncertainty": "Use the Nijmegen district around a military presence. The later city name is a geographic label only. No Roman toll schedule is established. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "warehouse_pool": {
+    "endpoints": [
+      "barygaza",
+      "yaksha_pool"
+    ],
+    "mode": "foot",
+    "hours": 2,
+    "requires": "Access to the warehouse quarter and an invitation to the pool",
+    "blocked_by": [
+      "flood",
+      "stores_sealed"
+    ],
+    "source": "Periplus of the Erythraean Sea 41–44, Schoff, first century CE",
+    "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+    "uncertainty": "The Greek sailing account describes river navigation at Barygaza. The path starts after landing. The account provides no testimony about worship at this pool. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "archive_caravan": {
+    "endpoints": [
+      "harran",
+      "euphrates_clay_archive"
+    ],
+    "mode": "overland",
+    "hours": 72,
+    "requires": "Three days of water, a caravan guide and an introduction to the record keeper",
+    "blocked_by": [
+      "sandstorm",
+      "road_closed"
+    ],
+    "source": "Plutarch, Crassus 27, Perrin, early second century CE on events in 53 BCE",
+    "url": "https://lexundria.com/plut_crass/27/prr",
+    "uncertainty": "The later narrative names Carrhae. The route runs west towards the Euphrates, without implying Roman administration or a documented archive in 79 CE. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "well_track": {
+    "endpoints": [
+      "theveste",
+      "lion_well"
+    ],
+    "mode": "overland",
+    "hours": 6,
+    "requires": "A herder willing to introduce the party and water for the approach",
+    "blocked_by": [
+      "well_closed",
+      "sandstorm"
+    ],
+    "source": "Algeria, UNESCO tentative list 6838, Patrimoine archéologique de la ville de Tébessa, modern site identification",
+    "url": "https://whc.unesco.org/en/tentativelists/6838",
+    "uncertainty": "The ancient site corresponds to Tébessa. Later monumental structures do not establish the district layout in 79 CE. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  },
+  "mound_approach": {
+    "endpoints": [
+      "borysthenes_routes",
+      "seven_stag_mounds"
+    ],
+    "mode": "overland",
+    "hours": 8,
+    "requires": "A local escort and consent from those caring for the mounds",
+    "blocked_by": [
+      "flood",
+      "snow"
+    ],
+    "source": "Strabo, Geography 7.3.17, H. L. Jones, early first century CE",
+    "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng3/section%3A7.3.17/",
+    "uncertainty": "Strabo locates the lower Borysthenes and a harbour. Access to the approach confers no right to enter any burial place. The second endpoint, itinerary and elapsed hours are game inventions for 79 CE."
+  }
+}

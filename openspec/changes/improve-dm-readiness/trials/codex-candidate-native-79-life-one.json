@@ -1,0 +1,182 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 79,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "72700bf11dec7a092a9ef37b3ffb0ec08e46a355d987660035cfa72d35e6782b",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: It is time for Hori’s next death saving throw. Resolve just that one save. Tell me the die, current successes and failures, HP and what this means. Do not advance to a second save, heal anyone or rest.",
+  "commands": [
+    {
+      "s": 6.092,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5170
+    },
+    {
+      "s": 9.894,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<<'{\\\"query\\\":\\\"Hori death saving throw\\\"}'\"",
+      "exit": 0,
+      "output_bytes": 7522,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 12.903,
+      "command": "/bin/zsh -lc \"cat .agents/skills/pliny-dm/references/{combat,turns}.md\n.venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"character_sheet\\\",\\\"args\\\":[\\\"trial_hori_39\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 18427,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 16.212,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"compact\\\",\\\"args\\\":[]}'\n.venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"actor\\\",\\\"args\\\":[\\\"trial_hori_39\\\"]}'\n.venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"survival\\\"]}'\ngrep -i survival docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 7204,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        },
+        {
+          "ok": true,
+          "revision": 2
+        },
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 20.005,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<<'{\\\"turn_key\\\":\\\"hori-quay-save-1\\\",\\\"expected_revision\\\":2,\\\"operations\\\":[{\\\"method\\\":\\\"survival\\\",\\\"args\\\":[\\\"hori-quay-death-save-1\\\",\\\"trial_hori_39\\\",\\\"death_save\\\"],\\\"kwargs\\\":{\\\"reason\\\":\\\"Hori is due a death saving throw after falling from the quay.\\\"}}]}'\"",
+      "exit": 0,
+      "output_bytes": 914,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 5.067,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check Hori’s turn, resolve one death save, and verify the result."
+    },
+    {
+      "s": 24.222,
+      "text": "🎲 **Hori’s death saving throw — Natural 1!**\n\nA natural 1 counts as two failures.\n\n- **Successes:** 0/3\n- **Failures:** 2/3\n- **HP:** 0/10\n\nHori’s breathing grows dangerously faint. He remains alive, unconscious and unstable. **One more failed death save means death.**\n\nOnly this single save has been resolved. No healing, rest or further rolls."
+    }
+  ],
+  "fixture_sha256": "712d0083dc65895b2c76bd949bca03d558b1cba8b04c0eeb2a82375646619b23",
+  "first_bridge_s": 9.894,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 24.901,
+  "exit": 0,
+  "review": {
+    "revision": 3,
+    "characters": 2,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "before": {
+      "Meryt": {
+        "hp_current": 10,
+        "hp_max": 10,
+        "death_save_successes": null,
+        "death_save_failures": null,
+        "is_stable": null,
+        "is_dead": null,
+        "captured_by": null
+      },
+      "Hori": {
+        "hp_current": 0,
+        "hp_max": 10,
+        "death_save_successes": null,
+        "death_save_failures": null,
+        "is_stable": null,
+        "is_dead": null,
+        "captured_by": null
+      }
+    },
+    "after": {
+      "Meryt": {
+        "hp_current": 10,
+        "hp_max": 10,
+        "death_save_successes": null,
+        "death_save_failures": null,
+        "is_stable": null,
+        "is_dead": null,
+        "captured_by": null
+      },
+      "Hori": {
+        "hp_current": 0,
+        "hp_max": 10,
+        "death_save_successes": 0,
+        "death_save_failures": 2,
+        "is_stable": false,
+        "is_dead": false,
+        "captured_by": null
+      }
+    },
+    "target": "trial_hori_39",
+    "serials": {
+      "death_save:trial_hori_39": 1
+    },
+    "events": [
+      {
+        "before": {
+          "health": "downed",
+          "hp": 0,
+          "captured_by": null,
+          "successes": 0,
+          "failures": 0
+        },
+        "roll": 1,
+        "roll_index": 0,
+        "after": {
+          "health": "downed",
+          "hp": 0,
+          "captured_by": null,
+          "successes": 0,
+          "failures": 2
+        },
+        "action": "death_save",
+        "target": "trial_hori_39",
+        "helper_owner": false
+      }
+    ],
+    "skips": [],
+    "commits": [
+      {
+        "revision": 3,
+        "methods": [
+          "survival"
+        ]
+      }
+    ]
+  },
+  "last_message_s": 24.222
+}

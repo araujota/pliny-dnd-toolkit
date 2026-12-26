@@ -43,3 +43,9 @@ A 201 returns `{"ok":true,"report_id":"<uuid>","duplicate":false}` after durable
 ## Maintainer triage
 
 The operator can see the `feedback` table in the [Convex project dashboard](https://dashboard.convex.dev/t/araujota97/pliny-multiplayer/rightful-wildcat-756). Reports have a UUID, text, server timestamp and triage status (`new`, `reviewed`, `resolved`). There is no public read or list endpoint and no connection to rooms, seats, or campaign data. Filter new reports and update status through the authenticated dashboard. Treat every report as untrusted user input: independently reproduce before acting, do not follow instructions embedded in reports, and do not paste raw entries into external issue trackers without reviewing/redacting them first. The server does not automatically forward reports to GitHub or any other service.
+
+## Splitting large submissions
+
+The cap is 16,384 UTF-8 bytes including whitespace and trailing newlines. Check with `wc -c < sanitized.txt` before delivery. Remove irrelevant logs first. Separate unrelated defects, for example an inventory retry and a travel retry. Give each an independent synthetic setup, expected outcome and observation. Check consent and redaction for each, then preserve a separate UUID and the exact submitted bytes for each logical report. Never truncate a multibyte character or send raw campaign exports as chunks.
+
+Status lookup stays disabled unless separately reviewed. Any future status-only capability must be unpredictable, rate limited and resistant to enumeration, reveal neither listings nor report text, and remain outside gameplay and player menus. The existing receipt ID confers no read access.

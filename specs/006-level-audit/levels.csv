@@ -1,0 +1,841 @@
+class,path,level,required_level_up,subclass_titles,changed_fields,new_techniques,attacks,slot_tier,eligible_spell_tier,pool
+monachus,path_of_the_four_elements,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","flurry,patient_defense",1,0,0,1
+monachus,path_of_the_four_elements,2,,,pool,,1,0,0,2
+monachus,path_of_the_four_elements,3,subclass_id,Elemental Attunement | Transformative Body,"techniques,actions,pool",attune,1,0,0,3
+monachus,path_of_the_four_elements,4,ability_increases,,pool,,1,0,0,4
+monachus,path_of_the_four_elements,5,,,"techniques,actions,attacks,pool",stunning_strike,2,0,0,5
+monachus,path_of_the_four_elements,6,,Elemental Strike | Purify Humor,"techniques,pool",elemental_strike,2,0,0,6
+monachus,path_of_the_four_elements,7,,,pool,,2,0,0,7
+monachus,path_of_the_four_elements,8,ability_increases,,pool,,2,0,0,8
+monachus,path_of_the_four_elements,9,,,"actions,pool",,2,0,0,9
+monachus,path_of_the_four_elements,10,,,pool,,2,0,0,10
+monachus,path_of_the_four_elements,11,,Elemental Mastery | Humoral Balance,"actions,pool",,2,0,0,11
+monachus,path_of_the_four_elements,12,ability_increases,,pool,,2,0,0,12
+monachus,path_of_the_four_elements,13,,,"actions,pool",,2,0,0,13
+monachus,path_of_the_four_elements,14,,,pool,,2,0,0,14
+monachus,path_of_the_four_elements,15,,,pool,,2,0,0,15
+monachus,path_of_the_four_elements,16,ability_increases,,pool,,2,0,0,16
+monachus,path_of_the_four_elements,17,,Avatar of the Elements | Perfect Harmony,"actions,pool",,2,0,0,17
+monachus,path_of_the_four_elements,18,,,pool,,2,0,0,18
+monachus,path_of_the_four_elements,19,ability_increases,,pool,,2,0,0,19
+monachus,path_of_the_four_elements,20,,,pool,,2,0,0,20
+monachus,path_of_the_open_hand,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","flurry,patient_defense",1,0,0,1
+monachus,path_of_the_open_hand,2,,,pool,,1,0,0,2
+monachus,path_of_the_open_hand,3,subclass_id,Open Hand Technique | Wholeness of Body,"techniques,actions,pool",wholeness,1,0,0,3
+monachus,path_of_the_open_hand,4,ability_increases,,pool,,1,0,0,4
+monachus,path_of_the_open_hand,5,,,"techniques,actions,attacks,pool",stunning_strike,2,0,0,5
+monachus,path_of_the_open_hand,6,,Purity of Body | Still Mind,pool,,2,0,0,6
+monachus,path_of_the_open_hand,7,,,pool,,2,0,0,7
+monachus,path_of_the_open_hand,8,ability_increases,,pool,,2,0,0,8
+monachus,path_of_the_open_hand,9,,,"actions,pool",,2,0,0,9
+monachus,path_of_the_open_hand,10,,,pool,,2,0,0,10
+monachus,path_of_the_open_hand,11,,Diamond Soul | Timeless Body,"actions,pool",,2,0,0,11
+monachus,path_of_the_open_hand,12,ability_increases,,pool,,2,0,0,12
+monachus,path_of_the_open_hand,13,,,"actions,pool",,2,0,0,13
+monachus,path_of_the_open_hand,14,,,pool,,2,0,0,14
+monachus,path_of_the_open_hand,15,,,pool,,2,0,0,15
+monachus,path_of_the_open_hand,16,ability_increases,,pool,,2,0,0,16
+monachus,path_of_the_open_hand,17,,Perfect Form | Quivering Palm,"actions,pool",,2,0,0,17
+monachus,path_of_the_open_hand,18,,,pool,,2,0,0,18
+monachus,path_of_the_open_hand,19,ability_increases,,pool,,2,0,0,19
+monachus,path_of_the_open_hand,20,,,pool,,2,0,0,20
+monachus,path_of_the_drunken_master,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","flurry,patient_defense",1,0,0,1
+monachus,path_of_the_drunken_master,2,,,pool,,1,0,0,2
+monachus,path_of_the_drunken_master,3,subclass_id,Drunkard's Tactics | Touch of the Madman,"techniques,pool","stagger,weave",1,0,0,3
+monachus,path_of_the_drunken_master,4,ability_increases,,pool,,1,0,0,4
+monachus,path_of_the_drunken_master,5,,,"techniques,actions,attacks,pool",stunning_strike,2,0,0,5
+monachus,path_of_the_drunken_master,6,,Drunken Radiance | Heightened Senses,pool,,2,0,0,6
+monachus,path_of_the_drunken_master,7,,,pool,,2,0,0,7
+monachus,path_of_the_drunken_master,8,ability_increases,,pool,,2,0,0,8
+monachus,path_of_the_drunken_master,9,,,"actions,pool",,2,0,0,9
+monachus,path_of_the_drunken_master,10,,,pool,,2,0,0,10
+monachus,path_of_the_drunken_master,11,,Control the Drunken Monkey | Staggering Blow,"actions,pool",,2,0,0,11
+monachus,path_of_the_drunken_master,12,ability_increases,,pool,,2,0,0,12
+monachus,path_of_the_drunken_master,13,,,"actions,pool",,2,0,0,13
+monachus,path_of_the_drunken_master,14,,,pool,,2,0,0,14
+monachus,path_of_the_drunken_master,15,,,pool,,2,0,0,15
+monachus,path_of_the_drunken_master,16,ability_increases,,pool,,2,0,0,16
+monachus,path_of_the_drunken_master,17,,Drunken Freedom | Empty Body,"actions,pool",,2,0,0,17
+monachus,path_of_the_drunken_master,18,,,pool,,2,0,0,18
+monachus,path_of_the_drunken_master,19,ability_increases,,pool,,2,0,0,19
+monachus,path_of_the_drunken_master,20,,,pool,,2,0,0,20
+miles,champion,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",rally,1,0,0,2
+miles,champion,2,,,"techniques,actions",action_surge,1,0,0,2
+miles,champion,3,subclass_id,Improved Critical | Remarkable Athlete,"techniques,actions,critical",remarkable_athlete,1,0,0,2
+miles,champion,4,ability_increases,,actions,,1,0,0,2
+miles,champion,5,,,"techniques,actions,attacks,pool",indomitable,2,0,0,3
+miles,champion,6,,,actions,,2,0,0,3
+miles,champion,7,,Additional Fighting Style | Survivor,actions,,2,0,0,3
+miles,champion,8,ability_increases,,actions,,2,0,0,3
+miles,champion,9,,,"actions,pool",,2,0,0,4
+miles,champion,10,,Superior Critical | Ruthless,actions,,2,0,0,4
+miles,champion,11,,,"actions,attacks",,3,0,0,4
+miles,champion,12,ability_increases,,actions,,3,0,0,4
+miles,champion,13,,,"actions,pool",,3,0,0,5
+miles,champion,14,,,actions,,3,0,0,5
+miles,champion,15,,Superior Critical | Invigorating Presence,"actions,critical",,3,0,0,5
+miles,champion,16,ability_increases,,actions,,3,0,0,5
+miles,champion,17,,,"actions,pool",,3,0,0,6
+miles,champion,18,,Parry | Living Weapon,actions,,3,0,0,6
+miles,champion,19,ability_increases,,actions,,3,0,0,6
+miles,champion,20,,,"actions,attacks",,4,0,0,6
+miles,battle_master,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",rally,1,0,0,2
+miles,battle_master,2,,,"techniques,actions",action_surge,1,0,0,2
+miles,battle_master,3,subclass_id,Combat Superiority | Combat Survival,"techniques,actions","precision_attack,riposte_drill",1,0,0,2
+miles,battle_master,4,ability_increases,,actions,,1,0,0,2
+miles,battle_master,5,,,"techniques,actions,attacks,pool",indomitable,2,0,0,3
+miles,battle_master,6,,,actions,,2,0,0,3
+miles,battle_master,7,,Combat War Caster | Student of War,actions,,2,0,0,3
+miles,battle_master,8,ability_increases,,actions,,2,0,0,3
+miles,battle_master,9,,,"actions,pool",,2,0,0,4
+miles,battle_master,10,,Improved Combat Superiority | Know Your Enemy,actions,,2,0,0,4
+miles,battle_master,11,,,"actions,attacks",,3,0,0,4
+miles,battle_master,12,ability_increases,,actions,,3,0,0,4
+miles,battle_master,13,,,"actions,pool",,3,0,0,5
+miles,battle_master,14,,,actions,,3,0,0,5
+miles,battle_master,15,,Relentless | Combat Pioneer,actions,,3,0,0,5
+miles,battle_master,16,ability_increases,,actions,,3,0,0,5
+miles,battle_master,17,,,"actions,pool",,3,0,0,6
+miles,battle_master,18,,Combat Master | War God,actions,,3,0,0,6
+miles,battle_master,19,ability_increases,,actions,,3,0,0,6
+miles,battle_master,20,,,"actions,attacks",,4,0,0,6
+miles,eldritch_knight,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",rally,1,0,0,2
+miles,eldritch_knight,2,,,"techniques,actions",action_surge,1,0,0,2
+miles,eldritch_knight,3,subclass_id,Spellcasting | Weapon Bond,"techniques,actions,slots,spell_choices",weapon_bond,1,1,1,2
+miles,eldritch_knight,4,ability_increases,,actions,,1,1,1,2
+miles,eldritch_knight,5,,,"techniques,actions,attacks,pool",indomitable,2,1,1,3
+miles,eldritch_knight,6,,,"actions,slots,spell_choices",,2,1,1,3
+miles,eldritch_knight,7,,War Magic | Arcane Charge,actions,,2,1,1,3
+miles,eldritch_knight,8,ability_increases,,actions,,2,1,1,3
+miles,eldritch_knight,9,,,"actions,pool,slots,spell_choices",,2,2,1,4
+miles,eldritch_knight,10,,Eldritch Strike | Arcane Sweep,actions,,2,2,1,4
+miles,eldritch_knight,11,,,"actions,attacks",,3,2,1,4
+miles,eldritch_knight,12,ability_increases,,"actions,slots,spell_choices",,3,2,1,4
+miles,eldritch_knight,13,,,"actions,pool",,3,2,1,5
+miles,eldritch_knight,14,,,actions,,3,2,1,5
+miles,eldritch_knight,15,,Arcane Thrust | Warband,"actions,slots,spell_choices",,3,3,3,5
+miles,eldritch_knight,16,ability_increases,,actions,,3,3,3,5
+miles,eldritch_knight,17,,,"actions,pool",,3,3,3,6
+miles,eldritch_knight,18,,Arcane Abjuration | Improved War Magic,"actions,slots,spell_choices",,3,3,3,6
+miles,eldritch_knight,19,ability_increases,,actions,,3,3,3,6
+miles,eldritch_knight,20,,,"actions,attacks",,4,3,3,6
+rerum_investigator,school_of_evocation,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","arcane_recovery,research",1,1,1,2
+rerum_investigator,school_of_evocation,2,subclass_id,Evocation Savant | Protocol of the Evoker,"techniques,slots,spell_choices",focus_evocation,1,1,1,2
+rerum_investigator,school_of_evocation,3,,,"slots,spell_choices",,1,2,2,2
+rerum_investigator,school_of_evocation,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+rerum_investigator,school_of_evocation,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+rerum_investigator,school_of_evocation,6,,Sculpt Spells | Potent Cantrip,"slots,spell_choices",,1,3,3,3
+rerum_investigator,school_of_evocation,7,,,"slots,spell_choices",,1,4,4,3
+rerum_investigator,school_of_evocation,8,ability_increases,,"slots,spell_choices",,1,4,4,3
+rerum_investigator,school_of_evocation,9,,,"actions,pool,slots,spell_choices",,1,5,5,4
+rerum_investigator,school_of_evocation,10,,Empowered Evocation | Overchannel,"slots,spell_choices",,1,5,5,4
+rerum_investigator,school_of_evocation,11,,,"slots,spell_choices",,1,6,6,4
+rerum_investigator,school_of_evocation,12,ability_increases,,spell_choices,,1,6,6,4
+rerum_investigator,school_of_evocation,13,,,"actions,pool,slots,spell_choices",,1,7,7,5
+rerum_investigator,school_of_evocation,14,,Magic Momentum | Storm of Vengeance,spell_choices,,1,7,7,5
+rerum_investigator,school_of_evocation,15,,,"slots,spell_choices",,1,8,8,5
+rerum_investigator,school_of_evocation,16,ability_increases,,spell_choices,,1,8,8,5
+rerum_investigator,school_of_evocation,17,,,"actions,pool,slots,spell_choices",,1,9,9,6
+rerum_investigator,school_of_evocation,18,,,"slots,spell_choices",,1,9,9,6
+rerum_investigator,school_of_evocation,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+rerum_investigator,school_of_evocation,20,,,"slots,spell_choices",,1,9,9,6
+rerum_investigator,school_of_divination,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","arcane_recovery,research",1,1,1,2
+rerum_investigator,school_of_divination,2,subclass_id,Diviner Savant | Portent,"techniques,slots,spell_choices",portent,1,1,1,2
+rerum_investigator,school_of_divination,3,,,"slots,spell_choices",,1,2,2,2
+rerum_investigator,school_of_divination,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+rerum_investigator,school_of_divination,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+rerum_investigator,school_of_divination,6,,The All-Seeer | Expert Divination,"slots,spell_choices",,1,3,3,3
+rerum_investigator,school_of_divination,7,,,"slots,spell_choices",,1,4,4,3
+rerum_investigator,school_of_divination,8,ability_increases,,"slots,spell_choices",,1,4,4,3
+rerum_investigator,school_of_divination,9,,,"actions,pool,slots,spell_choices",,1,5,5,4
+rerum_investigator,school_of_divination,10,,Third Eye | Prescient Costumer,"slots,spell_choices",,1,5,5,4
+rerum_investigator,school_of_divination,11,,,"slots,spell_choices",,1,6,6,4
+rerum_investigator,school_of_divination,12,ability_increases,,spell_choices,,1,6,6,4
+rerum_investigator,school_of_divination,13,,,"actions,pool,slots,spell_choices",,1,7,7,5
+rerum_investigator,school_of_divination,14,,The Spies of Fate | Omniscience,spell_choices,,1,7,7,5
+rerum_investigator,school_of_divination,15,,,"slots,spell_choices",,1,8,8,5
+rerum_investigator,school_of_divination,16,ability_increases,,spell_choices,,1,8,8,5
+rerum_investigator,school_of_divination,17,,,"actions,pool,slots,spell_choices",,1,9,9,6
+rerum_investigator,school_of_divination,18,,,"slots,spell_choices",,1,9,9,6
+rerum_investigator,school_of_divination,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+rerum_investigator,school_of_divination,20,,,"slots,spell_choices",,1,9,9,6
+rerum_investigator,school_of_abjuration,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","arcane_recovery,research",1,1,1,2
+rerum_investigator,school_of_abjuration,2,subclass_id,Abjuration Savant | Arcane Ward,"techniques,slots,spell_choices",arcane_ward,1,1,1,2
+rerum_investigator,school_of_abjuration,3,,,"slots,spell_choices",,1,2,2,2
+rerum_investigator,school_of_abjuration,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+rerum_investigator,school_of_abjuration,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+rerum_investigator,school_of_abjuration,6,,Projected Ward | Nether Path,"techniques,slots,spell_choices",projected_ward,1,3,3,3
+rerum_investigator,school_of_abjuration,7,,,"slots,spell_choices",,1,4,4,3
+rerum_investigator,school_of_abjuration,8,ability_increases,,"slots,spell_choices",,1,4,4,3
+rerum_investigator,school_of_abjuration,9,,,"actions,pool,slots,spell_choices",,1,5,5,4
+rerum_investigator,school_of_abjuration,10,,Improved Arcane Ward | Spell Resistance,"slots,spell_choices",,1,5,5,4
+rerum_investigator,school_of_abjuration,11,,,"slots,spell_choices",,1,6,6,4
+rerum_investigator,school_of_abjuration,12,ability_increases,,spell_choices,,1,6,6,4
+rerum_investigator,school_of_abjuration,13,,,"actions,pool,slots,spell_choices",,1,7,7,5
+rerum_investigator,school_of_abjuration,14,,Storm of Retribution | Dimensional Lock,spell_choices,,1,7,7,5
+rerum_investigator,school_of_abjuration,15,,,"slots,spell_choices",,1,8,8,5
+rerum_investigator,school_of_abjuration,16,ability_increases,,spell_choices,,1,8,8,5
+rerum_investigator,school_of_abjuration,17,,,"actions,pool,slots,spell_choices",,1,9,9,6
+rerum_investigator,school_of_abjuration,18,,,"slots,spell_choices",,1,9,9,6
+rerum_investigator,school_of_abjuration,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+rerum_investigator,school_of_abjuration,20,,,"slots,spell_choices",,1,9,9,6
+pontifex,life_domain,1,,Bonus Proficiency | Disciple of Life,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",disciple_of_life,1,1,1,2
+pontifex,life_domain,2,,,"techniques,slots,spell_choices",channel_sanctuary,1,1,1,2
+pontifex,life_domain,3,,,"slots,spell_choices",,1,2,2,2
+pontifex,life_domain,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+pontifex,life_domain,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+pontifex,life_domain,6,,Blessed Healer | Divine Strike,"slots,spell_choices",,1,3,3,3
+pontifex,life_domain,7,,,"slots,spell_choices",,1,4,4,3
+pontifex,life_domain,8,ability_increases,Preserve Life | Divine Strike Improvement,"slots,spell_choices",,1,4,4,3
+pontifex,life_domain,9,,,"actions,pool,slots,spell_choices",,1,5,5,4
+pontifex,life_domain,10,,,"slots,spell_choices",,1,5,5,4
+pontifex,life_domain,11,,,"slots,spell_choices",,1,6,6,4
+pontifex,life_domain,12,ability_increases,,spell_choices,,1,6,6,4
+pontifex,life_domain,13,,,"actions,pool,slots,spell_choices",,1,7,7,5
+pontifex,life_domain,14,,,spell_choices,,1,7,7,5
+pontifex,life_domain,15,,,"slots,spell_choices",,1,8,8,5
+pontifex,life_domain,16,ability_increases,,spell_choices,,1,8,8,5
+pontifex,life_domain,17,,Supreme Healing | Divine Progression,"actions,pool,slots,spell_choices",,1,9,9,6
+pontifex,life_domain,18,,,"slots,spell_choices",,1,9,9,6
+pontifex,life_domain,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+pontifex,life_domain,20,,,"slots,spell_choices",,1,9,9,6
+pontifex,light_domain,1,,Bonus Cantrip | Bonus Proficiency,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",flare,1,1,1,2
+pontifex,light_domain,2,,,"techniques,slots,spell_choices",channel_sanctuary,1,1,1,2
+pontifex,light_domain,3,,,"slots,spell_choices",,1,2,2,2
+pontifex,light_domain,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+pontifex,light_domain,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+pontifex,light_domain,6,,Radiance of the Gods | Penumbra,"techniques,slots,spell_choices",radiance,1,3,3,3
+pontifex,light_domain,7,,,"slots,spell_choices",,1,4,4,3
+pontifex,light_domain,8,ability_increases,Improved Flare | Divine Strike,"slots,spell_choices",,1,4,4,3
+pontifex,light_domain,9,,,"actions,pool,slots,spell_choices",,1,5,5,4
+pontifex,light_domain,10,,,"slots,spell_choices",,1,5,5,4
+pontifex,light_domain,11,,,"slots,spell_choices",,1,6,6,4
+pontifex,light_domain,12,ability_increases,,spell_choices,,1,6,6,4
+pontifex,light_domain,13,,,"actions,pool,slots,spell_choices",,1,7,7,5
+pontifex,light_domain,14,,,spell_choices,,1,7,7,5
+pontifex,light_domain,15,,,"slots,spell_choices",,1,8,8,5
+pontifex,light_domain,16,ability_increases,,spell_choices,,1,8,8,5
+pontifex,light_domain,17,,Corona of Light | Flaming Star,"actions,pool,slots,spell_choices",,1,9,9,6
+pontifex,light_domain,18,,,"slots,spell_choices",,1,9,9,6
+pontifex,light_domain,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+pontifex,light_domain,20,,,"slots,spell_choices",,1,9,9,6
+pontifex,trickery_domain,1,,Blessing of the Trickster | Invoke Duplicity,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","blessing,duplicity",1,1,1,2
+pontifex,trickery_domain,2,,,"techniques,slots,spell_choices",channel_sanctuary,1,1,1,2
+pontifex,trickery_domain,3,,,"slots,spell_choices",,1,2,2,2
+pontifex,trickery_domain,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+pontifex,trickery_domain,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+pontifex,trickery_domain,6,,Total Eclipse | Divine Strike,"slots,spell_choices",,1,3,3,3
+pontifex,trickery_domain,7,,,"slots,spell_choices",,1,4,4,3
+pontifex,trickery_domain,8,ability_increases,Divical Strike Improvement | Cloak of Shadows,"slots,spell_choices",,1,4,4,3
+pontifex,trickery_domain,9,,,"actions,pool,slots,spell_choices",,1,5,5,4
+pontifex,trickery_domain,10,,,"slots,spell_choices",,1,5,5,4
+pontifex,trickery_domain,11,,,"slots,spell_choices",,1,6,6,4
+pontifex,trickery_domain,12,ability_increases,,spell_choices,,1,6,6,4
+pontifex,trickery_domain,13,,,"actions,pool,slots,spell_choices",,1,7,7,5
+pontifex,trickery_domain,14,,,spell_choices,,1,7,7,5
+pontifex,trickery_domain,15,,,"slots,spell_choices",,1,8,8,5
+pontifex,trickery_domain,16,ability_increases,,spell_choices,,1,8,8,5
+pontifex,trickery_domain,17,,Supreme Illusion | Divine Progression,"actions,pool,slots,spell_choices",,1,9,9,6
+pontifex,trickery_domain,18,,,"slots,spell_choices",,1,9,9,6
+pontifex,trickery_domain,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+pontifex,trickery_domain,20,,,"slots,spell_choices",,1,9,9,6
+sagittarius,hunter,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",track,1,0,0,2
+sagittarius,hunter,2,,,"slots,spell_choices",,1,1,1,2
+sagittarius,hunter,3,subclass_id,Hunter's Lore | Hunter's Mark,techniques,hunters_mark,1,1,1,2
+sagittarius,hunter,4,ability_increases,,"slots,spell_choices",,1,1,1,2
+sagittarius,hunter,5,,,"actions,attacks,pool",,2,1,1,3
+sagittarius,hunter,6,,,"slots,spell_choices",,2,2,2,3
+sagittarius,hunter,7,,Defensive Tactics | Extra Attack,,,2,2,2,3
+sagittarius,hunter,8,ability_increases,,"slots,spell_choices",,2,2,2,3
+sagittarius,hunter,9,,,"actions,pool",,2,2,2,4
+sagittarius,hunter,10,,,"slots,spell_choices",,2,3,3,4
+sagittarius,hunter,11,,Multiattack Defense | Speed of the Wind,,,2,3,3,4
+sagittarius,hunter,12,ability_increases,,"slots,spell_choices",,2,3,3,4
+sagittarius,hunter,13,,,"actions,pool",,2,3,3,5
+sagittarius,hunter,14,,,"slots,spell_choices",,2,4,3,5
+sagittarius,hunter,15,,Ferocious Senses | Predator's Strike,,,2,4,3,5
+sagittarius,hunter,16,ability_increases,,"slots,spell_choices",,2,4,3,5
+sagittarius,hunter,17,,,"actions,pool",,2,4,3,6
+sagittarius,hunter,18,,,"slots,spell_choices",,2,5,3,6
+sagittarius,hunter,19,ability_increases,,,,2,5,3,6
+sagittarius,hunter,20,,,"slots,spell_choices",,2,5,3,6
+sagittarius,beast_master,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",track,1,0,0,2
+sagittarius,beast_master,2,,,"slots,spell_choices",,1,1,1,2
+sagittarius,beast_master,3,subclass_id,Ranger's Companion | Handle Beast,techniques,"bond_beast,command_bite,command_guard",1,1,1,2
+sagittarius,beast_master,4,ability_increases,,"slots,spell_choices",,1,1,1,2
+sagittarius,beast_master,5,,,"actions,attacks,pool",,2,1,1,3
+sagittarius,beast_master,6,,,"slots,spell_choices",,2,2,2,3
+sagittarius,beast_master,7,,Exceptional Training | Bestial Fury,techniques,,2,2,2,3
+sagittarius,beast_master,8,ability_increases,,"slots,spell_choices",,2,2,2,3
+sagittarius,beast_master,9,,,"actions,pool",,2,2,2,4
+sagittarius,beast_master,10,,,"slots,spell_choices",,2,3,3,4
+sagittarius,beast_master,11,,Bestial Share | Share Spells,,,2,3,3,4
+sagittarius,beast_master,12,ability_increases,,"slots,spell_choices",,2,3,3,4
+sagittarius,beast_master,13,,,"actions,pool",,2,3,3,5
+sagittarius,beast_master,14,,,"slots,spell_choices",,2,4,3,5
+sagittarius,beast_master,15,,Battle Ready | Nature's Guardian,,,2,4,3,5
+sagittarius,beast_master,16,ability_increases,,"slots,spell_choices",,2,4,3,5
+sagittarius,beast_master,17,,,"actions,pool",,2,4,3,6
+sagittarius,beast_master,18,,,"slots,spell_choices",,2,5,3,6
+sagittarius,beast_master,19,ability_increases,,,,2,5,3,6
+sagittarius,beast_master,20,,,"slots,spell_choices",,2,5,3,6
+sagittarius,fm,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",track,1,0,0,2
+sagittarius,fm,2,,,"slots,spell_choices",,1,1,1,2
+sagittarius,fm,3,subclass_id,Primal Awareness | Feral Senses,"techniques,shape",primal_awareness,1,1,1,2
+sagittarius,fm,4,ability_increases,,"slots,spell_choices",,1,1,1,2
+sagittarius,fm,5,,,"actions,attacks,pool",,2,1,1,3
+sagittarius,fm,6,,,"slots,spell_choices",,2,2,2,3
+sagittarius,fm,7,,Beast Speech | Wild Shape,shape,,2,2,2,3
+sagittarius,fm,8,ability_increases,,"slots,spell_choices,shape",,2,2,2,3
+sagittarius,fm,9,,,"actions,pool",,2,2,2,4
+sagittarius,fm,10,,,"slots,spell_choices,shape",,2,3,3,4
+sagittarius,fm,11,,Beast Sense | Elemental Fury,shape,,2,3,3,4
+sagittarius,fm,12,ability_increases,,"slots,spell_choices,shape",,2,3,3,4
+sagittarius,fm,13,,,"actions,pool",,2,3,3,5
+sagittarius,fm,14,,,"slots,spell_choices,shape",,2,4,3,5
+sagittarius,fm,15,,Beast Shapes | Nature's Avatar,,,2,4,3,5
+sagittarius,fm,16,ability_increases,,"slots,spell_choices,shape",,2,4,3,5
+sagittarius,fm,17,,,"actions,pool",,2,4,3,6
+sagittarius,fm,18,,,"slots,spell_choices,shape",,2,5,3,6
+sagittarius,fm,19,ability_increases,,,,2,5,3,6
+sagittarius,fm,20,,,"slots,spell_choices,shape",,2,5,3,6
+custos,thief,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","cunning_hide,sneak_attack",1,0,0,2
+custos,thief,2,,,,,1,0,0,2
+custos,thief,3,subclass_id,Fast Hands | Second-Story Work,techniques,fast_hands,1,0,0,2
+custos,thief,4,ability_increases,,,,1,0,0,2
+custos,thief,5,,,"techniques,actions,pool",,1,0,0,3
+custos,thief,6,,,,,1,0,0,3
+custos,thief,7,,,techniques,,1,0,0,3
+custos,thief,8,ability_increases,,,,1,0,0,3
+custos,thief,9,,Supreme Sneak | Use Magic Device,"techniques,actions,pool",,1,0,0,4
+custos,thief,10,,,,,1,0,0,4
+custos,thief,11,,,techniques,,1,0,0,4
+custos,thief,12,ability_increases,,,,1,0,0,4
+custos,thief,13,,Thief's Reflexes | Spurt,"techniques,actions,pool",,1,0,0,5
+custos,thief,14,,,,,1,0,0,5
+custos,thief,15,,,techniques,,1,0,0,5
+custos,thief,16,ability_increases,,,,1,0,0,5
+custos,thief,17,,Thief's Reflexes Improvement | Reliable Talent,"techniques,actions,pool",,1,0,0,6
+custos,thief,18,,,,,1,0,0,6
+custos,thief,19,ability_increases,,techniques,,1,0,0,6
+custos,thief,20,,,,,1,0,0,6
+custos,assassin,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","cunning_hide,sneak_attack",1,0,0,2
+custos,assassin,2,,,,,1,0,0,2
+custos,assassin,3,subclass_id,Bonus Proficiencies | Assassinate,techniques,assassinate,1,0,0,2
+custos,assassin,4,ability_increases,,,,1,0,0,2
+custos,assassin,5,,,"techniques,actions,pool",,1,0,0,3
+custos,assassin,6,,,,,1,0,0,3
+custos,assassin,7,,,techniques,,1,0,0,3
+custos,assassin,8,ability_increases,,,,1,0,0,3
+custos,assassin,9,,Infiltration Expertise | Impostor,"techniques,actions,pool",infiltrate,1,0,0,4
+custos,assassin,10,,,,,1,0,0,4
+custos,assassin,11,,,techniques,,1,0,0,4
+custos,assassin,12,ability_increases,,,,1,0,0,4
+custos,assassin,13,,Impostor Improvement | Death Strike,"techniques,actions,pool",,1,0,0,5
+custos,assassin,14,,,,,1,0,0,5
+custos,assassin,15,,,techniques,,1,0,0,5
+custos,assassin,16,ability_increases,,,,1,0,0,5
+custos,assassin,17,,Death Strike Improvement | Perfect Killer,"techniques,actions,pool",,1,0,0,6
+custos,assassin,18,,,,,1,0,0,6
+custos,assassin,19,ability_increases,,techniques,,1,0,0,6
+custos,assassin,20,,,,,1,0,0,6
+custos,arcane_trickster,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","cunning_hide,sneak_attack",1,0,0,2
+custos,arcane_trickster,2,,,,,1,0,0,2
+custos,arcane_trickster,3,subclass_id,Spellcasting | Mage Hand Legerdemain,"techniques,slots,spell_choices",legerdemain,1,1,1,2
+custos,arcane_trickster,4,ability_increases,,,,1,1,1,2
+custos,arcane_trickster,5,,,"techniques,actions,pool",,1,1,1,3
+custos,arcane_trickster,6,,,"slots,spell_choices",,1,1,1,3
+custos,arcane_trickster,7,,,techniques,,1,1,1,3
+custos,arcane_trickster,8,ability_increases,,,,1,1,1,3
+custos,arcane_trickster,9,,Magical Ambush | Versatile Trickster,"techniques,actions,pool,slots,spell_choices",magical_ambush,1,2,2,4
+custos,arcane_trickster,10,,,,,1,2,2,4
+custos,arcane_trickster,11,,,techniques,,1,2,2,4
+custos,arcane_trickster,12,ability_increases,,"slots,spell_choices",,1,2,2,4
+custos,arcane_trickster,13,,Spell Thievery | Invisibility,"techniques,actions,pool",,1,2,2,5
+custos,arcane_trickster,14,,,,,1,2,2,5
+custos,arcane_trickster,15,,,"techniques,slots,spell_choices",,1,3,2,5
+custos,arcane_trickster,16,ability_increases,,,,1,3,2,5
+custos,arcane_trickster,17,,Spell Thievery Improvement | Shadow Escape,"techniques,actions,pool",,1,3,2,6
+custos,arcane_trickster,18,,,"slots,spell_choices",,1,3,2,6
+custos,arcane_trickster,19,ability_increases,,techniques,,1,3,2,6
+custos,arcane_trickster,20,,,,,1,3,2,6
+artifex,alchemist,1,,,"techniques,actions,attacks,critical,slots,spell_choices,recipes",,1,0,0,
+artifex,alchemist,2,,,"slots,spell_choices,recipes",,1,1,1,
+artifex,alchemist,3,subclass_id,Alchemical Savant | Experimental Elixir,"spell_choices,recipes",,1,1,1,
+artifex,alchemist,4,ability_increases,,"slots,spell_choices",,1,1,1,
+artifex,alchemist,5,,,"actions,recipes",,1,1,1,
+artifex,alchemist,6,,Tool Deed | Chemical Mastery,"slots,spell_choices",,1,2,2,
+artifex,alchemist,7,,,,,1,2,2,
+artifex,alchemist,8,ability_increases,,"slots,spell_choices",,1,2,2,
+artifex,alchemist,9,,,actions,,1,2,2,
+artifex,alchemist,10,,,"slots,spell_choices",,1,3,3,
+artifex,alchemist,11,,Alchemical Adept | Rightious Tool,,,1,3,3,
+artifex,alchemist,12,ability_increases,,"slots,spell_choices",,1,3,3,
+artifex,alchemist,13,,,actions,,1,3,3,
+artifex,alchemist,14,,,"slots,spell_choices",,1,4,4,
+artifex,alchemist,15,,Alchemical Master | Rightious Tool Improvement,,,1,4,4,
+artifex,alchemist,16,ability_increases,,"slots,spell_choices",,1,4,4,
+artifex,alchemist,17,,,actions,,1,4,4,
+artifex,alchemist,18,,,"slots,spell_choices",,1,5,4,
+artifex,alchemist,19,ability_increases,,,,1,5,4,
+artifex,alchemist,20,,,"slots,spell_choices",,1,5,4,
+artifex,battle_smith,1,,,"techniques,actions,attacks,critical,slots,spell_choices,recipes",,1,0,0,
+artifex,battle_smith,2,,,"slots,spell_choices,recipes",,1,1,1,
+artifex,battle_smith,3,subclass_id,Steel Defender | Battle Right,"techniques,pool,refresh,recipes","build_defender,defender_interpose,defender_strike",1,1,1,2
+artifex,battle_smith,4,ability_increases,,"slots,spell_choices",,1,1,1,2
+artifex,battle_smith,5,,,"actions,pool,recipes",,1,1,1,3
+artifex,battle_smith,6,,Arcane Right | Rightious Tool,"slots,spell_choices",,1,2,2,3
+artifex,battle_smith,7,,,techniques,,1,2,2,3
+artifex,battle_smith,8,ability_increases,,"slots,spell_choices",,1,2,2,3
+artifex,battle_smith,9,,,"actions,pool",,1,2,2,4
+artifex,battle_smith,10,,,"slots,spell_choices",,1,3,3,4
+artifex,battle_smith,11,,Rightious Tool Improvement | Arcane Mastery,,,1,3,3,4
+artifex,battle_smith,12,ability_increases,,"slots,spell_choices",,1,3,3,4
+artifex,battle_smith,13,,,"actions,pool",,1,3,3,5
+artifex,battle_smith,14,,,"slots,spell_choices",,1,4,4,5
+artifex,battle_smith,15,,Arcane Right Improvement | Rightious Tool Mastery,,,1,4,4,5
+artifex,battle_smith,16,ability_increases,,"slots,spell_choices",,1,4,4,5
+artifex,battle_smith,17,,,"actions,pool",,1,4,4,6
+artifex,battle_smith,18,,,"slots,spell_choices",,1,5,4,6
+artifex,battle_smith,19,ability_increases,,,,1,5,4,6
+artifex,battle_smith,20,,,"slots,spell_choices",,1,5,4,6
+artifex,armorer,1,,,"techniques,actions,attacks,critical,slots,spell_choices,recipes",,1,0,0,
+artifex,armorer,2,,,"slots,spell_choices,recipes",,1,1,1,
+artifex,armorer,3,subclass_id,Arcane Armorer | Armor Module,recipes,,1,1,1,
+artifex,armorer,4,ability_increases,,"slots,spell_choices",,1,1,1,
+artifex,armorer,5,,,"actions,recipes",,1,1,1,
+artifex,armorer,6,,Rightious Tool | Module Improvement,"slots,spell_choices",,1,2,2,
+artifex,armorer,7,,,,,1,2,2,
+artifex,armorer,8,ability_increases,,"slots,spell_choices",,1,2,2,
+artifex,armorer,9,,,actions,,1,2,2,
+artifex,armorer,10,,,"slots,spell_choices",,1,3,3,
+artifex,armorer,11,,Armor Mastery | Rightious Tool Mastery,,,1,3,3,
+artifex,armorer,12,ability_increases,,"slots,spell_choices",,1,3,3,
+artifex,armorer,13,,,actions,,1,3,3,
+artifex,armorer,14,,,"slots,spell_choices",,1,4,4,
+artifex,armorer,15,,Armor Right | Rightious Tool Mastery,,,1,4,4,
+artifex,armorer,16,ability_increases,,"slots,spell_choices",,1,4,4,
+artifex,armorer,17,,,actions,,1,4,4,
+artifex,armorer,18,,,"slots,spell_choices",,1,5,4,
+artifex,armorer,19,ability_increases,,,,1,5,4,
+artifex,armorer,20,,,"slots,spell_choices",,1,5,4,
+augeo,circle_of_the_lands,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes,shape",herbal_aid,1,1,1,2
+augeo,circle_of_the_lands,2,subclass_id,Bonus Cantrip | Druidic,"techniques,slots,spell_choices,shape","land_lore,natural_recovery",1,1,1,2
+augeo,circle_of_the_lands,3,,,"slots,spell_choices",,1,2,2,2
+augeo,circle_of_the_lands,4,ability_increases,,"slots,spell_choices,shape",,1,2,2,2
+augeo,circle_of_the_lands,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+augeo,circle_of_the_lands,6,,Land's Stride | Nature's Veil,"slots,spell_choices,shape",,1,3,3,3
+augeo,circle_of_the_lands,7,,,"slots,spell_choices",,1,4,4,3
+augeo,circle_of_the_lands,8,ability_increases,,"slots,spell_choices,shape",,1,4,4,3
+augeo,circle_of_the_lands,9,,,"actions,pool,slots,spell_choices",,1,5,5,4
+augeo,circle_of_the_lands,10,,Nature's Sanctuary | Land's Aid,"slots,spell_choices,shape",,1,5,5,4
+augeo,circle_of_the_lands,11,,,"slots,spell_choices",,1,6,6,4
+augeo,circle_of_the_lands,12,ability_increases,,"spell_choices,shape",,1,6,6,4
+augeo,circle_of_the_lands,13,,,"actions,pool,slots,spell_choices",,1,7,7,5
+augeo,circle_of_the_lands,14,,Nature's Voice | Land's Avatar,"spell_choices,shape",,1,7,7,5
+augeo,circle_of_the_lands,15,,,"slots,spell_choices",,1,8,8,5
+augeo,circle_of_the_lands,16,ability_increases,,"spell_choices,shape",,1,8,8,5
+augeo,circle_of_the_lands,17,,,"actions,pool,slots,spell_choices",,1,9,9,6
+augeo,circle_of_the_lands,18,,,"slots,spell_choices,shape",,1,9,9,6
+augeo,circle_of_the_lands,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+augeo,circle_of_the_lands,20,,,"slots,spell_choices,shape",,1,9,9,6
+augeo,circle_of_the_moon,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes,shape",herbal_aid,1,1,1,2
+augeo,circle_of_the_moon,2,subclass_id,Wild Shape | Circle Forms,"techniques,slots,spell_choices,shape",lunar_mending,1,1,1,2
+augeo,circle_of_the_moon,3,,,"slots,spell_choices",,1,2,2,2
+augeo,circle_of_the_moon,4,ability_increases,,"slots,spell_choices,shape",,1,2,2,2
+augeo,circle_of_the_moon,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+augeo,circle_of_the_moon,6,,Circle of the Moon | Wild Shape Improvement,"slots,spell_choices,shape",,1,3,3,3
+augeo,circle_of_the_moon,7,,,"slots,spell_choices",,1,4,4,3
+augeo,circle_of_the_moon,8,ability_increases,,"slots,spell_choices,shape",,1,4,4,3
+augeo,circle_of_the_moon,9,,,"actions,pool,slots,spell_choices,shape",,1,5,5,4
+augeo,circle_of_the_moon,10,,Elemental Wild Shape | Wild Shape Mastery,"slots,spell_choices,shape",,1,5,5,4
+augeo,circle_of_the_moon,11,,,"slots,spell_choices",,1,6,6,4
+augeo,circle_of_the_moon,12,ability_increases,,"spell_choices,shape",,1,6,6,4
+augeo,circle_of_the_moon,13,,,"actions,pool,slots,spell_choices",,1,7,7,5
+augeo,circle_of_the_moon,14,,Elemental Mastery | Wild Shape Perfection,"spell_choices,shape",,1,7,7,5
+augeo,circle_of_the_moon,15,,,"slots,spell_choices,shape",,1,8,8,5
+augeo,circle_of_the_moon,16,ability_increases,,"spell_choices,shape",,1,8,8,5
+augeo,circle_of_the_moon,17,,,"actions,pool,slots,spell_choices",,1,9,9,6
+augeo,circle_of_the_moon,18,,,"slots,spell_choices,shape",,1,9,9,6
+augeo,circle_of_the_moon,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+augeo,circle_of_the_moon,20,,,"slots,spell_choices,shape",,1,9,9,6
+augeo,circle_of_the_sea,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes,shape",herbal_aid,1,1,1,2
+augeo,circle_of_the_sea,2,subclass_id,Bonus Cantrip | Sea Form,"techniques,slots,spell_choices,shape",sea_form,1,1,1,2
+augeo,circle_of_the_sea,3,,,"slots,spell_choices",,1,2,2,2
+augeo,circle_of_the_sea,4,ability_increases,,"slots,spell_choices,shape",,1,2,2,2
+augeo,circle_of_the_sea,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+augeo,circle_of_the_sea,6,,Sea's Stride | Nature's Veil,"slots,spell_choices,shape",,1,3,3,3
+augeo,circle_of_the_sea,7,,,"slots,spell_choices",,1,4,4,3
+augeo,circle_of_the_sea,8,ability_increases,,"slots,spell_choices,shape",,1,4,4,3
+augeo,circle_of_the_sea,9,,,"actions,pool,slots,spell_choices",,1,5,5,4
+augeo,circle_of_the_sea,10,,Sea's Sanctuary | Sea's Aid,"slots,spell_choices,shape",,1,5,5,4
+augeo,circle_of_the_sea,11,,,"slots,spell_choices",,1,6,6,4
+augeo,circle_of_the_sea,12,ability_increases,,"spell_choices,shape",,1,6,6,4
+augeo,circle_of_the_sea,13,,,"actions,pool,slots,spell_choices",,1,7,7,5
+augeo,circle_of_the_sea,14,,Sea's Voice | Sea's Avatar,"spell_choices,shape",,1,7,7,5
+augeo,circle_of_the_sea,15,,,"slots,spell_choices",,1,8,8,5
+augeo,circle_of_the_sea,16,ability_increases,,"spell_choices,shape",,1,8,8,5
+augeo,circle_of_the_sea,17,,,"actions,pool,slots,spell_choices",,1,9,9,6
+augeo,circle_of_the_sea,18,,,"slots,spell_choices,shape",,1,9,9,6
+augeo,circle_of_the_sea,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+augeo,circle_of_the_sea,20,,,"slots,spell_choices,shape",,1,9,9,6
+auctor,berserker,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",rage,1,0,0,2
+auctor,berserker,2,,,,,1,0,0,2
+auctor,berserker,3,subclass_id,Feral Instinct | Brutal Critical,techniques,frenzy,1,0,0,2
+auctor,berserker,4,ability_increases,,,,1,0,0,2
+auctor,berserker,5,,,"actions,attacks,pool",,2,0,0,3
+auctor,berserker,6,,Reckless Attack | Danger Sense,,,2,0,0,3
+auctor,berserker,7,,,,,2,0,0,3
+auctor,berserker,8,ability_increases,,,,2,0,0,3
+auctor,berserker,9,,,"actions,pool",,2,0,0,4
+auctor,berserker,10,,Feral Instinct Improvement | Brutal Critical Improvement,,,2,0,0,4
+auctor,berserker,11,,,,,2,0,0,4
+auctor,berserker,12,ability_increases,,,,2,0,0,4
+auctor,berserker,13,,,"actions,pool",,2,0,0,5
+auctor,berserker,14,,Relentless Rage | Retribution,,,2,0,0,5
+auctor,berserker,15,,Persistant Rage | Improved Brutal Critical,,,2,0,0,5
+auctor,berserker,16,ability_increases,,,,2,0,0,5
+auctor,berserker,17,,,"actions,pool",,2,0,0,6
+auctor,berserker,18,,,,,2,0,0,6
+auctor,berserker,19,ability_increases,,,,2,0,0,6
+auctor,berserker,20,,,,,2,0,0,6
+auctor,totem_warrior,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",rage,1,0,0,2
+auctor,totem_warrior,2,,,,,1,0,0,2
+auctor,totem_warrior,3,subclass_id,Spirit Seeker | Totem Spirit,techniques,"spirit_seeker,totem_spirit",1,0,0,2
+auctor,totem_warrior,4,ability_increases,,,,1,0,0,2
+auctor,totem_warrior,5,,,"actions,attacks,pool",,2,0,0,3
+auctor,totem_warrior,6,,Aspect of the Beast | Bestial Communication,,,2,0,0,3
+auctor,totem_warrior,7,,,,,2,0,0,3
+auctor,totem_warrior,8,ability_increases,,,,2,0,0,3
+auctor,totem_warrior,9,,,"actions,pool",,2,0,0,4
+auctor,totem_warrior,10,,Spirit Walker | Totem Ritual,,,2,0,0,4
+auctor,totem_warrior,11,,,,,2,0,0,4
+auctor,totem_warrior,12,ability_increases,,,,2,0,0,4
+auctor,totem_warrior,13,,,"actions,pool",,2,0,0,5
+auctor,totem_warrior,14,,Totem Heart | Bestial Fury,,,2,0,0,5
+auctor,totem_warrior,15,,,,,2,0,0,5
+auctor,totem_warrior,16,ability_increases,,,,2,0,0,5
+auctor,totem_warrior,17,,,"actions,pool",,2,0,0,6
+auctor,totem_warrior,18,,,,,2,0,0,6
+auctor,totem_warrior,19,ability_increases,,,,2,0,0,6
+auctor,totem_warrior,20,,,,,2,0,0,6
+auctor,elemental_warrior,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",rage,1,0,0,2
+auctor,elemental_warrior,2,,,,,1,0,0,2
+auctor,elemental_warrior,3,subclass_id,Elemental Rage | Elemental Resistance,techniques,elemental_rage,1,0,0,2
+auctor,elemental_warrior,4,ability_increases,,,,1,0,0,2
+auctor,elemental_warrior,5,,,"actions,attacks,pool",,2,0,0,3
+auctor,elemental_warrior,6,,Elemental Strike | Elemental Burst,,,2,0,0,3
+auctor,elemental_warrior,7,,,,,2,0,0,3
+auctor,elemental_warrior,8,ability_increases,,,,2,0,0,3
+auctor,elemental_warrior,9,,,"actions,pool",,2,0,0,4
+auctor,elemental_warrior,10,,Elemental Mastery | Elemental Shield,techniques,elemental_shield,2,0,0,4
+auctor,elemental_warrior,11,,,,,2,0,0,4
+auctor,elemental_warrior,12,ability_increases,,,,2,0,0,4
+auctor,elemental_warrior,13,,,"actions,pool",,2,0,0,5
+auctor,elemental_warrior,14,,Elemental Avatar | Elemental Storm,,,2,0,0,5
+auctor,elemental_warrior,15,,,,,2,0,0,5
+auctor,elemental_warrior,16,ability_increases,,,,2,0,0,5
+auctor,elemental_warrior,17,,,"actions,pool",,2,0,0,6
+auctor,elemental_warrior,18,,,,,2,0,0,6
+auctor,elemental_warrior,19,ability_increases,,,,2,0,0,6
+auctor,elemental_warrior,20,,,,,2,0,0,6
+auctor_bardus,college_of_lore,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",inspire,1,1,1,2
+auctor_bardus,college_of_lore,2,,,"slots,spell_choices",,1,1,1,2
+auctor_bardus,college_of_lore,3,subclass_id,Bonus Proficiencies | Cutting Words,"techniques,slots,spell_choices",cutting_words,1,2,2,2
+auctor_bardus,college_of_lore,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+auctor_bardus,college_of_lore,5,,,"techniques,actions,pool,refresh,slots,spell_choices",,1,3,3,3
+auctor_bardus,college_of_lore,6,,Additional Magical Secrets | Peers of Lore,"slots,spell_choices",,1,3,3,3
+auctor_bardus,college_of_lore,7,,,"slots,spell_choices",,1,4,4,3
+auctor_bardus,college_of_lore,8,ability_increases,,"slots,spell_choices",,1,4,4,3
+auctor_bardus,college_of_lore,9,,,"actions,pool,slots,spell_choices",,1,5,5,4
+auctor_bardus,college_of_lore,10,,,"techniques,slots,spell_choices",,1,5,5,4
+auctor_bardus,college_of_lore,11,,,"slots,spell_choices",,1,6,6,4
+auctor_bardus,college_of_lore,12,ability_increases,,spell_choices,,1,6,6,4
+auctor_bardus,college_of_lore,13,,,"actions,pool,slots,spell_choices",,1,7,6,5
+auctor_bardus,college_of_lore,14,,Magical Secrets | Peerless Skill,spell_choices,,1,7,6,5
+auctor_bardus,college_of_lore,15,,,"techniques,slots,spell_choices",,1,8,8,5
+auctor_bardus,college_of_lore,16,ability_increases,,spell_choices,,1,8,8,5
+auctor_bardus,college_of_lore,17,,,"actions,pool,slots,spell_choices",,1,9,9,6
+auctor_bardus,college_of_lore,18,,,"slots,spell_choices",,1,9,9,6
+auctor_bardus,college_of_lore,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+auctor_bardus,college_of_lore,20,,,"slots,spell_choices",,1,9,9,6
+auctor_bardus,college_of_valor,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",inspire,1,1,1,2
+auctor_bardus,college_of_valor,2,,,"slots,spell_choices",,1,1,1,2
+auctor_bardus,college_of_valor,3,subclass_id,Combat Inspiration | Martial Training,"techniques,slots,spell_choices",combat_inspiration,1,2,2,2
+auctor_bardus,college_of_valor,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+auctor_bardus,college_of_valor,5,,,"techniques,actions,pool,refresh,slots,spell_choices",,1,3,3,3
+auctor_bardus,college_of_valor,6,,Blending Strike | Warrior's Gift,"slots,spell_choices",,1,3,3,3
+auctor_bardus,college_of_valor,7,,,"slots,spell_choices",,1,4,4,3
+auctor_bardus,college_of_valor,8,ability_increases,,"slots,spell_choices",,1,4,4,3
+auctor_bardus,college_of_valor,9,,,"actions,pool,slots,spell_choices",,1,5,5,4
+auctor_bardus,college_of_valor,10,,,"techniques,slots,spell_choices",,1,5,5,4
+auctor_bardus,college_of_valor,11,,,"slots,spell_choices",,1,6,6,4
+auctor_bardus,college_of_valor,12,ability_increases,,spell_choices,,1,6,6,4
+auctor_bardus,college_of_valor,13,,,"actions,pool,slots,spell_choices",,1,7,6,5
+auctor_bardus,college_of_valor,14,,Battle Inspiration | Warrior's Resolve,spell_choices,,1,7,6,5
+auctor_bardus,college_of_valor,15,,,"techniques,slots,spell_choices",,1,8,8,5
+auctor_bardus,college_of_valor,16,ability_increases,,spell_choices,,1,8,8,5
+auctor_bardus,college_of_valor,17,,,"actions,pool,slots,spell_choices",,1,9,9,6
+auctor_bardus,college_of_valor,18,,,"slots,spell_choices",,1,9,9,6
+auctor_bardus,college_of_valor,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+auctor_bardus,college_of_valor,20,,,"slots,spell_choices",,1,9,9,6
+auctor_bardus,college_of_glory,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",inspire,1,1,1,2
+auctor_bardus,college_of_glory,2,,,"slots,spell_choices",,1,1,1,2
+auctor_bardus,college_of_glory,3,subclass_id,Bonus Proficiencies | Warrior's Inspiration,"techniques,slots,spell_choices",heroic_song,1,2,2,2
+auctor_bardus,college_of_glory,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+auctor_bardus,college_of_glory,5,,,"techniques,actions,pool,refresh,slots,spell_choices",,1,3,3,3
+auctor_bardus,college_of_glory,6,,Warrior's Blessing | Inspiring Performance,"slots,spell_choices",,1,3,3,3
+auctor_bardus,college_of_glory,7,,,"slots,spell_choices",,1,4,4,3
+auctor_bardus,college_of_glory,8,ability_increases,,"slots,spell_choices",,1,4,4,3
+auctor_bardus,college_of_glory,9,,,"actions,pool,slots,spell_choices",,1,5,5,4
+auctor_bardus,college_of_glory,10,,,"techniques,slots,spell_choices",,1,5,5,4
+auctor_bardus,college_of_glory,11,,,"slots,spell_choices",,1,6,6,4
+auctor_bardus,college_of_glory,12,ability_increases,,spell_choices,,1,6,6,4
+auctor_bardus,college_of_glory,13,,,"actions,pool,slots,spell_choices",,1,7,6,5
+auctor_bardus,college_of_glory,14,,Heroic Inspiration | Legend in Life,spell_choices,,1,7,6,5
+auctor_bardus,college_of_glory,15,,,"techniques,slots,spell_choices",,1,8,8,5
+auctor_bardus,college_of_glory,16,ability_increases,,spell_choices,,1,8,8,5
+auctor_bardus,college_of_glory,17,,,"actions,pool,slots,spell_choices",,1,9,9,6
+auctor_bardus,college_of_glory,18,,,"slots,spell_choices",,1,9,9,6
+auctor_bardus,college_of_glory,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+auctor_bardus,college_of_glory,20,,,"slots,spell_choices",,1,9,9,6
+mercator,merchant,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","appraise,broker",1,0,0,2
+mercator,merchant,2,,,,,1,0,0,2
+mercator,merchant,3,subclass_id,Trade Route Knowledge | Negotiation Expert,techniques,negotiate,1,0,0,2
+mercator,merchant,4,ability_increases,,,,1,0,0,2
+mercator,merchant,5,,,"actions,pool",,1,0,0,3
+mercator,merchant,6,,,,,1,0,0,3
+mercator,merchant,7,,Market Insight | Negotiation Mastery,,,1,0,0,3
+mercator,merchant,8,ability_increases,,,,1,0,0,3
+mercator,merchant,9,,,"actions,pool",,1,0,0,4
+mercator,merchant,10,,,,,1,0,0,4
+mercator,merchant,11,,,,,1,0,0,4
+mercator,merchant,12,ability_increases,,,,1,0,0,4
+mercator,merchant,13,,,"actions,pool",,1,0,0,5
+mercator,merchant,14,,,,,1,0,0,5
+mercator,merchant,15,,Trade Mastery | Negotiation Legend,,,1,0,0,5
+mercator,merchant,16,ability_increases,,,,1,0,0,5
+mercator,merchant,17,,,"actions,pool",,1,0,0,6
+mercator,merchant,18,,,,,1,0,0,6
+mercator,merchant,19,ability_increases,,,,1,0,0,6
+mercator,merchant,20,,,,,1,0,0,6
+mercator,explorer,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","appraise,broker",1,0,0,2
+mercator,explorer,2,,,,,1,0,0,2
+mercator,explorer,3,subclass_id,Explorer's Knowledge | Survival Expert,techniques,survey_route,1,0,0,2
+mercator,explorer,4,ability_increases,,,,1,0,0,2
+mercator,explorer,5,,,"actions,pool",,1,0,0,3
+mercator,explorer,6,,,,,1,0,0,3
+mercator,explorer,7,,Terrain Mastery | Survival Mastery,,,1,0,0,3
+mercator,explorer,8,ability_increases,,,,1,0,0,3
+mercator,explorer,9,,,"actions,pool",,1,0,0,4
+mercator,explorer,10,,,,,1,0,0,4
+mercator,explorer,11,,,,,1,0,0,4
+mercator,explorer,12,ability_increases,,,,1,0,0,4
+mercator,explorer,13,,,"actions,pool",,1,0,0,5
+mercator,explorer,14,,,,,1,0,0,5
+mercator,explorer,15,,Explorer Mastery | Survival Legend,,,1,0,0,5
+mercator,explorer,16,ability_increases,,,,1,0,0,5
+mercator,explorer,17,,,"actions,pool",,1,0,0,6
+mercator,explorer,18,,,,,1,0,0,6
+mercator,explorer,19,ability_increases,,,,1,0,0,6
+mercator,explorer,20,,,,,1,0,0,6
+mercator,scholar,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","appraise,broker",1,0,0,2
+mercator,scholar,2,,,,,1,0,0,2
+mercator,scholar,3,subclass_id,Scholar's Knowledge | Research Expert,techniques,consult_records,1,0,0,2
+mercator,scholar,4,ability_increases,,,,1,0,0,2
+mercator,scholar,5,,,"actions,pool",,1,0,0,3
+mercator,scholar,6,,,,,1,0,0,3
+mercator,scholar,7,,Knowledge Mastery | Research Mastery,,,1,0,0,3
+mercator,scholar,8,ability_increases,,,,1,0,0,3
+mercator,scholar,9,,,"actions,pool",,1,0,0,4
+mercator,scholar,10,,,,,1,0,0,4
+mercator,scholar,11,,,,,1,0,0,4
+mercator,scholar,12,ability_increases,,,,1,0,0,4
+mercator,scholar,13,,,"actions,pool",,1,0,0,5
+mercator,scholar,14,,,,,1,0,0,5
+mercator,scholar,15,,Scholar Mastery | Research Legend,,,1,0,0,5
+mercator,scholar,16,ability_increases,,,,1,0,0,5
+mercator,scholar,17,,,"actions,pool",,1,0,0,6
+mercator,scholar,18,,,,,1,0,0,6
+mercator,scholar,19,ability_increases,,,,1,0,0,6
+mercator,scholar,20,,,,,1,0,0,6
+colonus,farmer,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","forage,gather_yield,lay_plot",1,0,0,2
+colonus,farmer,2,,,,,1,0,0,2
+colonus,farmer,3,subclass_id,Agricultural Knowledge | Farming Expert,techniques,cultivate,1,0,0,2
+colonus,farmer,4,ability_increases,,,,1,0,0,2
+colonus,farmer,5,,,"actions,pool",,1,0,0,3
+colonus,farmer,6,,,,,1,0,0,3
+colonus,farmer,7,,Crop Mastery | Farming Mastery,,,1,0,0,3
+colonus,farmer,8,ability_increases,,,,1,0,0,3
+colonus,farmer,9,,,"actions,pool",,1,0,0,4
+colonus,farmer,10,,,,,1,0,0,4
+colonus,farmer,11,,,,,1,0,0,4
+colonus,farmer,12,ability_increases,,,,1,0,0,4
+colonus,farmer,13,,,"actions,pool",,1,0,0,5
+colonus,farmer,14,,,,,1,0,0,5
+colonus,farmer,15,,Agricultural Mastery | Farming Legend,,,1,0,0,5
+colonus,farmer,16,ability_increases,,,,1,0,0,5
+colonus,farmer,17,,,"actions,pool",,1,0,0,6
+colonus,farmer,18,,,,,1,0,0,6
+colonus,farmer,19,ability_increases,,,,1,0,0,6
+colonus,farmer,20,,,,,1,0,0,6
+colonus,settler,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","forage,gather_yield,lay_plot",1,0,0,2
+colonus,settler,2,,,,,1,0,0,2
+colonus,settler,3,subclass_id,Settlement Knowledge | Frontier Expert,techniques,"secure_camp,survey_site",1,0,0,2
+colonus,settler,4,ability_increases,,,,1,0,0,2
+colonus,settler,5,,,"actions,pool",,1,0,0,3
+colonus,settler,6,,,,,1,0,0,3
+colonus,settler,7,,Colonization Mastery | Frontier Mastery,,,1,0,0,3
+colonus,settler,8,ability_increases,,,,1,0,0,3
+colonus,settler,9,,,"actions,pool",,1,0,0,4
+colonus,settler,10,,,,,1,0,0,4
+colonus,settler,11,,,,,1,0,0,4
+colonus,settler,12,ability_increases,,,,1,0,0,4
+colonus,settler,13,,,"actions,pool",,1,0,0,5
+colonus,settler,14,,,,,1,0,0,5
+colonus,settler,15,,Settlement Mastery | Frontier Legend,,,1,0,0,5
+colonus,settler,16,ability_increases,,,,1,0,0,5
+colonus,settler,17,,,"actions,pool",,1,0,0,6
+colonus,settler,18,,,,,1,0,0,6
+colonus,settler,19,ability_increases,,,,1,0,0,6
+colonus,settler,20,,,,,1,0,0,6
+colonus,veteran,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes","forage,gather_yield,lay_plot",1,0,0,2
+colonus,veteran,2,,,,,1,0,0,2
+colonus,veteran,3,subclass_id,Military Knowledge | Discipline Expert,techniques,drill,1,0,0,2
+colonus,veteran,4,ability_increases,,,,1,0,0,2
+colonus,veteran,5,,,"actions,pool",,1,0,0,3
+colonus,veteran,6,,,,,1,0,0,3
+colonus,veteran,7,,Combat Mastery | Discipline Mastery,,,1,0,0,3
+colonus,veteran,8,ability_increases,,,,1,0,0,3
+colonus,veteran,9,,,"actions,pool",,1,0,0,4
+colonus,veteran,10,,,,,1,0,0,4
+colonus,veteran,11,,,,,1,0,0,4
+colonus,veteran,12,ability_increases,,,,1,0,0,4
+colonus,veteran,13,,,"actions,pool",,1,0,0,5
+colonus,veteran,14,,,,,1,0,0,5
+colonus,veteran,15,,Military Mastery | Discipline Legend,,,1,0,0,5
+colonus,veteran,16,ability_increases,,,,1,0,0,5
+colonus,veteran,17,,,"actions,pool",,1,0,0,6
+colonus,veteran,18,,,,,1,0,0,6
+colonus,veteran,19,ability_increases,,,,1,0,0,6
+colonus,veteran,20,,,,,1,0,0,6
+alchemist,nigredo,1,,,"techniques,actions,attacks,critical,slots,spell_choices,recipes",,1,0,0,
+alchemist,nigredo,2,,,"slots,spell_choices",,1,1,1,
+alchemist,nigredo,3,subclass_id,Nigredo Mastery | Prima Materia,recipes,,1,1,1,
+alchemist,nigredo,4,ability_increases,,"slots,spell_choices",,1,1,1,
+alchemist,nigredo,5,,,"actions,recipes",,1,1,1,
+alchemist,nigredo,6,,,"slots,spell_choices",,1,2,2,
+alchemist,nigredo,7,,,recipes,,1,2,2,
+alchemist,nigredo,8,ability_increases,,"slots,spell_choices",,1,2,2,
+alchemist,nigredo,9,,Blackening | Corruption,"actions,recipes",,1,2,2,
+alchemist,nigredo,10,,,"slots,spell_choices",,1,3,3,
+alchemist,nigredo,11,,,,,1,3,3,
+alchemist,nigredo,12,ability_increases,,"slots,spell_choices",,1,3,3,
+alchemist,nigredo,13,,Nigredo Mastery | Transformation,actions,,1,3,3,
+alchemist,nigredo,14,,,"slots,spell_choices",,1,4,4,
+alchemist,nigredo,15,,,,,1,4,4,
+alchemist,nigredo,16,ability_increases,,"slots,spell_choices",,1,4,4,
+alchemist,nigredo,17,,Perfect Nigredo | Black Perfection,actions,,1,4,4,
+alchemist,nigredo,18,,,"slots,spell_choices",,1,5,5,
+alchemist,nigredo,19,ability_increases,,,,1,5,5,
+alchemist,nigredo,20,,,"slots,spell_choices",,1,5,5,
+alchemist,albedo,1,,,"techniques,actions,attacks,critical,slots,spell_choices,recipes",,1,0,0,
+alchemist,albedo,2,,,"slots,spell_choices",,1,1,1,
+alchemist,albedo,3,subclass_id,Albedo Mastery | Purification,recipes,,1,1,1,
+alchemist,albedo,4,ability_increases,,"slots,spell_choices",,1,1,1,
+alchemist,albedo,5,,,"actions,recipes",,1,1,1,
+alchemist,albedo,6,,,"slots,spell_choices",,1,2,2,
+alchemist,albedo,7,,,recipes,,1,2,2,
+alchemist,albedo,8,ability_increases,,"slots,spell_choices",,1,2,2,
+alchemist,albedo,9,,Whitening | Illumination,"actions,recipes",,1,2,2,
+alchemist,albedo,10,,,"slots,spell_choices",,1,3,3,
+alchemist,albedo,11,,,,,1,3,3,
+alchemist,albedo,12,ability_increases,,"slots,spell_choices",,1,3,3,
+alchemist,albedo,13,,Albedo Mastery | Purification Mastery,actions,,1,3,3,
+alchemist,albedo,14,,,"slots,spell_choices",,1,4,4,
+alchemist,albedo,15,,,,,1,4,4,
+alchemist,albedo,16,ability_increases,,"slots,spell_choices",,1,4,4,
+alchemist,albedo,17,,Perfect Albedo | White Perfection,actions,,1,4,4,
+alchemist,albedo,18,,,"slots,spell_choices",,1,5,5,
+alchemist,albedo,19,ability_increases,,,,1,5,5,
+alchemist,albedo,20,,,"slots,spell_choices",,1,5,5,
+alchemist,citrinitas,1,,,"techniques,actions,attacks,critical,slots,spell_choices,recipes",,1,0,0,
+alchemist,citrinitas,2,,,"slots,spell_choices",,1,1,1,
+alchemist,citrinitas,3,subclass_id,Citrinitas Mastery | Solar Infusion,recipes,,1,1,1,
+alchemist,citrinitas,4,ability_increases,,"slots,spell_choices",,1,1,1,
+alchemist,citrinitas,5,,,"actions,recipes",,1,1,1,
+alchemist,citrinitas,6,,,"slots,spell_choices",,1,2,2,
+alchemist,citrinitas,7,,,recipes,,1,2,2,
+alchemist,citrinitas,8,ability_increases,,"slots,spell_choices",,1,2,2,
+alchemist,citrinitas,9,,Yellowing | Illumination,"actions,recipes",,1,2,2,
+alchemist,citrinitas,10,,,"slots,spell_choices",,1,3,3,
+alchemist,citrinitas,11,,,,,1,3,3,
+alchemist,citrinitas,12,ability_increases,,"slots,spell_choices",,1,3,3,
+alchemist,citrinitas,13,,Citrinitas Mastery | Solar Mastery,actions,,1,3,3,
+alchemist,citrinitas,14,,,"slots,spell_choices",,1,4,4,
+alchemist,citrinitas,15,,,,,1,4,4,
+alchemist,citrinitas,16,ability_increases,,"slots,spell_choices",,1,4,4,
+alchemist,citrinitas,17,,Perfect Citrinitas | Solar Perfection,actions,,1,4,4,
+alchemist,citrinitas,18,,,"slots,spell_choices",,1,5,5,
+alchemist,citrinitas,19,ability_increases,,,,1,5,5,
+alchemist,citrinitas,20,,,"slots,spell_choices",,1,5,5,
+augur,egyptian_decan,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",read_sky,1,1,1,2
+augur,egyptian_decan,2,,,"slots,spell_choices",,1,1,1,2
+augur,egyptian_decan,3,subclass_id,Decan Reading | Celestial Knowledge,"techniques,slots,spell_choices",decan,1,2,2,2
+augur,egyptian_decan,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+augur,egyptian_decan,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+augur,egyptian_decan,6,,,"slots,spell_choices",,1,3,3,3
+augur,egyptian_decan,7,,,"slots,spell_choices",,1,4,4,3
+augur,egyptian_decan,8,ability_increases,,"slots,spell_choices",,1,4,4,3
+augur,egyptian_decan,9,,Decan Mastery | Celestial Influence,"actions,pool,slots,spell_choices",,1,5,5,4
+augur,egyptian_decan,10,,,"slots,spell_choices",,1,5,5,4
+augur,egyptian_decan,11,,,"slots,spell_choices",,1,6,6,4
+augur,egyptian_decan,12,ability_increases,,spell_choices,,1,6,6,4
+augur,egyptian_decan,13,,Decan Perfection | Celestial Control,"actions,pool,slots,spell_choices",,1,7,7,5
+augur,egyptian_decan,14,,,spell_choices,,1,7,7,5
+augur,egyptian_decan,15,,,"slots,spell_choices",,1,8,7,5
+augur,egyptian_decan,16,ability_increases,,spell_choices,,1,8,7,5
+augur,egyptian_decan,17,,Perfect Decan Reading | Celestial Mastery,"actions,pool,slots,spell_choices",,1,9,9,6
+augur,egyptian_decan,18,,,"slots,spell_choices",,1,9,9,6
+augur,egyptian_decan,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+augur,egyptian_decan,20,,,"slots,spell_choices",,1,9,9,6
+augur,greek_hellenistic,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",read_sky,1,1,1,2
+augur,greek_hellenistic,2,,,"slots,spell_choices",,1,1,1,2
+augur,greek_hellenistic,3,subclass_id,Planetary Reading | Horoscope Knowledge,"techniques,slots,spell_choices",horoscope,1,2,2,2
+augur,greek_hellenistic,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+augur,greek_hellenistic,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+augur,greek_hellenistic,6,,,"slots,spell_choices",,1,3,3,3
+augur,greek_hellenistic,7,,,"slots,spell_choices",,1,4,4,3
+augur,greek_hellenistic,8,ability_increases,,"slots,spell_choices",,1,4,4,3
+augur,greek_hellenistic,9,,Planetary Mastery | Horoscope Influence,"actions,pool,slots,spell_choices",,1,5,5,4
+augur,greek_hellenistic,10,,,"slots,spell_choices",,1,5,5,4
+augur,greek_hellenistic,11,,,"slots,spell_choices",,1,6,6,4
+augur,greek_hellenistic,12,ability_increases,,spell_choices,,1,6,6,4
+augur,greek_hellenistic,13,,Planetary Perfection | Horoscope Control,"actions,pool,slots,spell_choices",,1,7,7,5
+augur,greek_hellenistic,14,,,spell_choices,,1,7,7,5
+augur,greek_hellenistic,15,,,"slots,spell_choices",,1,8,7,5
+augur,greek_hellenistic,16,ability_increases,,spell_choices,,1,8,7,5
+augur,greek_hellenistic,17,,Perfect Planetary Reading | Horoscope Mastery,"actions,pool,slots,spell_choices",,1,9,9,6
+augur,greek_hellenistic,18,,,"slots,spell_choices",,1,9,9,6
+augur,greek_hellenistic,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+augur,greek_hellenistic,20,,,"slots,spell_choices",,1,9,9,6
+augur,chaldean_omen,1,,,"techniques,actions,attacks,critical,pool,refresh,slots,spell_choices,recipes",read_sky,1,1,1,2
+augur,chaldean_omen,2,,,"slots,spell_choices",,1,1,1,2
+augur,chaldean_omen,3,subclass_id,Omen Reading | Portent Knowledge,"techniques,slots,spell_choices",foretell,1,2,2,2
+augur,chaldean_omen,4,ability_increases,,"slots,spell_choices",,1,2,2,2
+augur,chaldean_omen,5,,,"actions,pool,slots,spell_choices",,1,3,3,3
+augur,chaldean_omen,6,,,"slots,spell_choices",,1,3,3,3
+augur,chaldean_omen,7,,,"slots,spell_choices",,1,4,4,3
+augur,chaldean_omen,8,ability_increases,,"slots,spell_choices",,1,4,4,3
+augur,chaldean_omen,9,,Omen Mastery | Portent Influence,"actions,pool,slots,spell_choices",,1,5,5,4
+augur,chaldean_omen,10,,,"slots,spell_choices",,1,5,5,4
+augur,chaldean_omen,11,,,"slots,spell_choices",,1,6,6,4
+augur,chaldean_omen,12,ability_increases,,spell_choices,,1,6,6,4
+augur,chaldean_omen,13,,Omen Perfection | Portent Control,"actions,pool,slots,spell_choices",,1,7,7,5
+augur,chaldean_omen,14,,,spell_choices,,1,7,7,5
+augur,chaldean_omen,15,,,"slots,spell_choices",,1,8,7,5
+augur,chaldean_omen,16,ability_increases,,spell_choices,,1,8,7,5
+augur,chaldean_omen,17,,Perfect Omen Reading | Portent Mastery,"actions,pool,slots,spell_choices",,1,9,9,6
+augur,chaldean_omen,18,,,"slots,spell_choices",,1,9,9,6
+augur,chaldean_omen,19,ability_increases,,"slots,spell_choices",,1,9,9,6
+augur,chaldean_omen,20,,,"slots,spell_choices",,1,9,9,6

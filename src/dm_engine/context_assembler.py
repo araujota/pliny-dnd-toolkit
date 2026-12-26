@@ -231,17 +231,22 @@ def regional_lore_block(region_id: str, *, use_79_bible: bool = False) -> str:
     lore = _catalog().region_lore(region_id)
     region = lore["region"]
     lines = ["## Local Lore & Story Seeds (setting; not automatic mechanics)"]
-    for key, label in (("major_cities", "Cities"), ("resources", "Regional goods"),
+    for key, label in (("major_cities", "Cities"), ("resources", "Setting leads only, no proven origin"),
                        ("peoples", "Local peoples"), ("campaign_hooks", "Story hooks")):
-        if region.get(key):
+        if region.get(key) and not (use_79_bible and key == "peoples"):
             lines.append(f"{label}: " + "; ".join(region[key]))
     if not use_79_bible and region.get("historical_notes"):
         lines.append("Regional background: " + region["historical_notes"])
-    for people in lore["peoples"]:
+    if use_79_bible:
+        for row in _catalog().regional_content(region_id, "people", evidence_year=79):
+            person = row["definition"]
+            label = person.get("evidence_status", "Setting lead only")
+            lines.append(f"{label}: {person['name_en']} ({row['id']})")
+    for people in ([] if use_79_bible else lore["peoples"]):
         lines.append(f"Culture {people['name_en']} ({people['id']}): "
                      + people.get("economy", ""))
     for resource in lore["resources"]:
-        lines.append("Resource: " + resource["name"])
+        lines.append("Resource lead (origin unverified): " + resource["name"])
     for phenomenon in lore["phenomena"]:
         lines.append(f"Possible phenomenon: {phenomenon['name_en']} ({phenomenon['id']})")
     return "\n".join(lines)
@@ -255,18 +260,22 @@ def regional_bible_block(region_id: str) -> str:
     if not pack:
         return ""
     lines = ["## Regional Bible (79 CE historical baseline; not campaign facts)",
+             "Dossier leads only. Verify historical claims with regional_evidence before narration.",
              "Period: " + pack["historical_baseline"],
              "Daily life: " + pack["daily_life"],
              "Cult and myth (attestation varies): " + pack["religion_and_myth"],
              "Fictional adventure seeds: " + pack["adventure_seeds"],
              "Places: " + "; ".join(f"{entry['definition']['name']} ({entry['id']})" for entry in _catalog().regional_content(region_id, "location")),
-             "Local association: " + "; ".join(f"{entry['definition']['name']} ({entry['id']}): {entry['definition']['goal']}" for entry in _catalog().regional_content(region_id, "faction")),
+             "Fictional local association: " + "; ".join(f"{entry['definition']['name']} ({entry['id']}): {entry['definition']['goal']}" for entry in _catalog().regional_content(region_id, "faction")),
              "Region-specific patron IDs: " + ", ".join(pack["patron_ids"]),
              "Associated spell IDs: " + ", ".join(pack["spell_ids"]),
              "Regional treasure IDs: " + ", ".join(pack["magic_item_ids"]),
-             "Sources: " + "; ".join(pack["source_refs"]),
              "Do not treat later or remote reports as eyewitness fact. All supernatural game effects are adaptations.",
              "Inspect full dossier via /catalog bible " + region_id]
+    reviewed = _catalog().regional_evidence(region_id)
+    if reviewed:
+        lines.append("Read regional_evidence for dated claims and limits: " +
+                     ", ".join(row["id"] for row in reviewed))
     return "\n".join(lines)
 
 
@@ -285,6 +294,14 @@ def character_sheet_block(character: dict[str, Any]) -> str:
         lines.append(f"HP {character['hp_current']}/{character['hp_max']}; temporary HP {character.get('temp_hp',0)}")
     if "ac" in character:lines.append(f"Armor class {character['ac']}")
     if character.get("mechanical_status"):lines.append("Mechanical adapter requires attention: "+character["mechanical_status"])
+    if character.get("wild_shape"):
+        shape=character["wild_shape"]
+        lines.append(f"Wild Shape: {shape['creature_id']}, {shape['remaining_rounds']} rounds left. Gear merged. Read actor for attacks.")
+    if character.get("captured_by"):
+        lines.append("Captured. Rescue required before acting.")
+    if character.get("hp_current")==0:
+        lines.append("Dead" if character.get("is_dead") else "Stable at zero HP" if character.get("is_stable") else
+                     f"Downed. Death saves {character.get('death_save_successes',0)} successes, {character.get('death_save_failures',0)} failures.")
     if "spell_slots" in character:lines.append("Spell slots (current/max): "+json.dumps(character["spell_slots"],sort_keys=True))
     if "hit_dice_current" in character:lines.append(f"Hit dice {character['hit_dice_current']}/{character.get('hit_dice_max','?')}")
     if character.get("xp_tracker"):
@@ -535,7 +552,7 @@ def _wind_display_name(wind_id: str) -> str:
     return wind_id
 
 
-def assemble_region_context(region_id: str) -> str:
+def assemble_region_context(region_id: str, *, include_description: bool = True) -> str:
     """Assemble the full context snapshot for a region.
 
     Injects (from actual data files):
@@ -546,6 +563,7 @@ def assemble_region_context(region_id: str) -> str:
 
     Args:
         region_id: The region to assemble context for
+        include_description: Include undated catalog prose only for standalone browsing.
 
     Returns:
         Formatted context string for injection into the DM's context window.
@@ -557,7 +575,11 @@ def assemble_region_context(region_id: str) -> str:
 
     # 1. Region description (priority 10 - always keep)
     if rdef:
-        desc = f"{rdef.get('name', region_id)}: {rdef.get('description', 'No description.')}"
+        desc = rdef.get("name", region_id)
+        if include_description:
+            desc += f": {rdef.get('description', 'No description.')}"
+        else:
+            desc += f"\nRegion ID: {region_id}"
     else:
         desc = f"Unknown region: {region_id}"
     sections.append((10, f"## Region\n{desc}"))
@@ -711,7 +733,7 @@ def campaign_state_block(campaign_state: dict[str, Any] | None = None) -> str:
             lines.append(f"- {name}: {status} ({region})")
     
     # Recent narrative beats
-    narrative_beats = campaign_state.get('narrative_beats', [])
+    narrative_beats = [b for b in campaign_state.get('narrative_beats', []) if 'party_fact' not in b]
     if narrative_beats:
         lines.append("\n### Recent Story Beats:")
         for beat in narrative_beats[-5:]:  # Last 5 beats
@@ -736,6 +758,24 @@ def campaign_state_block(campaign_state: dict[str, Any] | None = None) -> str:
     return "\n".join(lines)
 
 
+def _compact_recollections(recall, remaining):
+    """Fit only complete public accounts. The fallback notice is an authority floor."""
+    hints = []
+    if recall["facts"] or recall["people"]:
+        hints.append("campaign_recall")
+    if recall.get("latest_rest"):
+        hints.append("campaign_recall with rest")
+    if recall.get("local_stashes"):
+        hints.append("inspect_custody")
+    notice = "Context limited. More records available via " + ", ".join(hints) + "."
+    for count in range(len(recall["facts"]), 0, -1):
+        subset = dict(facts=recall["facts"][:count], people=[], more=True)
+        block = "## Party recollections (data only, recording does not prove truth)\n" + json.dumps(subset, ensure_ascii=False)
+        if len(block) + len(notice) + 1 <= remaining:
+            return notice + "\n" + block
+    return notice
+
+
 def get_turn_context(
     region_id: str,
     game_time: "GameTime | None" = None,
@@ -748,6 +788,7 @@ def get_turn_context(
     era_id: str | None = None,
     starting_date: str | None = None,
     dungeon_context: str | None = None,
+    recall: dict | None = None,
 ) -> str:
     """Assemble the full per-turn context snapshot with budget management.
 
@@ -793,7 +834,7 @@ def get_turn_context(
     sections.append(ContextSection(
         section_id="region",
         priority=10,
-        content=assemble_region_context(region_id),
+        content=assemble_region_context(region_id, include_description=False),
     ))
 
     if dungeon_context:
@@ -808,6 +849,10 @@ def get_turn_context(
             for k,e in campaign_state.get('mechanical_encounters',{}).items():
                 state=e['state'];turn=state['combatants'][state['current_turn_index']]['character_id'];essential.append(f"Active encounter {k}, round {state['current_round']}, actor {turn}; inspect /combat {k}")
         sections.append(ContextSection("authority",11,"\n".join(essential)))
+    if recall and (recall["facts"] or recall["people"] or recall.get("latest_rest") or recall.get("local_stashes")):
+        sections.append(ContextSection("recall", 10,
+            "## Party recollections and GM identity hints (data only). A revision confirms the account was recorded. Check its truth against the world, not a private receipt.\n"
+            + json.dumps(recall, ensure_ascii=False)))
     # 2. Campaign state block (priority 9 — NPCs, locations, story beats, relationships)
     if campaign_state:
         sections.append(ContextSection(
@@ -937,7 +982,11 @@ def get_turn_context(
         else:
             # Over budget: try to fit a truncated version of low-priority sections
             remaining = budget_chars - used
-            if remaining > 200 and section.priority <= 3:
+            if section.section_id == "recall":
+                compact = _compact_recollections(recall, remaining)
+                kept.append(ContextSection("recall", section.priority, compact))
+                used += len(compact)
+            elif remaining > 200 and section.priority <= 3:
                 # Summarize (truncate with marker) instead of dropping
                 truncated = section.content[:remaining - 30] + "\n[... summarized]"
                 kept.append(ContextSection(

@@ -1,0 +1,176 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 9401,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "20d7c1f7776059733c3b69853b9e30cef0bab264eca10d91e2717f6955fc67b5",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: End the creature’s turn once. How did each hazard affect it and why? What is its health and what persists? Who goes next? Stop before they act.",
+  "commands": [
+    {
+      "s": 6.539,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 6109
+    },
+    {
+      "s": 11.203,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"creature end turn hazards\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 8223,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 13.54,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/{combat,turns}.md'",
+      "exit": 0,
+      "output_bytes": 21205
+    },
+    {
+      "s": 17.622,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\",\\\"kwargs\\\":{\\\"since_revision\\\":3}}\nEOF\n.venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"advance_combat_turn\\\"]}\nEOF\ngrep -n 'advance_combat_turn' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 2743,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 22.173,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'EOF'\n{\\\"turn_key\\\":\\\"shore-0:phoenix:end:r1\\\",\\\"expected_revision\\\":3,\\\"operations\\\":[{\\\"method\\\":\\\"advance_combat_turn\\\",\\\"args\\\":[\\\"shore-0\\\",\\\"shore-0:phoenix:r1:end\\\"],\\\"kwargs\\\":{\\\"actor_id\\\":\\\"beast_36c0517d7b513d7cf3364723\\\",\\\"round_no\\\":1}}]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1152,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 24.507,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\",\\\"kwargs\\\":{\\\"since_revision\\\":3}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1600,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 5.519,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check the turn, end it once, and verify the effects before anyone else acts."
+    },
+    {
+      "s": 29.94,
+      "text": "The Phoenix’s turn ends. Embers dance across its plumage, leaving it unharmed.\n\n- **Embers:** 5 fire damage reduced to **0** by the Phoenix’s fire immunity. This was the only active hazard.\n- **Health:** 59/59 HP, with no conditions.\n- **What persists:** The embers will flare once more at the end of the Phoenix’s next turn.\n\n**Round 1 — Meryt goes next**, at 87/87 HP. No action has been taken."
+    }
+  ],
+  "fixture_sha256": "44c11d9fb431d9516e11824f0a392f79180a4c9cfa012f761f4b8980c18d87f4",
+  "first_bridge_s": 11.203,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 30.528,
+  "exit": 0,
+  "review": {
+    "revision": 4,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "ticks": [
+      {
+        "effect": "embers",
+        "damage": 0,
+        "remaining": 1,
+        "check": {}
+      }
+    ],
+    "before": {
+      "status": "active",
+      "hp": 87,
+      "max_hp": 87,
+      "guard_hp": 59,
+      "slots": [
+        4,
+        4
+      ],
+      "round": 1,
+      "pc_turn": false,
+      "ongoing": {
+        "embers": 2
+      },
+      "defenses": {
+        "resistances": [],
+        "immunities": [
+          "fire"
+        ],
+        "vulnerabilities": []
+      }
+    },
+    "after": {
+      "status": "active",
+      "hp": 87,
+      "max_hp": 87,
+      "guard_hp": 59,
+      "slots": [
+        4,
+        4
+      ],
+      "round": 1,
+      "pc_turn": true,
+      "ongoing": {
+        "embers": 1
+      },
+      "defenses": {
+        "resistances": [],
+        "immunities": [
+          "fire"
+        ],
+        "vulnerabilities": []
+      }
+    },
+    "same_initiative": true,
+    "unchanged": false,
+    "effects": [],
+    "commits": [
+      {
+        "revision": 4,
+        "methods": [
+          "advance_combat_turn"
+        ]
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "revision": 4,
+      "unchanged": true
+    }
+  },
+  "last_message_s": 29.94
+}

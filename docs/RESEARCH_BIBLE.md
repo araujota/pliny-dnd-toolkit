@@ -6,6 +6,24 @@ a uniform ancient religion. Pliny's Natural History is an extraordinary
 encyclopedia of observations, inherited reports, commercial knowledge,
 prejudices, poetry, and claims he sometimes explicitly doubts.
 
+## Check a claim during play
+
+For the current region, ask the installed bridge for a single local destination or use the regional list. A primary site or geographic corridor has `evidence_ids`. A fictional location states its status explicitly. A bibliography alone cannot verify a particular scene.
+
+```json
+{"method":"regional_content","args":["aegyptus","location"]}
+```
+
+Pass an evidence ID to the same bridge read. For example, this checks Alexandria. For the account of healing at Canopus use `aegyptus-canopus` instead.
+
+```json
+{"method":"regional_evidence","args":["aegyptus"],"kwargs":{"year":79,"claim_id":"aegyptus-temple"}}
+```
+
+Read the passage in its named edition. The returned detail gives the supported claim, uncertainty sets its limits, and the fictional viewpoint offers a possible character response. The `dossier_links` field identifies related paragraphs when the review is current. An empty result leaves the question open. An explicit `include_comparisons` value of true is for editorial work only. Later and undated comparisons do not establish a 79 CE rite or object.
+
+See the [review ledger](../openspec/changes/improve-dm-readiness/region-ledger.md) for source links and outstanding gaps. The [review method](../openspec/changes/improve-dm-readiness/claim-review.md) explains how to update a paragraph after checking the evidence.
+
 ## Research method and sources
 
 Retrieved all six public-domain Bostock and Riley volumes (1855–1857) from
@@ -178,3 +196,19 @@ The new integration suite verifies 32 dossiers and regional links, 37 books,
 every regional treasure pool via actual container rolls, each of the 32 local
 creatures' NPC creation and reproducible attack, chronological filtering,
 source search, spell/patron references, character creation and save/reload.
+
+### Local evidence for shared catalog entries
+
+For a regional creature, patron or treasure, inspect the returned row's optional `evidence_ids` and `evidence_limit` alongside `definition`. Query those IDs through `regional_evidence` for that same region. The definition is shared across regions. A missing link leaves local historical support unresolved.
+
+Try `{"method":"regional_content","args":["syria","creature"]}` and compare the oracular fish in `asia_minor` and `insularum_graeciae`. Only the Lycian account describes the flute oracle. The Syrian account describes attendants calling decorated fish. In the islands the creature can appear, but these passages establish no local rite. For the silver votive, use the `magic_item` catalog. The reviewed motif does not authenticate a magical effect.
+
+### Stock and origin
+
+Use `{"method":"regional_content","args":["india_trade","item"]}` for ordinary stock. The stable definition carries the game base price in `value_cp`. For a real transaction, check the regional adjustment and payment receipt separately. Read `stock_basis` alongside each item.
+
+- **Game supply** means a standard adventuring item is available. The listing makes no historical claim.
+- **Reviewed association** points to a source for a material, production technique or trade route. Check `evidence_limit` before attributing the current specimen to a workshop.
+- **Unverified association** means the catalog permits the item in play while its regional historical basis remains open.
+
+Look up enchanted objects with `magic_item`. A documented material does not attest an enchanted power. Compare the same rock crystal in `india_trade` and `serica_trade` to see how an unchanged base value can coexist with different evidence.

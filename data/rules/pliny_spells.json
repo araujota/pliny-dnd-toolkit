@@ -110,8 +110,7 @@
       "school": "abjuration",
       "elemental_descriptor": "balanced",
       "pliny_refs": [
-        "Book 28 (anti-magic rituals, averting evils)",
-        "Book 40 (sympathetic countermeasures)"
+        "Book 28 (anti-magic rituals, averting evils)"
       ],
       "casting_time": "1 reaction",
       "range": "60 feet",
@@ -238,8 +237,7 @@
       "elemental_descriptor": "earth",
       "pliny_refs": [
         "Book 8 (antipathies in nature, lyncx on diamond)",
-        "Book 28 (curses, evil eye, averting harm)",
-        "Book 40 (antipathetic substances)"
+        "Book 28 (curses, evil eye, averting harm)"
       ],
       "casting_time": "1 action",
       "range": "30 feet",
@@ -1217,6 +1215,3186 @@
       ],
       "evidence_status": "game_invention",
       "effect_status": "narrator_adjudicated"
+    },
+    "fennel_ember": {
+      "display_name": "Fennel Ember",
+      "is_new": true,
+      "level": 0,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "achaea-stolen-fire · Hesiod 560–570",
+        "https://topostext.org/work/4#560"
+      ],
+      "flavor": "Reported tradition. Prometheus hides stolen fire in a hollow fennel stalk.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "60 min",
+      "effect": "Carry one ember, invisible until exposed. Immersion extinguishes it.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "achaea",
+        "family": "shape",
+        "target": "fennel",
+        "range_ft": 5,
+        "minutes": 60,
+        "concentration": false,
+        "material": null,
+        "operation": "spark",
+        "magnitude": 1,
+        "counter": "immersed"
+      }
+    },
+    "second_meter": {
+      "display_name": "Second Meter",
+      "is_new": true,
+      "level": 5,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "achaea-oracle · Strabo 9.3.5",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/9C%2A.html#3.5"
+      ],
+      "flavor": "Reported tradition. Strabo recounts reports about the tripod, the priestess and oracular responses in verse and prose.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Choose the reading compatible with a public observation. Allow inconclusive results.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "achaea",
+        "family": "read",
+        "target": "verse",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 2,
+        "counter": "unwitnessed"
+      }
+    },
+    "gate_of_many_throats": {
+      "display_name": "Gate of Many Throats",
+      "is_new": true,
+      "level": 8,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "achaea-hound · Hesiod 306–312",
+        "https://topostext.org/work/4#306"
+      ],
+      "flavor": "Reported tradition. Hesiod describes the hound of Hades, Cerberus, as having fifty heads.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "480 min",
+      "effect": "Bar up to three undead at a ten-foot door. Each distraction frees one passage.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "achaea",
+        "family": "ward",
+        "target": "threshold",
+        "range_ft": 5,
+        "minutes": 480,
+        "concentration": false,
+        "material": null,
+        "operation": "bar",
+        "magnitude": 3,
+        "counter": "distracted"
+      }
+    },
+    "knot_of_red_glass": {
+      "display_name": "Knot of Red Glass",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "aegyptus-isis-knot · Egyptian maker unknown 17.194.2530",
+        "https://www.metmuseum.org/art/collection/search/570311"
+      ],
+      "flavor": "Material evidence. The museum example is red glass. The catalogue contrasts it with the red jasper prescribed for a knot in Book of the Dead 156.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 min",
+      "effect": "Prevent one bleeding tick until the patient acts.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "aegyptus",
+        "family": "ward",
+        "target": "wound",
+        "range_ft": 5,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "prevent",
+        "magnitude": 1,
+        "counter": "acted"
+      }
+    },
+    "heart_on_the_scale": {
+      "display_name": "Heart on the Scale",
+      "is_new": true,
+      "level": 7,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "aegyptus-nauny · Egyptian maker unknown 30.3.31",
+        "https://www.metmuseum.org/art/collection/search/548344"
+      ],
+      "flavor": "Material evidence. A painted papyrus from Nauny’s burial depicts the weighing of the heart in its presentation of Spell 125.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Compare two voluntary statements for one explicit discrepancy.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "aegyptus",
+        "family": "read",
+        "target": "statements",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 2,
+        "counter": "coerced"
+      }
+    },
+    "eye_in_the_bezel": {
+      "display_name": "Eye in the Bezel",
+      "is_new": true,
+      "level": 2,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "aegyptus-wedjat · Egyptian maker unknown 35.3.313",
+        "https://www.metmuseum.org/art/collection/search/553597"
+      ],
+      "flavor": "Material evidence. The museum records a faience wedjat eye from excavations at the Theban tomb of Ahmose.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "60 min",
+      "effect": "See the visible side of one doorway through the eye. A cover blocks sight.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "aegyptus",
+        "family": "read",
+        "target": "doorway",
+        "range_ft": 5,
+        "minutes": 60,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "covered"
+      }
+    },
+    "twin_courts_of_naqa": {
+      "display_name": "Twin Courts of Naqa",
+      "is_new": true,
+      "level": 6,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "aethiopia_kush-naqa · National Corporation for Antiquities and Museums, Sudan Naqa monument descriptions, Lion Temple A and Temple of Amun D",
+        "https://whc.unesco.org/document/168997#page=8"
+      ],
+      "flavor": "Material evidence. The archaeological assessment distinguishes a temple dedicated to the lion god Apedemak from the temple of Amun at Naqa. It associates the Lion Temple with Natakamani and Amanitore.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 min",
+      "effect": "Grant each of two allies in separate circles +2 AC against one attack.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "aethiopia_kush",
+        "family": "ward",
+        "target": "sanctuaries",
+        "range_ft": 60,
+        "minutes": 10,
+        "concentration": false,
+        "material": null,
+        "operation": "armor",
+        "magnitude": 2,
+        "counter": "left_circle"
+      }
+    },
+    "earthbound_wings": {
+      "display_name": "Earthbound Wings",
+      "is_new": true,
+      "level": 2,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History X §1",
+        "https://www.attalus.org/pliny/hn10a.html"
+      ],
+      "flavor": "Africa and Aethiopia in Roman geographical language. The runner is flightless. Confirm the precise habitat before placement. Local evidence supplies setting only. The motif travels as a story.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Double one straight walking dash on level ground.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "aethiopia_kush",
+        "family": "move",
+        "target": "runner",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "multiply",
+        "magnitude": 2,
+        "counter": "rough"
+      }
+    },
+    "reverse_the_plaque": {
+      "display_name": "Reverse the Plaque",
+      "is_new": true,
+      "level": 4,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "aethiopia_kush-king-plaque · Meroitic artist, maker unknown 22.258",
+        "https://art.thewalters.org/object/22.258/"
+      ],
+      "flavor": "Material evidence. The Walters fragment is dark red siltstone. It shows Tanyidamani on one face and lion-headed Apedemak on the other.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Exchange places with one consenting visible defender across the plaque.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "aethiopia_kush",
+        "family": "move",
+        "target": "defender",
+        "range_ft": 60,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "swap",
+        "magnitude": 1,
+        "counter": "refused"
+      }
+    },
+    "first_furrow": {
+      "display_name": "First Furrow",
+      "is_new": true,
+      "level": 5,
+      "school": "conjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "africa_byzacium-ceres-grain · Ovid 5.342–344",
+        "https://ovid.lib.virginia.edu/sources/OviLMet.part5.html"
+      ],
+      "flavor": "Reported tradition. In the song of Calliope, Ceres receives credit for ploughing, crops and laws.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 10 min",
+      "effect": "Lay 30 feet of difficult ground. Crossing each foot costs an extra foot.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "africa_byzacium",
+        "family": "bind",
+        "target": "seedlings",
+        "range_ft": 60,
+        "minutes": 10,
+        "concentration": true,
+        "material": null,
+        "operation": "terrain",
+        "magnitude": 30,
+        "counter": "uprooted"
+      }
+    },
+    "measure_of_plenty": {
+      "display_name": "Measure of Plenty",
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "africa_byzacium-wheat-yield · Pliny the Elder 18, chapter 21",
+        "https://plinys.org/book-18/chapter-21/"
+      ],
+      "flavor": "Attributed report. Pliny reports an exceptional wheat yield of up to 150 measures per measure sown on favourable land in Byzacium.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Estimate viable grain by quarters in one sealed sack.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "africa_byzacium",
+        "family": "read",
+        "target": "grain",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "open"
+      }
+    },
+    "counterpress": {
+      "display_name": "Counterpress",
+      "is_new": true,
+      "level": 4,
+      "school": "conjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "africa_byzacium-olive-press · Pliny the Elder 15, chapter 6",
+        "https://plinys.org/book-15/chapter-6/"
+      ],
+      "flavor": "Reported tradition. Pliny discusses olive handling and the use of presses in making oil.",
+      "casting_time": "1 reaction",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Brace up to 15 feet. Spend an action each subsequent round or release the load.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "africa_byzacium",
+        "family": "bind",
+        "target": "beam",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": true,
+        "material": "fulcrum and bar",
+        "operation": "support",
+        "magnitude": 15,
+        "counter": "released"
+      }
+    },
+    "name_a_second_home": {
+      "display_name": "Name a Second Home",
+      "is_new": true,
+      "level": 6,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "africa_proconsularis-dido · Strabo 17.3.15",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17C%2A.html#3.15"
+      ],
+      "flavor": "Reported tradition. Strabo gives a foundation account in which Dido comes from Tyre and describes the much later destruction and resettlement.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "480 min",
+      "effect": "Stop involuntary displacement inside one named shelter.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "africa_proconsularis",
+        "family": "ward",
+        "target": "shelter",
+        "range_ft": 5,
+        "minutes": 480,
+        "concentration": false,
+        "material": null,
+        "operation": "prevent",
+        "magnitude": 1,
+        "counter": "outside"
+      }
+    },
+    "ascent_of_the_sick": {
+      "display_name": "Ascent of the Sick",
+      "is_new": true,
+      "level": 4,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "africa_proconsularis-byrsa · Strabo 17.3.14",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17C%2A.html#3.14"
+      ],
+      "flavor": "Attributed report. Strabo places a temple he calls that of Asclepius on the height of Byrsa in his account of the city’s destruction.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 min",
+      "effect": "Stand one prone ally and suppress one disease while the rite lasts.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "africa_proconsularis",
+        "family": "heal",
+        "target": "patient",
+        "range_ft": 5,
+        "minutes": 10,
+        "concentration": false,
+        "material": null,
+        "operation": "stand",
+        "magnitude": 1,
+        "counter": "unwilling"
+      }
+    },
+    "bead_of_the_furnace": {
+      "display_name": "Bead of the Furnace",
+      "is_new": true,
+      "level": 0,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "africa_proconsularis-punic-bead · Glass necklace bead AO 3788",
+        "https://collections.louvre.fr/ark:/53355/cl010162658"
+      ],
+      "flavor": "Material evidence. The Louvre records a decorated glass bead found at Carthage and dates it to the Punic period.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Compare reflected colors of two glass samples under the same light.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "africa_proconsularis",
+        "family": "read",
+        "target": "glass",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 2,
+        "counter": "dark"
+      }
+    },
+    "precinct_of_anaitis": {
+      "display_name": "Precinct of Anaitis",
+      "is_new": true,
+      "level": 5,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "armenia_minor-anaitis · Strabo 11.14.16",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/11N%2A.html#14.16"
+      ],
+      "flavor": "Attributed report. Strabo mentions sanctuaries of Anaitis, singling out Acilisene.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 min",
+      "effect": "Force an assailant to pass a Wisdom save to target a peaceful petitioner.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "armenia_minor",
+        "family": "ward",
+        "target": "petitioner",
+        "range_ft": 30,
+        "minutes": 10,
+        "concentration": false,
+        "material": null,
+        "operation": "bar",
+        "magnitude": 1,
+        "counter": "attacked"
+      }
+    },
+    "linked_barding": {
+      "display_name": "Linked Barding",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "armenia_minor-armoured-horses · Strabo 11.14.9",
+        "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng3/section%3A11.14.9/"
+      ],
+      "flavor": "Attributed report. Strabo describes pasture and horse breeding in Armenia and reports that Artavasdes displayed six thousand armoured horses to Antony.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 min",
+      "effect": "Split the next hit equally with a consenting mounted partner, rounding their part down.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "armenia_minor",
+        "family": "ward",
+        "target": "riders",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "share",
+        "magnitude": 2,
+        "counter": "dismounted"
+      }
+    },
+    "black_stone_draw": {
+      "display_name": "Black Stone Draw",
+      "is_new": true,
+      "level": 4,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "armenia_minor-magnet-iron · Pliny the Elder 36, chapter 25",
+        "https://plinys.org/book-36/chapter-25/"
+      ],
+      "flavor": "Attributed report. Pliny describes iron being drawn to a magnet, personifying the stone and the metal.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Move one exposed ferrous object 15 feet. A holder can resist with Strength.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "armenia_minor",
+        "family": "move",
+        "target": "iron",
+        "range_ft": 60,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "pull",
+        "magnitude": 15,
+        "counter": "anchored"
+      }
+    },
+    "stream_of_the_precinct": {
+      "display_name": "Stream of the Precinct",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "asia_minor-artemis · Pliny the Elder 5.115",
+        "https://www.attalus.org/translate/pliny_hn5b.html#115"
+      ],
+      "flavor": "Attributed report. Pliny locates a temple he calls Diana’s at Ephesus and describes nearby streams.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 min",
+      "effect": "Halve one incoming missile hit across a ten-foot channel.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "asia_minor",
+        "family": "ward",
+        "target": "channel",
+        "range_ft": 30,
+        "minutes": 10,
+        "concentration": false,
+        "material": null,
+        "operation": "reduce",
+        "magnitude": 2,
+        "counter": "dry"
+      }
+    },
+    "swarm_mark": {
+      "display_name": "Swarm Mark",
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "asia_minor-bee-coin · Ephesian mint 128:1991",
+        "https://www.slam.org/collection/objects/19001/"
+      ],
+      "flavor": "Material evidence. A silver tetradrachm from Ephesus bears a bee.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "60 min",
+      "effect": "Locate one marked coin within 30 feet. A sealed metal box blocks the mark.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "asia_minor",
+        "family": "read",
+        "target": "coin",
+        "range_ft": 5,
+        "minutes": 60,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "shielded"
+      }
+    },
+    "sun_through_bronze": {
+      "display_name": "Sun Through Bronze",
+      "is_new": true,
+      "level": 7,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "asia_minor-didyma-bronze · Pliny the Elder 34, chapter 19",
+        "https://plinys.org/book-34/chapter-19/"
+      ],
+      "flavor": "Attributed report. Pliny describes an Apollo by Canachus at Didyma and associates its bronze with Aegina.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 min",
+      "effect": "Reflect one visible ray off bronze, diverting it from its original target.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "asia_minor",
+        "family": "ward",
+        "target": "bronze",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "deflect",
+        "magnitude": 1,
+        "counter": "tarnished"
+      }
+    },
+    "keel_arrest": {
+      "display_name": "Keel Arrest",
+      "is_new": true,
+      "level": 6,
+      "school": "conjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "bithynia-ship-stopper · Pliny the Elder 32, chapter 1",
+        "https://plinys.org/book-32/chapter-1/"
+      ],
+      "flavor": "Reported tradition. Pliny relates a marvel in which the echeneis holds ships still despite wind and waves.",
+      "casting_time": "1 action",
+      "range": "90 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Stop one vessel while the focus remains attached.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "bithynia",
+        "family": "bind",
+        "target": "vessel",
+        "range_ft": 90,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "stop",
+        "magnitude": 1,
+        "counter": "dislodged"
+      }
+    },
+    "challenge_of_amycus": {
+      "display_name": "Challenge of Amycus",
+      "is_new": true,
+      "level": 2,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "bithynia-amycos · Apollonius of Rhodes 2.1–10",
+        "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0001.tlg001.seaton1912-eng2/card%3A2.1/"
+      ],
+      "flavor": "Reported tradition. The poem makes Amycus, king of the Bebrycians, the son of the Bithynian nymph Melie and Poseidon. Amycus demands that strangers box him before departing.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 min",
+      "effect": "On acceptance grant each duelist +2 on their first attack.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "bithynia",
+        "family": "signal",
+        "target": "duel",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "bonus",
+        "magnitude": 2,
+        "counter": "refused"
+      }
+    },
+    "sound_the_narrows": {
+      "display_name": "Sound the Narrows",
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "bithynia-narrows · Pliny the Elder 5.150",
+        "https://www.attalus.org/translate/pliny_hn5b.html#150"
+      ],
+      "flavor": "Attributed report. Pliny names the port of Amycus and a temple he calls Neptune’s on the approach to the strait.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Locate the nearest obstruction along one 60-foot sounding line.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "bithynia",
+        "family": "read",
+        "target": "channel",
+        "range_ft": 60,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "dry"
+      }
+    },
+    "water_of_the_hot_spring": {
+      "display_name": "Water of the Hot Spring",
+      "is_new": true,
+      "level": 4,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "britannia-bath · Historic England List entry 1000103, Roman remains",
+        "https://historicengland.org.uk/listing/the-list/list-entry/1000103/"
+      ],
+      "flavor": "Material evidence. The heritage record connects first-century Roman Bath to its hot springs and identifies remains of the Temple of Sulis Minerva.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "End one cold-induced movement penalty on a willing creature.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "britannia",
+        "family": "heal",
+        "target": "patient",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "restore",
+        "magnitude": 1,
+        "counter": "unwilling"
+      }
+    },
+    "black_divining_chip": {
+      "display_name": "Black Divining Chip",
+      "is_new": true,
+      "level": 2,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "britannia-jet-material · Pliny the Elder 36, chapter 34",
+        "https://plinys.org/book-36/chapter-34/"
+      ],
+      "flavor": "Attributed report. Pliny links the name of gagates to Gages in Lycia and describes a light, black, porous stone. He attributes a divinatory use to magicians.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Compare two objects for heat retained in the last ten minutes.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "britannia",
+        "family": "read",
+        "target": "objects",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 2,
+        "counter": "insulated"
+      }
+    },
+    "orchard_scent": {
+      "display_name": "Orchard Scent",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "britannia-wild-apple · Pliny the Elder 15, chapter 15",
+        "https://plinys.org/book-15/chapter-15/"
+      ],
+      "flavor": "Reported tradition. Pliny notes the pungent scent of small wild apples.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 min",
+      "effect": "Leave a 30-foot scented trail. Rain erases it.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "britannia",
+        "family": "signal",
+        "target": "trail",
+        "range_ft": 5,
+        "minutes": 10,
+        "concentration": false,
+        "material": null,
+        "operation": "trail",
+        "magnitude": 30,
+        "counter": "rain"
+      }
+    },
+    "march_of_ma": {
+      "display_name": "March of Ma",
+      "is_new": true,
+      "level": 5,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "cappadocia-ma · Strabo 12.2.3",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/12B%2A.html#2.3"
+      ],
+      "flavor": "Attributed report. Strabo supplies Ma as the local name for the goddess he calls Enyo and describes people attached to the temple.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Move up to three allies 15 feet away while the leader remains still.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "cappadocia",
+        "family": "move",
+        "target": "allies",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "move",
+        "magnitude": 15,
+        "counter": "leader_moved"
+      }
+    },
+    "salt_tessera": {
+      "display_name": "Salt Tessera",
+      "is_new": true,
+      "level": 2,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "cappadocia-salt-cubes · Pliny the Elder 31, chapter 41",
+        "https://plinys.org/book-31/chapter-41/"
+      ],
+      "flavor": "Attributed report. Pliny describes salt imported from Cappadocia in small cubes. He separately associates Tattaean lake salt with Phrygia.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1440 min",
+      "effect": "Halt spoilage in a single hand-sized sample for a day.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "cappadocia",
+        "family": "shape",
+        "target": "sample",
+        "range_ft": 5,
+        "minutes": 1440,
+        "concentration": false,
+        "material": null,
+        "operation": "preserve",
+        "magnitude": 1,
+        "counter": "broken"
+      }
+    },
+    "valley_of_two_hosts": {
+      "display_name": "Valley of Two Hosts",
+      "is_new": true,
+      "level": 7,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "cappadocia-comana · Strabo 12.2.3",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/12B%2A.html#2.3"
+      ],
+      "flavor": "Attributed report. Strabo situates Comana and a temple he associates with Enyo in the valleys of the Anti-Taurus.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 min",
+      "effect": "Bar attacks across a 60-foot truce line until a marker breaks.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "cappadocia",
+        "family": "ward",
+        "target": "boundary",
+        "range_ft": 60,
+        "minutes": 10,
+        "concentration": false,
+        "material": null,
+        "operation": "bar",
+        "magnitude": 60,
+        "counter": "broken"
+      }
+    },
+    "wrestler_of_pelion": {
+      "display_name": "Wrestler of Pelion",
+      "is_new": true,
+      "level": 6,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pindar, Pythian 9, Cyrene and the lion",
+        "https://www.theoi.com/Heroine/Kyrene.html"
+      ],
+      "flavor": "The wrestling takes place on Pelion. Use a foundation narrative told at Cyrene, never a claim that the fight happened there. Local evidence supplies setting only. The motif travels as a story.",
+      "casting_time": "1 action",
+      "range": "0 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Gain advantage on grapple checks against beasts up to one size larger.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "cyrenaica",
+        "family": "shape",
+        "target": "caster",
+        "range_ft": 0,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "advantage",
+        "magnitude": 1,
+        "counter": "released"
+      }
+    },
+    "sun_court": {
+      "display_name": "Sun Court",
+      "is_new": true,
+      "level": 3,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "cyrenaica-apollo · UNESCO World Heritage Centre Item 49, property C 190, mission observations",
+        "https://whc.unesco.org/archive/2004/whc04-28com-15be.pdf#page=80"
+      ],
+      "flavor": "Material evidence. UNESCO’s site assessment identifies the excavated Sanctuary of Apollo at Cyrene alongside the Agora and Temple of Zeus.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Reveal one concealed shadow in direct daylight.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "cyrenaica",
+        "family": "read",
+        "target": "shadow",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "shade"
+      }
+    },
+    "last_sap": {
+      "display_name": "Last Sap",
+      "is_new": true,
+      "level": 3,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "cyrenaica-silphium · Strabo 17.3.20",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17C%2A.html#3.20"
+      ],
+      "flavor": "Attributed report. Strabo describes an earlier clandestine exchange of silphium and its juice from Cyrene for wine.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Compare a resin sample with one retained specimen for a match.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "cyrenaica",
+        "family": "read",
+        "target": "resin",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 2,
+        "counter": "missing"
+      }
+    },
+    "pulse_of_pessinus": {
+      "display_name": "Pulse of Pessinus",
+      "is_new": true,
+      "level": 4,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "galatia-agdistis · Strabo 12.5.3",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/12E%2A.html#5.3"
+      ],
+      "flavor": "Attributed report. Strabo records the name Agdistis for the Mother at Pessinus and contrasts earlier priestly influence with his own time.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 min",
+      "effect": "Give up to four willing listeners +2 on their next coordinated check.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "galatia",
+        "family": "signal",
+        "target": "allies",
+        "range_ft": 60,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "bonus",
+        "magnitude": 2,
+        "counter": "silence"
+      }
+    },
+    "bronze_asylum": {
+      "display_name": "Bronze Asylum",
+      "is_new": true,
+      "level": 2,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "galatia-tavium · Strabo 12.5.2",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/12E%2A.html#5.2"
+      ],
+      "flavor": "Attributed report. Strabo identifies Tavium as a market and mentions a large bronze Zeus and sacred precinct.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 min",
+      "effect": "Prevent one blow against a disarmed petitioner until they attack.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "galatia",
+        "family": "ward",
+        "target": "petitioner",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "prevent",
+        "magnitude": 1,
+        "counter": "attacked"
+      }
+    },
+    "iron_compass": {
+      "display_name": "Iron Compass",
+      "is_new": true,
+      "level": 3,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "galatia-magnet-iron · Pliny the Elder 36, chapter 25",
+        "https://plinys.org/book-36/chapter-25/"
+      ],
+      "flavor": "Attributed report. Pliny describes iron being drawn to a magnet, personifying the stone and the metal.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Point a free needle toward one known lodestone within a mile.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "galatia",
+        "family": "read",
+        "target": "needle",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "pinned"
+      }
+    },
+    "mist_of_the_high_springs": {
+      "display_name": "Mist of the High Springs",
+      "is_new": true,
+      "level": 2,
+      "school": "illusion",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_aquitania-pyrenees · Strabo 4.2.1",
+        "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng4/section%3A4.2.1/"
+      ],
+      "flavor": "Attributed report. Strabo places the Convenae near the Pyrenees and mentions their city Lugdunum and hot springs.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 10 min",
+      "effect": "Obscure 30 feet of an ascent, imposing disadvantage on sight checks.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_aquitania",
+        "family": "veil",
+        "target": "ascent",
+        "range_ft": 60,
+        "minutes": 10,
+        "concentration": true,
+        "material": null,
+        "operation": "obscure",
+        "magnitude": 30,
+        "counter": "wind"
+      }
+    },
+    "weavers_shelter": {
+      "display_name": "Weaver’s Shelter",
+      "is_new": true,
+      "level": 1,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_aquitania-gallic-cloaks · Strabo 4.4.3",
+        "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng4/section%3A4.4.3/"
+      ],
+      "flavor": "Attributed report. Strabo contrasts long coarse wool woven into thick cloaks with very fine wool from protected sheep reared farther north by Romans.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "60 min",
+      "effect": "Protect two adjacent creatures from ordinary wind.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_aquitania",
+        "family": "shape",
+        "target": "cloak",
+        "range_ft": 5,
+        "minutes": 60,
+        "concentration": false,
+        "material": null,
+        "operation": "shelter",
+        "magnitude": 2,
+        "counter": "torn"
+      }
+    },
+    "dedication_at_the_foot": {
+      "display_name": "Dedication at the Foot",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_aquitania-pyrenees · Strabo 4.2.1",
+        "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng4/section%3A4.2.1/"
+      ],
+      "flavor": "Attributed report. Strabo places the Convenae near the Pyrenees and mentions their city Lugdunum and hot springs.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "480 min",
+      "effect": "Ring once when a marked spring offering is removed.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_aquitania",
+        "family": "ward",
+        "target": "offering",
+        "range_ft": 5,
+        "minutes": 480,
+        "concentration": false,
+        "material": null,
+        "operation": "alarm",
+        "magnitude": 1,
+        "counter": "released"
+      }
+    },
+    "bough_without_ground": {
+      "display_name": "Bough Without Ground",
+      "is_new": true,
+      "level": 4,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_belgica-oak-account · Pliny the Elder 16, chapter 95",
+        "https://plinys.org/book-16/chapter-95/"
+      ],
+      "flavor": "Attributed report. Pliny describes the importance of oak and mistletoe to Druids in his account of Gaul.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Suspend a falling target up to 20 feet above ground. Lower on release.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_belgica",
+        "family": "move",
+        "target": "falling",
+        "range_ft": 60,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "support",
+        "magnitude": 20,
+        "counter": "released"
+      }
+    },
+    "memory_of_the_stand": {
+      "display_name": "Memory of the Stand",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_belgica-memory · Julius Caesar 2.4",
+        "https://classics.mit.edu/Caesar/gallic.2.2.html"
+      ],
+      "flavor": "Reported tradition. Caesar attributes to the Remi an account of Belgic resistance to the Cimbri and Teutones as a source of prestige.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 min",
+      "effect": "Prevent forced movement within five feet of a standing ally.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_belgica",
+        "family": "ward",
+        "target": "formation",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "prevent",
+        "magnitude": 1,
+        "counter": "alone"
+      }
+    },
+    "ash_and_brine": {
+      "display_name": "Ash and Brine",
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_belgica-brine-wood · Pliny the Elder 31, chapter 39",
+        "https://plinys.org/book-31/chapter-39/"
+      ],
+      "flavor": "Attributed report. Pliny reports pouring brine over burning wood in the Gallic provinces and Germany.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Test one ash sample for salt residue.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_belgica",
+        "family": "read",
+        "target": "ash",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "washed"
+      }
+    },
+    "white_cloth_catch": {
+      "display_name": "White Cloth Catch",
+      "is_new": true,
+      "level": 1,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_lugdunensis-sickle · Pliny the Elder 16, chapter 95",
+        "https://plinys.org/book-16/chapter-95/"
+      ],
+      "flavor": "Reported tradition. Pliny describes a white-clad priest cutting mistletoe with a golden sickle and a white cloak used to catch it.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Catch one falling object weighing at most 30 pounds in a cloth.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_lugdunensis",
+        "family": "move",
+        "target": "object",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "catch",
+        "magnitude": 30,
+        "counter": "torn"
+      }
+    },
+    "sixty_voices": {
+      "display_name": "Sixty Voices",
+      "is_new": true,
+      "level": 8,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_lugdunensis-altar · Strabo 4.3.2",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/4C%2A.html#3.2"
+      ],
+      "flavor": "Attributed report. Strabo places the sanctuary of Augustus at the confluence and describes an altar naming sixty peoples.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "60 min",
+      "effect": "Relay one speaker at a time to up to sixty consenting delegates.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_lugdunensis",
+        "family": "signal",
+        "target": "assembly",
+        "range_ft": 60,
+        "minutes": 60,
+        "concentration": false,
+        "material": null,
+        "operation": "relay",
+        "magnitude": 60,
+        "counter": "silence"
+      }
+    },
+    "three_names_in_the_smoke": {
+      "display_name": "Three Names in the Smoke",
+      "is_new": true,
+      "level": 4,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_lugdunensis-lucan · Lucan 1.444–446",
+        "https://www.thelatinlibrary.com/lucan/lucan1.shtml"
+      ],
+      "flavor": "Reported tradition. Lucan names Taranis in a passage also naming Teutates and Esus, using a comparison with Scythian Diana.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Separate at most three heard names without translating them.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_lugdunensis",
+        "family": "read",
+        "target": "invocations",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 3,
+        "counter": "unheard"
+      }
+    },
+    "image_aboard": {
+      "display_name": "Image Aboard",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_narbonensis-ephesium · Strabo 4.1.4",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/4A%2A.html#1.4"
+      ],
+      "flavor": "Reported tradition. Strabo describes a sanctuary of Ephesian Artemis and recounts an origin story about Phocaean voyagers.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "60 min",
+      "effect": "Return one slipping votive image to the deck.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_narbonensis",
+        "family": "ward",
+        "target": "image",
+        "range_ft": 5,
+        "minutes": 60,
+        "concentration": false,
+        "material": null,
+        "operation": "catch",
+        "magnitude": 1,
+        "counter": "broken"
+      }
+    },
+    "towpath_lever": {
+      "display_name": "Towpath Lever",
+      "is_new": true,
+      "level": 2,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_narbonensis-rhone-canal · Strabo 4.1.8",
+        "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng4/section%3A4.1.8/"
+      ],
+      "flavor": "Attributed report. Strabo describes the channel dug on the initiative of Marius, revenue from tolls and continuing difficulty of navigation.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Shift an unoccupied grounded hull up to ten feet along clear ground.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_narbonensis",
+        "family": "move",
+        "target": "hull",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "move",
+        "magnitude": 10,
+        "counter": "blocked"
+      }
+    },
+    "vine_reader": {
+      "display_name": "Vine Reader",
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_narbonensis-vineyards · Strabo 4.1.5",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/4A%2A.html#1.5"
+      ],
+      "flavor": "Attributed report. Strabo couples vines and olive trees with poor grain land and a reliance on shipping.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Reveal recent trampling along 30 feet of planted vines.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "gallia_narbonensis",
+        "family": "read",
+        "target": "vines",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "replanted"
+      }
+    },
+    "strength_of_the_offering": {
+      "display_name": "Strength of the Offering",
+      "is_new": true,
+      "level": 4,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "germania_inferior-rhine-flax · Pliny the Elder 19, chapter 2",
+        "https://plinys.org/book-19/chapter-2/"
+      ],
+      "flavor": "Attributed report. In discussing flax, Pliny reports weaving sailcloth beyond the Rhine and comments on linen.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 min",
+      "effect": "Give +3 on one crossing check while the weapon remains tied to the rope.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "germania_inferior",
+        "family": "ward",
+        "target": "rope",
+        "range_ft": 5,
+        "minutes": 10,
+        "concentration": false,
+        "material": null,
+        "operation": "bonus",
+        "magnitude": 3,
+        "counter": "untied"
+      }
+    },
+    "flax_telltale": {
+      "display_name": "Flax Telltale",
+      "is_new": true,
+      "level": 0,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "germania_inferior-rhine-flax · Pliny the Elder 19, chapter 2",
+        "https://plinys.org/book-19/chapter-2/"
+      ],
+      "flavor": "Attributed report. In discussing flax, Pliny reports weaving sailcloth beyond the Rhine and comments on linen.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Indicate current wind direction relative to an exposed sail.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "germania_inferior",
+        "family": "read",
+        "target": "sail",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "furled"
+      }
+    },
+    "divided_current": {
+      "display_name": "Divided Current",
+      "is_new": true,
+      "level": 3,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "germania_inferior-delta · Pliny the Elder 4.101",
+        "https://www.attalus.org/translate/pliny_hn4b.html#101"
+      ],
+      "flavor": "Attributed report. Pliny associates a Rhine island with the Batavi and Cannenefates.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Each of two consenting swimmers may drift ten feet toward a separate bank per turn.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "germania_inferior",
+        "family": "move",
+        "target": "swimmers",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "drift",
+        "magnitude": 10,
+        "counter": "blocked"
+      }
+    },
+    "reckoning_of_three_lights": {
+      "display_name": "Reckoning of Three Lights",
+      "is_new": true,
+      "level": 6,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "germania_magna-luminaries · Julius Caesar 6.21",
+        "https://classics.mit.edu/Caesar/gallic.6.6.html"
+      ],
+      "flavor": "Attributed report. Caesar uses sun, fire and moon in a contrast he draws between peoples he calls German and Gallic.",
+      "casting_time": "1 action",
+      "range": "120 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Locate one exposed campfire by comparing direct sunlight and moonlight traces.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "germania_magna",
+        "family": "read",
+        "target": "campfire",
+        "range_ft": 120,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "covered"
+      }
+    },
+    "amber_static": {
+      "display_name": "Amber Static",
+      "is_new": true,
+      "level": 1,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "germania_magna-rubbed-amber · Pliny the Elder 37.48",
+        "https://www.attalus.org/translate/pliny_hn37a.html#48"
+      ],
+      "flavor": "Attributed report. Pliny compares the way rubbed amber attracts straw and dry leaves with the attraction of iron to a magnet.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 min",
+      "effect": "Outline tracks across ten feet of dry chaff.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "germania_magna",
+        "family": "shape",
+        "target": "fragments",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "trail",
+        "magnitude": 10,
+        "counter": "rain"
+      }
+    },
+    "dark_honeycomb": {
+      "display_name": "Dark Honeycomb",
+      "is_new": true,
+      "level": 3,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "germania_magna-great-comb · Pliny the Elder 11, chapter 14",
+        "https://plinys.org/book-11/chapter-14/"
+      ],
+      "flavor": "Attributed report. Pliny reports a comb eight feet long in Germany and describes its concave side as black.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 10 min",
+      "effect": "Raise a 15-foot screen of half cover. Fire melts it.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "germania_magna",
+        "family": "shape",
+        "target": "screen",
+        "range_ft": 30,
+        "minutes": 10,
+        "concentration": true,
+        "material": null,
+        "operation": "armor",
+        "magnitude": 2,
+        "counter": "heat"
+      }
+    },
+    "doubt_at_the_cape": {
+      "display_name": "Doubt at the Cape",
+      "is_new": true,
+      "level": 2,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "hispania_lusitania-cape · Strabo 3.1.4",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/3A%2A.html#1.4"
+      ],
+      "flavor": "Reported tradition. Strabo transmits competing claims about a sanctuary of Heracles and stones at the cape.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Detect one stone moved from a known arrangement.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "hispania_lusitania",
+        "family": "read",
+        "target": "stone",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "unseen"
+      }
+    },
+    "reversal_of_the_tagus": {
+      "display_name": "Reversal of the Tagus",
+      "is_new": true,
+      "level": 7,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "hispania_lusitania-tide · Strabo 3.3.1",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/3C%2A.html#3.1"
+      ],
+      "flavor": "Attributed report. Strabo describes large merchant vessels ascending the Tagus and the effects of flood tides on the estuary.",
+      "casting_time": "1 action",
+      "range": "120 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 10 min",
+      "effect": "Reverse up to 60 feet of current within one estuary.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "hispania_lusitania",
+        "family": "move",
+        "target": "estuary",
+        "range_ft": 120,
+        "minutes": 10,
+        "concentration": true,
+        "material": null,
+        "operation": "reverse",
+        "magnitude": 60,
+        "counter": "dammed"
+      }
+    },
+    "assayers_distance": {
+      "display_name": "Assayer’s Distance",
+      "is_new": true,
+      "level": 2,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "hispania_lusitania-turdetanian-metals · Strabo 3.2.8",
+        "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng4/section%3A3.2.8/"
+      ],
+      "flavor": "Attributed report. Strabo praises the quantity and quality of metals including iron in Turdetania and surrounding districts.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Compare two ore samples for visible similarities.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "hispania_lusitania",
+        "family": "read",
+        "target": "ores",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 2,
+        "counter": "missing"
+      }
+    },
+    "round_of_the_unnamed": {
+      "display_name": "Round of the Unnamed",
+      "is_new": true,
+      "level": 3,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "hispania_tarraconensis-moon · Strabo 3.4.16",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/3D%2A.html#4.16"
+      ],
+      "flavor": "Reported tradition. Strabo relays a claim of household dancing and sacrifice to an unnamed god on full-moon nights.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Exchange the positions of two consenting dancers within a moonlit ring.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "hispania_tarraconensis",
+        "family": "move",
+        "target": "dancers",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "swap",
+        "magnitude": 1,
+        "counter": "dark"
+      }
+    },
+    "indignant_earth": {
+      "display_name": "Indignant Earth",
+      "is_new": true,
+      "level": 8,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "hispania_tarraconensis-sacred-parent · Pliny the Elder 33, chapter 1",
+        "https://plinys.org/book-33/chapter-1/"
+      ],
+      "flavor": "Attributed report. Pliny personifies the earth as a sacred parent and describes tremors as signs of indignation at the search for metals.",
+      "casting_time": "1 action",
+      "range": "120 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Warn a 30-foot line for one round. Then deal 8d6 bludgeoning, Dexterity halves.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "hispania_tarraconensis",
+        "family": "harm",
+        "target": "ground",
+        "range_ft": 120,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "fissure",
+        "magnitude": 30,
+        "counter": "evacuated"
+      }
+    },
+    "gradient_of_gold": {
+      "display_name": "Gradient of Gold",
+      "is_new": true,
+      "level": 4,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "hispania_tarraconensis-channels · Pliny the Elder 33.74",
+        "https://www.attalus.org/translate/pliny_hn33a.html#74"
+      ],
+      "flavor": "Attributed report. Pliny describes gradients, masonry channels and cuts across rock to supply water for gold extraction.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Highlight the first interruption along 60 feet of descending flow.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "hispania_tarraconensis",
+        "family": "read",
+        "target": "watercourse",
+        "range_ft": 60,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "dry"
+      }
+    },
+    "petals_of_the_railing": {
+      "display_name": "Petals of the Railing",
+      "is_new": true,
+      "level": 5,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "india_trade-bharhut · Metropolitan Museum of Art 1972.215",
+        "https://www.metmuseum.org/art/collection/search/38364"
+      ],
+      "flavor": "Material evidence. Two sandstone lotuses belong to the upper railing of the sacred precinct of the Bharhut stupa. The museum describes yakshas and yakshis among the local deities represented elsewhere on the railing.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 min",
+      "effect": "Grant +2 AC inside a complete 15-foot petal ring.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "india_trade",
+        "family": "ward",
+        "target": "ring",
+        "range_ft": 30,
+        "minutes": 10,
+        "concentration": false,
+        "material": null,
+        "operation": "armor",
+        "magnitude": 2,
+        "counter": "broken"
+      }
+    },
+    "pilots_wake": {
+      "display_name": "Pilot’s Wake",
+      "is_new": true,
+      "level": 2,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "india_trade-pilots · Anonymous merchant 43–46",
+        "https://depts.washington.edu/silkroad/texts/periplus/periplus.html"
+      ],
+      "flavor": "Attributed report. The itinerary describes difficult approaches and local fishing crews in royal service guiding ships toward Barygaza.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "10 min",
+      "effect": "Gain advantage on one shallow crossing with a consenting guide.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "india_trade",
+        "family": "ward",
+        "target": "guide",
+        "range_ft": 30,
+        "minutes": 10,
+        "concentration": false,
+        "material": null,
+        "operation": "advantage",
+        "magnitude": 1,
+        "counter": "refused"
+      }
+    },
+    "pepper_veil": {
+      "display_name": "Pepper Veil",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "india_trade-pepper · Pliny the Elder 6.105",
+        "https://www.attalus.org/translate/pliny_hn6b.html#105"
+      ],
+      "flavor": "Attributed report. Pliny describes pepper carried in hollowed-out boats from Cottonara toward Becare.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 round",
+      "effect": "Creatures within five feet save against Constitution or lose sight for one round.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "india_trade",
+        "family": "harm",
+        "target": "air",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "blind",
+        "magnitude": 5,
+        "counter": "wind",
+        "rounds": 1
+      }
+    },
+    "refuge_of_leto": {
+      "display_name": "Refuge of Leto",
+      "is_new": true,
+      "level": 6,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "insularum_graeciae-birth · Strabo 10.5.2",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/10E%2A.html#5.2"
+      ],
+      "flavor": "Reported tradition. Strabo locates a temple of Apollo on Delos and relates the story of Leto giving birth there.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "60 min",
+      "effect": "Prevent one pursuer from tracking one sheltered traveller.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "insularum_graeciae",
+        "family": "ward",
+        "target": "traveller",
+        "range_ft": 30,
+        "minutes": 60,
+        "concentration": false,
+        "material": null,
+        "operation": "prevent",
+        "magnitude": 1,
+        "counter": "outside"
+      }
+    },
+    "folded_passage": {
+      "display_name": "Folded Passage",
+      "is_new": true,
+      "level": 5,
+      "school": "illusion",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "insularum_graeciae-labyrinth · Strabo 10.4.8",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/10D%2A.html#4.8"
+      ],
+      "flavor": "Reported tradition. Strabo discusses theatrical portrayals of Minos and stories of the Minotaur, Labyrinth, Theseus and Daedalus.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 10 min",
+      "effect": "Loop a 20-foot corridor until the marked thread crosses it.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "insularum_graeciae",
+        "family": "veil",
+        "target": "corridor",
+        "range_ft": 30,
+        "minutes": 10,
+        "concentration": true,
+        "material": null,
+        "operation": "loop",
+        "magnitude": 20,
+        "counter": "thread"
+      }
+    },
+    "table_of_neighbours": {
+      "display_name": "Table of Neighbours",
+      "is_new": true,
+      "level": 2,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "insularum_graeciae-tenos · Strabo 10.5.11",
+        "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng3/section%3A10.5.11/"
+      ],
+      "flavor": "Attributed report. Strabo places a temple of Poseidon outside the city on Tenos and reads the large dining halls as evidence for neighbours joining the festival.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Pass up to 25 spoken words to consenting diners at the table.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "insularum_graeciae",
+        "family": "signal",
+        "target": "diners",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "relay",
+        "magnitude": 25,
+        "counter": "silence"
+      }
+    },
+    "consultation_at_avernus": {
+      "display_name": "Consultation at Avernus",
+      "is_new": true,
+      "level": 9,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "italia-avernus · Strabo 5.4.5",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/5D%2A.html#4.5"
+      ],
+      "flavor": "Reported tradition. Strabo describes earlier writers placing a consultation of the dead and the journey of Odysseus here.",
+      "casting_time": "10 minutes",
+      "range": "touch",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "instantaneous",
+      "effect": "Ask one question. Only a consenting shade can replay one witnessed minute.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "italia",
+        "family": "read",
+        "target": "shade",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": "prepared offering",
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "refused"
+      }
+    },
+    "hearth_without_image": {
+      "display_name": "Hearth Without Image",
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "italia-living-flame · Ovid 6.291–298",
+        "https://ftp.theoi.com/Text/OvidFasti6.html"
+      ],
+      "flavor": "Reported tradition. Ovid associates Vesta with living flame and corrects his former belief that an image of the goddess stood beneath the temple dome.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "60 min",
+      "effect": "Prevent mundane extinguishing of a single flame.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "italia",
+        "family": "ward",
+        "target": "flame",
+        "range_ft": 5,
+        "minutes": 60,
+        "concentration": false,
+        "material": null,
+        "operation": "prevent",
+        "magnitude": 1,
+        "counter": "smothered"
+      }
+    },
+    "bolt_from_below": {
+      "display_name": "Bolt from Below",
+      "is_new": true,
+      "level": 3,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History II, thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "Pliny reports an Etruscan distinction for bolts rising from below. Use as an attributed warning with directional counterplay. Local evidence supplies setting only. The motif travels as a story.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "A ten-foot radius erupts for 6d6 lightning, Dexterity halves.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "italia",
+        "family": "harm",
+        "target": "ground",
+        "range_ft": 60,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "lightning",
+        "magnitude": 10,
+        "counter": "airborne"
+      }
+    },
+    "witness_of_clay": {
+      "display_name": "Witness of Clay",
+      "is_new": true,
+      "level": 3,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "iudaea-sealed-deed · Book of Jeremiah 32.10–14",
+        "https://www.biblegateway.com/passage/?search=Jeremiah+32%3A10-14&version=NASB"
+      ],
+      "flavor": "Reported tradition. The narrative describes witnesses, sealed and open copies of a purchase deed and instructions to preserve them in a vessel.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Compare the caster’s own seal with its earlier impression.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "iudaea",
+        "family": "read",
+        "target": "deed",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "missing"
+      }
+    },
+    "salt_of_the_new_bowl": {
+      "display_name": "Salt of the New Bowl",
+      "is_new": true,
+      "level": 5,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "2 Kings 2.19–22",
+        "https://www.sefaria.org/II_Kings.2.19"
+      ],
+      "flavor": "Jericho, a narrative of Elisha and the spring. A miracle in this tradition, no general ritual or practical water treatment. Local evidence supplies setting only. The motif travels as a story.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Cleanse a single fictional contaminated spring. No creature is healed.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "iudaea",
+        "family": "shape",
+        "target": "spring",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "cleanse",
+        "magnitude": 1,
+        "counter": "recontaminated"
+      }
+    },
+    "palm_canopy": {
+      "display_name": "Palm Canopy",
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "iudaea-jericho · Pliny the Elder 5.70",
+        "https://www.attalus.org/translate/pliny_hn5a.html#70"
+      ],
+      "flavor": "Attributed report. Pliny draws attention to the district’s palm groves and springs.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "60 min",
+      "effect": "Shelter up to four travellers from one hour of ordinary sun.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "iudaea",
+        "family": "ward",
+        "target": "travellers",
+        "range_ft": 30,
+        "minutes": 60,
+        "concentration": false,
+        "material": null,
+        "operation": "shelter",
+        "magnitude": 4,
+        "counter": "left_shade"
+      }
+    },
+    "memory_of_the_plaque": {
+      "display_name": "Memory of the Plaque",
+      "is_new": true,
+      "level": 2,
+      "school": "illusion",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "magna_graecia-votive · Votive Plaque (Pinax) with Persephone Making her Bridal Bed 2023.103",
+        "https://www.clevelandart.org/art/2023.103"
+      ],
+      "flavor": "Material evidence. A terracotta plaque showing Persephone making her bridal bed belongs to a Locrian votive series.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Project only the visible carving on one fragment.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "magna_graecia",
+        "family": "veil",
+        "target": "fragment",
+        "range_ft": 5,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "project",
+        "magnitude": 1,
+        "counter": "covered"
+      }
+    },
+    "throat_of_the_strait": {
+      "display_name": "Throat of the Strait",
+      "is_new": true,
+      "level": 9,
+      "school": "conjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "magna_graecia-strait · Strabo 6.2.3",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/6B%2A.html#2.3"
+      ],
+      "flavor": "Attributed report. Strabo identifies Charybdis in the shipping channel near Messene.",
+      "casting_time": "1 action",
+      "range": "120 ft",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Pull exposed swimmers or boats 20 feet on a failed save. The core deals 6d8.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "magna_graecia",
+        "family": "bind",
+        "target": "water",
+        "range_ft": 120,
+        "minutes": 1,
+        "concentration": true,
+        "material": "sounding weight",
+        "operation": "vortex",
+        "magnitude": 20,
+        "counter": "secured"
+      }
+    },
+    "numbing_contact": {
+      "display_name": "Numbing Contact",
+      "is_new": true,
+      "level": 4,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "magna_graecia-torpedo-shock · Pliny the Elder 9, chapter 67",
+        "https://plinys.org/book-9/chapter-67/"
+      ],
+      "flavor": "Attributed report. Pliny describes a torpedo concealed in mud that shocks passing fish before seizing them.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 round",
+      "effect": "One wet contact forces a Constitution save or stuns for a round.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "magna_graecia",
+        "family": "harm",
+        "target": "conductor",
+        "range_ft": 5,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "stun",
+        "magnitude": 1,
+        "counter": "dry",
+        "rounds": 1
+      }
+    },
+    "strength_from_contact": {
+      "display_name": "Strength from Contact",
+      "is_new": true,
+      "level": 8,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "mauretania_tingitana-garden · Pliny the Elder 5.3",
+        "https://www.attalus.org/translate/pliny_hn5a.html#3"
+      ],
+      "flavor": "Reported tradition. Pliny relates the combat of Hercules and Antaeus and the garden of the Hesperides at Lixus, comparing a winding waterway to the guardian serpent.",
+      "casting_time": "1 action",
+      "range": "0 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Gain up to 20 temporary HP while touching bare earth.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "mauretania_tingitana",
+        "family": "ward",
+        "target": "caster",
+        "range_ft": 0,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "buffer",
+        "magnitude": 20,
+        "counter": "lifted"
+      }
+    },
+    "shoulders_of_atlas": {
+      "display_name": "Shoulders of Atlas",
+      "is_new": true,
+      "level": 5,
+      "school": "conjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "mauretania_tingitana-atlas-mountain · Pliny the Elder 5, chapter 1",
+        "https://plinys.org/book-5/chapter-1/"
+      ],
+      "flavor": "Reported tradition. Pliny recounts stories of a mountain reaching the heavens, with a rough ocean face and an inland side rich in trees and running water. He discusses competing geographical accounts.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Hold a load up to 1,000 pounds while stationary.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "mauretania_tingitana",
+        "family": "bind",
+        "target": "mass",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "support",
+        "magnitude": 1000,
+        "counter": "moved"
+      }
+    },
+    "stones_of_the_fruit": {
+      "display_name": "Stones of the Fruit",
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "mauretania_tingitana-tangier-pits · Michel Ponsich Oil and the Olive in Tingitania, discussion of the necropolis near Tangier, PDF p. 38",
+        "https://www.internationaloliveoil.org/?download_publication=17265#page=38"
+      ],
+      "flavor": "Material evidence. Ponsich reports olive stones placed in a grave near Tangier and interprets them as an offering.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Distinguish aligned stones from scattered ones without judging intent.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "mauretania_tingitana",
+        "family": "read",
+        "target": "stones",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "disturbed"
+      }
+    },
+    "brick_of_the_moon_house": {
+      "display_name": "Brick of the Moon House",
+      "is_new": true,
+      "level": 4,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "mesopotamia_rome-harran-brick · Nabonidus Nabonidus 51, Q005448, lines 1–3",
+        "https://oracc.museum.upenn.edu/ribo/babylon7/Q005448/"
+      ],
+      "flavor": "Material evidence. Nabonidus credits himself with building Ehulhul, the temple of Sîn in Harran. The brick inscription also names Ningal, Nusku and Sadarnunna.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Restore ten feet of wall using its matching fragments.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "mesopotamia_rome",
+        "family": "shape",
+        "target": "wall",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "repair",
+        "magnitude": 10,
+        "counter": "missing"
+      }
+    },
+    "disputing_tables": {
+      "display_name": "Disputing Tables",
+      "is_new": true,
+      "level": 5,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "mesopotamia_rome-scholars · Strabo 16.1.6",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/16A%2A.html#1.6"
+      ],
+      "flavor": "Attributed report. Strabo describes scholars interested in astronomy at Babylon and disagreement about casting nativities.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Identify the first divergence between two public forecasts.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "mesopotamia_rome",
+        "family": "read",
+        "target": "forecasts",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 2,
+        "counter": "missing"
+      }
+    },
+    "ripple_call": {
+      "display_name": "Ripple Call",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "mesopotamia_rome-chabura-feeding · Pliny the Elder 32, chapter 7",
+        "https://plinys.org/book-32/chapter-7/"
+      ],
+      "flavor": "Reported tradition. Pliny includes Chabura in a series of reports about hand-fed fish.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 min",
+      "effect": "Attract up to three habituated fish without commanding them.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "mesopotamia_rome",
+        "family": "signal",
+        "target": "fish",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "attract",
+        "magnitude": 3,
+        "counter": "frightened"
+      }
+    },
+    "appeal_of_the_fugitive": {
+      "display_name": "Appeal of the Fugitive",
+      "is_new": true,
+      "level": 5,
+      "school": "conjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "numidia-lion-appeal · Pliny the Elder 8, chapter 19",
+        "https://plinys.org/book-8/chapter-19/"
+      ],
+      "flavor": "Reported tradition. Pliny passes on a story of a fugitive woman addressing lions encountered on her return from Gaetulia.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 round",
+      "effect": "A listening beast makes a Wisdom save or accepts one round of truce.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "numidia",
+        "family": "bind",
+        "target": "beast",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "truce",
+        "magnitude": 1,
+        "counter": "attacked",
+        "rounds": 1
+      }
+    },
+    "heard_at_cirta": {
+      "display_name": "Heard at Cirta",
+      "is_new": true,
+      "level": 2,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Louvre, BERTRANDY 1987 no. 43",
+        "https://collections.louvre.fr/en/ark%3A/53355/cl010120962"
+      ],
+      "flavor": "A Punic vow to Baal Hammon. The findspot near El Hofra is uncertain. No guarantee of a continuing rite. Local evidence supplies setting only. The motif travels as a story.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Record one public vow without enforcing its terms.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "numidia",
+        "family": "signal",
+        "target": "vow",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "witness",
+        "magnitude": 1,
+        "counter": "coerced"
+      }
+    },
+    "stone_of_succession": {
+      "display_name": "Stone of Succession",
+      "is_new": true,
+      "level": 0,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "numidia-kings · Strabo 17.3.13",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17C%2A.html#3.13"
+      ],
+      "flavor": "Attributed report. Strabo associates inland Cirta with Masinissa and his successors and describes building and settlement under Micipsa.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Highlight the order of up to six visible royal names.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "numidia",
+        "family": "read",
+        "target": "names",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 6,
+        "counter": "covered"
+      }
+    },
+    "hall_of_three_invocations": {
+      "display_name": "Hall of Three Invocations",
+      "is_new": true,
+      "level": 9,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "parthia_core-susa-hall · Artaxerxes II A2Sa, lines 4–5",
+        "https://www.livius.org/sources/content/achaemenid-royal-inscriptions?level=8.3"
+      ],
+      "flavor": "Material evidence. The royal account credits Ahuramazda, Anahita and Mithra with the reconstruction of the hall and asks for protection.",
+      "casting_time": "1 minute",
+      "range": "touch",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "480 min",
+      "effect": "Three supports independently suppress displacement, fear and 30 structural damage.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "parthia_core",
+        "family": "ward",
+        "target": "hall",
+        "range_ft": 5,
+        "minutes": 480,
+        "concentration": false,
+        "material": "three inscribed tablets",
+        "operation": "hall",
+        "magnitude": 30,
+        "counter": "destroyed"
+      }
+    },
+    "two_names_of_the_sun": {
+      "display_name": "Two Names of the Sun",
+      "is_new": true,
+      "level": 4,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "parthia_core-mithras · Strabo 15.3.13",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15C%2A.html#3.13"
+      ],
+      "flavor": "Attributed report. Strabo interprets a Persian divine name, Mithras, through his own comparison to Helios.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Reveal one shadow inconsistent with the object casting it.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "parthia_core",
+        "family": "read",
+        "target": "illusion",
+        "range_ft": 60,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "dark"
+      }
+    },
+    "winter_halt": {
+      "display_name": "Winter Halt",
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "parthia_core-winter · Strabo 16.1.16",
+        "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0099.tlg001.perseus-eng4/section%3A16.1.16/"
+      ],
+      "flavor": "Attributed report. Strabo describes Ctesiphon as a winter residence of Parthian kings and mentions commerce and crafts as the settlement grew.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Find one sheltered stop along a known route.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "parthia_core",
+        "family": "read",
+        "target": "route",
+        "range_ft": 60,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "unknown"
+      }
+    },
+    "rust_of_the_same_spear": {
+      "display_name": "Rust of the Same Spear",
+      "is_new": true,
+      "level": 5,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History XXXIV §152",
+        "https://www.attalus.org/translate/pliny_hn34b.html"
+      ],
+      "flavor": "Achilles and Telephus. Use the Achilles connection at Leuce as a narrated parallel, not a local healing practice. Local evidence supplies setting only. The motif travels as a story.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "instantaneous",
+      "effect": "Recover at most the remaining loss of one matching weapon wound.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "sarmatia",
+        "family": "heal",
+        "target": "wound",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": "weapon token",
+        "operation": "heal",
+        "magnitude": 1,
+        "counter": "spent"
+      }
+    },
+    "call_of_the_graves": {
+      "display_name": "Call of the Graves",
+      "is_new": true,
+      "level": 4,
+      "school": "abjuration",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "sarmatia-ancestral-graves · Herodotus 4.127",
+        "https://lexundria.com/hdt/4.127/mcly"
+      ],
+      "flavor": "Reported tradition. Herodotus has the Scythian king Idanthyrsos challenge the Persians to threaten ancestral graves if they seek a battle.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 round",
+      "effect": "Give defenders within 30 feet +2 on fear saves while the memorial stands.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "sarmatia",
+        "family": "ward",
+        "target": "memorial",
+        "range_ft": 60,
+        "minutes": 1,
+        "concentration": false,
+        "material": null,
+        "operation": "bonus",
+        "magnitude": 2,
+        "counter": "destroyed",
+        "rounds": 1
+      }
+    },
+    "recumbent_double": {
+      "display_name": "Recumbent Double",
+      "is_new": true,
+      "level": 2,
+      "school": "illusion",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "sarmatia-hare-applique · Maker unknown 65.162.3",
+        "https://www.metmuseum.org/art/collection/search/325726"
+      ],
+      "flavor": "Material evidence. The museum identifies recumbent hares on a gold Scythian appliqué.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "concentration, 1 min",
+      "effect": "Create one stationary decoy that vanishes on touch.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "sarmatia",
+        "family": "veil",
+        "target": "decoy",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "decoy",
+        "magnitude": 1,
+        "counter": "touched"
+      }
+    },
+    "chain_of_the_western_queen": {
+      "display_name": "Chain of the Western Queen",
+      "is_new": true,
+      "level": 9,
+      "school": "evocation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "serica_trade-queen-mother · Han shu, discussed by Donald Harper Han shu 27B-1.1476, discussed by Harper, PDF page 23, note 44",
+        "https://sinologymethods.com/wp-content/uploads/2022/02/Li-Ling-festschrift-Donald-Harper-article.pdf#page=23"
+      ],
+      "flavor": "Attributed report. The Han histories record a movement associated with the Queen Mother of the West in 3 BCE and the circulation of tokens conveying her message.",
+      "casting_time": "1 minute",
+      "range": "touch",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "1440 min",
+      "effect": "Relay 25 words once per willing holder within ten miles per edge.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "serica_trade",
+        "family": "signal",
+        "target": "bearers",
+        "range_ft": 5,
+        "minutes": 1440,
+        "concentration": false,
+        "material": "matching marked tokens",
+        "operation": "relay",
+        "magnitude": 32,
+        "counter": "broken"
+      }
+    },
+    "unbroken_filament": {
+      "display_name": "Unbroken Filament",
+      "is_new": true,
+      "level": 3,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "serica_trade-textiles · Pliny the Elder 6.54",
+        "https://www.attalus.org/translate/pliny_hn6a.html#54"
+      ],
+      "flavor": "Attributed report. Pliny associates the Seres with a luxury textile and gives a distant account of its production.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Trace one continuous thread through a mechanism without revealing its contents.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "serica_trade",
+        "family": "read",
+        "target": "thread",
+        "range_ft": 5,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 1,
+        "counter": "cut"
+      }
+    },
+    "knob_and_swirl": {
+      "display_name": "Knob and Swirl",
+      "is_new": true,
+      "level": 1,
+      "school": "illusion",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "serica_trade-knobs-swirls · Western Han maker unknown 17.51.4",
+        "https://www.metmuseum.org/art/collection/search/61382"
+      ],
+      "flavor": "Material evidence. The Met describes a bronze mirror with knobs and swirls. Later collectors interpreted the design as stars and clouds.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 round",
+      "effect": "Impose disadvantage on one visual check until the target looks away.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "serica_trade",
+        "family": "veil",
+        "target": "viewer",
+        "range_ft": 30,
+        "minutes": 1,
+        "concentration": true,
+        "material": null,
+        "operation": "disadvantage",
+        "magnitude": 1,
+        "counter": "averted",
+        "rounds": 1
+      }
+    },
+    "names_of_mabog": {
+      "display_name": "Names of Mabog",
+      "is_new": true,
+      "level": 1,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "syria-mabog · Pliny the Elder 5.81",
+        "https://www.attalus.org/translate/pliny_hn5b.html#81"
+      ],
+      "flavor": "Attributed report. Pliny records the name Mabog, associates the place with Atargatis and supplies the Greek name Derceto.",
+      "casting_time": "1 action",
+      "range": "30 ft",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "instantaneous",
+      "effect": "Confirm whether two learned names designate the same sacred place.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "syria",
+        "family": "read",
+        "target": "names",
+        "range_ft": 30,
+        "minutes": 0,
+        "concentration": false,
+        "material": null,
+        "operation": "read",
+        "magnitude": 2,
+        "counter": "unknown"
+      }
+    },
+    "lake_of_answering_fins": {
+      "display_name": "Lake of Answering Fins",
+      "is_new": true,
+      "level": 9,
+      "school": "divination",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "syria-fish · Pliny the Elder 32, chapter 8",
+        "https://plinys.org/book-32/chapter-8/"
+      ],
+      "flavor": "Attributed report. Pliny describes gold-adorned fish in a lake he associates with Venus. Temple attendants call them close and touch them.",
+      "casting_time": "1 action",
+      "range": "60 ft",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "concentration, 60 min",
+      "effect": "Borrow one willing fish’s senses until the next turn, losing your own.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "syria",
+        "family": "read",
+        "target": "fish",
+        "range_ft": 60,
+        "minutes": 60,
+        "concentration": true,
+        "material": "gold-colored ring",
+        "operation": "fish",
+        "magnitude": 12,
+        "counter": "disconnected"
+      }
+    },
+    "weeping_bark": {
+      "display_name": "Weeping Bark",
+      "is_new": true,
+      "level": 3,
+      "school": "transmutation",
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "syria-myrrh-trees · Pliny the Elder 12, chapter 33",
+        "https://plinys.org/book-12/chapter-33/"
+      ],
+      "flavor": "Attributed report. Pliny places myrrh in several parts of Arabia and notes disagreement over whether myrrh and frankincense trees share forests.",
+      "casting_time": "1 action",
+      "range": "touch",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "60 min",
+      "effect": "Seal up to five feet of cracks. Heat softens the resin.",
+      "effect_status": "regional_cast",
+      "regional": {
+        "region": "syria",
+        "family": "shape",
+        "target": "breach",
+        "range_ft": 5,
+        "minutes": 60,
+        "concentration": false,
+        "material": null,
+        "operation": "repair",
+        "magnitude": 5,
+        "counter": "heat"
+      }
     }
   }
 }

@@ -9,7 +9,17 @@ def context():
 check('current PC HP included in agent context',context)
 
 def story_details():
- n=CampaignModeManager(BASE/'Nile expedition');n.enter_mode();ctx=n.get_turn_context(budget_tokens=12000);expected=['The Missing Scribe','Scribe Petosiris','Local temple','Arrived in Egypt','Recovered the scribe'];absent=[x for x in expected if x not in ctx];assert not absent,f'missing from context: {absent}'
+ n=CampaignModeManager(BASE/'Nile expedition')
+ n.enter_mode()
+ ctx=n.get_turn_context(budget_tokens=12000)
+ expected=['The Missing Scribe','Scribe Petosiris','Local temple','Arrived in Egypt']
+ if expedition_lost(n):
+  assert 'Recovered the scribe' not in ctx, 'Invented rescue after defeat'
+ else:
+  assert n.get_campaign_status()['completed_plot_hooks']==1, 'Reported victory lacks completed scribe hook'
+  expected.append('Recovered the scribe')
+ absent=[x for x in expected if x not in ctx]
+ assert not absent,f'missing from context: {absent}'
 check('manager-written story appears in narrator context',story_details)
 
 def trade():
@@ -56,3 +66,5 @@ def class_aliases():
 check('accepted class aliases preserve class mechanics',class_aliases)
 
 print('FINAL',Counter(r['status'] for r in rows),flush=True);OUT.write_text(json.dumps({'checks':rows,'trace':traces,'metrics':dict(COUNTS)},indent=2,ensure_ascii=False))
+
+if any(r['status']=='FAIL' for r in rows):raise SystemExit(1)

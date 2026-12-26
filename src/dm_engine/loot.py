@@ -70,7 +70,31 @@ class LootGenerator:
         self._loot_tables = json.loads(Path(loot_tables_path).read_text(encoding="utf-8"))
         self._magic_items_data = json.loads(Path(magic_items_path).read_text(encoding="utf-8"))
         self._magic_items = self._magic_items_data["items"]
+        self._special_ids = set()
+        gems = {g for band in self._loot_tables["enemy_loot_by_cr"].values() for g in band["gems"]["table"]}
         for region, theme in self._loot_tables.get("regional_loot_themes", {}).items():
+            for bias, legacy in (("mundane_bias","trade_goods"),("magic_bias","magic_item_ids")):
+                if bias in theme:
+                    if legacy in theme and theme[legacy] != theme[bias]:
+                        raise ValueError(f"Conflicting {bias} in {region}")
+                    theme[legacy] = theme[bias]
+            if "theme_chance" in theme:
+                chance = theme["theme_chance"]
+                imports = set(theme.get("import_ids", []))
+                if (type(chance) not in (int, float) or not 0 <= chance <= 1
+                        or not imports or not imports < set(theme["magic_item_ids"])
+                        or not theme.get("import_route")):
+                    raise ValueError(f"Invalid regional imports in {region}")
+            if set(theme.get("gem_bias", [])) - gems:
+                raise ValueError(f"Unknown gems in {region}")
+            for drop in theme.get("special_drops", []):
+                item = drop["item_id"]
+                if (item in self._special_ids or item not in theme.get("magic_item_ids", [])
+                    or self._magic_items.get(item,{}).get("rarity") not in {"rare","very_rare","legendary"}
+                    or type(drop["chance"]) not in (int,float) or not 0 <= drop["chance"] <= 1
+                    or type(drop["min_cr"]) is not int or not 0 <= drop["min_cr"] <= 30):
+                    raise ValueError(f"Invalid special drop in {region}")
+                self._special_ids.add(item)
             unknown = set(theme.get("magic_item_ids", [])) - self._magic_items.keys()
             if unknown:
                 raise ValueError(f"Unknown magic item IDs in region {region}: {sorted(unknown)}")
@@ -153,7 +177,7 @@ class LootGenerator:
         items_data = self._loot_tables["enemy_loot_by_cr"][cr_band]["items"]
 
         chance_magic = items_data["chance_magic"]
-        rarity_dist = items_data["magic_rarity_distribution"]
+        rarity_dist = items_data.get("magic_rarity_distribution") or self._loot_tables["default_magic_rarity_distribution"]
 
         magic_rng = self._rng.get_stream(f"loot_magic_{stream}")
         roll = magic_rng.random()
@@ -164,15 +188,18 @@ class LootGenerator:
         # Determine rarity
         rarity = self._weighted_choice(magic_rng, rarity_dist)
 
-        rarity, candidates = self._regional_rarity_candidates(rarity, region_id, strict_region)
+        rarity, candidates = self._regional_rarity_candidates(rarity, region_id, strict_region, enemy=True)
         if not candidates:
             return []
 
         # Pick one
-        item_id = magic_rng.choice(candidates)
-        item_data = self._magic_items[item_id]
+        item_id = self._pick_magic(magic_rng, candidates, region_id)
+        return [self._magic_entry(item_id)]
 
-        return [{
+    def _magic_entry(self, item_id):
+        item_data = self._magic_items[item_id]
+        rarity = item_data["rarity"]
+        return {
             "item_id": item_id,
             "display_name": item_data["display_name"],
             "rarity": rarity,
@@ -181,15 +208,15 @@ class LootGenerator:
             "value_cp": item_data["value_cp"],
             "attunement": item_data.get("attunement", False),
             "cursed": item_data.get("cursed", False),
-        }]
+        }
 
-    def _roll_gems(self, cr: int, stream: str) -> list[dict[str, Any]]:
+    def _roll_gems(self, cr: int, stream: str, region_id=None) -> list[dict[str, Any]]:
         """Roll gems."""
         cr_band = self._roll_cr_band(cr)
         gems_data = self._loot_tables["enemy_loot_by_cr"][cr_band]["gems"]
 
         chance_gems = gems_data["chance"]
-        gem_table = gems_data["table"]
+        gem_table = (self._get_region_theme(region_id) or {}).get("gem_bias") or gems_data["table"]
 
         gem_rng = self._rng.get_stream(f"loot_gems_{stream}")
         roll = gem_rng.random()
@@ -226,7 +253,7 @@ class LootGenerator:
         Legacy custom loot tables without explicit IDs keep keyword matching.
         """
         candidates = [item_id for item_id, data in self._magic_items.items()
-                      if data["rarity"] == rarity]
+                      if data["rarity"] == rarity and not data.get("workshop")]
         theme = self._get_region_theme(region_id) if region_id else None
         if not theme:
             return candidates
@@ -238,20 +265,34 @@ class LootGenerator:
         return regional if strict_region else regional or candidates
 
     def _regional_rarity_candidates(self, rarity: str, region_id: str | None,
-                                  strict_region: bool) -> tuple[str,list[str]]:
-        candidates = self._magic_candidates(rarity, region_id, strict_region=strict_region)
-        if candidates or not strict_region:
-            return rarity, candidates
-        # Preserve the rolled rarity as a ceiling, never import an unrelated
-        # global artifact or upgrade a common roll to legendary.
+                                  strict_region: bool, *, enemy=False) -> tuple[str,list[str]]:
         order = ["common","uncommon","rare","very_rare","legendary"]
         if rarity not in order:
-            return rarity,[]
-        for lower in reversed(order[:order.index(rarity)]):
-            candidates = self._magic_candidates(lower,region_id,strict_region=True)
+            return rarity, []
+        theme = self._get_region_theme(region_id) or {}
+        imports = set(theme.get("import_ids", []))
+        if imports:
+            strict_region = True
+        pool = order[:order.index(rarity)+1] if strict_region else [rarity]
+        for tier in reversed(pool):
+            candidates = self._magic_candidates(tier, region_id, strict_region=strict_region)
+            if enemy:
+                candidates = [item for item in candidates if item not in self._special_ids]
+            if imports and not (imports.intersection(candidates) and set(candidates) - imports):
+                continue
             if candidates:
-                return lower,candidates
-        return rarity,[]
+                return tier, candidates
+        return rarity, []
+
+    def _pick_magic(self, rng, candidates, region_id):
+        theme = self._get_region_theme(region_id) or {}
+        if "theme_chance" in theme:
+            imports = set(theme["import_ids"])
+            local = rng.random() < theme["theme_chance"]
+            candidates = [item for item in candidates if (item not in imports) == local]
+            if not candidates:
+                raise ValueError("No eligible item in the selected regional pool")
+        return rng.choice(candidates)
 
     def _matches_theme(self, item_id: str, theme: str) -> bool:
         """Check if item matches regional theme (keyword match on item_id or display_name)."""
@@ -295,7 +336,12 @@ class LootGenerator:
         coins = self._roll_coins(cr, stream)
         items = self._roll_mundane_items(cr, stream, region_id)
         magic_items = self._roll_magic_item(cr, region_id, stream, strict_region=strict_region)
-        gems = self._roll_gems(cr, stream)
+        gems = self._roll_gems(cr, stream, region_id)
+        for drop in (self._get_region_theme(region_id) or {}).get("special_drops", []):
+            if cr >= drop["min_cr"]:
+                item = drop["item_id"]
+                if self._rng.get_stream(f"loot_special_{stream}_{item}").random() < drop["chance"]:
+                    magic_items.append(self._magic_entry(item))
 
         return LootResult(
             coins=coins,
@@ -379,7 +425,7 @@ class LootGenerator:
                 rarity, candidates = self._regional_rarity_candidates(rarity, region_id, strict_region)
 
             if candidates:
-                item_id = magic_rng.choice(candidates)
+                item_id = self._pick_magic(magic_rng, candidates, region_id)
                 item_data = self._magic_items[item_id]
                 magic_items.append({
                     "item_id": item_id,
@@ -462,7 +508,7 @@ class LootGenerator:
             else:
                 rarity = self._weighted_choice(magic_rng, items_data["magic_rarity_distribution"])
 
-            candidates = [item_id for item_id, item_data in self._magic_items.items() if item_data["rarity"] == rarity]
+            candidates = [item_id for item_id, item_data in self._magic_items.items() if item_data["rarity"] == rarity and not item_data.get("workshop")]
             if candidates:
                 item_id = magic_rng.choice(candidates)
                 item_data = self._magic_items[item_id]

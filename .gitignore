@@ -20,3 +20,7 @@ wheels/
 .env
 .env.*
 .pytest_cache/
+/node_modules/
+/.pliny-decisions/
+
+*.pliny

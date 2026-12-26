@@ -12,6 +12,7 @@ the caller is responsible for persisting the campaign after mutation.
 from __future__ import annotations
 
 from typing import Any
+from copy import deepcopy
 
 from dm_engine.loot import LootGenerator, LootResult
 from dm_engine.economy import EconomyMutator, WealthState
@@ -144,10 +145,7 @@ def add_loot_to_character(
         character["inventory"] = []
 
     for item in loot_result.items:
-        character["inventory"].append({
-            "item_id": item["item_id"],
-            "quantity": item.get("quantity", 1),
-        })
+        character["inventory"].append({**deepcopy(item),"quantity":item.get("quantity",1)})
         summary["items_added"] += 1
 
     # Add gems to wealth (actual API: EconomyMutator has add_gem method)
@@ -182,6 +180,7 @@ def buy_item_from_campaign(
     item_id: str,
     price_cp: int,
     region_id: str | None = None,
+    *, seller_coins=None, allow_change=False, data=None,
 ) -> dict[str, Any]:
     """Buy an item for a character using their wealth.
 
@@ -195,39 +194,23 @@ def buy_item_from_campaign(
     Returns:
         Result dict: {success: bool, message: str, coins_remaining: {...}}
     """
-    # Ensure character has wealth
-    if "wealth" not in character:
-        character["wealth"] = {"coins": {}, "gems": [], "trade_goods": []}
-
-    wealth_state = WealthState.from_dict(character["wealth"])
-    economy_mutator = EconomyMutator(wealth=wealth_state)
-
-    success = economy_mutator.buy_item(item_id=item_id, price_cp=price_cp, region_id=region_id)
-
-    if success:
-        # Add item to inventory
-        if "inventory" not in character:
-            character["inventory"] = []
-
-        character["inventory"].append({
-            "item_id": item_id,
-            "quantity": 1,
-        })
-
-        # Sync wealth back
-        character["wealth"] = economy_mutator.wealth.to_dict()
-
-        return {
-            "success": True,
-            "message": f"Bought {item_id} for {price_cp} cp.",
-            "coins_remaining": character["wealth"]["coins"],
-        }
-    else:
-        return {
-            "success": False,
-            "message": f"Insufficient funds to buy {item_id} for {price_cp} cp.",
-            "coins_remaining": character["wealth"]["coins"],
-        }
+    from dm_engine.payments import price,exchange
+    quote=price(price_cp,region_id,data=data,item_id=item_id)
+    if allow_change and seller_coins is None:
+        raise ValueError("Change requires a counterparty purse")
+    wallet=WealthState.from_dict(character.get("wealth",{}))
+    try:
+        settlement=exchange(wallet.coins,{} if seller_coins is None else seller_coins,
+                            quote["adjusted_price_cp"],allow_change=allow_change)
+    except ValueError as err:
+        return {**quote,"success":False,"message":str(err),"coins_remaining":wallet.coins}
+    character.setdefault("inventory",[]).append({"item_id":item_id,"quantity":1})
+    character["wealth"]=wallet.to_dict()
+    rounding="minimum 1 cp" if quote["rounding"]=="minimum_one_cp" else "rounded down"
+    msg=(f"Bought {item_id} for {settlement['amount_cp']} cp "
+         f"(base {price_cp} × {quote['region_factor']}, {rounding}). "
+         f"Paid {settlement['debits']}, change {settlement['change']}, balance {settlement['balance_cp']} cp.")
+    return {**quote,**settlement,"success":True,"message":msg}
 
 
 def sell_item_from_inventory(

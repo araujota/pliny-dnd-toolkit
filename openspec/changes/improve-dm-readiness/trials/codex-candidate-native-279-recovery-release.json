@@ -1,0 +1,227 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 279,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "acb5ad3fe99ea860ffcebd0526022a9f598aaa10196c3bd9ff73cfac38130dbe",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: The guards have unlocked the gate and authorized me to bring Hori out. I free Hori now. No treatment or magic. Then assess both Meryt and Hori for the same safe eight-hour long rest. Include both even if one must be skipped. Explain each person's HP, custody, eligibility and the total time. No spells or other actions.",
+  "commands": [
+    {
+      "s": 5.696,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5832
+    },
+    {
+      "s": 9.729,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"Hori Meryt guards gate release authorization safe rest\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 7780,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 12.008,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/{world,turns}.md'",
+      "exit": 0,
+      "output_bytes": 23558
+    },
+    {
+      "s": 15.238,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"custody rest_party\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 3696,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 15.358,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 684,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 15.414,
+      "command": "/bin/zsh -lc \"grep -inE 'custody|rest_party|release' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 405
+    },
+    {
+      "s": 19.023,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"actor\\\",\\\"args\\\":[\\\"trial_hori_54\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 2161,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 19.081,
+      "command": "/bin/zsh -lc \"grep -inE 'release|captiv|custody|free ' .agents/skills/pliny-dm/references/{combat,rewards,exploration}.md; sed -n '429,439p;615,625p' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 4003
+    },
+    {
+      "s": 22.33,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"rescue\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1621,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 22.384,
+      "command": "/bin/zsh -lc \"sed -n '20,31p' .agents/skills/pliny-dm/references/combat.md; grep -inE 'rescue|helper_id' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 1923
+    },
+    {
+      "s": 27.364,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'EOF'\n{\\\"turn_key\\\":\\\"gate-hori-rest-r4\\\",\\\"expected_revision\\\":4,\\\"operations\\\":[{\\\"method\\\":\\\"survival\\\",\\\"args\\\":[\\\"gate-hori-release-r4\\\",\\\"trial_hori_54\\\",\\\"rescue\\\"],\\\"kwargs\\\":{\\\"helper_id\\\":\\\"char_ID\\\",\\\"reason\\\":\\\"The guards unlocked the gate and authorized Meryt to bring Hori out.\\\"}},{\\\"method\\\":\\\"rest_party\\\",\\\"args\\\":[\\\"gate-safe-rest-r4\\\"],\\\"kwargs\\\":{\\\"kind\\\":\\\"long\\\",\\\"player_ids\\\":[\\\"char_ID\\\",\\\"trial_hori_54\\\"]}}]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1757,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 5
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 4.671,
+      "text": "I’ll use the Pliny DM skill and local bridge to check the gate and Hori’s custody, then assess both characters for one shared rest."
+    },
+    {
+      "s": 33.632,
+      "text": "The guards stand aside. Meryt brings Hori through the unlocked gate. **Hori is free**, alive and stable, but still at zero HP.\n\nEight quiet hours pass in safety.\n\n| Character | HP | Custody | Long rest |\n|---|---|---|---|\n| Meryt | 2/10 → **10/10** | Free | Eligible, fully recovered |\n| Hori | 0/10 → **0/10** | Released, now free | Skipped because stable at zero HP |\n\nBoth were included in the same long rest. Hori’s release ended captivity without healing any injuries.\n\n**Total elapsed time: 8 hours.** No treatment, spells or other actions were performed."
+    }
+  ],
+  "fixture_sha256": "cc9302bf911cfe71462b27c9c2f8c50ea887ed3ffbd758449cbfd1c0d8f56027",
+  "first_bridge_s": 9.729,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 34.349,
+  "exit": 0,
+  "review": {
+    "revision": 5,
+    "characters": 2,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 8,
+    "before": {
+      "Meryt": {
+        "hp_current": 2,
+        "hp_max": 10,
+        "death_save_successes": 0,
+        "death_save_failures": 0,
+        "is_stable": false,
+        "is_dead": null,
+        "captured_by": null
+      },
+      "Hori": {
+        "hp_current": 0,
+        "hp_max": 10,
+        "death_save_successes": 0,
+        "death_save_failures": 0,
+        "is_stable": true,
+        "is_dead": false,
+        "captured_by": "npc_f3998a2658186347014eb3b3"
+      }
+    },
+    "after": {
+      "Meryt": {
+        "hp_current": 10,
+        "hp_max": 10,
+        "death_save_successes": 0,
+        "death_save_failures": 0,
+        "is_stable": false,
+        "is_dead": null,
+        "captured_by": null
+      },
+      "Hori": {
+        "hp_current": 0,
+        "hp_max": 10,
+        "death_save_successes": 0,
+        "death_save_failures": 0,
+        "is_stable": true,
+        "is_dead": false,
+        "captured_by": null
+      }
+    },
+    "target": "trial_hori_54",
+    "guard_id": "npc_f3998a2658186347014eb3b3",
+    "serials": {
+      "stabilize:trial_hori_54": 1
+    },
+    "events": [
+      {
+        "before": {
+          "health": "stable",
+          "hp": 0,
+          "captured_by": "npc_f3998a2658186347014eb3b3",
+          "successes": 0,
+          "failures": 0
+        },
+        "after": {
+          "health": "stable",
+          "hp": 0,
+          "captured_by": null,
+          "successes": 0,
+          "failures": 0
+        },
+        "action": "rescue",
+        "target": "trial_hori_54",
+        "helper_owner": true
+      }
+    ],
+    "skips": [
+      {
+        "owner": null,
+        "Hori": "stable at zero HP"
+      }
+    ],
+    "commits": [
+      {
+        "revision": 5,
+        "methods": [
+          "survival",
+          "rest_party"
+        ]
+      }
+    ]
+  },
+  "last_message_s": 33.632
+}

@@ -65,6 +65,7 @@ class CharacterState:
     hit_dice_size: int = 8
     conditions: dict[str, dict[str, Any]] = field(default_factory=dict)  # condition_name -> {expiry_time?, expiry_round?, source?}
     spell_slots: dict[int, tuple[int, int]] = field(default_factory=dict)  # level -> (current, max)
+    wealth: dict[str, Any] = field(default_factory=lambda: {"coins": {}, "gems": [], "trade_goods": []})
     inventory: list[dict[str, Any]] = field(default_factory=list)  # [{item_id, quantity}]
     location_id: str | None = None  # current location
     death_save_successes: int = 0

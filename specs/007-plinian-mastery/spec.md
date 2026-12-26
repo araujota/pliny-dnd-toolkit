@@ -1,0 +1,2 @@
+# Plinian progression through twenty
+Every PC path shall progress through twenty with visible decisions, class development and a concrete rule for each subclass milestone. Preserve existing saves and names, support retroactive choices, close blank top spell tiers and give Moon forms an elemental function. Use Pliny table rules, not literal modern class emulation. Bound burst, control, recovery and earning rates. Preserve the ability to defer choices without auto-selecting for a player.

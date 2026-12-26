@@ -7,7 +7,7 @@ import json
 import os
 from copy import deepcopy
 from functools import wraps
-from dm_engine.campaign_repository import CampaignRepository, StateConflict, json_copy
+from dm_engine.campaign_repository import CampaignRepository, StateConflict, json_copy, matches_turn_receipt, same_json
 from pathlib import Path
 from datetime import datetime
 from typing import Optional, Dict, List, Any
@@ -397,7 +397,8 @@ class CampaignModeManager:
         return self._load_campaign(campaign_id)
     
     def _repository(self, campaign_id=None):
-        return CampaignRepository(self.campaigns_dir / f"{campaign_id or self.active_campaign_id}.json")
+        selected = campaign_id or self.active_campaign_id
+        return CampaignRepository(self.campaigns_dir / f"{selected}.json", expected_id=selected)
 
     def _bind(self, campaign, *, baseline=True):
         self.active_campaign=campaign
@@ -409,13 +410,13 @@ class CampaignModeManager:
         if baseline:self._baseline=json_copy(campaign)
 
     def _dirty(self):
-        return self.active_campaign is not None and json_copy(self.active_campaign)!=self._baseline
+        return self.active_campaign is not None and not same_json(json_copy(self.active_campaign), self._baseline)
 
     def _refresh(self):
         if self._in_transaction or not self.active_campaign_id:return
         current=self._repository().read()
         if self._dirty():
-            if current!=self._baseline:raise StateConflict("Campaign changed since local edits; reload first")
+            if not same_json(current, self._baseline):raise StateConflict("Campaign changed since local edits; reload first")
             raise StateConflict("Uncommitted local campaign edits; save_campaign() before reading the next turn")
         self._bind(current)
 
@@ -454,7 +455,9 @@ class CampaignModeManager:
         campaigns = []
         
         for campaign_file in campaign_files:
-            campaign = json.loads(campaign_file.read_text(encoding='utf-8'))
+            campaign = self._repository(campaign_file.stem).listing_record()
+            if campaign.get("retired_transfer"):
+                continue
             campaigns.append({
                 "campaign_id": campaign["campaign_id"],
                 "campaign_name": campaign["campaign_name"],
@@ -467,6 +470,141 @@ class CampaignModeManager:
         
         return campaigns
     
+    @staticmethod
+    def _validate_starting_kit(character, factory):
+        """Check explicit starter choices before projecting actions or adding ammunition."""
+        from dm_engine.character_portability import integer, validate_wealth
+
+        inventory = character["inventory"]
+        equipment = character["equipment"]
+        if not isinstance(inventory, list) or not isinstance(equipment, list):
+            raise ValueError("Starting inventory and equipment must be lists")
+        catalog = set(factory.world.ids("item"))
+        restricted={k for k,v in factory.world._entries("item").items() if v.get("craft_only")}
+        equipped = set()
+        for gear in equipment:
+            if isinstance(gear, dict) and "quantity" in gear:
+                raise ValueError("Put counts in inventory as item_id and quantity, not in equipment")
+            item_id = gear.get("item_id") if isinstance(gear, dict) else gear
+            if not isinstance(item_id, str) or item_id not in catalog or item_id in restricted or item_id in equipped:
+                raise ValueError("Choose distinct catalog equipment IDs")
+            equipped.add(item_id)
+        for item in inventory:
+            if (not isinstance(item, dict) or not isinstance(item.get("item_id"), str)
+                    or item["item_id"] not in catalog or item["item_id"] in restricted or any(k in item for k in ("maker","instance_id","accuracy","reinforced","preparation","perfected"))):
+                raise ValueError("Starting inventory requires catalog IDs and positive quantities")
+            integer(item.get("quantity"), 1, 2**53 - 1, "item quantity")
+        wealth = character["wealth"]
+        if not isinstance(wealth, dict) or set(wealth) - {"coins", "gems", "trade_goods"}:
+            raise ValueError("Use wealth.coins for starting funds, with optional gems and trade_goods")
+        wealth.setdefault("coins", {})
+        validate_wealth(deepcopy(wealth))
+
+    def preview_character(self, build: dict):
+        """Project an isolated build using the same rules as creation."""
+        from copy import copy
+        from dm_engine.player_guide import PATRON_HOOKS
+        from dm_engine.player_spells import assess
+        if not isinstance(build, dict):
+            raise ValueError("Provide a character build object")
+        self._refresh()
+        trial = copy(self)
+        trial._in_transaction = True
+        trial._previewing = True
+        trial._bind(deepcopy(self.active_campaign), baseline=False)
+        row = trial.create_character(**deepcopy(build))
+        factory = trial._factory()
+        actor = factory.player(trial.active_campaign_id, row, trial._region())
+        cfg = factory.build_config(actor.class_id, actor.subclass_id)
+        audit = trial.active_campaign["ability_score_allocation"][row["character_id"]]
+        summary = {k:v for k,v in row.items() if k not in {
+            "character_id","created_date","last_played_date","xp_tracker"}}
+        return json_copy({
+            "campaign_id": self.active_campaign_id, "revision":self.active_campaign["revision"],
+            "rules_version":self.active_campaign["settings"]["rules_version"],
+            "sheet":summary, "allocation":audit, "ac":actor.ac,
+            "proficiency_bonus":actor.proficiency_bonus, "actions":sorted(actor.actions),
+            "training":{k:cfg[k] for k in ("armor_training","shield_training","weapon_style")},
+            "patron_effect":PATRON_HOOKS.get(row.get("patron_id"), "No automatic combat bonus"),
+            "spell_choices":assess(factory,actor.class_id,actor.subclass_id,actor.level,row["spells"]),
+        })
+
+    @campaign_write
+    def confirm_character(self, build: dict, approved_preview: dict):
+        """Commit only the displayed build, after the player has approved it."""
+        if self.preview_character(build) != approved_preview:
+            raise StateConflict("Build, rules or revision changed. Preview and confirm again.")
+        return self.create_character(**build)
+
+    def character_review(self, character_id: str):
+        from dm_engine.player_spells import assess
+        self._refresh()
+        row = self._pc_record(character_id)
+        factory = self._factory()
+        actor = factory.player(self.active_campaign_id, row, self._region())
+        allocator = AbilityScoreAllocator(self.dm_engine_dir / "data/rules/progression.json")
+        expected = allocator.get_racial_bonuses(row["character_race"])
+        audit = self.active_campaign.get("ability_score_allocation", {}).get(character_id)
+        recorded = audit.get("racial_bonuses", {}) if audit else None
+        return {"spells":assess(factory,actor.class_id,actor.subclass_id,actor.level,row.get("spells",[])),
+                "ancestry":{"expected":expected,"recorded":recorded,
+                            "needs_review":recorded != expected}}
+
+    @campaign_write
+    def correct_ancestry(self, character_id: str, *, confirmed: bool, reason: str, undo=False):
+        """Apply or reverse only the difference recorded by the allocation audit."""
+        from dm_engine.actor_factory import modifier
+        self._quiet(outside=True)
+        if confirmed is not True or not isinstance(reason,str) or not reason.strip() or type(undo) is not bool:
+            raise ValueError("Explicit approval and reason required")
+        row = self._pc_record(character_id)
+        if row.get("wild_shape"):raise ValueError("Revert before changing the underlying character")
+        info = self.character_review(character_id)["ancestry"]
+        audit = self.active_campaign.get("ability_score_allocation", {}).get(character_id)
+        if not audit:
+            raise ValueError("Original allocation unavailable. Review imported scores manually.")
+        source = info["recorded"]
+        if undo:
+            if "prior_bonuses" not in audit:
+                raise ValueError("No correction to reverse")
+            target = audit.pop("prior_bonuses")
+        else:
+            if not info["needs_review"]:
+                raise ValueError("Ancestry already reconciled")
+            audit["prior_bonuses"] = source
+            target = info["expected"]
+        before = deepcopy(row["ability_scores"])
+        for attr in before:
+            delta = target.get(attr,0) - source.get(attr,0)
+            row["ability_scores"][attr] += delta
+            audit["final_scores"][attr] += delta
+        audit["racial_bonuses"] = target
+        hp_delta = row["character_level"] * (modifier(row["ability_scores"]["constitution"]) -
+                                              modifier(before["constitution"]))
+        old_max = row["hp_max"]
+        row["hp_max"] = max(1,old_max + hp_delta)
+        if row["hp_current"] > 0:
+            row["hp_current"] = max(1, row["hp_current"] + row["hp_max"] - old_max)
+        return {"character_id":character_id,"reason":reason,"before":before,
+                "after":deepcopy(row["ability_scores"]),"hp_max":row["hp_max"],"undo":undo}
+
+    @campaign_write
+    def correct_spells(self, character_id: str, selections: list, *, reason: str, confirmed: bool):
+        """Replace the complete selection, keeping all resources and prior receipts."""
+        from dm_engine.player_spells import assess
+        self._quiet()
+        if confirmed is not True or not isinstance(reason,str) or not reason.strip():
+            raise ValueError("Player confirmation and a correction reason are required")
+        row = self._pc_record(character_id)
+        factory = self._factory()
+        actor = factory.player(self.active_campaign_id,row,self._region())
+        review = assess(factory,actor.class_id,actor.subclass_id,actor.level,selections,strict=True)
+        before = deepcopy(row.get("spells",[]))
+        row["spells"] = review["known"]
+        return {"character_id":character_id,"reason":reason,"before":before,
+                "after":review["known"],"executable":review["executable"],
+                "spell_slots":deepcopy(row["spell_slots"])}
+
     @campaign_write
     def create_character(self, character_name: str, character_class: str, character_race: str, **kwargs) -> Dict[str, Any]:
         """Create a new character in the active campaign.
@@ -523,7 +661,7 @@ class CampaignModeManager:
         
         # Generate character ID
         from uuid import uuid4
-        character_id = f"char_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid4().hex[:8]}"
+        character_id = "preview" if getattr(self,"_previewing",False) else f"char_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid4().hex[:8]}"
         
         # Set character data
         character["character_id"] = character_id
@@ -576,8 +714,17 @@ class CampaignModeManager:
                 raise ValueError("Unknown or locked character subclass")
             character["character_subclass"]=sub
 
+        if rules_version == DEFAULT_RULES_VERSION and "ability_scores" in kwargs:
+            controls = {"kit_region","patron_id", "character_subclass", "allow_custom_culture", "starting_ammo"}
+            reserved = {"character_id", "created_date", "last_played_date", "class_base_id", "class_display_name"}
+            unknown = set(kwargs) - (set(character) - reserved) - controls
+            if unknown:
+                raise ValueError("Unsupported character fields: " + ", ".join(sorted(unknown)) +
+                                 ". Use patron_id, wealth.coins, inventory for item counts and "
+                                 "ability_scores.base_scores for abilities.")
+
         # Apply supported creation fields, never identity or runtime fields.
-        for key, value in kwargs.items():
+        for key, value in deepcopy(kwargs).items():
             if key in character and key not in {"character_id","character_name","character_class","character_race","created_date","last_played_date"}:
                 character[key] = value
             elif key in character["ability_scores"]:
@@ -596,15 +743,21 @@ class CampaignModeManager:
         
         # Extract allocation data from kwargs
         allocation_data = kwargs.get('ability_scores', {})
+        if not isinstance(allocation_data,dict):
+            raise ValueError("Expected an ability score allocation object with ability_scores.method and ability_scores.base_scores")
         method = allocation_data.get('method')
         base_scores = allocation_data.get('base_scores', {})
         
         if method not in ('point_buy', 'standard_array'):
             raise ValueError(
                 f"Invalid allocation method '{method}'. "
-                f"Must be 'point_buy' or 'standard_array'."
+                f"Use ability_scores.method 'point_buy' or 'standard_array' alongside ability_scores.base_scores."
             )
         
+        if (not isinstance(base_scores,dict) or set(base_scores) != {
+                "strength","dexterity","constitution","intelligence","wisdom","charisma"}
+                or any(type(score) is not int for score in base_scores.values())):
+            raise ValueError("Allocate integer scores to all six named abilities in ability_scores.base_scores using strength, dexterity, constitution, intelligence, wisdom and charisma")
         # Validate allocation
         allocator = AbilityScoreAllocator(self.dm_engine_dir / "data" / "rules" / "progression.json")
         
@@ -636,17 +789,26 @@ class CampaignModeManager:
         if rules_version == DEFAULT_RULES_VERSION and (self.dm_engine_dir / "data/rules/npc_generation.json").exists():
             from dm_engine.actor_factory import ActorFactory
             factory=ActorFactory(self.dm_engine_dir / "data")
+            if "kit_region" in kwargs:
+                from dm_engine.workshops import local_kit
+                if "equipment" in kwargs or not isinstance(kwargs["kit_region"],str) or kwargs["kit_region"] not in factory.generation["regions"]:
+                    raise ValueError("Choose a known kit_region or explicit equipment")
+                character["equipment"]=local_kit(factory,kwargs["kit_region"],character_class.lower(),character.get("character_subclass"))
+            self._validate_starting_kit(character, factory)
             # Materialize canonical HP and slots at creation (not first encounter).
             for gear in character.get("equipment",[]):
                 iid=gear if isinstance(gear,str) else gear.get("item_id") if isinstance(gear,dict) else None
                 if iid in factory.world.ids("item") and not any(i.get("item_id")==iid for i in character["inventory"]):
                     character["inventory"].append({"item_id":iid,"quantity":1})
             actor=factory.player(self.active_campaign_id,character,self.active_campaign["game_state"].get("current_region") or self.active_campaign["settings"]["starting_region"])
+            from dm_engine.player_spells import assess
+            review = assess(factory,actor.class_id,actor.subclass_id,actor.level,character["spells"],strict=True)
+            character["spells"] = review["known"]
             # A new explicitly equipped bow/sling needs starter ammunition.
             # Match named NPC starting stock; never grant ammo on reload/import,
             # and respect an explicitly supplied quantity or opted-out loadout.
             starting_ammo=kwargs.get("starting_ammo",True)
-            if type(starting_ammo) is not bool:raise ValueError("starting_ammo must be boolean")
+            if type(starting_ammo) is not bool:raise ValueError("starting_ammo must be boolean. Supply a specific count in inventory using item_id and quantity")
             if starting_ammo:
                 for ammo in sorted({a["ammo_item_id"] for a in actor.actions.values() if a.get("ammo_item_id")}):
                     if not any(i.get("item_id")==ammo for i in character["inventory"]):
@@ -731,6 +893,8 @@ class CampaignModeManager:
                                          allow_custom_culture=allow_custom_culture))
         cid = row["character_id"]
         characters = self.active_campaign["characters"]
+        from dm_engine.workshops import register_import
+        register_import(self.active_campaign["game_state"],self.get_world_catalog(),row)
         characters["roster"].append(row)
         if make_active or characters.get("active_character_id") is None:
             characters["active_character_id"] = cid
@@ -1012,6 +1176,18 @@ class CampaignModeManager:
         gt = self.active_campaign["game_state"].setdefault(
             "game_time", {"day_of_week": None, "hour": None, "season": None}
         )
+        if type(gt.get("hour")) is int:
+            from dm_engine.routes import DAYS, advance
+            from dm_engine.wild_shape import tick
+            delta = (hour or gt["hour"]) - gt["hour"]
+            if day_of_week and gt.get("day_of_week"):
+                delta += (DAYS.index(day_of_week) - DAYS.index(gt["day_of_week"])) * 24
+                elapsed = delta % 168
+            else:
+                # With no weekday pair, only the next occurrence of the hour is known.
+                elapsed = delta % 24
+            tick(self.active_campaign,elapsed*600)
+            advance(self.active_campaign["game_state"],elapsed)
         if day_of_week is not None:
             gt["day_of_week"] = day_of_week
         if hour is not None:
@@ -1044,7 +1220,7 @@ class CampaignModeManager:
     def get_turn_context(self,
                          region_id: str | None = None,
                          narrative_history: list[dict] | None = None,
-                         budget_tokens: int = 4000) -> str:
+                         budget_tokens: int = 4000, query: str = "") -> str:
         """Assemble the deterministic context snapshot for the current turn.
 
         Pulls game_time, world_flags, character state, and region from the
@@ -1111,6 +1287,11 @@ class CampaignModeManager:
             if self.active_campaign["settings"].get("rules_version",DEFAULT_RULES_VERSION)==DEFAULT_RULES_VERSION and (self.dm_engine_dir/"data/rules/npc_generation.json").exists():
                 try:
                     a=self._factory().player(self.active_campaign_id,self.active_character,region_id)
+                    if a.profile.get("wild_shape"):
+                        character_state.update(equipment=[],spells=[],ability_scores=a.ability_scores.to_dict())
+                    if a.profile.get("spell_conflicts"):
+                        character_state["spells"] = a.known_spells
+                        character_state["mechanical_status"] = "Disputed spells withheld. Read character_review before correction."
                     character_state.update(hp_current=a.hp_current,hp_max=a.hp_max,ac=a.ac,temp_hp=a.temp_hp,spell_slots={str(k):list(v) for k,v in a.spell_slots.items()},hit_dice_current=a.hit_dice_current,hit_dice_max=a.hit_dice_max)
                 except ValueError as error:character_state["mechanical_status"]=str(error)
 
@@ -1138,6 +1319,13 @@ class CampaignModeManager:
         # Season
         season = gt.get("season")
 
+        from dm_engine.campaign_recall import recall
+        highlights = recall(self.active_campaign, query, limit=3)
+        from dm_engine.custody import local_stashes
+        stashes = local_stashes(self.active_campaign["game_state"], self._region())
+        if stashes:
+            highlights["local_stashes"] = stashes[:5]
+            highlights["more_stashes"] = len(stashes) > 5
         assembled = _assemble(
             region_id=region_id,
             game_time=game_time_obj,
@@ -1150,7 +1338,15 @@ class CampaignModeManager:
             era_id=self.active_campaign["settings"].get("era"),
             starting_date=self.active_campaign["settings"].get("starting_date"),
             dungeon_context=dungeon_context,
+            recall=highlights,
         )
+        if gt.get("hour") is not None and game_time_obj is None:
+            assembled = f"Hour {gt['hour']} (weekday unknown)\n" + assembled
+        journey = gs.get("journey") or {}
+        scene = journey.get("encounter", {})
+        if scene.get("state") == "pending":
+            assembled = (f"Pending travel encounter {scene['id']}, {journey['remaining']} travel hours left. "
+                         "Read travel_status. Offer a choice before resolve_travel_encounter.\n" + assembled)
         return f"## Campaign state revision {self.active_campaign['revision']} (schema {self.active_campaign['schema_version']})\n" + assembled
 
 
@@ -1177,8 +1373,12 @@ class CampaignModeManager:
         if region_id not in self.get_world_catalog().ids("region"):
             raise ValueError(f"Unknown region: {region_id}")
         if region_id != (self.active_campaign["game_state"].get("current_region") or self.active_campaign["settings"]["starting_region"]):
-            if self.active_campaign["game_state"].get("active_dungeon"):
+            gs=self.active_campaign["game_state"]
+            if gs.get("journey") or any(c["status"]=="active" for c in gs.get("chases",{}).values()):
+                raise ValueError("Finish the active journey or chase before changing region")
+            if gs.get("active_dungeon"):
                 raise ValueError("Exit the dungeon through its entrance before changing region")
+            gs.pop("current_location",None)
             if any(e["state"]["status"] == "active" for e in self.active_campaign["game_state"].get("mechanical_encounters", {}).values()):
                 raise ValueError("Finish or disengage the active encounter before changing region")
         self.active_campaign["game_state"]["current_region"] = region_id
@@ -1300,7 +1500,14 @@ class CampaignModeManager:
         return self._read_dungeon().look()
 
     def generate_named_npc(self, npc_key: str, *, level: int, **build):
-        return self._mechanical_transaction("named", npc_key, level=level, **build)
+        from dm_engine.state import CharacterState
+        row=self._mechanical_transaction("named", npc_key, level=level, **build)
+        return CharacterState.from_dict(row).to_dict()
+
+    def visible_npc(self, actor_id: str):
+        from dm_engine.named_build import visible
+        from dm_engine.state import CharacterState
+        return visible(CharacterState.from_dict(self.get_mechanical_actor(actor_id)))
 
     def get_mechanical_actor(self, actor_id: str):
         self._refresh()
@@ -1321,10 +1528,23 @@ class CampaignModeManager:
             raise ValueError("No active campaign")
         return EncounterDirector(deepcopy(self.active_campaign), self.dm_engine_dir / "data").inspect(encounter_key)
 
+    def use_profile_option(self, encounter_key: str, event_key: str, actor_id: str, kind: str, index: int):
+        return self._mechanical_transaction("profile_option", encounter_key, event_key, actor_id, kind, index)
+
+    def encounter_tactic(self, encounter_key: str, event_key: str, actor_id: str, action: str, *,
+                         reason: str, adjacent_to=None, accessible=False, target_id=None,
+                         destination=None, positions=None, difficult=None, cover=None, surprised=None,
+                         amount=None, damage_type=None, rounds=None, slot_level=None):
+        return self._mechanical_transaction("tactic", encounter_key, event_key, actor_id, action,
+                                            reason=reason, adjacent_to=adjacent_to, accessible=accessible,
+                                            target_id=target_id,destination=destination,positions=positions,
+                                            difficult=difficult,cover=cover,surprised=surprised,
+                                            amount=amount,damage_type=damage_type,rounds=rounds,slot_level=slot_level)
+
     def resolve_combat_action(self, encounter_key: str, action_key: str, actor_id: str,
-                              target_id: str, action_id: str, *, distance_ft: int):
+                              target_id: str, action_id: str, *, distance_ft: int, nonlethal: bool=False):
         return self._mechanical_transaction("action", encounter_key, action_key, actor_id,
-                                            target_id, action_id, distance_ft=distance_ft)
+                                            target_id, action_id, distance_ft=distance_ft, nonlethal=nonlethal)
 
     def advance_combat_turn(self, encounter_key: str, turn_key: str, *, actor_id: str, round_no: int):
         return self._mechanical_transaction("advance", encounter_key, turn_key,
@@ -1367,10 +1587,222 @@ class CampaignModeManager:
     def start_dungeon_encounter(self, dungeon_key: str, room: int, **options):
         return self._mechanical_transaction("dungeon_encounter", dungeon_key, room, **options)
 
-    _TURN_METHODS = frozenset({"create_character","import_character","depart_character","set_active_character","add_session","add_plot_hook","complete_plot_hook",
+    @campaign_write
+    def recover_relic(self,instance_id,*,character_id=None):
+        """Buy an identified secondhand relic from the current workshop."""
+        from dm_engine.loot_integration import buy_item_from_campaign
+        self._quiet(outside=True)
+        row=self._pc_record(character_id)
+        if row.get("captured_by") or row.get("wild_shape") or row["hp_current"]<=0:
+            raise ValueError("Unavailable buyer")
+        if self.active_campaign["game_state"].get("journey"):raise ValueError("Finish travel before workshop use")
+        lots=self.active_campaign["game_state"].get("resale",{}).get(self._region(),{})
+        if instance_id not in lots:raise ValueError("No such local resale")
+        item=lots[instance_id]
+        result=buy_item_from_campaign(self.active_campaign,row,item["item_id"],item["value_cp"],self._region(),data=self.dm_engine_dir/"data")
+        if not result["success"]:raise ValueError(result["message"])
+        item.setdefault("history",[]).append(row["character_id"])
+        row["inventory"][-1]=lots.pop(instance_id)
+        return dict(result,instance_id=instance_id,charges=item["charges"])
+
+    @campaign_write
+    def use_draught(self,event_key,character_id,item_id):
+        from dm_engine.workshops import drink
+        return drink(self,event_key,character_id,item_id)
+
+    def class_options(self,character_id,*,view="all",technique=None):
+        from dm_engine.class_systems import options
+        from dm_engine.encounter_director import EncounterDirector
+        self._refresh()
+        result=options(EncounterDirector(deepcopy(self.active_campaign),self.dm_engine_dir/"data"),character_id)
+        if view not in ("all","decisions","ready"):
+            raise ValueError("Choose all, decisions or ready")
+        if technique is not None:
+            if view!="all" or not isinstance(technique,str) or technique not in result["techniques"]:
+                raise ValueError("Choose an unlocked technique with view all")
+            result["techniques"]={technique:result["techniques"][technique]}
+            result["milestones"]=[x for x in result["milestones"] if x.get("technique")==technique]
+        elif view=="decisions":
+            return {k:result[k] for k in ("character_id","training","decisions","styles") if k in result}
+        elif view=="ready":
+            result.pop("milestones",None)
+            result["techniques"]={name:r["action"] for name,r in result["techniques"].items() if not r["blocks"]}
+        return result
+
+    @campaign_write
+    def use_class_feature(self,event_key,character_id,technique,*,target_id=None,encounter_key=None,distance_ft=0,choice=None):
+        from dm_engine.class_systems import use
+        from dm_engine.encounter_director import EncounterDirector
+        return use(EncounterDirector(self.active_campaign,self.dm_engine_dir/"data"),event_key,character_id,technique,target_id=target_id,encounter_key=encounter_key,distance_ft=distance_ft,choice=choice)
+
+    def regional_workshop(self,character_id=None,*,region_id=None):
+        from dm_engine.workshops import market
+        self._refresh()
+        return market(self,character_id,region_id)
+
+    @campaign_write
+    def craft_item(self,event_key,character_id,recipe,*,target_id=None,skill="arcana"):
+        from dm_engine.workshops import craft
+        return craft(self,event_key,character_id,recipe,target_id,skill)
+
+    def regional_magic(self, caster_id):
+        from dm_engine.regional_magic import status
+        from dm_engine.encounter_director import EncounterDirector
+        self._refresh()
+        return status(EncounterDirector(self.active_campaign, self.dm_engine_dir/"data"), caster_id)
+
+    @campaign_write
+    def cast_regional_spell(self, event_key, caster_id, spell_id, scene, *, encounter_key=None):
+        from dm_engine.regional_magic import cast
+        from dm_engine.encounter_director import EncounterDirector
+        return cast(EncounterDirector(self.active_campaign, self.dm_engine_dir/"data"),
+                    event_key, caster_id, spell_id, scene, encounter_key)
+
+    @campaign_write
+    def use_regional_effect(self, event_key, cast_id, action, scene):
+        from dm_engine.regional_magic import use
+        from dm_engine.encounter_director import EncounterDirector
+        return use(EncounterDirector(self.active_campaign, self.dm_engine_dir/"data"),
+                   event_key, cast_id, action, scene)
+
+    @campaign_write
+    def adjudicate_effect(self, event_key: str, target_id: str, effect: str, *, source: str,
+                          reason: str, encounter_key=None, amount=None, damage_type=None,
+                          slot_level=None, condition=None, rounds=None, source_actor_id=None):
+        from dm_engine.actor_effects import adjudicate
+        from dm_engine.encounter_director import EncounterDirector
+        director = EncounterDirector(self.active_campaign,self.dm_engine_dir/"data")
+        return adjudicate(director,event_key,target_id,effect,source=source,reason=reason,
+                          encounter_key=encounter_key,amount=amount,damage_type=damage_type,
+                          slot_level=slot_level,condition=condition,rounds=rounds,source_actor_id=source_actor_id)
+
+    def wild_shape_forms(self, character_id: str, *, include_excluded=False, min_cr=0, max_cr=None, movement=None):
+        from dm_engine.wild_shape import forms
+        self._refresh()
+        row = self._pc_record(character_id)
+        factory = self._factory()
+        actor = factory.player(self.active_campaign_id,row,self._region())
+        return forms(factory,actor,row,self._region(),include_excluded=include_excluded,min_cr=min_cr,max_cr=max_cr,movement=movement)
+
+    @campaign_write
+    def wild_shape(self, event_key: str, character_id: str, creature_id: str, *, encounter_key=None, aspect=None):
+        from dm_engine.wild_shape import transform
+        from dm_engine.encounter_director import EncounterDirector
+        if not isinstance(creature_id,str) or not creature_id:
+            raise ValueError("Specify an eligible creature ID")
+        return transform(EncounterDirector(self.active_campaign,self.dm_engine_dir/"data"),
+                         event_key,character_id,creature_id,encounter_key,aspect)
+
+    @campaign_write
+    def revert_shape(self, event_key: str, character_id: str, *, encounter_key=None):
+        from dm_engine.wild_shape import transform
+        from dm_engine.encounter_director import EncounterDirector
+        return transform(EncounterDirector(self.active_campaign,self.dm_engine_dir/"data"),
+                         event_key,character_id,None,encounter_key)
+
+    @campaign_write
+    def survival(self, event_key: str, target_id: str, action: str, *, reason: str,
+                 helper_id=None, encounter_key=None, amount=None, captor_id=None):
+        from dm_engine.survival import resolve
+        from dm_engine.encounter_director import EncounterDirector
+        director = EncounterDirector(self.active_campaign,self.dm_engine_dir/"data")
+        return resolve(director,event_key,target_id,action,reason=reason,helper_id=helper_id,
+                       encounter_key=encounter_key,amount=amount,captor_id=captor_id)
+
+    @campaign_write
+    def resolve_check(self, check_key: str, actor_ids: list, ability: str, *, reason: str, dc=None,
+                      skill=None, save=False, advantage=False, disadvantage=False, opponent_ids=None,
+                      opposing_ability=None, opposing_skill=None, impact=None, consequences=None, chase_key=None, context=None, capture_on_loss=False):
+        from dm_engine.campaign_checks import resolve
+        from dm_engine.encounter_director import EncounterDirector
+        director = EncounterDirector(self.active_campaign,self.dm_engine_dir/"data")
+        return resolve(director,check_key,actor_ids,ability,reason=reason,dc=dc,skill=skill,save=save,
+                       advantage=advantage,disadvantage=disadvantage,opponent_ids=opponent_ids,
+                       opposing_ability=opposing_ability,opposing_skill=opposing_skill,impact=impact,
+                       consequences=consequences,chase_key=chase_key,context=context,capture_on_loss=capture_on_loss)
+
+    def advancement(self, character_id: str):
+        from dm_engine.campaign_progression import advancement
+        self._refresh()
+        return advancement(self._pc_record(character_id),self._factory(),self._region(),self.active_campaign_id)
+
+    @campaign_write
+    def resolve_scene(self, outcome_key: str, category: str, reason: str, *, character_id=None):
+        from dm_engine.campaign_progression import scene_award
+        self._quiet()
+        return scene_award(self.active_campaign,self._pc_record(character_id),outcome_key,category,reason)
+
+    @campaign_write
+    def pay_coins(self, payment_key: str, payer_id: str | None, payee_id: str | None, amount_cp: int,
+                  *, reason: str, purpose: str, allow_change=False, grant_coins=None):
+        from dm_engine.payments import payment
+        from dm_engine.encounter_director import EncounterDirector
+        self._quiet(outside=True)
+        return payment(EncounterDirector(self.active_campaign,self.dm_engine_dir/"data"),payment_key,
+                       payer_id,payee_id,amount_cp,reason=reason,purpose=purpose,
+                       allow_change=allow_change,grant_coins=grant_coins)
+
+    def inspect_custody(self, holder: str | None = None, *, claim_for: str | None = None):
+        from dm_engine.custody import inspect
+        from dm_engine.encounter_director import EncounterDirector
+        self._refresh()
+        return inspect(EncounterDirector(deepcopy(self.active_campaign),self.dm_engine_dir/"data"),holder,claim_for=claim_for)
+
+    @campaign_write
+    def custody(self, event_key: str, action: str, holder: str, *, reason: str, target_id=None,
+                item_id=None, quantity=1, name=None, accessible=False, encounter_key=None):
+        from dm_engine.custody import custody
+        from dm_engine.encounter_director import EncounterDirector
+        return custody(EncounterDirector(self.active_campaign,self.dm_engine_dir/"data"),event_key,
+                       action,holder,reason=reason,target_id=target_id,item_id=item_id,quantity=quantity,
+                       name=name,accessible=accessible,encounter_key=encounter_key)
+
+    @campaign_write
+    def claim_named_possessions(self, enemy_id: str, recipient_id: str, *, accessible: bool, defeat_key: str):
+        from dm_engine.custody import claim_named
+        from dm_engine.encounter_director import EncounterDirector
+        self._quiet(outside=True)
+        return claim_named(EncounterDirector(self.active_campaign,self.dm_engine_dir/"data"),
+                           enemy_id,recipient_id,accessible=accessible,defeat_key=defeat_key)
+
+    @campaign_write
+    def attune_item(self, character_id: str, item_id: str, action: str, *, rest_key=None, caster_id=None):
+        from dm_engine.attunement import bond
+        return bond(self,character_id,item_id,action,rest_key=rest_key,caster_id=caster_id)
+
+    @campaign_write
+    def sell_asset(self, kind: str, asset_id: str, quantity: int=1, *, character_id=None):
+        from dm_engine.payments import sell_asset
+        self._quiet(outside=True)
+        row=self._pc_record(character_id)
+        if row.get("captured_by") or row["hp_current"]<=0:
+            raise ValueError("Unavailable owner")
+        from dm_engine.class_systems import effects
+        pending=effects(self.active_campaign["game_state"],row["character_id"])
+        sale=pending.get("sale")
+        receipt=sell_asset(row,kind,asset_id,quantity,broker_percent=sale["value"] if sale else 0)
+        if sale:
+            receipt["broker_percent"]=pending.pop("sale")["value"]
+        return receipt
+
+    @campaign_write
+    def convert_coins(self, from_coin: str, amount: int, to_coin: str, *, character_id=None):
+        from dm_engine.economy import EconomyMutator, WealthState
+        self._quiet(outside=True)
+        row=self._pc_record(character_id)
+        if row.get("captured_by") or row["hp_current"]<=0 or from_coin==to_coin or type(amount) is not int or amount<=0:
+            raise ValueError("Accessible purse, distinct denominations and positive quantity required")
+        wallet=WealthState.from_dict(row["wealth"])
+        before=deepcopy(wallet.coins)
+        if not EconomyMutator(wallet).convert_currency(from_coin,amount,to_coin):
+            raise ValueError("Insufficient coins or fractional conversion")
+        row["wealth"]=wallet.to_dict()
+        return {"before":before,"after":deepcopy(wallet.coins)}
+
+    _TURN_METHODS = frozenset({"use_class_feature","recover_relic","use_draught","craft_item","cast_regional_spell","use_regional_effect","travel","resolve_travel_encounter","schedule_deadline","establish_office","record_incident","report_incident","study_script","record_local_reader","record_inscription","attune_item","sell_asset","convert_coins","custody","claim_named_possessions","pay_coins","resolve_scene","resolve_check","survival","wild_shape","revert_shape","adjudicate_effect","confirm_character","correct_ancestry","correct_spells","create_character","import_character","depart_character","set_active_character","add_session","add_plot_hook","complete_plot_hook",
         "add_npc_relationship","add_faction_reputation","set_game_time","set_world_flag","set_current_region",
         "claim_container_loot","discover_dungeon","generate_dungeon","enter_dungeon","move_dungeon","leave_dungeon",
-        "rest_dungeon","note_dungeon","generate_named_npc","start_regional_encounter","resolve_combat_action",
+        "rest_dungeon","note_dungeon","generate_named_npc","start_regional_encounter","use_profile_option","encounter_tactic","resolve_combat_action",
         "advance_combat_turn","finish_mechanical_encounter","claim_enemy_loot","create_regional_dungeon",
         "claim_dungeon_loot","start_named_boss_encounter","start_dungeon_encounter","award_xp","apply_level_up",
         "update_character_hp","buy_item","sell_item","equip_item","learn_language","rest_party","transfer_item",
@@ -1391,7 +1823,7 @@ class CampaignModeManager:
         receipts=self.active_campaign.setdefault("turn_receipts",{})
         if turn_key in receipts:
             saved=receipts[turn_key]
-            if saved["operations"]!=operations or saved["expected_revision"]!=expected_revision:raise StateConflict("Turn key already used for different writes")
+            if not matches_turn_receipt(saved, turn_key, expected_revision, operations):raise StateConflict("Turn key already used for different writes")
             return {**deepcopy(saved),"already_applied":True}
         if self.active_campaign["revision"]!=expected_revision:raise StateConflict("Stale turn revision; refresh campaign context")
         results=[]
@@ -1402,6 +1834,9 @@ class CampaignModeManager:
             args=operation.get("args",[]);kwargs=operation.get("kwargs",{})
             if not isinstance(args,list) or not isinstance(kwargs,dict):raise ValueError("Invalid operation arguments")
             results.append(json_copy(getattr(self,name)(*args,**kwargs)))
+            if (name == "travel" and results[-1].get("encounter") and not results[-1]["already_applied"]
+                    and len(results) < len(operations)):
+                raise ValueError("End the turn at the travel encounter. Submit travel last and offer a choice.")
         receipt={"turn_key":turn_key,"expected_revision":expected_revision,"revision":expected_revision+1,
                  "operations":operations,"results":results,"already_applied":False}
         receipts[turn_key]=receipt
@@ -1425,18 +1860,20 @@ class CampaignModeManager:
     def _region(self):return self.active_campaign["game_state"].get("current_region") or self.active_campaign["settings"]["starting_region"]
 
     @campaign_write
-    def award_xp(self, award_key: str, amount: int, reason: str, *, character_id=None, source="narrative"):
+    def award_xp(self, award_key: str, amount: int, reason: str, *, character_id=None, source="narrative", outcome_key=None):
         from dm_engine.campaign_progression import award_record
         row=self._pc_record(character_id)
         if not isinstance(award_key,str) or not award_key.strip():raise ValueError("Stable award key required")
         if source not in {"narrative","check","milestone","legacy_manual"}:raise ValueError("Combat victories award XP automatically; manual XP uses narrative/check/milestone/legacy_manual")
         req={"character_id":row["character_id"],"amount":amount,"reason":reason,"source":source}
+        if outcome_key is not None:
+            req["outcome_key"]=outcome_key
         receipts=self.active_campaign.setdefault("xp_receipts",{})
         if award_key in receipts:
             prior=receipts[award_key]
             if prior["request"]!=req:raise StateConflict("XP award key already used")
             return {**deepcopy(prior),"already_applied":True}
-        result={"request":req,**award_record(row,amount,source,reason,award_key),"already_applied":False}
+        result={"request":req,**award_record(row,amount,source,reason,award_key,outcome_key=outcome_key),"already_applied":False}
         receipts[award_key]=result;return deepcopy(result)
 
     @campaign_write
@@ -1451,27 +1888,52 @@ class CampaignModeManager:
             if prior["request"]!=req:raise StateConflict("Level-up key already used")
             return {**deepcopy(prior),"already_applied":True}
         self._quiet()
+        if row.get("wild_shape"):raise ValueError("Revert before changing the underlying character")
         result={"request":req,**apply_choices(row,self._factory(),self._region(),self.active_campaign_id,ability_increases=ability_increases,subclass_id=subclass_id,learn_spells=learn_spells),"already_applied":False}
         receipts[level_key]=result;return deepcopy(result)
 
     @campaign_write
     def update_character_hp(self, character_id: str, new_hp:int, *, reason:str):
         self._quiet();row=self._pc_record(character_id)
+        if row.get("wild_shape"):raise ValueError("Revert before changing the underlying character")
+        if row.get("is_dead"):raise ValueError("Cannot restore a dead character")
         if any(e["state"]["status"]=="suspended" and character_id in e["party_ids"] for e in self.active_campaign["game_state"].get("mechanical_encounters",{}).values()):raise ValueError("Use dungeon recovery while this character has suspended combat")
         if not isinstance(reason,str) or not reason.strip() or type(new_hp)is not int:raise ValueError("HP and reason required")
         actor=self._factory().player(self.active_campaign_id,row,self._region())
         if not 0<=new_hp<=actor.hp_max:raise ValueError("HP must be between zero and maximum")
         before=actor.hp_current;row.update(hp_current=new_hp,hp_max=actor.hp_max)
+        from dm_engine.regional_magic import recover
+        recover(self.active_campaign["game_state"], character_id, new_hp-before)
+        if new_hp>0:
+            row.update(is_stable=False,death_save_successes=0,death_save_failures=0)
         if before!=new_hp:row.setdefault("damage_history",[]).append({"source":reason,"hp_before":before,"hp_after":new_hp,"amount":before-new_hp})
         return {"hp_before":before,"hp_current":new_hp,"hp_max":actor.hp_max}
 
     @campaign_write
-    def buy_item(self,item_id:str,price_cp:int,*,character_id=None):
+    def buy_item(self,item_id:str,price_cp:int | None=None,*,character_id=None,seller_id=None,allow_change=False):
         from dm_engine.loot_integration import buy_item_from_campaign
         self._quiet(outside=True);row=self._pc_record(character_id)
-        self.get_world_catalog().lookup("item",item_id)
+        world=self.get_world_catalog()
+        magic=item_id in world.ids("magic_item")
+        definition=world.lookup("magic_item" if magic else "item",item_id)
+        from dm_engine.workshops import reserve
+        reserve(self,item_id,definition,price_cp)
+        if price_cp is None:
+            price_cp=definition.get("value_cp")
         if type(price_cp)is not int or price_cp<0:raise ValueError("Invalid item price")
-        result=buy_item_from_campaign(self.active_campaign,row,item_id,price_cp,self._region())
+        from dm_engine.payments import purse
+        from dm_engine.encounter_director import EncounterDirector
+        director=EncounterDirector(self.active_campaign,self.dm_engine_dir/"data")
+        purse(director,row["character_id"])
+        if seller_id is not None and seller_id not in director.actors:
+            raise ValueError("Use a named merchant or a direct item transfer")
+        seller=None if seller_id is None else purse(director,seller_id)
+        result=buy_item_from_campaign(self.active_campaign,row,item_id,price_cp,self._region(),
+                                      seller_coins=seller,allow_change=allow_change,data=self.dm_engine_dir/"data")
+        result["seller_id"]=seller_id
+        if magic and result["success"]:
+            row["inventory"][-1].update(is_magic=True,**{k:definition[k] for k in
+                ("attunement","cursed","effect","value_cp","pliny_ref","rarity") if k in definition})
         if not result["success"]:raise ValueError(result["message"])
         return result
 
@@ -1481,19 +1943,42 @@ class CampaignModeManager:
         self._quiet(outside=True);row=self._pc_record(character_id)
         if type(value_cp)is not int or value_cp<0:raise ValueError("Invalid item value")
         if item_id in row.get("equipment",[]):raise ValueError("Unequip item first")
+        from dm_engine.attunement import bound
+        if bound(row,item_id):raise ValueError("Release the bond before sale")
+        if item_id.startswith("quest:") or row.get("captured_by") or row.get("hp_current",0)<=0:
+            raise ValueError("Sale unavailable")
+        original=next((i for i in row["inventory"] if i["item_id"]==item_id),{})
+        if original.get("owner_id"):raise ValueError("Custodians cannot sell held goods")
+        if original.get("instance_id"):
+            value_cp=original["value_cp"]
+            if original.get("is_magic"):
+                lot=deepcopy(original)
+                lot.setdefault("history",[]).append("sold in "+self._region())
+                self.active_campaign["game_state"].setdefault("resale",{}).setdefault(self._region(),{})[lot["instance_id"]]=lot
         result=sell_item_from_inventory(row,item_id,value_cp,haggle=haggle)
         if not result["success"]:raise ValueError(result["message"])
         return result
 
     @campaign_write
     def equip_item(self,item_id:str,*,character_id=None,equipped=True):
-        self._quiet();row=self._pc_record(character_id);self.get_world_catalog().lookup("item",item_id)
+        self._quiet();row=self._pc_record(character_id)
+        world=self.get_world_catalog()
+        if item_id in world.ids("magic_item"):
+            if equipped:
+                from dm_engine.workshops import equip_rule
+                equip_rule(world,row,item_id)
+        else:
+            world.lookup("item",item_id)
+        if row.get("wild_shape"):raise ValueError("Revert before changing the underlying character")
         current=row.setdefault("equipment",[])
         if equipped:
             if not any(x.get("item_id")==item_id and x.get("quantity",0)>0 for x in row.get("inventory",[])):raise ValueError("Item not owned")
             if item_id not in current:current.append(item_id)
         else:
             if item_id in current:current.remove(item_id)
+        if equipped and any(isinstance(i,str) and i in world.ids("magic_item") for i in current):
+            from dm_engine.workshops import check_hands
+            check_hands(world,current)
         # Equipment is an ownership reference; AC is a derived value unless a
         # legacy explicit override was provided. Changing equipment clears it.
         row.pop("ac",None)
@@ -1504,6 +1989,10 @@ class CampaignModeManager:
         self._quiet()
         if source_id==target_id or type(quantity)is not int or quantity<=0:raise ValueError("Distinct characters and positive quantity required")
         source=self._pc_record(source_id);target=self._pc_record(target_id)
+        if source.get("captured_by") or source.get("wild_shape") or source.get("hp_current",0)<=0:
+            raise ValueError("Unavailable owner")
+        from dm_engine.attunement import bound
+        if bound(source,item_id):raise ValueError("Release the bond before transfer")
         if item_id in source.get("equipment",[]):raise ValueError("Unequip item before transferring")
         inventory=source.get("inventory",[])
         if sum(i.get("quantity",0) for i in inventory if i.get("item_id")==item_id)<quantity:raise ValueError("Insufficient item quantity")
@@ -1511,6 +2000,7 @@ class CampaignModeManager:
         for item in list(inventory):
             if item.get("item_id")!=item_id or remaining==0:continue
             count=min(item["quantity"],remaining);remaining-=count
+            if item.get("instance_id"):item.setdefault("history",[]).append(target_id)
             target.setdefault("inventory",[]).append({**deepcopy(item),"quantity":count})
             item["quantity"]-=count
             if item["quantity"]==0:inventory.remove(item)
@@ -1538,8 +2028,8 @@ class CampaignModeManager:
         from dm_engine.rng import RNGService
         from dm_engine.actor_factory import modifier
         if not isinstance(rest_key,str) or not rest_key.strip() or kind not in {"short","long"}:raise ValueError("Stable rest key and valid rest kind required")
-        ids=player_ids or [self.active_character_id]
-        if not ids or len(set(ids))!=len(ids):raise ValueError("Unique party IDs required")
+        from dm_engine.survival import rest_participants
+        ids = rest_participants(self.active_character_id, player_ids, kind, hit_dice)
         req={"player_ids":ids,"kind":kind,"hit_dice":hit_dice}
         receipts=self.active_campaign.setdefault("rest_receipts",{})
         if rest_key in receipts:
@@ -1547,10 +2037,16 @@ class CampaignModeManager:
             if prior["request"]!=req:raise StateConflict("Rest key already used")
             return {**deepcopy(prior),"already_applied":True}
         factory=self._factory();rng=RNGService(self.active_campaign["game_state"].get("master_seed",0));changes={}
-        if hit_dice is not None and (kind!="short" or not isinstance(hit_dice,dict) or set(hit_dice)-set(ids)):raise ValueError("Invalid hit dice allocation")
+        from dm_engine.wild_shape import tick
+        spent_before = {cid: self._pc_record(cid).get("shape_uses_spent", 0) for cid in ids}
+        tick(self.active_campaign,600 if kind=="short" else 4800,ids)
         for cid in ids:
             row=self._pc_record(cid);a=factory.player(self.active_campaign_id,row,self._region());before=a.hp_current
-            if a.hp_current>0:
+            from dm_engine.survival import rest_skip
+            skip=rest_skip(row)
+            if skip and (hit_dice or {}).get(cid):
+                raise ValueError("Ineligible character cannot spend hit dice")
+            if not skip:
                 if kind=="long":
                     row.update(hp_current=a.hp_max,hp_max=a.hp_max,hit_dice_current=min(a.hit_dice_max,a.hit_dice_current+(a.hit_dice_max+1)//2),temp_hp=0,spell_slots={str(k):[m,m] for k,(_,m) in a.spell_slots.items()});row.pop("combat_runtime",None)
                 else:
@@ -1558,12 +2054,18 @@ class CampaignModeManager:
                     if type(count)is not int or not 0<=count<=a.hit_dice_current:raise ValueError("Invalid hit dice count")
                     r=rng.get_stream(f"rest:{rest_key}:{cid}");gain=sum(max(0,r.randint(1,a.hit_dice_size)+modifier(a.ability_scores.constitution)) for _ in range(count))
                     row.update(hp_current=min(a.hp_max,before+gain),hp_max=a.hp_max,hit_dice_current=a.hit_dice_current-count)
-            changes[cid]={"hp_before":before,"hp_after":row.get("hp_current",before)}
+            from dm_engine.regional_magic import recover
+            recover(self.active_campaign["game_state"], cid, row.get("hp_current",before)-before)
+            changes[cid]={"hp_before":before,"hp_after":row.get("hp_current",before),
+                          "skip_reason":skip,"hit_dice_before":a.hit_dice_current,
+                          "hit_dice_after":row.get("hit_dice_current",a.hit_dice_current),
+                          "shape_uses_spent_before":spent_before[cid],
+                          "shape_uses_spent_after":row.get("shape_uses_spent",0),
+                          "slots_after":deepcopy(row.get("spell_slots",{}))}
         hours=8 if kind=="long" else 1;gs=self.active_campaign["game_state"];gs["elapsed_rest_hours"]=gs.get("elapsed_rest_hours",0)+hours
-        gt=gs.get("game_time",{});days=("Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday")
-        if gt.get("day_of_week") in days and type(gt.get("hour")) is int and 1<=gt["hour"]<=24:
-            t=gt["hour"]-1+hours;gt["day_of_week"]=days[(days.index(gt["day_of_week"])+t//24)%7];gt["hour"]=t%24+1
-        result={"request":req,"hours":hours,"changes":changes,"already_applied":False};receipts[rest_key]=result;return deepcopy(result)
+        from dm_engine.routes import advance
+        events=advance(gs,hours)
+        result={"request":req,"hours":hours,"events":events,"changes":changes,"already_applied":False};receipts[rest_key]=result;return deepcopy(result)
 
     def get_campaign_snapshot(self):
         """Return a detached committed, versioned snapshot; never a live draft."""
@@ -1571,14 +2073,91 @@ class CampaignModeManager:
         if not self.active_campaign:raise ValueError("No active campaign")
         return deepcopy(self.active_campaign)
 
+    def payment_history(self, payer_id: str | None, payee_id: str | None, *,
+                        purpose=None, amount_cp=None, after_key=None, cursor=None):
+        from dm_engine.payments import history
+        self._refresh()
+        return history(self.active_campaign, payer_id, payee_id, purpose=purpose,
+                       amount_cp=amount_cp, after_key=after_key, cursor=cursor)
+
     def get_turn_receipt(self,turn_key:str):
         self._refresh()
         if not self.active_campaign:raise ValueError("No active campaign")
         return deepcopy(self.active_campaign.get("turn_receipts",{}).get(turn_key))
 
+    def travel_status(self):
+        from dm_engine.routes import routes
+        self._refresh()
+        return routes(self)
+
+    @campaign_write
+    def travel(self,event_key,route_id,origin,destination,hours,*,accessible,reason,mode=None,total_hours=None):
+        from dm_engine.routes import travel
+        return travel(self,event_key,route_id,origin,destination,hours,accessible,reason,mode,total_hours)
+
+    @campaign_write
+    def resolve_travel_encounter(self, encounter_id, kind, outcome):
+        from dm_engine.routes import resolve_encounter
+        return resolve_encounter(self, encounter_id, kind, outcome)
+
+    @campaign_write
+    def schedule_deadline(self,clock_id,thresholds,*,reason):
+        from dm_engine.routes import deadline
+        return deadline(self.active_campaign["game_state"],clock_id,thresholds,reason)
+
+    @campaign_write
+    def establish_office(self,office_id,location_id,officer_id,title,faction_id,*,parent_id=None):
+        from dm_engine.local_society import office
+        return office(self,office_id,location_id,officer_id,title,faction_id,parent_id)
+
+    @campaign_write
+    def record_incident(self,incident_id,location_id,kind,witnesses,*,account):
+        from dm_engine.local_society import incident
+        return incident(self,incident_id,location_id,kind,witnesses,account)
+
+    @campaign_write
+    def report_incident(self,incident_id,witness_id,office_id):
+        from dm_engine.local_society import report
+        return report(self,incident_id,witness_id,office_id)
+
+    def local_inquiry(self,location_id,*,entity_id=None,office_id=None,incident_id=None,note_keys=None,relationship_type=None,witnesses_only=False,source_only=False):
+        from dm_engine.local_society import inquiry
+        self._refresh()
+        return inquiry(self,location_id,entity_id,office_id,incident_id,note_keys,relationship_type,witnesses_only,source_only)
+
+    @campaign_write
+    def study_script(self,character_id,language_id,script_id,tier,*,reason):
+        from dm_engine.local_society import study
+        self._quiet(outside=True)
+        return study(self,character_id,language_id,script_id,tier,reason)
+
+    @campaign_write
+    def record_local_reader(self,npc_id,location_id,language_id,script_id,*,speech,literacy,evidence):
+        from dm_engine.local_society import local_reader
+        self._quiet(outside=True)
+        return local_reader(self,npc_id,location_id,language_id,script_id,speech,literacy,evidence)
+
+    @campaign_write
+    def record_inscription(self,inscription_id,location_id,language_id,script_id,*,clue,translation,minimum="basic",readers=None):
+        from dm_engine.local_society import inscription
+        return inscription(self,inscription_id,location_id,language_id,script_id,clue,translation,minimum,readers)
+
+    def read_inscription(self,inscription_id,character_id,location_id):
+        from dm_engine.local_society import read
+        self._refresh()
+        return read(self,inscription_id,character_id,location_id)
+
     @campaign_write
     def record_npc(self,npc_id:str,data:dict):
         if not isinstance(npc_id,str) or not npc_id.strip() or not isinstance(data,dict) or not data.get("name"):raise ValueError("Stable NPC ID and name required")
+        actors=self.active_campaign["game_state"].get("mechanical_npcs",{})
+        bound=next((a for a in actors.values() if a["profile"].get("generation_key")==npc_id),None)
+        if npc_id in actors or "actor_id" in data and not bound:
+            raise ValueError("Use the narrative key and generate_named_npc to bind an actor")
+        if bound:
+            if data["name"]!=bound["name"] or data.get("actor_id",bound["id"])!=bound["id"]:
+                raise ValueError("Name or actor_id conflicts with the frozen build")
+            data=dict(data,actor_id=bound["id"])
         self.active_campaign.setdefault("npc_registry",{})[npc_id]=json_copy(data)
         return deepcopy(data)
 
@@ -1588,14 +2167,27 @@ class CampaignModeManager:
         self.active_campaign.setdefault("locations",{})[location_id]=json_copy(data)
         return deepcopy(data)
 
+    def check_history(self, character_id: str, query: str, *, cursor=None):
+        from dm_engine.campaign_checks import history
+        self._refresh()
+        return history(self.active_campaign, character_id, query, cursor=cursor)
+
+    def campaign_recall(self, query="", *, limit=4, cursor=None):
+        from dm_engine.campaign_recall import recall
+        self._refresh()
+        return recall(self.active_campaign, query, limit, cursor=cursor)
+
     @campaign_write
     def record_narrative_beat(self,beat:dict):
-        if not isinstance(beat,dict) or not beat.get("beat_id") or not beat.get("description"):raise ValueError("Stable beat ID and description required")
+        from dm_engine.agent_operations import validate_beat
+        validate_beat(beat)
         entries=self.active_campaign.setdefault("narrative_beats",[])
         prior=next((x for x in entries if x.get("beat_id")==beat["beat_id"]),None)
         if prior is not None:
             if prior!=beat:raise StateConflict("Narrative beat ID already used")
             return deepcopy(prior)
+        from dm_engine.campaign_recall import validate_public
+        validate_public(beat, entries)
         entries.append(json_copy(beat));return deepcopy(beat)
 
     @campaign_write

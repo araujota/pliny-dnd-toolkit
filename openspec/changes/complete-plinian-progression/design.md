@@ -1,0 +1,2 @@
+# Integration
+Review the baseline in specs/006-level-audit, GitHub progression history 8ce2ac1 and 2ee54c5 and the 2014 Basic Rules class tables (https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes). Use those for comparison on action ceilings and styles. Keep the setting's local species, regional magic and humoral approach. Define an explicit rule mapping per title, share the existing action and rest ledgers and use separate durable training choices. Inspect level-up and prebuilt routes. Avoid changing imported stats directly.

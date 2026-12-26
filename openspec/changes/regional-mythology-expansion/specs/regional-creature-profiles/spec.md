@@ -8,7 +8,11 @@ D&D 5e stat blocks with action profiles for mythological creatures across 7 regi
 
 ### Requirement: Regional creature data structure
 
-Each creature SHALL have a complete 5e stat block with:
+Each creature SHALL carry a complete 5e stat block with an identity, regional provenance and playable combat fields.
+
+#### Scenario: Creature identity and provenance
+- **WHEN** a regional creature is loaded
+- **THEN** the following fields identify it and its source
 - `id`: unique identifier (kebab-case)
 - `name`: display name (Latin or regional language)
 - `name_en`: English name
@@ -17,6 +21,10 @@ Each creature SHALL have a complete 5e stat block with:
 - `habitat`: description of where the creature is found
 - `region_ids`: array of region ids where this creature appears (must match `data/world/regions.json`)
 - `pliny_description`: quote or summary from Pliny HN or regional source
+
+#### Scenario: Creature combat fields are available
+- **WHEN** a regional stat block is inspected
+- **THEN** the following fields are present
 - `mechanical_stats`: object with challenge_rating, armor_class, hit_points, speed, ability scores, skills, senses, languages, cr
 - `abilities`: object with named special abilities (each a string describing the effect)
 - `combat_tactics`: string describing how the creature fights

@@ -227,6 +227,9 @@ class DungeonDirector:
             if kind=="named":
                 spec=self.d.named(actor_key,level=ident,class_id=rng.choice(typ["npc_classes"]))
                 actor=self.d.actor(spec["id"])
+                if boss and i==0:
+                    from dm_engine.workshops import issue
+                    issue(self.d,actor)
             else:
                 actor=self.d.factory.creature(self.d.cid,self.region,ident,actor_key,rank=rank)
             actor.profile.update(dungeon_key=key,dungeon_cell=cell,dungeon_boss=bool(boss and i==0))
@@ -348,6 +351,9 @@ class DungeonDirector:
             raise ValueError("No living party member can explore")
 
     def enter(self,key):
+        journey = self.gs.get("journey")
+        if journey and journey.get("encounter", {}).get("state") != "pending":
+            raise ValueError("Finish travel or reach a travel encounter before entering a dungeon")
         d=self._get(key)
         if d["region_id"]!=self.region: raise ValueError("Dungeon outside current region")
         self._idle();self._alive(d)
@@ -399,7 +405,7 @@ class DungeonDirector:
         key=cell["encounter_key"]
         if not key or key not in self.d.encounters: return cell["status"]
         e=self.d.encounters[key]
-        if all(self.d.actor(id).hp_current<=0 for id in e["enemy_ids"]): status="cleared"
+        if all(id in e.get("exits",{}) or self.d.actor(id).hp_current<=0 for id in e["enemy_ids"]): status="cleared"
         elif e["state"]["status"]=="active": status="engaged"
         elif e["state"]["status"]=="suspended": status="retreated"
         else: status="defeated"
@@ -421,7 +427,7 @@ class DungeonDirector:
                 # Same actors, HP/slots, turn and receipts, not a respawn.
                 # Reconcile PC defeat flags after a different cell encounter.
                 for member in e["state"]["combatants"]:
-                    member["is_defeated"]=self.d.actor(member["character_id"]).hp_current<=0
+                    member["is_defeated"]=member["character_id"] in e.get("exits",{}) or self.d.actor(member["character_id"]).hp_current<=0
                 self._alive(d)
                 e["state"]["status"]="active"
                 # Current actor may have been defeated during another encounter.
@@ -441,6 +447,7 @@ class DungeonDirector:
         if cell["id"]!=entry["dungeon_cell"]: raise ValueError("Not current dungeon encounter")
         if entry["state"]["status"]=="active":
             entry["state"]["status"]="suspended"
+            entry.pop("ongoing",None)
             cell["status"]="retreated"
             for actor_id in entry["party_ids"] + entry["enemy_ids"]:
                 actor=self.d.actor(actor_id)
@@ -481,12 +488,15 @@ class DungeonDirector:
             if self.gs.get("active_dungeon") or not d.get("last_exit_had_exploration") or d.get("last_exit_entry")==d.get("long_rest_after_exit"):
                 raise ValueError("Long rest requires exiting after exploration, once per expedition")
             where="outside"
+        from dm_engine.wild_shape import tick
+        tick(self.d.campaign,600 if kind=="short" else 4800,d["party_ids"])
         actors=[self.d.actor(i) for i in d["party_ids"]]
         allocations={}
         for a in actors:
             if kind=="short":
                 count=(min(a.hit_dice_current,max(0,math.ceil((a.hp_max-a.hp_current)/(a.hit_dice_size/2+1)))) if hit_dice is None else hit_dice.get(a.id,0))
-                if a.hp_current<=0:
+                from dm_engine.survival import rest_skip
+                if rest_skip(self.d._pc(a.id)):
                     if hit_dice is not None and count: raise ValueError("Defeated player cannot spend dice")
                     count=0
                 if count>a.hit_dice_current: raise ValueError("Not enough hit dice")
@@ -495,7 +505,9 @@ class DungeonDirector:
         for a in actors:
             hp=a.hp_current;dice=a.hit_dice_current
             rolls=[]
-            if hp>0:
+            from dm_engine.survival import rest_skip
+            skip=rest_skip(self.d._pc(a.id))
+            if not skip:
                 if kind=="short":
                     n=allocations[a.id]
                     r=self.rng(dungeon_key,"rest:"+rest_key+":"+a.id)
@@ -509,18 +521,14 @@ class DungeonDirector:
                     a.temp_hp=0
                 self.d._save_actor(a)
             changes[a.id]={"hp_before":hp,"hp_after":a.hp_current,"hit_dice_before":dice,
-                           "hit_dice_after":a.hit_dice_current,"rolls":rolls}
+                           "hit_dice_after":a.hit_dice_current,"rolls":rolls,"skip_reason":skip}
         hours=1 if kind=="short" else 8
         if kind=="long":d["long_rest_after_exit"]=d["last_exit_entry"]
         d["rest_hours"]=d.get("rest_hours",0)+hours
         self.gs["dungeon_rest_hours"]=self.gs.get("dungeon_rest_hours",0)+hours
-        gt=self.gs.get("game_time")
-        days=("Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday")
-        if isinstance(gt,dict) and type(gt.get("hour")) is int and 1<=gt["hour"]<=24 and gt.get("day_of_week") in days:
-            next_hour=gt["hour"]-1+hours
-            gt["day_of_week"]=days[(days.index(gt["day_of_week"])+next_hour//24)%7]
-            gt["hour"]=next_hour%24+1
-        receipt={"request":request,"location":where,"hours":hours,"changes":changes,"already_applied":False}
+        from dm_engine.routes import advance
+        events=advance(self.gs,hours)
+        receipt={"request":request,"location":where,"hours":hours,"events":events,"changes":changes,"already_applied":False}
         receipts[rest_key]=receipt
         return deepcopy(receipt)
 

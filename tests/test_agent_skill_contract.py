@@ -42,6 +42,9 @@ def test_skill_mirrors_are_identical_and_portable():
     for token in ('apply_turn', 'expected_revision', 'already_applied', 'receipt', 'discover_dungeon', 'dungeon_map', 'never award combat XP again'):
         assert token.lower() in text.lower()
     assert '.venv/bin/python scripts/pliny_agent.py' in text
+    assert len(text.split()) <= 800
+    text += (paths[0].parent/'references/host.md').read_text()
+    text += (paths[0].parent/'references/guest.md').read_text()
     for token in ('https://rightful-wildcat-756.convex.site', '@plinyndbot',
                   'PLINY_REGISTER_KEY', 'PLINY_HOST_SECRET', 'PLINY_HERMES_API_KEY',
                   'scripts/pliny_multiplayer.py watch --campaign', 'operator-issued',
@@ -146,3 +149,163 @@ def test_shell_agent_real_combat_rewards_and_levelup(agent):
     turn('level',[{'method':'apply_level_up','args':['choice'],'kwargs':{'character_id':pid,'subclass_id':'school_of_evocation'}}])
     actor=call('read',{'method':'actor','args':[pid]},cid)['result'];assert actor['level']==2
     context=call('context',campaign=cid);assert context['revision']==rev and 'XP 300' in context['result']
+
+
+@pytest.mark.parametrize("directory", [".agents/skills/pliny-dm", ".claude/skills/pliny-dm", "skills/pliny-dm"])
+def test_isolated_procedure_manifest(directory, tmp_path):
+    import re
+    from scripts.sync_agent_skills import PACKAGES, verify
+    for package in PACKAGES:
+        shutil.copytree(ROOT/package, tmp_path/package)
+    package = tmp_path / directory
+    index = (package/'SKILL.md').read_text()
+    links = re.findall(r'\]\((references/[^)]+)\)', index)
+    assert len(set(links)) >= 12
+    assert all((package/link).is_file() for link in links)
+    assert not verify(tmp_path)
+    path = package/'references/guest.md'
+    path.unlink()
+    assert verify(tmp_path) == [path]
+    if directory != PACKAGES[0]:
+        assert not verify(tmp_path, write=True)
+    path.write_text('outdated')
+    assert path in verify(tmp_path) or directory == PACKAGES[0]
+
+
+def test_operation_document_is_current():
+    from scripts.document_operations import render
+    assert render() == (ROOT/'docs/AGENT_OPERATIONS.md').read_text()
+
+
+def test_discover_validate_and_compact_external(agent):
+    call, root = agent
+    cid = call("create", {"campaign_name":"Temple", "starting_region":"aegyptus","master_seed":79})["campaign_id"]
+    def read(method, *args, **kwargs):
+        return call("read",dict(method=method,args=list(args),kwargs=kwargs),cid)["result"]
+
+    before = read("snapshot")
+    rows = read("operations","witness temple")["operations"]
+    assert {row["method"] for row in rows} == {"record_npc","record_location","establish_office",
+                                             "record_incident","report_incident","local_inquiry"}
+    rows=[row for row in rows if row["method"] in {"record_npc","record_location"}]
+    ops = [row["example"]["operations"][0] for row in rows]
+    assert all([p["name"] for p in row["parameters"]][-1]=="data" for row in rows)
+    roll = {"method":"discover_dungeon","args":["seeded-event"]}
+    check = read("validate_operations",ops+[roll],expected_revision=0)
+    assert not check["committed"] and "random results" in check["checks"][-1]["unresolved"]
+    for bad in ({"method":"record_npc","args":["missing"]},{"method":"unlisted"},
+                {"method":"start_regional_encounter","args":["x"],"kwargs":{"_prepared_ids":[]}}):
+        call("read",{"method":"validate_operations","args":[[bad]],"kwargs":{"expected_revision":0}},cid,success=False)
+    assert read("snapshot")==before
+    call("turn", dict(turn_key="scene",expected_revision=0,operations=ops),cid)
+    delta = read("compact",since_revision=0,turn_key="scene")
+    assert delta["changes"] == [delta["receipt"]] and not delta["full_refresh"]
+    assert read("compact",since_revision=99)["full_refresh"]
+    assert read("compact",since_revision=1)["changes"] == []
+    pc = {"method":"create_character","args":["Titus","miles","romani"],"kwargs":{
+        "ability_scores":{"method":"standard_array","base_scores":dict(zip(
+        ("strength","dexterity","constitution","intelligence","wisdom","charisma"),(15,14,13,12,10,8)))},
+        "equipment":["gladius"]}}
+    call("turn",dict(turn_key="pc",expected_revision=1,operations=[pc]),cid)
+    call("turn",dict(turn_key="fight",expected_revision=2,operations=[
+        {"method":"start_regional_encounter","args":["court"],"kwargs":{"count":1}}]),cid)
+    brief = read("compact",since_revision=1)
+    full = read("encounter","court")
+    assert brief["current_actor"] in full["actors"] and brief["encounter_key"]=="court"
+    assert len(json.dumps(brief)) < len(json.dumps(full))
+    for aid, actor in full["actors"].items():
+        for field in ("hp_current","ac","spell_slots"):
+            assert brief["actors"][aid][field] == actor[field]
+        assert brief["actors"][aid]["actions"] == sorted(actor["actions"])
+    assert len(brief["changes"]) == 2
+
+
+def test_pending_decision_crash_and_conflict(agent):
+    call, root = agent
+    cid = call("create", {"campaign_name":"First"})["campaign_id"]
+    other = call("create", {"campaign_name":"Second"})["campaign_id"]
+    def journal(action, body, *, campaign=cid, ok=True):
+        p = subprocess.run([sys.executable,str(ROOT/"scripts/pliny_decision.py"),action,
+            "--campaign",campaign,"--root",str(root)],input=json.dumps(body),capture_output=True,text=True)
+        response = json.loads(p.stdout)
+        assert response["ok"] == ok, response
+        return response.get("result",response)
+    ops = [{"method":"set_world_flag","args":["witness", True]}]
+    body = dict(expected_revision=0,operations=ops)
+    journal("prepare",dict(body,operations=[{"method":"record_npc","args":["x",{"name":"x","api_key":"private"}]}]),ok=False)
+    pending = journal("prepare",body)
+    key = dict(turn_key=pending["request"]["turn_key"])
+    journal("prepare",body,ok=False)
+    journal("submit",key,campaign=other,ok=False)
+    # Commit externally and drop the response before journal presentation.
+    call("turn",pending["request"],cid)
+    assert journal("submit",key)["revision"] == 1
+    assert journal("submit",key)["delivery"] == "uncertain"
+    assert journal("status",{})["committed"]
+    journal("discard",key,ok=False)
+    journal("ack",key)
+    body["expected_revision"]=1
+    pending=journal("prepare",body)
+    key=dict(turn_key=pending["request"]["turn_key"])
+    call("turn",dict(body,turn_key="competing"),cid)
+    assert "Stale" in journal("submit",key,ok=False)["error"]
+    assert journal("status",{})["turn_key"]==key["turn_key"]
+    journal("discard",key)
+    body["expected_revision"]=2
+    key=dict(turn_key=journal("prepare",body)["request"]["turn_key"])
+    assert journal("submit",key)["revision"]==3
+    journal("ack",key)
+    assert call("status",campaign=cid)["revision"]==3
+
+
+def test_new_solo_example_and_recovery_hint(agent):
+    call,_=agent
+    example=json.loads((ROOT/".agents/skills/pliny-dm/references/session.md").read_text()
+                       .split("```json\n",1)[1].split("\n```",1)[0])
+    assert not call("list")["campaigns"]
+    regions=call("options",{"category":"region","compact":True})["result"]["options"]
+    assert example["starting_region"] in {region["id"] for region in regions}
+    rejected=call("create",{"name":"The Harbour","region":"italia"},success=False)
+    assert all(k in rejected["error"] for k in ("campaign_name","starting_region"))
+    assert not call("list")["campaigns"]
+    created=call("create",example)
+    assert created["character_count"]==0
+    items=call("options",{"category":"item","compact":True},created["campaign_id"])
+    assert items["revision"]==0 and all("blurb" not in row for row in items["result"]["options"])
+    assert [c["campaign_id"] for c in call("list")["campaigns"]]==[created["campaign_id"]]
+
+
+def test_stable_intent_terms_survive_policy_edits(monkeypatch, tmp_path):
+    from dm_engine.agent_operations import INTENT_TERMS, POLICIES
+    from scripts.pliny_agent import CampaignModeManager, read_handlers
+
+    for name in ("data", "campaigns/templates"):
+        shutil.copytree(ROOT / name, tmp_path / name)
+    manager = CampaignModeManager(tmp_path)
+    manager.create_campaign("Intent terms", master_seed=79)
+    discover = read_handlers(manager)["operations"]
+    before = manager.get_campaign_snapshot()
+    for name in INTENT_TERMS:
+        monkeypatch.setitem(POLICIES, name, "Revised guidance.")
+
+    def matches(query, mode=None):
+        return {r["method"] for r in discover(query, mode=mode)["operations"]}
+
+    assert matches("witness temple") == {"record_npc", "record_location", "establish_office",
+                                         "record_incident", "report_incident", "local_inquiry"}
+    assert "campaign_recall" in matches("forgotten clue", "read")
+    assert "record_narrative_beat" in matches("promise", "turn")
+    assert "campaign_recall" not in matches("testimony", "turn")
+    assert "regional_evidence" in matches("archaeology")
+    assert "travel_status" in matches("journey")
+    assert manager.get_campaign_snapshot() == before
+
+
+def test_status_misroute_distinguishes_local_save_from_host_readiness(agent):
+    call, _ = agent
+    cid = call("create", {"campaign_name": "River", "starting_region": "aegyptus"})["campaign_id"]
+    before = call("status", campaign=cid)
+    error = call("read", {"method": "status"}, cid, success=False)["error"]
+    assert "pliny_agent.py status --campaign ID" in error
+    assert "pliny_multiplayer.py status --campaign ID" in error
+    assert call("status", campaign=cid) == before

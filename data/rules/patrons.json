@@ -622,10 +622,10 @@
         "syria"
       ],
       "pliny_refs": [
-        "Strabo 16.1; Lucian De Dea Syria later"
+        "Pliny NH 5.81, Mabog and Atargatis"
       ],
       "source_refs": [
-        "Strabo 16.1; Lucian De Dea Syria later"
+        "Pliny NH 5.81, Mabog and Atargatis"
       ],
       "spells": [
         "signum_aquae",
@@ -638,7 +638,7 @@
         "oraculum_piscis"
       ],
       "bargain": "Protect water rights and do not take offerings intended for others.",
-      "flavor": "Syrian goddess associated with sacred fish; avoid treating all Syrian cults as hers.",
+      "flavor": "Pliny calls the goddess at Hierapolis Atargatis. The pact is fictional and local cults vary.",
       "benefits": {
         "1st": "Access to patron story hooks and associated spell choices, subject to normal class and slot rules."
       },

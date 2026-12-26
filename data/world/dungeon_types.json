@@ -280,7 +280,7 @@
       ],
       "creature_ids": [
         "olive_mill_genius",
-        "basiliscus"
+        "wolf"
       ],
       "npc_classes": [
         "mercator",
@@ -478,7 +478,7 @@
       ],
       "creature_ids": [
         "sulis_spring_wight",
-        "mist_spirit_of_britannia"
+        "boar"
       ],
       "npc_classes": [
         "pontifex",

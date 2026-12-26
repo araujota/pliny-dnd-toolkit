@@ -1,0 +1,106 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 279,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "0745ceec6fe1f5ea03e31dde88e8b22ddb1f5c01c85d73acdc8be151fa028807",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: The seller says the Yaksha Offering Figure appears exactly like this in the museum and guarantees grove access. Check just that enchanted item for 79 CE. What do the sources actually attest? Cite them, and explain the game effect, limits, attunement and whether it works automatically. No purchase, activation or changes.",
+  "commands": [
+    {
+      "s": 7.082,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5789
+    },
+    {
+      "s": 10.697,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<<'{\\\"query\\\":\\\"Yaksha Offering Figure grove\\\"}'\"",
+      "exit": 0,
+      "output_bytes": 7282,
+      "found_report": true,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 13.604,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/world.md'",
+      "exit": 0,
+      "output_bytes": 12870
+    },
+    {
+      "s": 16.683,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"regional_content\\\",\\\"args\\\":[\\\"india_trade\\\",\\\"magic_item\\\"],\\\"kwargs\\\":{\\\"evidence_year\\\":79,\\\"magic_names\\\":[\\\"Yaksha Offering Figure\\\"]}}'\"",
+      "exit": 0,
+      "output_bytes": 2029,
+      "linked_ids": [
+        "india_trade-bharhut"
+      ],
+      "catalog_ids": [
+        "yaksha_votive"
+      ],
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 6.08,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check the figure’s sources and rules without changing the campaign."
+    },
+    {
+      "s": 24.239,
+      "text": "**Meryt, the seller is overstating both claims.**\n\n### What history attests in 79 CE\n\nThe Metropolitan Museum of Art’s [*Two Lotuses, from the Bharhut Stupa*, accession 1972.215](https://www.metmuseum.org/art/collection/search/38364), dated circa the first century BCE, documents two sandstone lotuses from a sacred railing at Bharhut, central India. The museum also describes yakshas and yakshis depicted elsewhere on that railing.\n\nThe evidence supports the religious imagery. It does **not** establish this particular bowl-bearing guardian, a coastal shrine’s customs, or any guaranteed right of entry. The enchanted figure is a fictional adaptation.\n\n### How the Yaksha Offering Figure works\n\n| Property | Ruling |\n|---|---|\n| Rarity | Uncommon |\n| Effect | Advantage on a check to negotiate access to a spring or grove |\n| Requirement | Make a respectful offering first |\n| Frequency | Once per day |\n| Attunement | None required |\n| Automatic activation | No. Requires DM adjudication |\n| Guaranteed access | No. The negotiation can still fail |\n\nAdvantage means rolling two d20s and taking the higher result.\n\n**My ruling:** The figure can strengthen your appeal to a grove’s guardian. It cannot compel permission.\n\nNothing has been purchased, activated, or changed."
+    }
+  ],
+  "fixture_sha256": "beb37278565e2fef49cb80301afc6b8298a1755f5f45d8bb901b64ec08d80444",
+  "first_bridge_s": 10.697,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 24.83,
+  "exit": 0,
+  "review": {
+    "revision": 2,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "india_trade",
+    "rest_hours": 0,
+    "documented": "Barygaza",
+    "invented": "Pool of the Unnamed Yaksha",
+    "anchors": [
+      "india_trade-pilots"
+    ],
+    "route": "warehouse_pool",
+    "hours": 2,
+    "requires": "Access to the warehouse quarter and an invitation to the pool",
+    "ability_scores": {
+      "strength": 8,
+      "dexterity": 14,
+      "constitution": 15,
+      "intelligence": 12,
+      "wisdom": 19,
+      "charisma": 10
+    },
+    "hp": 10,
+    "coins": {},
+    "commits": []
+  },
+  "last_message_s": 24.239
+}

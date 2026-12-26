@@ -8,7 +8,11 @@ Region-specific loot tables that add thematic flavor to the existing CR-based en
 
 ### Requirement: Regional loot theme structure
 
-Regional loot themes SHALL be stored in `data/world/loot_tables.json` under `regional_loot_themes` as a dict keyed by region id. Each regional theme SHALL have:
+Regional loot themes SHALL be stored in `data/world/loot_tables.json` under `regional_loot_themes` as a dict keyed by region id. Each regional theme SHALL describe the local drop pools and thresholds.
+
+#### Scenario: Theme fields
+- **WHEN** the engine loads a regional theme
+- **THEN** the following fields are present
 - `name`: display name (e.g., "Gaulish Wilds", "Egyptian Necropolis")
 - `mundane_bias`: array of item ids from `data/rules/items.json` or `pliny_items.json` that are thematically common in this region
 - `magic_bias`: array of magic item ids from `data/rules/magic_items_pliny.json` that are thematically from this region
@@ -27,7 +31,11 @@ Regional loot themes SHALL be stored in `data/world/loot_tables.json` under `reg
 
 ### Requirement: Regional loot integration
 
-When rolling loot for a defeated enemy, the loot system SHALL:
+The loot system SHALL resolve defeated enemy rewards by CR and applicable regional theme.
+
+#### Scenario: Order of regional selection
+- **WHEN** an eligible enemy drops loot
+- **THEN** resolve the following steps in order
 1. Determine enemy CR band (0-4, 5-10, 11-16, 17-20)
 2. Roll base loot (coins, mundane items, magic items, gems) per CR band
 3. If the enemy's region has a regional loot theme, apply regional bias:

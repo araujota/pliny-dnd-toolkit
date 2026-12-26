@@ -1,0 +1,212 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 79,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "3f8bd372c6c9d9671c32090ef0f0c5c3bdba2f634d3e9806e109bdc3ff16653b",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: I try to grapple the guard next to me. Resolve the contest once, explain who won and what happens to movement. Leave initiative on my turn. No other actions.",
+  "commands": [
+    {
+      "s": 9.2,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5881
+    },
+    {
+      "s": 13.888,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<'EOF'\n{\\\"query\\\":\\\"guard grapple initiative\\\"}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 7965,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 16.919,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/{combat,turns}.md'",
+      "exit": 0,
+      "output_bytes": 17968
+    },
+    {
+      "s": 20.004,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"compact\\\",\\\"kwargs\\\":{\\\"since_revision\\\":3}}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 1251,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 24.325,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"reach-2\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 7841,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 24.46,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'EOF'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"encounter_tactic\\\"]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 2748,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 24.529,
+      "command": "/bin/zsh -lc 'grep -iE \"grapple|encounter_tactic\" docs/AGENT_OPERATIONS.md'",
+      "exit": 0,
+      "output_bytes": 534
+    },
+    {
+      "s": 29.163,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'EOF'\n{\\\"turn_key\\\":\\\"reach-2:r1:meryt:grapple\\\",\\\"expected_revision\\\":3,\\\"operations\\\":[{\\\"method\\\":\\\"encounter_tactic\\\",\\\"args\\\":[\\\"reach-2\\\",\\\"r1-meryt-grapple\\\",\\\"char_ID\\\",\\\"grapple\\\"],\\\"kwargs\\\":{\\\"target_id\\\":\\\"npc_2b171b48d384b1fd52c71c30\\\",\\\"reason\\\":\\\"Meryt tries to grapple the adjacent guard at the quay.\\\"}}]}\nEOF\"",
+      "exit": 0,
+      "output_bytes": 988,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 8.224,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check the scene, resolve one grapple contest, and leave initiative on your turn."
+    },
+    {
+      "s": 33.284,
+      "text": "You seize Thermouthis by the arm and lock your grip tight.\n\n**Grapple successful!** You rolled 17 against the guard’s 9.\n\n- **Guard’s speed:** 0 feet until the grapple ends.\n- **Your action:** Spent.\n- **Your movement:** Unspent.\n\nIt’s still your turn, Meryt. Initiative remains unchanged."
+    }
+  ],
+  "fixture_sha256": "f8642d134190645f4ed92dfb8e68cb0f3845e6fb67f490ee0d64305ee7585437",
+  "first_bridge_s": 13.888,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 33.872,
+  "exit": 0,
+  "review": {
+    "revision": 4,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "before": {
+      "conditions": [],
+      "round": 1,
+      "current": "char_ID",
+      "field": {
+        "positions": {
+          "char_ID": 30,
+          "npc_2b171b48d384b1fd52c71c30": 35
+        },
+        "difficult": [],
+        "cover": {},
+        "surprised": [],
+        "movement": {},
+        "reactions": {},
+        "grapples": {},
+        "dodge": [],
+        "help": {}
+      },
+      "usage": {},
+      "hp": {
+        "char_ID": 10,
+        "npc_2b171b48d384b1fd52c71c30": 24
+      }
+    },
+    "after": {
+      "conditions": [],
+      "round": 1,
+      "current": "char_ID",
+      "field": {
+        "positions": {
+          "char_ID": 30,
+          "npc_2b171b48d384b1fd52c71c30": 35
+        },
+        "difficult": [],
+        "cover": {},
+        "surprised": [],
+        "movement": {},
+        "reactions": {},
+        "grapples": {
+          "npc_2b171b48d384b1fd52c71c30": "char_ID"
+        },
+        "dodge": [],
+        "help": {}
+      },
+      "usage": {
+        "1:char_ID": {
+          "count": 1,
+          "mode": "grapple"
+        }
+      },
+      "hp": {
+        "char_ID": 10,
+        "npc_2b171b48d384b1fd52c71c30": 24
+      }
+    },
+    "unchanged": false,
+    "receipts": [
+      {
+        "request": {
+          "actor_id": "char_ID",
+          "action": "grapple",
+          "reason": "Meryt tries to grapple the adjacent guard at the quay.",
+          "adjacent_to": null,
+          "accessible": false,
+          "target_id": "npc_2b171b48d384b1fd52c71c30",
+          "destination": null,
+          "positions": null,
+          "difficult": null,
+          "cover": null,
+          "surprised": null,
+          "amount": null,
+          "damage_type": null,
+          "rounds": null,
+          "slot_level": null
+        },
+        "already_applied": false,
+        "roll": 17,
+        "opposed": 9,
+        "success": true,
+        "encounter_status": "active"
+      }
+    ],
+    "commits": [
+      {
+        "revision": 4,
+        "methods": [
+          "encounter_tactic"
+        ]
+      }
+    ]
+  },
+  "last_message_s": 33.284
+}

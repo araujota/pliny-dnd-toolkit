@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "ordinary": ["domestic_sheep", "working_horse", "wolf", "bear", "boar", "axis_deer", "cerastes", "crocodile_of_the_nile", "hippopotamus", "lion", "elephant", "torpedo_ray"],
+  "sacred": ["apis_bull_of_memphis", "celtiberian_sacred_boar", "gaulish_sacred_wolf", "ibis_warder", "ephesian_bee_swarm", "oracular_fish"],
+  "uses": 2,
+  "swim_level": 4,
+  "fly_level": 8,
+  "classes": {
+    "augeo": {
+      "level": 2, "cost": "action", "cr": {"2": 0.25, "4": 0.5, "8": 1},
+      "circle_of_the_moon": {
+        "cost": "bonus", "cr": {"2": 1, "6": 2, "9": 3, "12": 4, "15": 5, "18": 6},
+        "features": {
+          "2": {"Wild Shape": true, "Circle Forms": true},
+          "6": {"Circle of the Moon": true, "Wild Shape Improvement": true},
+          "10": {"Elemental Wild Shape": true, "Wild Shape Mastery": true},
+          "14": {"Elemental Mastery": true, "Wild Shape Perfection": true}
+        }
+      }
+    },
+    "sagittarius": {"subclass": "fm", "level": 7, "cost": "action", "cr": {"7": 0.5, "11": 1}, "features": {"7": {"Wild Shape": true}}}
+  }
+}

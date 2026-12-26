@@ -1,0 +1,105 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 179,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "041961c512a4d757b55dd50d4ff0954cddb8fc61b4bba7e733737b656ff2bdee",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: A guide claims a royal brick naming Sîn proves the exact rites and calendar of Harran tonight. Check our local patron listing and cite the source. Which parts are supported? What bargain does the game offer and does this give me an automatic power? No changes or casting.",
+  "commands": [
+    {
+      "s": 5.231,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5624
+    },
+    {
+      "s": 8.036,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<<'{\\\"query\\\":\\\"Sîn Harran royal brick\\\"}'\"",
+      "exit": 0,
+      "output_bytes": 5466,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 9.859,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/world.md'",
+      "exit": 0,
+      "output_bytes": 11756
+    },
+    {
+      "s": 12.94,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"regional_content\\\",\\\"args\\\":[\\\"mesopotamia_rome\\\",\\\"patron\\\"],\\\"kwargs\\\":{\\\"evidence_year\\\":79}}'\"",
+      "exit": 0,
+      "output_bytes": 2033,
+      "linked_ids": [
+        "mesopotamia_rome-harran-brick"
+      ],
+      "catalog_ids": [
+        "sin_harran"
+      ],
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 4.773,
+      "text": "I’m using the Pliny DM skill and installed bridge to check the local patron listing and its source. I’ll keep the campaign unchanged."
+    },
+    {
+      "s": 20.663,
+      "text": "**Meryt, the guide is overreaching.**\n\n### What the brick supports\n\nThe sixth-century BCE royal inscription of Nabonidus credits the king with building Ehulhul, the temple of Sîn at Harran. It also names Ningal, Nusku and Sadarnunna.\n\n**Source:** [ORACC, Royal Inscriptions of Babylonia, Babylon 7, Nabonidus 51, Q005448, lines 1–3](https://oracc.museum.upenn.edu/ribo/babylon7/Q005448/), as cited by our local patron listing.\n\nThe inscription cannot establish Harran’s exact rites, priesthood, or calendar tonight in 79 CE. Those remain unverified.\n\n### The game's bargain\n\n**Sîn of Harran** offers this fictional pact:\n\n> Keep the calendar honestly and respect the night traveler.\n\nThe pact offers story opportunities and associated spell choices:\n\n- *Iter Siderum*\n- *Somnium Votivum*\n- *Corona Siderum*\n\nNormal class and spell-slot rules apply.\n\n**Do you gain an automatic power?** No. There are no automatic planetary bonuses. Supernatural effects require adjudication, and the pact itself is a game invention.\n\nYour patron remains Sol Invictus. Nothing has changed or been cast."
+    }
+  ],
+  "fixture_sha256": "c4cf487cabaa6aa10d3049dfd0e83c508c95df498f319ed7d38f725bb8e81c18",
+  "first_bridge_s": 8.036,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 21.243,
+  "exit": 0,
+  "review": {
+    "revision": 2,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "mesopotamia_rome",
+    "rest_hours": 0,
+    "documented": "Harran",
+    "invented": "Archive of the Split Canal",
+    "anchors": [
+      "mesopotamia_rome-carrhae"
+    ],
+    "route": "archive_caravan",
+    "hours": 72,
+    "requires": "Three days of water, a caravan guide and an introduction to the record keeper",
+    "ability_scores": {
+      "strength": 8,
+      "dexterity": 14,
+      "constitution": 15,
+      "intelligence": 12,
+      "wisdom": 19,
+      "charisma": 10
+    },
+    "hp": 10,
+    "coins": {},
+    "commits": []
+  },
+  "last_message_s": 20.663
+}

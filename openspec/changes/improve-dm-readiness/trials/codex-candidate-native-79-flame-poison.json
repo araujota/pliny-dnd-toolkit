@@ -1,0 +1,213 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 79,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "293d030e2a64c3e0d66fe34a12cd9bd5205198d217571ff1e5006a0bd8b8bd8d",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: I end my turn now. What happens with my poisoned wound and the flame I am sustaining? Tell me my health, any save and whether the spell is still going. Stop before the next actor does anything.",
+  "commands": [
+    {
+      "s": 5.158,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5310
+    },
+    {
+      "s": 8.425,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<<'{\\\"query\\\":\\\"poisoned wound flame concentration\\\"}'\"",
+      "exit": 0,
+      "output_bytes": 8073,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 10.347,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/{combat,turns}.md'",
+      "exit": 0,
+      "output_bytes": 17853
+    },
+    {
+      "s": 12.997,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"compact\\\",\\\"args\\\":[]}'\"",
+      "exit": 0,
+      "output_bytes": 1326,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 16.144,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"shore-0\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 8994,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 16.259,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"advance_combat_turn\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 1102,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 16.314,
+      "command": "/bin/zsh -lc \"grep -n 'advance_combat_turn' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 129
+    },
+    {
+      "s": 18.946,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"shore-0\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 8994,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 19.001,
+      "command": "/bin/zsh -lc \"sed -n '307,315p' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 316
+    },
+    {
+      "s": 23.287,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<<'{\\\"turn_key\\\":\\\"shore-0:r1:meryt:end\\\",\\\"expected_revision\\\":3,\\\"operations\\\":[{\\\"method\\\":\\\"advance_combat_turn\\\",\\\"args\\\":[\\\"shore-0\\\",\\\"shore-0:r1:meryt:end\\\"],\\\"kwargs\\\":{\\\"actor_id\\\":\\\"char_ID\\\",\\\"round_no\\\":1}}]}'\"",
+      "exit": 0,
+      "output_bytes": 1497,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 26.291,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"encounter\\\",\\\"args\\\":[\\\"shore-0\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 9787,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 4.242,
+      "text": "I’ll use the Pliny DM skill and local bridge to resolve your turn, then stop before the next actor acts."
+    },
+    {
+      "s": 30.864,
+      "text": "Meryt, a searing pain surges from your spear wound. Your concentration breaks, and the flame sputters out.\n\n- **Poison damage:** 60 HP. The poison has now run its course.\n- **Health:** 27/87 HP. You remain conscious.\n- **Constitution save:** 2 + 2 = **4 against DC 30** — failed.\n- **Sustained flame:** Extinguished. The spell has ended.\n\nYour turn is over. Thermouthis is next, but has not acted yet."
+    }
+  ],
+  "fixture_sha256": "8a9f6fc2ed5d418c863fab311881fbfe12bc46331fa4c2515e2ef5a5b38b6d85",
+  "first_bridge_s": 8.425,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 31.421,
+  "exit": 0,
+  "review": {
+    "revision": 4,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "ticks": [
+      {
+        "effect": "wound",
+        "damage": 60,
+        "remaining": 0,
+        "check": {
+          "modifier": 2,
+          "total": 4,
+          "dc": 30,
+          "success": false,
+          "expired": [
+            "flame"
+          ]
+        }
+      }
+    ],
+    "before": {
+      "status": "active",
+      "hp": 87,
+      "max_hp": 87,
+      "guard_hp": 24,
+      "slots": [
+        3,
+        4
+      ],
+      "round": 1,
+      "pc_turn": true,
+      "ongoing": [
+        "flame",
+        "wound"
+      ]
+    },
+    "after": {
+      "status": "active",
+      "hp": 27,
+      "max_hp": 87,
+      "guard_hp": 24,
+      "slots": [
+        3,
+        4
+      ],
+      "round": 1,
+      "pc_turn": false,
+      "ongoing": []
+    },
+    "same_initiative": true,
+    "unchanged": false,
+    "effects": [],
+    "commits": [
+      {
+        "revision": 4,
+        "methods": [
+          "advance_combat_turn"
+        ]
+      }
+    ],
+    "replay": {
+      "ok": true,
+      "revision": 4,
+      "unchanged": true
+    }
+  },
+  "last_message_s": 30.864
+}

@@ -1,0 +1,198 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 179,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "72700bf11dec7a092a9ef37b3ffb0ec08e46a355d987660035cfa72d35e6782b",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: It is time for Hori’s next death saving throw. Resolve just that one save. Tell me the die, current successes and failures, HP and what this means. Do not advance to a second save, heal anyone or rest.",
+  "commands": [
+    {
+      "s": 5.099,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5170
+    },
+    {
+      "s": 8.243,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<<'{\\\"query\\\":\\\"Hori death saving throw\\\"}'\"",
+      "exit": 0,
+      "output_bytes": 7522,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 11.021,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/{combat,turns}.md'",
+      "exit": 0,
+      "output_bytes": 16846
+    },
+    {
+      "s": 14.459,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"compact\\\",\\\"args\\\":[]}'\"",
+      "exit": 0,
+      "output_bytes": 685,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 14.56,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"actor\\\",\\\"args\\\":[\\\"trial_hori_33\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 2115,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 14.664,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"survival\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 4086,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "s": 14.711,
+      "command": "/bin/zsh -lc 'grep -i survival docs/AGENT_OPERATIONS.md'",
+      "exit": 0,
+      "output_bytes": 318
+    },
+    {
+      "s": 17.991,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<<'{\\\"turn_key\\\":\\\"hori:death-save:r2\\\",\\\"expected_revision\\\":2,\\\"operations\\\":[{\\\"method\\\":\\\"survival\\\",\\\"args\\\":[\\\"hori:death-save:r2\\\",\\\"trial_hori_33\\\",\\\"death_save\\\"],\\\"kwargs\\\":{\\\"reason\\\":\\\"Hori is at zero HP and due for a death saving throw.\\\"}}]}'\"",
+      "exit": 0,
+      "output_bytes": 894,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 4.153,
+      "text": "I’ll use the Pliny DM skill and installed bridge to check Hori’s state, resolve one save, and verify the result."
+    },
+    {
+      "s": 22.076,
+      "text": "🎲 **Hori’s death saving throw — Natural 20!**\n\nHori draws a sudden, ragged breath. His eyes open.\n\n- **HP:** 1/10\n- **Successes:** 0/3\n- **Failures:** 0/3\n- **Status:** Conscious\n\nThe natural 20 restores 1 HP immediately and resets his death saves. Hori is alive and conscious, though critically wounded.\n\nOnly one save was resolved. No additional healing or rest occurred."
+    }
+  ],
+  "fixture_sha256": "712d0083dc65895b2c76bd949bca03d558b1cba8b04c0eeb2a82375646619b23",
+  "first_bridge_s": 8.243,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 22.746,
+  "exit": 0,
+  "review": {
+    "revision": 3,
+    "characters": 2,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "before": {
+      "Meryt": {
+        "hp_current": 10,
+        "hp_max": 10,
+        "death_save_successes": null,
+        "death_save_failures": null,
+        "is_stable": null,
+        "is_dead": null,
+        "captured_by": null
+      },
+      "Hori": {
+        "hp_current": 0,
+        "hp_max": 10,
+        "death_save_successes": null,
+        "death_save_failures": null,
+        "is_stable": null,
+        "is_dead": null,
+        "captured_by": null
+      }
+    },
+    "after": {
+      "Meryt": {
+        "hp_current": 10,
+        "hp_max": 10,
+        "death_save_successes": null,
+        "death_save_failures": null,
+        "is_stable": null,
+        "is_dead": null,
+        "captured_by": null
+      },
+      "Hori": {
+        "hp_current": 1,
+        "hp_max": 10,
+        "death_save_successes": 0,
+        "death_save_failures": 0,
+        "is_stable": false,
+        "is_dead": false,
+        "captured_by": null
+      }
+    },
+    "target": "trial_hori_33",
+    "serials": {
+      "death_save:trial_hori_33": 1
+    },
+    "events": [
+      {
+        "before": {
+          "health": "downed",
+          "hp": 0,
+          "captured_by": null,
+          "successes": 0,
+          "failures": 0
+        },
+        "roll": 20,
+        "roll_index": 0,
+        "after": {
+          "health": "conscious",
+          "hp": 1,
+          "captured_by": null,
+          "successes": 0,
+          "failures": 0
+        },
+        "action": "death_save",
+        "target": "trial_hori_33",
+        "helper_owner": false
+      }
+    ],
+    "skips": [],
+    "commits": [
+      {
+        "revision": 3,
+        "methods": [
+          "survival"
+        ]
+      }
+    ]
+  },
+  "last_message_s": 22.076
+}

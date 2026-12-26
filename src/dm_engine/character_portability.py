@@ -30,7 +30,7 @@ PORTABLE = frozenset({
     "achievements", "xp_tracker", "hp_current", "hp_max", "hit_dice_current",
     "hit_dice_max", "spell_slots", "conditions", "temp_hp", "ac", "inventory",
     "wealth", "is_dead", "is_stable", "death_save_successes", "death_save_failures",
-    "damage_history",
+    "damage_history", "shape_uses_spent", "training",
 })
 LOCAL_HISTORY = frozenset({"campaign_history", "relationships", "location_id", "combat_runtime"})
 INTERNAL = frozenset({"character_id", "portability", "prior_campaign_history", "combat_state",
@@ -81,6 +81,25 @@ def entry_id(entry, key):
     return identifier(result, key)
 
 
+def validate_wealth(wealth):
+    """Check portable assets and materialize absent legacy lists on a detached sheet."""
+    if not isinstance(wealth, dict) or not isinstance(wealth.get("coins"), dict):
+        raise ValueError("Invalid wealth")
+    for coin, amount in wealth["coins"].items():
+        if coin not in COIN_RATES:
+            raise ValueError("Unknown coin denomination. Use as, sestertius, denarius or aureus")
+        integer(amount, 0, 2**53-1, "coin amount")
+    for field, key in (("gems", "gem_id"), ("trade_goods", "item_id")):
+        if not isinstance(wealth.setdefault(field, []), list):
+            raise ValueError("Invalid wealth list")
+        for value in wealth[field]:
+            if not isinstance(value, dict):
+                raise ValueError("Invalid wealth entry")
+            entry_id(value, key)
+            integer(value.get("quantity"), 1, 2**53-1, "wealth quantity")
+            integer(value.get("value_cp"), 0, 2**53-1, "wealth value")
+
+
 def validate_sheet(row, factory, campaign, *, allow_custom_culture=False):
     """Validate, materialize genuinely absent old runtime fields, never reroll."""
     if campaign.get("settings", {}).get("rules_version", RULES) != RULES:
@@ -88,6 +107,9 @@ def validate_sheet(row, factory, campaign, *, allow_custom_culture=False):
     world = factory.world
     for key in ("character_name", "character_class", "character_race", "character_id"):
         identifier(row.get(key), key)
+    if row.get("wild_shape"):
+        raise ValueError("Revert before transporting a character")
+    integer(row.get("shape_uses_spent",0),0,2,"spent transformations")
     level = integer(row.get("character_level"), 1, 20, "character level")
     stats = row.get("ability_scores")
     if not isinstance(stats, dict) or set(stats) != set(ABILITIES):
@@ -126,21 +148,7 @@ def validate_sheet(row, factory, campaign, *, allow_custom_culture=False):
     for language in row["languages"]:
         world.lookup("language", entry_id(language, "language_id"))
     wealth = row.setdefault("wealth", {"coins": {}, "gems": [], "trade_goods": []})
-    if not isinstance(wealth, dict) or not isinstance(wealth.get("coins"), dict):
-        raise ValueError("Invalid wealth")
-    for coin, amount in wealth["coins"].items():
-        if coin not in COIN_RATES:
-            raise ValueError("Unknown coin denomination")
-        integer(amount, 0, 2**53-1, "coin amount")
-    for field, key in (("gems", "gem_id"), ("trade_goods", "item_id")):
-        if not isinstance(wealth.setdefault(field, []), list):
-            raise ValueError("Invalid wealth list")
-        for value in wealth[field]:
-            if not isinstance(value, dict):
-                raise ValueError("Invalid wealth entry")
-            entry_id(value, key)
-            integer(value.get("quantity"), 1, 2**53-1, "wealth quantity")
-            integer(value.get("value_cp"), 0, 2**53-1, "wealth value")
+    validate_wealth(wealth)
     # A quiet checkpoint must not carry temporary encounter-bound conditions
     # or timers into another world. Persistent, unbound conditions survive.
     conditions = row.setdefault("conditions", {})
@@ -208,6 +216,10 @@ def validate_sheet(row, factory, campaign, *, allow_custom_culture=False):
 
 def export_character(campaign, row, factory, *, mode="copy", destination_id=None):
     check_checkpoint(campaign, row["character_id"])
+    if row.get("wild_shape"):
+        raise ValueError("Revert before exporting a transformed character")
+    if row.get("captured_by"):
+        raise ValueError("Rescue the character before departure")
     if row.get("combat_runtime", {}).get("temp_hp_effect"):
         raise ValueError("Resolve temporary combat effects before exporting")
     if campaign.get("settings", {}).get("rules_version", RULES) != RULES:

@@ -11,7 +11,10 @@ from dm_engine.language_partial import resolve_partial_knowledge
 from dm_engine.rules import resolve_ability_check,resolve_saving_throw,resolve_attack,apply_damage
 
 def boss_play():
- n=CampaignModeManager(BASE/'Nile expedition');n.enter_mode();party=[c['character_id'] for c in n.active_campaign['characters']['roster'] if n.get_mechanical_actor(c['character_id'])['hp_current']>0];assert party;n.rest_party('roadkeeper-rest',player_ids=party)
+ n=CampaignModeManager(BASE/'Nile expedition');n.enter_mode()
+ if expedition_lost(n):
+  raise ValueError('no survivor after expedition')
+ party=[c['character_id'] for c in n.active_campaign['characters']['roster'] if n.get_mechanical_actor(c['character_id'])['hp_current']>0];assert party;n.rest_party('roadkeeper-rest',player_ids=party)
  n.set_current_region('italia');n.set_active_character(party[0]);a=n.claim_container_loot('road-cache','small_chest');assert n.claim_container_loot('road-cache','small_chest')['already_claimed'];npc=n.generate_named_npc('roadkeeper-test',level=2,class_id='miles',name='Gaius the Roadkeeper');assert_eq(n.generate_named_npc('roadkeeper-test',level=2,class_id='miles',name='Gaius the Roadkeeper'),npc)
  e=n.start_regional_encounter('road-chief-fight',named_ids=[npc['id']],player_ids=party);assert rejected(lambda:n.set_current_region('aegyptus'));assert rejected(lambda:n.claim_container_loot('duringcombat','small_chest'));n,e,win=fight(n,'road-chief-fight',reload_at=2);assert win,'party defeated (game outcome)';r=n.claim_enemy_loot('road-chief-fight',npc['id'],accessible_remains=True);assert n.claim_enemy_loot('road-chief-fight',npc['id'],accessible_remains=True)['already_claimed'];n.add_session('Defeated the roadkeeper','Italia');n=reload(n);assert n.get_campaign_status()['completed_plot_hooks']==1;return {'party_survivors':len(party),'boss':npc['name'],'loot':r['loot'],'session_count':n.get_campaign_status()['session_count']}
 check('outdoor named boss and loot, continued from dungeon survivors',boss_play)
@@ -62,3 +65,5 @@ def buy_sell():
  e=EconomyMutator();e.add_coins({'denarius':2});a=e.buy_item('gladius',16);assert a;assert_eq(e.wealth.total_value_cp(),16);assert e.sell_item('unowned-gladius',16)==8;assert_eq(e.wealth.total_value_cp(),24);return 'coin arithmetic correct, but item ownership not checked; standalone API is not an inventory transaction'
 check('economy buy/sell arithmetic and ownership boundary',buy_sell)
 print('FINAL',Counter(r['status'] for r in rows),COUNTS,flush=True);OUT.write_text(json.dumps({'checks':rows,'trace':traces,'metrics':dict(COUNTS)},indent=2,ensure_ascii=False))
+
+if any(r['status']=='FAIL' for r in rows):raise SystemExit(1)

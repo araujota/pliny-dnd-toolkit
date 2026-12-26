@@ -37,6 +37,7 @@ def test_regional_content_is_resolvable_and_injected(region):
         rows = CAT.regional_content(region, kind)
         assert rows and all(x["definition"] == CAT.lookup(kind, x["id"]) for x in rows)
     ctx = get_turn_context(region, starting_date="79 CE", budget_tokens=4000)
+    assert CAT.lookup("region", region)["description"] not in ctx
     assert bible["historical_baseline"] in ctx
     assert bible["adventure_seeds"] in ctx
     # Regional trade goods actually enter the roll, not just the prose index.
@@ -109,7 +110,7 @@ def test_playable_ancestry_and_cultural_languages_and_patron_persist(tmp_path):
 def test_all_expansion_creature_attacks_and_critical_dice():
     authored = [(cid, CAT.lookup("creature", cid)) for cid in CAT.ids("creature")]
     authored = [(cid, row) for cid, row in authored if row.get("actions")]
-    assert len(authored) == 90
+    assert len(authored) == 156
     for cid, row in authored:
         region = next((r for r in row["region_ids"] if r != "all"), "italia")
         for action_id, action in row["actions"].items():
@@ -126,3 +127,40 @@ def test_all_expansion_creature_attacks_and_critical_dice():
     crit = next(x for x in results if x["resolution"]["outcome"] == "critical_success")
     assert len(crit["damage_roll"]["individual_rolls"]) == 4
     assert all(x["raw_damage"] == 0 for x in results if x["resolution"]["outcome"] in {"miss", "critical_failure"})
+
+
+def test_cyrenaican_report_and_later_british_fantasy_stay_separate():
+    basilisk=CAT.creature_profile("basiliscus")
+    assert basilisk["regions"]==["cyrenaica"]
+    assert "NH 8.33" in basilisk["source_refs"]
+    assert "game adaptations" in basilisk["description"]
+    optional={"mist_spirit_of_britannia","sea_serpent_of_st_goes","annwn_hound"}
+    assert optional <= {c["creature_id"] for c in CAT.region_creatures("britannia",include_speculative=True)}
+    for cid in optional:
+        assert not CAT.creature_profile(cid)["default_hostile_candidate"]
+        assert "Pliny" not in CAT.creature_profile(cid)["description"]
+    for region,excluded in [("britannia",optional),("africa_byzacium",{"basiliscus"})]:
+        assert excluded.isdisjoint(c["creature_id"] for c in CAT.region_creatures(region))
+        assert excluded.isdisjoint(CAT.region_bible(region)["creature_ids"])
+        for kind in ("location","dungeon_type"):
+            for row in CAT.regional_content(region,kind):
+                assert excluded.isdisjoint(row["definition"].get("creature_ids",[]))
+
+
+def test_regional_place_query_uses_existing_locations():
+    for region in CAT.ids("region"):
+        assert CAT.regional_content(region, "place") == CAT.regional_content(region, "location")
+    with pytest.raises(ValueError, match="location"):
+        CAT.regional_content("aegyptus", "landmark")
+
+
+def test_egypt_site_claims_and_catalog_recovery():
+    sites = {row["id"]: row["definition"] for row in CAT.regional_content("aegyptus", "location")}
+    assert sites["alexandria_serapeum"]["source_refs"] == ["Strabo 17.1.10"]
+    jetty = sites["nilometer_reed_jetty"]
+    assert jetty["source_refs"] == ["Strabo 17.1.48"]
+    assert "invented" in jetty["evidence_status"]
+    for guess, expected in [("spells", "spell"), ("classes", "class"), ("race", "people")]:
+        with pytest.raises(ValueError) as error:
+            CAT.ids(guess)
+        assert expected in str(error.value).split("Choose one of ")[1].split(", ")

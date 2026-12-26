@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change dm-engine-phase1-core. Update Purpose after archive.
+Give the DM a single initiative order, turn cursor and encounter lifecycle for all participating actors.
 
 ## Requirements
 

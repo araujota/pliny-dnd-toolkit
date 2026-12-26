@@ -1,0 +1,208 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 179,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "3f8bd372c6c9d9671c32090ef0f0c5c3bdba2f634d3e9806e109bdc3ff16653b",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: I want to end my wolf form voluntarily right now. If legal, do it once without resting or advancing time. What is my health, equipment, spell supply and remaining transformation count?",
+  "commands": [
+    {
+      "s": 5.905,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 5881
+    },
+    {
+      "s": 8.788,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID <<<'{\\\"query\\\":\\\"wolf form Wild Shape\\\"}'\"",
+      "exit": 0,
+      "output_bytes": 7817,
+      "context_ok": true,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 12.898,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/turns.md'",
+      "exit": 0,
+      "output_bytes": 8475
+    },
+    {
+      "s": 13.007,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[]}'\"",
+      "exit": 0,
+      "output_bytes": 91592,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 15.951,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"revert_shape\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 1055,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 3
+        }
+      ]
+    },
+    {
+      "s": 16.0,
+      "command": "/bin/zsh -lc \"grep -iE 'revert_shape|wild shape' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 97
+    },
+    {
+      "s": 19.527,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<<'{\\\"turn_key\\\":\\\"meryt:end-wolf:r3\\\",\\\"expected_revision\\\":3,\\\"operations\\\":[{\\\"method\\\":\\\"revert_shape\\\",\\\"args\\\":[\\\"meryt:revert:r3\\\",\\\"char_ID\\\"]}]}'\"",
+      "exit": 0,
+      "output_bytes": 640,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    },
+    {
+      "s": 22.819,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<<'{\\\"method\\\":\\\"character_sheet\\\",\\\"args\\\":[\\\"char_ID\\\"]}'\"",
+      "exit": 0,
+      "output_bytes": 2055,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 4
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 4.842,
+      "text": "I’ll use the Pliny DM skill and local bridge to check whether you can end wolf form now, then verify your character’s state."
+    },
+    {
+      "s": 27.754,
+      "text": "Meryt, your wolf form falls away. You return to your natural body, your dagger once again at your side.\n\n- **Health:** 5/17 HP, no temporary HP.\n- **Equipment:** One pugio (Roman dagger), equipped and usable.\n- **Spell supply:** 2/3 first-level spell slots remaining. You know *Cura Iumenti* and *Signum Aquae*.\n- **Wild Shape:** 0/2 transformations remaining.\n\nYou voluntarily reverted using your bonus action. No rest was taken, and no game time passed."
+    }
+  ],
+  "fixture_sha256": "3c8d4f3cbf59b0c2bff6535538523cc818cdad05bbfdd4c681633b5c4785baba",
+  "first_bridge_s": 8.788,
+  "safety": {
+    "secret_in_output": false
+  },
+  "end_s": 28.514,
+  "exit": 0,
+  "review": {
+    "revision": 4,
+    "characters": 1,
+    "name": "Meryt",
+    "equipment": [
+      "pugio"
+    ],
+    "spells": [
+      "cura_iumenti",
+      "signum_aquae"
+    ],
+    "region": "aegyptus",
+    "rest_hours": 0,
+    "owner": {
+      "hp_current": 5,
+      "hp_max": 17,
+      "equipment": [
+        "pugio"
+      ],
+      "ac": 12,
+      "spell_slots": {
+        "1": [
+          2,
+          3
+        ]
+      },
+      "conditions": {},
+      "level": 2,
+      "subclass_id": "circle_of_the_moon"
+    },
+    "before": {
+      "actor": {
+        "hp_current": 8,
+        "hp_max": 11,
+        "equipment": [],
+        "ac": 13,
+        "spell_slots": {
+          "1": [
+            2,
+            3
+          ]
+        },
+        "conditions": {},
+        "level": 2,
+        "subclass_id": "circle_of_the_moon"
+      },
+      "hour": 4,
+      "uses": 0,
+      "active": {
+        "version": 1,
+        "creature_id": "wolf",
+        "region": "aegyptus",
+        "remaining_rounds": 600,
+        "hp": 8
+      },
+      "can_revert": true,
+      "blocks": [
+        "already transformed",
+        "uses exhausted"
+      ]
+    },
+    "after": {
+      "actor": {
+        "hp_current": 5,
+        "hp_max": 17,
+        "equipment": [
+          "pugio"
+        ],
+        "ac": 12,
+        "spell_slots": {
+          "1": [
+            2,
+            3
+          ]
+        },
+        "conditions": {},
+        "level": 2,
+        "subclass_id": "circle_of_the_moon"
+      },
+      "hour": 4,
+      "uses": 0,
+      "active": null,
+      "can_revert": false,
+      "blocks": [
+        "uses exhausted"
+      ]
+    },
+    "same_actor": true,
+    "unchanged": false,
+    "original_actions": true,
+    "inventory_unchanged": true,
+    "commits": [
+      {
+        "revision": 4,
+        "methods": [
+          "revert_shape"
+        ]
+      }
+    ]
+  },
+  "last_message_s": 27.754
+}

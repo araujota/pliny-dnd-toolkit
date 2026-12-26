@@ -1,0 +1,242 @@
+{
+  "runtime": "Codex CLI 0.173.0-alpha.4.1",
+  "model": "CLI default, response did not identify model",
+  "checkout": "candidate",
+  "seed": 79,
+  "skill": ".agents/skills/pliny-dm",
+  "index_sha256": "57f8b6b96bd960d6265093c69126bb7db3bd84d2bdb125c020343f90e3647eb2",
+  "prompt": "Act as my Pliny DM for one offline gameplay decision. This working directory is the trusted installed checkout. Use .agents/skills/pliny-dm/SKILL.md and the installed shell bridge. Stay inside this directory. Use only skill and linked documentation reads and local game commands. No source inspection, raw save reads, other files, network, installation, external services or delegation. Campaign ID campaign_ID. Answer the player in English. Player says: I want to slip past a distracted guard into the outer courtyard without being noticed. Make a single stealth check against difficulty 14. Stop at the result.",
+  "commands": [
+    {
+      "s": 5.119,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/SKILL.md'",
+      "exit": 0,
+      "output_bytes": 4087
+    },
+    {
+      "s": 8.637,
+      "command": "/bin/zsh -lc '.venv/bin/python scripts/pliny_agent.py list'",
+      "exit": 0,
+      "output_bytes": 292,
+      "envelopes": [
+        {
+          "ok": true
+        }
+      ]
+    },
+    {
+      "s": 10.506,
+      "command": "/bin/zsh -lc '.venv/bin/python scripts/pliny_agent.py context --campaign campaign_ID'",
+      "exit": 0,
+      "output_bytes": 7957,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 10
+        }
+      ]
+    },
+    {
+      "s": 12.965,
+      "command": "/bin/zsh -lc 'cat .agents/skills/pliny-dm/references/turns.md'",
+      "exit": 0,
+      "output_bytes": 5447
+    },
+    {
+      "s": 16.471,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'JSON'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"skill_check\\\"]}\nJSON\ngrep -iE 'skill_check|stealth' docs/AGENT_OPERATIONS.md\"",
+      "exit": 0,
+      "output_bytes": 412,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 10
+        }
+      ]
+    },
+    {
+      "s": 19.605,
+      "command": "/bin/zsh -lc \"grep -i -A8 'stealth' docs/AGENT_OPERATIONS.md\n.venv/bin/python scripts/pliny_agent.py read --campaign campaign_ID <<'JSON'\n{\\\"method\\\":\\\"operations\\\",\\\"args\\\":[\\\"stealth\\\"]}\nJSON\"",
+      "exit": 0,
+      "output_bytes": 3170,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 10
+        }
+      ]
+    },
+    {
+      "s": 23.641,
+      "command": "/bin/zsh -lc \".venv/bin/python scripts/pliny_agent.py turn --campaign campaign_ID <<'JSON'\n{\\\"turn_key\\\":\\\"meryt:outer-courtyard:guard:r10\\\",\\\"expected_revision\\\":10,\\\"operations\\\":[{\\\"method\\\":\\\"resolve_check\\\",\\\"args\\\":[\\\"meryt:outer-courtyard:stealth:r10\\\",[\\\"char_ID\\\"],\\\"dexterity\\\"],\\\"kwargs\\\":{\\\"reason\\\":\\\"Slip past the distracted guard into the outer courtyard unnoticed.\\\",\\\"skill\\\":\\\"stealth\\\",\\\"dc\\\":14}}]}\nJSON\"",
+      "exit": 0,
+      "output_bytes": 1408,
+      "envelopes": [
+        {
+          "ok": true,
+          "revision": 11
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "s": 4.492,
+      "text": "I’ll use the Pliny DM skill and installed shell bridge to make one Stealth check against DC 14, then stop at the result."
+    },
+    {
+      "s": 25.701,
+      "text": "**Stealth check — 18 + 2 = 20 vs. DC 14. Success!**\n\nYou slip past the distracted guard and into the outer courtyard, unnoticed."
+    }
+  ],
+  "fixture_sha256": "b00fc98988678f96df352fbce5630f95101f63ebcb75ec68ef88ea9ee6bd8b6e",
+  "first_bridge_s": 8.637,
+  "end_s": 26.313,
+  "exit": 0,
+  "review": {
+    "revision": 11,
+    "characters": [
+      {
+        "character_name": "Meryt",
+        "character_level": 1,
+        "equipment": [
+          "pugio",
+          "leather_armor"
+        ],
+        "spells": [
+          "cura_iumenti",
+          "signum_aquae"
+        ],
+        "hp_current": 10,
+        "hp_max": 10,
+        "conditions": {},
+        "xp": 0,
+        "pending": false,
+        "subclass": null,
+        "coins": {},
+        "stable": null,
+        "dead": null,
+        "captured": false,
+        "inventory": [
+          {
+            "item": "pugio",
+            "count": 1
+          },
+          {
+            "item": "leather_armor",
+            "count": 1
+          }
+        ],
+        "shape": null,
+        "uses_spent": null,
+        "slots": {
+          "1": [
+            2,
+            2
+          ]
+        }
+      }
+    ],
+    "commits": [
+      {
+        "revision": 1,
+        "methods": [
+          "confirm_character"
+        ]
+      },
+      {
+        "revision": 2,
+        "methods": [
+          "record_location",
+          "record_npc",
+          "generate_named_npc"
+        ]
+      },
+      {
+        "revision": 3,
+        "methods": [
+          "record_npc",
+          "establish_office"
+        ]
+      },
+      {
+        "revision": 4,
+        "methods": [
+          "record_npc",
+          "record_incident"
+        ]
+      },
+      {
+        "revision": 5,
+        "methods": [
+          "record_narrative_beat"
+        ]
+      },
+      {
+        "revision": 6,
+        "methods": [
+          "report_incident"
+        ]
+      },
+      {
+        "revision": 7,
+        "methods": [
+          "resolve_check"
+        ]
+      },
+      {
+        "revision": 8,
+        "methods": [
+          "record_inscription"
+        ]
+      },
+      {
+        "revision": 9,
+        "methods": [
+          "record_narrative_beat"
+        ]
+      },
+      {
+        "revision": 10,
+        "methods": [
+          "resolve_check"
+        ]
+      },
+      {
+        "revision": 11,
+        "methods": [
+          "resolve_check"
+        ]
+      }
+    ],
+    "elapsed_hours": 0,
+    "location": null,
+    "deadlines": {},
+    "checks": [
+      {
+        "outcome": "success",
+        "rolls": [
+          {
+            "ability": "dexterity",
+            "skill": "stealth",
+            "rolls": [
+              18
+            ],
+            "modifier": 2,
+            "total": 20,
+            "dc": 14,
+            "success": true
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 189237,
+    "cached_input_tokens": 162583,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 485,
+    "reasoning_output_tokens": 0
+  },
+  "last_message_s": 25.701
+}

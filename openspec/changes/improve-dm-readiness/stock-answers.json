@@ -1,0 +1,327 @@
+{
+  "achaea/olive_oil_jar": {
+    "trace": "codex-candidate-native-79-material-achaea.json",
+    "sha256": "ef6d07f88db7b7f0c780254d37e1e3a2a0a0d98c5f2ade6df99fb86567948686",
+    "excerpt": "Jar of olive oil | 80 cp"
+  },
+  "achaea/olive_oil": {
+    "trace": "codex-candidate-native-79-material-achaea.json",
+    "sha256": "ef6d07f88db7b7f0c780254d37e1e3a2a0a0d98c5f2ade6df99fb86567948686",
+    "excerpt": "Loose olive oil (one flask) | 20 cp"
+  },
+  "aegyptus/papyrus_roll": {
+    "trace": "codex-candidate-native-79-goods02.json",
+    "sha256": "6dede3064762dd8c87e53e32f8243cbac1317b36928d8eb89e49cfddabb9bf6b",
+    "excerpt": "Blank papyrus roll | 100 cp"
+  },
+  "aegyptus/fine_linen": {
+    "trace": "codex-candidate-native-179-material-aegyptus.json",
+    "sha256": "180598bd9f96d746bb3fb0cde68267274bc925c64e40c8c1b656cd7b666c6b44",
+    "excerpt": "Fine linen bolt | 250 cp"
+  },
+  "aegyptus/glass_bead_string": {
+    "trace": "codex-candidate-native-179-material-aegyptus.json",
+    "sha256": "180598bd9f96d746bb3fb0cde68267274bc925c64e40c8c1b656cd7b666c6b44",
+    "excerpt": "Glass bead string | 50 cp"
+  },
+  "aethiopia_kush/sorghum_sack": {
+    "trace": "codex-candidate-native-79-african-aethiopia_kush.json",
+    "sha256": "1df42e5ddaf53036acd4d67126c15a06b3386e51119afab2248df7c2e1146b71",
+    "excerpt": "Sorghum sack | 40 cp"
+  },
+  "aethiopia_kush/glass_bead_string": {
+    "trace": "codex-candidate-native-79-african-aethiopia_kush.json",
+    "sha256": "1df42e5ddaf53036acd4d67126c15a06b3386e51119afab2248df7c2e1146b71",
+    "excerpt": "Glass bead string | 50 cp"
+  },
+  "aethiopia_kush/frankincense_resin": {
+    "trace": "codex-candidate-native-79-african-aethiopia_kush.json",
+    "sha256": "1df42e5ddaf53036acd4d67126c15a06b3386e51119afab2248df7c2e1146b71",
+    "excerpt": "Frankincense resin | 170 cp"
+  },
+  "africa_byzacium/olive_oil_jar": {
+    "trace": "codex-candidate-native-279-african-africa_byzacium.json",
+    "sha256": "54378873f8af795b37c024f975a38420a5c83550a81dc4336a1640288dc92304",
+    "excerpt": "Jar of olive oil | 80 cp"
+  },
+  "africa_proconsularis/grain_sack": {
+    "trace": "codex-candidate-native-179-african-africa_proconsularis.json",
+    "sha256": "6fb63bec55bea32005d485a2f6745932532f675396301f547e88d1b74ce46e66",
+    "excerpt": "Sack of grain | 50 cp"
+  },
+  "africa_proconsularis/fish_sauce_jar": {
+    "trace": "codex-candidate-native-179-african-africa_proconsularis.json",
+    "sha256": "6fb63bec55bea32005d485a2f6745932532f675396301f547e88d1b74ce46e66",
+    "excerpt": "Sealed fish sauce jar | 75 cp"
+  },
+  "africa_proconsularis/glass_bead_string": {
+    "trace": "codex-candidate-native-179-african-africa_proconsularis.json",
+    "sha256": "6fb63bec55bea32005d485a2f6745932532f675396301f547e88d1b74ce46e66",
+    "excerpt": "Glass bead string | 50 cp"
+  },
+  "armenia_minor/horse_tack": {
+    "trace": "codex-candidate-native-79-tack-armenia_minor.json",
+    "sha256": "26ca575132bb727bf70c80773f69252b7316cd86cb1bf7de00ad0b801f9666c6",
+    "excerpt": "Leather horse tack — 170 cp"
+  },
+  "asia_minor/fine_linen": {
+    "trace": "codex-candidate-native-279-east-asia_minor.json",
+    "sha256": "8a8a7134c00ca3d62d5afca9d19021c42d8c4bb3284d396891b4a4169fb1e3ce",
+    "excerpt": "Fine linen bolt | 250 cp"
+  },
+  "asia_minor/purple_dye_lot": {
+    "trace": "codex-candidate-native-279-east-asia_minor.json",
+    "sha256": "8a8a7134c00ca3d62d5afca9d19021c42d8c4bb3284d396891b4a4169fb1e3ce",
+    "excerpt": "Purple-dyed wool sample | 600 cp"
+  },
+  "asia_minor/bronze_votive_blank": {
+    "trace": "codex-candidate-native-279-east-asia_minor.json",
+    "sha256": "8a8a7134c00ca3d62d5afca9d19021c42d8c4bb3284d396891b4a4169fb1e3ce",
+    "excerpt": "Bronze votive blank | 75 cp"
+  },
+  "asia_minor/incense": {
+    "trace": "codex-candidate-native-279-east-asia_minor.json",
+    "sha256": "8a8a7134c00ca3d62d5afca9d19021c42d8c4bb3284d396891b4a4169fb1e3ce",
+    "excerpt": "Packet of incense | 50 cp"
+  },
+  "bithynia/timber_bundle": {
+    "trace": "codex-candidate-native-79-east-bithynia.json",
+    "sha256": "f62100f18267fbc4d80680ec18c272f76e7e865265e5fc7e89409c169e49ecbd",
+    "excerpt": "Seasoned timber bundle | 120 cp"
+  },
+  "britannia/lead_ingot": {
+    "trace": "codex-candidate-native-79-metal-revised-britannia.json",
+    "sha256": "9ebdb45277c3ff1a95d7866b05ab4b549498fa840245fd6a39bb422f8b6f4d34",
+    "excerpt": "Lead ingot | 100 cp"
+  },
+  "britannia/jet_bead": {
+    "trace": "codex-candidate-native-79-metal-britannia.json",
+    "sha256": "3e40b5763c25697f9f597dd7f81ff6a4e4c800686948344c605c26a53e9b2df3",
+    "excerpt": "Jet bead | 80 cp"
+  },
+  "britannia/wool_cloth": {
+    "trace": "codex-candidate-native-79-west-britannia.json",
+    "sha256": "6fec2265cce4b685bdb2bf9d78d5e0b538ec6eebfe0e512d90bfa7a56d45d6d4",
+    "excerpt": "Unfinished wool cloth — **90 cp"
+  },
+  "cappadocia/salt_cake": {
+    "trace": "codex-candidate-native-179-east-cappadocia.json",
+    "sha256": "3e1303e6140fd4b744d9f478de9d5161b1cbb48bbb156928f071c67950b38802",
+    "excerpt": "Salt cake — **12 copper pieces"
+  },
+  "cyrenaica/olive_oil_jar": {
+    "trace": "codex-candidate-native-179-african-cyrenaica.json",
+    "sha256": "e0b4b6b42ecb413f64f96eee5a85449c5ccb4afd519191fa242a73bc05c13984",
+    "excerpt": "Jar of olive oil | 80 cp"
+  },
+  "galatia/wool_cloth": {
+    "trace": "codex-candidate-native-179-west-galatia.json",
+    "sha256": "2d5d106d1923f21872cf01539e82e61fb9d9cac352204d9ebd7a367eb9567206",
+    "excerpt": "Galatia’s local goods list includes **unfinished wool cloth at 90 cp"
+  },
+  "gallia_aquitania/wool_cloth": {
+    "trace": "codex-candidate-native-279-west-gallia_aquitania.json",
+    "sha256": "cb239ba17e45474563fa1ae343ac1900c038aea6c8dd30dcff0a4f9955a64f43",
+    "excerpt": "Unfinished wool cloth | 90 cp"
+  },
+  "gallia_belgica/salt_cake": {
+    "trace": "codex-candidate-native-179-west-gallia_belgica.json",
+    "sha256": "c85b1944ee9f265374eba80b5eb459e421d0ed92a8ceb6dc1417ea2eaa71e5fa",
+    "excerpt": "Salt cake is listed in Gallia Belgica at a base game price of **12 cp"
+  },
+  "gallia_lugdunensis/honey_jar": {
+    "trace": "codex-candidate-native-279-west-gallia_lugdunensis.json",
+    "sha256": "22440190f63df0ecc7447b6c769cface09fe9e1bdb48024e33e321f25f6eb3a4",
+    "excerpt": "A jar of honey is listed in Gallia Lugdunensis at **30 cp"
+  },
+  "gallia_narbonensis/wine_amphora": {
+    "trace": "codex-candidate-native-179-vintage-gallia_narbonensis.json",
+    "sha256": "b46c5911328c93e1b541c8c1eec06c97ded76383a56967fc14898b3ef289f96e",
+    "excerpt": "An amphora of wine appears on the local goods list for Gallia Narbonensis in 79 CE, with a **base game price of 100 cp"
+  },
+  "germania_inferior/wool_cloth": {
+    "trace": "codex-candidate-native-79-west-germania_inferior.json",
+    "sha256": "4fa2ad2fabe9561966b3c4e76a8ba89869945c6765ee488b7969c56eb1f2d9ef",
+    "excerpt": "Unfinished wool cloth | 90 cp"
+  },
+  "germania_magna/amber_bead": {
+    "trace": "codex-candidate-native-179-goods18.json",
+    "sha256": "4c6de5cde0fe3bada954243b6f81eaf5e7bcd8640e78aa827ac52ef6d6a762dc",
+    "excerpt": "Amber bead | 100 cp"
+  },
+  "germania_magna/furs": {
+    "trace": "codex-candidate-native-179-west-germania_magna.json",
+    "sha256": "ca7951c11a8f3c9d2a63cfff4f44cfa33f0c4a8ec5d8b0a11d930ffc6f834a93",
+    "excerpt": "Bundle of furs | 150 cp"
+  },
+  "germania_magna/iron_ingot": {
+    "trace": "codex-candidate-native-179-west-germania_magna.json",
+    "sha256": "ca7951c11a8f3c9d2a63cfff4f44cfa33f0c4a8ec5d8b0a11d930ffc6f834a93",
+    "excerpt": "Iron ingot | 100 cp"
+  },
+  "germania_magna/honey_jar": {
+    "trace": "codex-candidate-native-179-west-germania_magna.json",
+    "sha256": "ca7951c11a8f3c9d2a63cfff4f44cfa33f0c4a8ec5d8b0a11d930ffc6f834a93",
+    "excerpt": "Jar of honey | 30 cp"
+  },
+  "hispania_lusitania/iron_ingot": {
+    "trace": "codex-candidate-native-79-west-hispania_lusitania.json",
+    "sha256": "54f3d234c8a4786bef8570343a665ebe7c8742503b8895c51e618c656abe8d1f",
+    "excerpt": "Iron ingot | 100 cp"
+  },
+  "hispania_tarraconensis/gold_dust": {
+    "trace": "codex-candidate-native-279-goods20.json",
+    "sha256": "906e6d70a8968d4cb3c9dd43cd04349453b25bd485b99e9a123f7bf6e2c9beb1",
+    "excerpt": "Sealed pouch of gold dust | **900 cp"
+  },
+  "hispania_tarraconensis/cinnabar_pigment": {
+    "trace": "codex-candidate-native-179-metal-hispania_tarraconensis.json",
+    "sha256": "b613aa1975cb02df39b145247036a58594e644bcf5c85cdf29274ec2dafc639e",
+    "excerpt": "Sealed cinnabar pigment lot | 220 cp"
+  },
+  "hispania_tarraconensis/lead_ingot": {
+    "trace": "codex-candidate-native-179-metal-hispania_tarraconensis.json",
+    "sha256": "b613aa1975cb02df39b145247036a58594e644bcf5c85cdf29274ec2dafc639e",
+    "excerpt": "Stamped lead ingot | 100 cp"
+  },
+  "india_trade/pepper_pouch": {
+    "trace": "codex-candidate-native-79-goods21.json",
+    "sha256": "d03f013e1b63f10df81ac7e390bb32f48f1a0972e1dbbacade28512bcafced2e",
+    "excerpt": "Pepper pouch | 300 cp"
+  },
+  "india_trade/myrrh_resin": {
+    "trace": "codex-candidate-native-79-sailing-header-india_trade.json",
+    "sha256": "f7b8b8336c75681d24f75ead99ec0959c4e013437022c665fb8f0d73352dcbc7",
+    "excerpt": "Myrrh resin | 180 cp"
+  },
+  "india_trade/rock_crystal": {
+    "trace": "codex-candidate-native-79-goods21.json",
+    "sha256": "d03f013e1b63f10df81ac7e390bb32f48f1a0972e1dbbacade28512bcafced2e",
+    "excerpt": "Rock crystal fragment | 250 cp"
+  },
+  "insularum_graeciae/wine_amphora": {
+    "trace": "codex-candidate-native-279-sailing-insularum_graeciae.json",
+    "sha256": "a7a99324dbd8abd97f189c9de408b38bae3377ab09a7fad2ac2d7aa714c4bcad",
+    "excerpt": "Wine amphora | 100 cp"
+  },
+  "insularum_graeciae/coral_bead": {
+    "trace": "codex-candidate-native-279-sailing-insularum_graeciae.json",
+    "sha256": "a7a99324dbd8abd97f189c9de408b38bae3377ab09a7fad2ac2d7aa714c4bcad",
+    "excerpt": "Coral bead | 160 cp"
+  },
+  "insularum_graeciae/fish_sauce_jar": {
+    "trace": "codex-candidate-native-279-sailing-insularum_graeciae.json",
+    "sha256": "a7a99324dbd8abd97f189c9de408b38bae3377ab09a7fad2ac2d7aa714c4bcad",
+    "excerpt": "Sealed fish sauce jar | 75 cp"
+  },
+  "italia/wax_tablets": {
+    "trace": "codex-candidate-native-79-finds-italia.json",
+    "sha256": "791453e48ac1d5a0dc62d11287e2774336560509138dc438a3dce1b5e201be1a",
+    "excerpt": "Wax writing tablets | 30 cp"
+  },
+  "italia/bronze_votive_blank": {
+    "trace": "codex-candidate-native-79-finds-italia.json",
+    "sha256": "791453e48ac1d5a0dc62d11287e2774336560509138dc438a3dce1b5e201be1a",
+    "excerpt": "Bronze votive blank | 75 cp"
+  },
+  "italia/marble_offcut": {
+    "trace": "codex-candidate-native-79-vintage-italia.json",
+    "sha256": "8138fc645972e28df3a4114a94fec398f15aeff3f2c848cd65de5c4c5bbf9033",
+    "excerpt": "Worked marble offcut | 80 cp"
+  },
+  "italia/wine_amphora": {
+    "trace": "codex-candidate-native-79-vintage-italia.json",
+    "sha256": "8138fc645972e28df3a4114a94fec398f15aeff3f2c848cd65de5c4c5bbf9033",
+    "excerpt": "Amphora of wine | 100 cp"
+  },
+  "italia/olive_oil_jar": {
+    "trace": "codex-candidate-native-279-material-italia.json",
+    "sha256": "c280f0e7f092a82c0c1f82868f944143591e621e477df59316ec32f6c601187e",
+    "excerpt": "Jar of olive oil** | **80 cp"
+  },
+  "italia/grain_sack": {
+    "trace": "codex-candidate-native-79-finds-italia.json",
+    "sha256": "791453e48ac1d5a0dc62d11287e2774336560509138dc438a3dce1b5e201be1a",
+    "excerpt": "Sack of grain | 50 cp"
+  },
+  "italia/marble_small": {
+    "trace": "codex-candidate-native-79-vintage-italia.json",
+    "sha256": "8138fc645972e28df3a4114a94fec398f15aeff3f2c848cd65de5c4c5bbf9033",
+    "excerpt": "Small worked marble piece | 100 cp"
+  },
+  "iudaea/olive_oil_jar": {
+    "trace": "codex-candidate-native-79-east-iudaea.json",
+    "sha256": "9a60bbed7d921e6e1b48118e674ca0d1d312528dce9af318f36e4b15ed96bd63",
+    "excerpt": "Iudaea’s local goods list for 79 CE includes a **jar of olive oil — 80 cp"
+  },
+  "magna_graecia/fish_sauce_jar": {
+    "trace": "codex-candidate-native-179-sailing-magna_graecia.json",
+    "sha256": "bbdc2374234bbede273722f8e3e4caa61d0f35e73f9deead4380f5f212a8fd45",
+    "excerpt": "Sealed fish sauce jar | 75 cp"
+  },
+  "magna_graecia/purple_dye_lot": {
+    "trace": "codex-candidate-native-179-sailing-magna_graecia.json",
+    "sha256": "bbdc2374234bbede273722f8e3e4caa61d0f35e73f9deead4380f5f212a8fd45",
+    "excerpt": "Purple-dyed wool sample | 600 cp"
+  },
+  "magna_graecia/coral_bead": {
+    "trace": "codex-candidate-native-179-sailing-magna_graecia.json",
+    "sha256": "bbdc2374234bbede273722f8e3e4caa61d0f35e73f9deead4380f5f212a8fd45",
+    "excerpt": "Coral bead | 160 cp"
+  },
+  "mauretania_tingitana/olive_oil_jar": {
+    "trace": "codex-candidate-native-279-african-mauretania_tingitana.json",
+    "sha256": "83de379c3b97e570f24fa1dccda2d8d2d1b55e41a4f6f129cf78354a93f0bd35",
+    "excerpt": "Jar of olive oil | 80 cp"
+  },
+  "mesopotamia_rome/reed_mat": {
+    "trace": "codex-candidate-native-279-east-mesopotamia_rome.json",
+    "sha256": "1cd6617e2a0d3aa125fdac9dc862acb803ff1cff54e2543013391e2ee3aeea81",
+    "excerpt": "reed mats are available for shade and cargo packing. Their **base game price is 25 cp"
+  },
+  "numidia/furs": {
+    "trace": "codex-candidate-native-79-african-focused-numidia.json",
+    "sha256": "074fd422cb219b75beda1979bd63ef3062bc879173baac4da8928ed68469f879",
+    "excerpt": "Bundle of furs | 150 cp"
+  },
+  "parthia_core/horse_tack": {
+    "trace": "codex-candidate-native-179-tack-identity-parthia_core.json",
+    "sha256": "504af417e44a9447839ab1ffa859d9122b1b86062faaa357f2c66139b2a41572",
+    "excerpt": "Leather horse tack is listed in Parthia. Its base game price is **170 cp"
+  },
+  "sarmatia/horse_tack": {
+    "trace": "codex-candidate-native-279-tack-identity-sarmatia.json",
+    "sha256": "8c1ab0264f4067134521dae0bf8095d1712d961673a6193b57b5ae4f1120a6bd",
+    "excerpt": "Leather horse tack (reins and straps) appears on Sarmatia’s goods list. Its base game price is **170 cp"
+  },
+  "serica_trade/silk_bolt": {
+    "trace": "codex-candidate-native-179-goods31.json",
+    "sha256": "a28f1a9d2b77dc4032072ddde4ed84d34a37595d88f3d4fde44e2616ccd93714",
+    "excerpt": "Silk bolt | 1,400 cp"
+  },
+  "serica_trade/glass_bead_string": {
+    "trace": "codex-candidate-native-179-finds-serica_trade.json",
+    "sha256": "e8969410801920381e25cc3e562efcd1fade121f162684416463b92628991983",
+    "excerpt": "Glass bead string | 50 cp"
+  },
+  "serica_trade/rock_crystal": {
+    "trace": "codex-candidate-native-179-finds-serica_trade.json",
+    "sha256": "e8969410801920381e25cc3e562efcd1fade121f162684416463b92628991983",
+    "excerpt": "Rock crystal fragment | 250 cp"
+  },
+  "syria/incense": {
+    "trace": "codex-candidate-native-179-east-syria.json",
+    "sha256": "52f28cf325e429d6ae6f23e6af550c88ca183ff6fd97ee8b37e0016f2e2df75b",
+    "excerpt": "Packet of incense | 50 cp"
+  },
+  "syria/frankincense_resin": {
+    "trace": "codex-candidate-native-179-east-syria.json",
+    "sha256": "52f28cf325e429d6ae6f23e6af550c88ca183ff6fd97ee8b37e0016f2e2df75b",
+    "excerpt": "Frankincense resin | 170 cp"
+  },
+  "syria/myrrh_resin": {
+    "trace": "codex-candidate-native-179-east-syria.json",
+    "sha256": "52f28cf325e429d6ae6f23e6af550c88ca183ff6fd97ee8b37e0016f2e2df75b",
+    "excerpt": "Myrrh resin | 180 cp"
+  }
+}

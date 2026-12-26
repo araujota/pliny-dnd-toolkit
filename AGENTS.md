@@ -1,5 +1,7 @@
 # Pliny toolkit agent guidance
 
+Read only the needed procedure from the [DM index](.agents/skills/pliny-dm/SKILL.md). Use the [character guide](.agents/skills/pliny-dm/references/characters.md) for player choices and the [guest route](.agents/skills/pliny-dm/references/guest.md) for invitations.
+
 - For **playing or narrating a Pliny campaign**, explicitly load [pliny-dm](.agents/skills/pliny-dm/SKILL.md). Follow its read → decide → blocking commit → narrate protocol. It applies to Hermes, Codex, Claude Code, Gemini CLI, Copilot, and other shell-equipped agents.
 - **Hosting multiplayer:** use the [existing hosted Pliny relay](https://rightful-wildcat-756.convex.site) and [@plinyndbot](https://t.me/plinyndbot), not a new backend. Follow the skill’s host setup and [Telegram multiplayer runbook](docs/TELEGRAM_MULTIPLAYER.md), including private provisioning of `PLINY_REGISTER_KEY`, persistent `PLINY_HOST_SECRET`, and a supervised Hermes watcher when automatic wakeups are wanted. Use the existing campaign ID. Solo play never requires Convex; after explicit enablement, only the host connector may commit sealed decision steps.
 - **Joining someone else's multiplayer campaign:** follow the guest section of the skill. Use the owner's verified Telegram invite or `/join CODE` at [@plinyndbot](https://t.me/plinyndbot) as the player (unless explicitly self-hosted); do not run a new DM, register another room, import a guest passport automatically, or request host credentials.
@@ -8,3 +10,5 @@
 - Keep the canon skill at `.agents/skills/pliny-dm/SKILL.md`; regenerate mirrors with `uv run python scripts/sync_agent_skills.py --write`, and verify with no flags. Do not separately customize the mirrors.
 
 - **Maintainer feedback:** follow the skill's agent-only reporting workflow and [agent feedback guide](docs/AGENT_FEEDBACK.md). Send authorized, sanitized reproducible bugs, missing functionality and usability feedback as freeform text via `scripts/pliny_feedback.py`. No raw campaign data, credentials, or automatic telemetry; this is separate from gameplay and multiplayer.
+
+For Muse play by post, follow [the Muse procedure](.agents/skills/pliny-dm/references/muse.md) and end every player-facing Muse message with an audience-appropriate Character Status Card.

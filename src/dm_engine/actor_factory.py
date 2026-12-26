@@ -62,6 +62,8 @@ class ActorFactory:
         self.data = self.world.data_dir
         self.generation = json.loads((self.data / "rules/npc_generation.json").read_text())
         self.progression = json.loads((self.data / "rules/progression.json").read_text())
+        self.mastery = json.loads((self.data/"rules/mastery.json").read_text())
+        self.player_spell_policy = json.loads((self.data / "rules/player_spell_policy.json").read_text())
         self.languages = json.loads((self.data / "rules/languages.json").read_text())["languages"]
 
     def slot_table(self, level: int, casting: str) -> dict[int, tuple[int, int]]:
@@ -116,9 +118,8 @@ class ActorFactory:
         config = config or self.generation["classes"][class_id]
         regional = self.generation["regions"][region_id]
         style = config["weapon_style"]
-        # Regional weapon list is the primary source; common utility blades
-        # and bows are valid fallback choices where a class needs one.
-        pool = list(dict.fromkeys(regional["weapons"] + ["pugio","hasta","arcus_simplex"]))
+        # Use imports only where local crafts cannot meet training needs.
+        pool = regional["weapons"]
         valid = []
         for item_id in pool:
             item = self.world.lookup("item", item_id)
@@ -129,6 +130,8 @@ class ActorFactory:
                 style == "ranged" and kind in {"simple_ranged","martial_ranged"} or
                 style == "finesse" and "finesse" in props):
                 valid.append(item_id)
+        if not valid and style!="unarmed":
+            valid=[{"finesse":"pugio","simple":"hasta","martial":"hasta","ranged":"arcus_simplex"}[style]]
         weapon = rng.choice(valid) if valid and style != "unarmed" else None
         equipment = [weapon] if weapon else []
         ac = 10 + modifier(scores["dexterity"])
@@ -144,7 +147,7 @@ class ActorFactory:
             if training == "heavy":
                 allowed.add("heavy_armor")
             choices = []
-            for item_id in regional["armor"] + ["leather_armor"]:
+            for item_id in regional["armor"]:
                 item = self.world.lookup("item", item_id)
                 kind = item["category"]
                 if kind not in allowed or scores["strength"] < item.get("strength_requirement", 0):
@@ -187,7 +190,7 @@ class ActorFactory:
                 "damage_dice":item["damage_dice"],"damage_type":item["damage_type"],"range_ft":reach,"target_count":1,
                 "requires_equipped":item_id,"source":"weapon"}
             if ranged and "ammunition" in props:
-                actions[item_id]["ammo_item_id"]="sling_stone_unit" if item_id=="sling" else "arrow_bundle_unit"
+                actions[item_id]["ammo_item_id"]="sling_stone_unit" if item.get("base_id")=="sling" or item_id=="sling" else "arrow_bundle_unit"
             if ranged and "thrown" in props:
                 actions[item_id]["consumes_weapon"]=True
         # Every character retains a fallback when ammunition or a thrown
@@ -226,7 +229,7 @@ class ActorFactory:
     def generate_named(self, campaign_id: str, region_id: str, key: str, *, seed: int,
                        level: int, race_id: str | None = None, class_id: str | None = None,
                        subclass_id: str | None = None, name: str | None = None,
-                       allow_hybrids: bool = True) -> CharacterState:
+                       allow_hybrids: bool = True, facts=None) -> CharacterState:
         self.world.lookup("region",region_id)
         if not isinstance(key,str) or not key.strip() or type(level) is not int or not 1<=level<=20:
             raise ValueError("Stable key and level 1–20 required")
@@ -256,7 +259,11 @@ class ActorFactory:
                     if a:
                         scores[a]+=1
                         asi.append({"level":threshold,"ability":a,"increase":1})
-        equipment,ac=self._select_equipment(region_id,class_id,level,scores,rand,class_cfg)
+        if facts:
+            from dm_engine.named_build import outfit
+            equipment,ac=outfit(self,region_id,class_id,level,scores,rand,class_cfg,facts)
+        else:
+            equipment,ac=self._select_equipment(region_id,class_id,level,scores,rand,class_cfg)
         hp=max(1,class_cfg["hit_die"]+modifier(scores["constitution"])) + (level-1)*max(1,class_cfg["hit_die"]//2+1+modifier(scores["constitution"]))
         slots=self.slot_table(level,class_cfg["casting"])
         pack=self.world.region_bible(region_id)
@@ -265,6 +272,11 @@ class ActorFactory:
             for spell_id in dict.fromkeys(class_cfg.get("spells",[]) + CLASS_SPELLS.get(class_id,[]) + pack.get("spell_ids",[])):
                 spell=self.world.lookup("spell",spell_id)
                 if spell["level"]==0 or spell["level"] in slots: known.append(spell_id)
+        if facts:
+            from dm_engine.player_spells import assess
+            chosen=facts.get("spells")
+            known=assess(self,class_id,subclass_id,level,known if chosen is None else chosen,
+                         strict=chosen is not None)["known"]
         pb=proficiency(level)
         actions=self.weapon_actions(equipment,scores,level,class_id,pb)
         actions.update(self.spell_actions(known,class_cfg["spellcasting_ability"]))
@@ -283,7 +295,7 @@ class ActorFactory:
         for action in actions.values():
             if action.get("ammo_item_id"):
                 inventory.append({"item_id":action["ammo_item_id"],"quantity":20})
-        if any(a.get("consumes_weapon") for a in actions.values()):
+        if not facts and any(a.get("consumes_weapon") for a in actions.values()):
             equipment.append("pugio");inventory.append({"item_id":"pugio","quantity":1})
             actions.update(self.weapon_actions(["pugio"],scores,level,class_id,pb))
         return CharacterState(id=stable_id("npc",campaign_id,key),campaign_id=campaign_id,character_type="npc",
@@ -386,28 +398,23 @@ class ActorFactory:
             if prior is not None:
                 remaining=prior[0] if isinstance(prior,(tuple,list)) else prior
                 slots[k]=(max(0,min(maximum,int(remaining))),maximum)
-        known=[]
-        spell_ids=set(self.world.ids("spell"))
-        for entry in record.get("spells",[]):
-            sid=entry if isinstance(entry,str) else entry.get("spell_id") if isinstance(entry,dict) else None
-            if sid not in spell_ids:
-                sid=next((i for i in sorted(spell_ids) if self.world.lookup("spell",i).get("base_id")==sid),None)
-            if sid in spell_ids:
-                spell=self.world.lookup("spell",sid)
-                if spell["level"]==0 or spell["level"] in slots: known.append(sid)
+        from dm_engine.player_spells import assess
+        spell_review = assess(self, class_id, subclass_id, level, record.get("spells", []))
+        known = spell_review["known"]
         pb=proficiency(level);actions=self.weapon_actions(equipped,scores,level,class_id,pb)
         actions.update(self.spell_actions(known,cfg["spellcasting_ability"]))
         actions.update(self.class_actions(class_id,subclass_id,level))
         conditions=record.get("conditions",old.get("conditions",{}))
         if isinstance(conditions,list): conditions={c:{} for c in conditions if isinstance(c,str)}
-        return CharacterState(id=cid,campaign_id=campaign_id,character_type="pc",
+        actor = CharacterState(id=cid,campaign_id=campaign_id,character_type="pc",
             name=record["character_name"],level=level,race_id=record.get("character_race"),
             class_id=class_id,subclass_id=record.get("character_subclass"),region_id=region_id,
             ability_scores=AbilityScores(**scores),proficiency_bonus=pb,
             hp_current=hp_current,hp_max=hp_max,temp_hp=int(record.get("temp_hp",old.get("temp_hp",0))),
             ac=int(record.get("ac",ac)),equipment=equipped,conditions=deepcopy(conditions),
-            spell_slots=slots,known_spells=list(dict.fromkeys(known)),actions=actions,
+            spell_slots=slots,known_spells=known,actions=actions,
             languages=[x if isinstance(x,str) else x.get("language_id") for x in record.get("languages",[]) if isinstance(x,str) or isinstance(x,dict) and x.get("language_id")],
+            wealth=deepcopy(record.get("wealth",{"coins":{},"gems":[],"trade_goods":[]})),
             inventory=deepcopy(record.get("inventory",[])),hit_dice_size=cfg["hit_die"],
             hit_dice_max=level,hit_dice_current=record.get("hit_dice_current",level),
             location_id=record.get("location_id"),death_save_successes=record.get("death_save_successes",0),death_save_failures=record.get("death_save_failures",0),
@@ -415,5 +422,17 @@ class ActorFactory:
             created_at=record.get("created_date") or "",updated_at=record.get("last_played_date") or "",
             attacks_per_turn=1+sum(level>=t for t in cfg["extra_attack"]),
             features=self._class_features(class_id,subclass_id,level),
-            profile={**deepcopy(record.get("combat_runtime",{})),"patron_id":record.get("patron_id"),"kind":"player","critical_threshold":18 if subclass_id=="champion" and level>=15 else 19 if subclass_id=="champion" else 20,
+            profile={**deepcopy(record.get("combat_runtime",{})),"spell_conflicts":spell_review["conflicts"],"patron_id":record.get("patron_id"),"kind":"player","critical_threshold":18 if subclass_id=="champion" and level>=15 else 19 if subclass_id=="champion" else 20,
                      "healing_bonus":2 if subclass_id=="life_domain" else 0})
+        if record.get("captured_by"):
+            actor.profile["captured_by"] = record["captured_by"]
+        from dm_engine.workshops import project as apply_gear
+        for entry in record.get("equipment",[]):
+            uid=entry if isinstance(entry,str) else entry.get("item_id")
+            if uid not in equipped and uid in self.world._entries("magic_item"):
+                actor.equipment.append(uid)
+        apply_gear(self.world,actor)
+        from dm_engine.mastery import project as apply_mastery
+        apply_mastery(self,actor,record,shield,armors)
+        from dm_engine.wild_shape import project
+        return project(self, actor, record)

@@ -1,0 +1,2 @@
+# Design
+GitHub skill history d11d724 and 9b38049 and docs/AGENT_SKILLS.md establish the portable index and mirrors. Meta documents built-in skills and per-connection permissions. Supply a standalone instruction and a focused read. Use native HTML details with inline CSS and a text fallback. No external requests, automatic posting or click-to-write integration. Project an explicit character from a copy of one committed revision. Minimize public fields before rendering. Test with synthetic campaigns and Chromium.

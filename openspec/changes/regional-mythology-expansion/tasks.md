@@ -24,14 +24,14 @@
 - [x] Create `src/dm_engine/action_profiles.py` module for legendary/lair action tracking
 - [x] Integrate action profiles into `src/dm_engine/combat.py`
 - [x] Wire regional loot themes into `src/dm_engine/loot.py`
-- [ ] Add regional effect application on encounter start (deferred to next iteration)
+- [x] Add regional effect application on encounter start
 
 ## Phase 4: Testing
 
 - [x] Write unit tests for creature data validation (all region ids, CR values, action profiles)
 - [x] Write unit tests for action profile tracking (legendary action points, lair action initiative, recharge)
 - [x] Write integration tests for regional loot generation (enemy CR bands with regional flavor)
-- [ ] Write end-to-end smoke test: dummy campaign → regional encounter → combat with action profiles → loot drops → persistence (deferred)
+- [x] Write end-to-end smoke test: dummy campaign → regional encounter → combat with action profiles → loot drops → persistence
 - [x] Run full test suite (34/34 loot/economy tests passing, 438/438 total including legacy)
 
 ## Validation
