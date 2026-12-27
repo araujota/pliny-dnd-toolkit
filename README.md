@@ -92,7 +92,7 @@ See [regional workshops](.agents/skills/pliny-dm/references/workshops.md) for lo
 
 ### Regional spellbook and bestiary
 
-The [regional index](openspec/changes/expand-regional-magic-and-beasts/README.md) links each of 32 regions to two new creatures, three new spells and their sources. The catalog contains 156 creature profiles and 145 Plinian spells. Read the [casting and counterplay guide](.agents/skills/pliny-dm/references/magic.md) for scene inputs, combat saves, ongoing effects and DM rulings. The [class matrix](openspec/changes/expand-regional-magic-and-beasts/class-matrix.md) identifies the 20 shared additions and their recipients. The other 76 have one eligible class each.
+The [regional index](openspec/changes/expand-regional-magic-and-beasts/README.md) links each of 32 regions to two new creatures, three new spells and their sources. The catalog contains 156 creature profiles and 275 Plinian spells. The [combat magic guide](docs/COMBAT_MAGIC.md) covers 130 new rites, class specialties and enchanted equipment. Read the [casting and counterplay guide](.agents/skills/pliny-dm/references/magic.md) for scene inputs, combat saves, ongoing effects and DM rulings. The [class matrix](openspec/changes/expand-regional-magic-and-beasts/class-matrix.md) identifies the 20 shared additions and their recipients. The other 76 have one eligible class each.
 
 ### Regional encounters and persistent named opponents
 

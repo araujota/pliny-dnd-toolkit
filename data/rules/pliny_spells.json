@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0.0-pliny",
-    "description": "Pliny-adapted spell roster. Renamed spells map 1:1 onto 5e base spells (same mechanics, same dice) with Roman-world display names. New cosmology spells derive from Pliny's elemental magic, wind rituals, humoral medicine, and astrology.",
+    "description": "Plinian spell catalog. Combat rites adapt ancient motifs into fictional game effects.",
     "created": "2026-12-14",
     "source": "Pliny the Elder, Naturalis Historia; D&D 5e SRD (CC-BY-4.0) mechanics"
   },
@@ -72,7 +72,14 @@
       "duration": "1 round",
       "ac_bonus": 5,
       "damage_immunity": "ictus_invisibilia",
-      "flavor": "The legionary's scutum; a barrier of earth and sympathy that turns aside magical assault."
+      "flavor": "The legionary's scutum; a barrier of earth and sympathy that turns aside magical assault.",
+      "combat": {
+        "resolution": "reaction",
+        "range_ft": 0,
+        "target_count": 1,
+        "ac_bonus": 5
+      },
+      "effect": "React to an attack hit or Invisible Darts. Gain +5 AC and immunity to Invisible Darts through this round."
     },
     "ignis_orbis": {
       "display_name": "Ignis Orbis",
@@ -4394,6 +4401,3928 @@
         "operation": "repair",
         "magnitude": 5,
         "counter": "heat"
+      }
+    },
+    "amber_snap": {
+      "display_name": "Amber Snap",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "90 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 37, crystal, amber and adamas",
+        "https://www.attalus.org/translate/pliny_hn37a.html"
+      ],
+      "flavor": "Chaff leaps from rubbed amber and sparks between a foe's fingers.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 1d8 lightning. No effect on success. Gains one die at levels 5, 11 and 17.",
+      "combat": {
+        "range_ft": 90,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "1d8",
+        "damage_type": "lightning",
+        "half_on_save": false
+      }
+    },
+    "rivet_at_white_heat": {
+      "display_name": "Rivet at White Heat",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "fire",
+      "pliny_refs": [
+        "Homer, Iliad 18, forge and shield",
+        "https://www.theoi.com/Text/HomerIliad18.html"
+      ],
+      "flavor": "One scale from the smith's shield flies hissing from your palm.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 1d8 fire. No effect on success. Gains one die at levels 5, 11 and 17.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "1d8",
+        "damage_type": "fire",
+        "half_on_save": false
+      }
+    },
+    "crystal_lens": {
+      "display_name": "Crystal Lens",
+      "is_new": true,
+      "level": 0,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "2 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 37, crystal, amber and adamas",
+        "https://www.attalus.org/translate/pliny_hn37a.html"
+      ],
+      "flavor": "A slice of mountain ice bends the apparent edge of a friend's silhouette.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d4 temporary HP for 2 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "1d4",
+        "resolution": "temporary_hp",
+        "duration_rounds": 2
+      }
+    },
+    "knuckle_of_air": {
+      "display_name": "Knuckle of Air",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "A fist of packed wind strikes just below the ribs.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Strength save deals 1d8 thunder. No effect on success. Gains one die at levels 5, 11 and 17.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "1d8",
+        "damage_type": "thunder",
+        "half_on_save": false
+      }
+    },
+    "shards_of_rock_crystal": {
+      "display_name": "Shards of Rock Crystal",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "90 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 37, crystal, amber and adamas",
+        "https://www.attalus.org/translate/pliny_hn37a.html"
+      ],
+      "flavor": "A flaw in a crystal opens into a fan of needles.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 3d8 piercing. Half damage on success. On a failed save, the next direct hit against this foe deals 2 extra damage. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 90,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "3d8",
+        "damage_type": "piercing",
+        "half_on_save": true,
+        "rider": "exposed"
+      }
+    },
+    "glare_of_the_bellows": {
+      "display_name": "Glare of the Bellows",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "fire",
+      "pliny_refs": [
+        "Homer, Iliad 18, forge and shield",
+        "https://www.theoi.com/Text/HomerIliad18.html"
+      ],
+      "flavor": "Twenty bellows breathe white sparks into a single face.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 2d6 fire and applies blinded through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "2d6",
+        "damage_type": "fire",
+        "half_on_save": false,
+        "condition_on_failure": "blinded",
+        "condition_rounds": 1
+      }
+    },
+    "rupture_of_the_south_wind": {
+      "display_name": "Rupture of the South Wind",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "A trapped gale escapes in three separate claps.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Strength save deals 2d6 thunder. Half damage on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "2d6",
+        "damage_type": "thunder",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "amber_inclusion": {
+      "display_name": "Amber Inclusion",
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 37, crystal, amber and adamas",
+        "https://www.attalus.org/translate/pliny_hn37a.html"
+      ],
+      "flavor": "A shell like the resin around a fossil fly catches the next blows.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "1d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10
+      }
+    },
+    "breath_of_boreas": {
+      "display_name": "Breath of Boreas",
+      "is_new": true,
+      "level": 2,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "water",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "The north wind leaves frost inside an enemy's armour.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 4d8 cold. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "4d8",
+        "damage_type": "cold",
+        "half_on_save": true
+      }
+    },
+    "golden_handmaid": {
+      "display_name": "Golden Handmaid",
+      "is_new": true,
+      "level": 2,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "fire",
+      "pliny_refs": [
+        "Homer, Iliad 18, forge and shield",
+        "https://www.theoi.com/Text/HomerIliad18.html"
+      ],
+      "flavor": "A small likeness of the smith's living gold servants follows a foe with a coal pan.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 3d6 fire. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 3 fire at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "3d6",
+        "damage_type": "fire",
+        "half_on_save": true,
+        "spirit_damage": 3
+      }
+    },
+    "amber_chain": {
+      "display_name": "Amber Chain",
+      "is_new": true,
+      "level": 3,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "90 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 37, crystal, amber and adamas",
+        "https://www.attalus.org/translate/pliny_hn37a.html"
+      ],
+      "flavor": "Each link of a charged amber necklace seeks a different helm.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes. Failed Dexterity save deals 4d6 lightning. Half damage on success.",
+      "combat": {
+        "range_ft": 90,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "4d6",
+        "damage_type": "lightning",
+        "half_on_save": true
+      }
+    },
+    "hammer_of_the_lame_god": {
+      "display_name": "Hammer of the Lame God",
+      "is_new": true,
+      "level": 3,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "earth",
+      "pliny_refs": [
+        "Homer, Iliad 18, forge and shield",
+        "https://www.theoi.com/Text/HomerIliad18.html"
+      ],
+      "flavor": "An invisible anvil rises beneath a falling hammer.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Strength save deals 4d6 bludgeoning and applies prone through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "4d6",
+        "damage_type": "bludgeoning",
+        "half_on_save": false,
+        "condition_on_failure": "prone",
+        "condition_rounds": 1
+      }
+    },
+    "fracture_of_adamas": {
+      "display_name": "Fracture of Adamas",
+      "is_new": true,
+      "level": 4,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "90 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 37, crystal, amber and adamas",
+        "https://www.attalus.org/translate/pliny_hn37a.html"
+      ],
+      "flavor": "An impossible crack in the hardest stone echoes inside a foe.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Intelligence save deals 6d8 force. Half damage on success. On a failed save, the next direct hit against this foe deals 2 extra damage. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 90,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "intelligence",
+        "damage_dice": "6d8",
+        "damage_type": "force",
+        "half_on_save": true,
+        "rider": "exposed"
+      }
+    },
+    "vault_of_thunder": {
+      "display_name": "Vault of Thunder",
+      "is_new": true,
+      "level": 4,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "Thunder seems to close overhead like a bronze lid.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 5d6 thunder and applies frightened through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "5d6",
+        "damage_type": "thunder",
+        "half_on_save": false,
+        "condition_on_failure": "frightened",
+        "condition_rounds": 1
+      }
+    },
+    "river_of_the_forge": {
+      "display_name": "River of the Forge",
+      "is_new": true,
+      "level": 5,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "fire",
+      "pliny_refs": [
+        "Homer, Iliad 18, forge and shield",
+        "https://www.theoi.com/Text/HomerIliad18.html"
+      ],
+      "flavor": "Molten streams trace the channels chased into Achilles' shield.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Dexterity save deals 6d6 fire. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "6d6",
+        "damage_type": "fire",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "citadel_of_crystal": {
+      "display_name": "Citadel of Crystal",
+      "is_new": true,
+      "level": 5,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 37, crystal, amber and adamas",
+        "https://www.attalus.org/translate/pliny_hn37a.html"
+      ],
+      "flavor": "A mountain of frozen light contracts around one companion.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 5d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "5d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10
+      }
+    },
+    "forkless_bolt": {
+      "display_name": "Forkless Bolt",
+      "is_new": true,
+      "level": 6,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "A whole storm spends its charge along one unbroken path.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 8d8 lightning. Half damage on success. On a failed save, the next direct hit against this foe deals 2 extra damage. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "8d8",
+        "damage_type": "lightning",
+        "half_on_save": true,
+        "rider": "exposed"
+      }
+    },
+    "dancers_on_the_shield": {
+      "display_name": "Dancers on the Shield",
+      "is_new": true,
+      "level": 6,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 18, forge and shield",
+        "https://www.theoi.com/Text/HomerIliad18.html"
+      ],
+      "flavor": "Tiny bronze dancers spin out of their circle with blades extended.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 7d6 slashing. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 7 slashing at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "7d6",
+        "damage_type": "slashing",
+        "half_on_save": true,
+        "spirit_damage": 7
+      }
+    },
+    "ruin_of_the_lapidary": {
+      "display_name": "Ruin of the Lapidary",
+      "is_new": true,
+      "level": 7,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "90 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 37, crystal, amber and adamas",
+        "https://www.attalus.org/translate/pliny_hn37a.html"
+      ],
+      "flavor": "Each polished facet breaks a different reflection.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes. Failed Intelligence save deals 8d6 force. Half damage on success.",
+      "combat": {
+        "range_ft": 90,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "intelligence",
+        "damage_dice": "8d6",
+        "damage_type": "force",
+        "half_on_save": true
+      }
+    },
+    "prison_of_boreas": {
+      "display_name": "Prison of Boreas",
+      "is_new": true,
+      "level": 7,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "water",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "Cold bands of air seize the joints of one enemy.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 8d6 cold and applies restrained through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "8d6",
+        "damage_type": "cold",
+        "half_on_save": false,
+        "condition_on_failure": "restrained",
+        "condition_rounds": 1
+      }
+    },
+    "heart_of_the_furnace": {
+      "display_name": "Heart of the Furnace",
+      "is_new": true,
+      "level": 8,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "fire",
+      "pliny_refs": [
+        "Homer, Iliad 18, forge and shield",
+        "https://www.theoi.com/Text/HomerIliad18.html"
+      ],
+      "flavor": "The heat of every hearth depicted on the shield gathers under one breastplate.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 10d8 fire. Half damage on success. On a failed save, the next direct hit against this foe deals 2 extra damage. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "10d8",
+        "damage_type": "fire",
+        "half_on_save": true,
+        "rider": "exposed"
+      }
+    },
+    "fly_in_the_amber": {
+      "display_name": "Fly in the Amber",
+      "is_new": true,
+      "level": 8,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "90 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 37, crystal, amber and adamas",
+        "https://www.attalus.org/translate/pliny_hn37a.html"
+      ],
+      "flavor": "A preserved insect wakes as a persistent electric phantom.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 9d6 lightning. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 9 lightning at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 90,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "9d6",
+        "damage_type": "lightning",
+        "half_on_save": true,
+        "spirit_damage": 9
+      }
+    },
+    "collision_of_the_winds": {
+      "display_name": "Collision of the Winds",
+      "is_new": true,
+      "level": 9,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "Four contrary winds meet above the field and burst apart.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Strength save deals 10d6 thunder. Half damage on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "10d6",
+        "damage_type": "thunder",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "unmaking_of_the_shield": {
+      "display_name": "Unmaking of the Shield",
+      "is_new": true,
+      "level": 9,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 18, forge and shield",
+        "https://www.theoi.com/Text/HomerIliad18.html"
+      ],
+      "flavor": "The stars hammered into the shield collapse into a point of white fire.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Intelligence save deals 10d6 force and applies blinded through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "intelligence",
+        "damage_dice": "10d6",
+        "damage_type": "force",
+        "half_on_save": false,
+        "condition_on_failure": "blinded",
+        "condition_rounds": 1
+      }
+    },
+    "silver_bowstring": {
+      "display_name": "Silver Bowstring",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "90 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 1, Chryses and Apollo",
+        "https://www.theoi.com/Text/HomerIliad1.html"
+      ],
+      "flavor": "A single bright thread springs from Apollo's bow.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 1d8 radiant. No effect on success. Gains one die at levels 5, 11 and 17.",
+      "combat": {
+        "range_ft": 90,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "1d8",
+        "damage_type": "radiant",
+        "half_on_save": false
+      }
+    },
+    "gorgon_frown": {
+      "display_name": "Gorgon Frown",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 5.738–742, aegis of Athena",
+        "https://www.theoi.com/Text/HomerIliad5.html"
+      ],
+      "flavor": "One painted eye on the aegis turns towards a transgressor.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 1d8 psychic. No effect on success. Gains one die at levels 5, 11 and 17.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "1d8",
+        "damage_type": "psychic",
+        "half_on_save": false
+      }
+    },
+    "coil_of_tiber_island": {
+      "display_name": "Coil of Tiber Island",
+      "is_new": true,
+      "level": 0,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "2 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 15, Aesculapius in Rome",
+        "https://www.theoi.com/Text/OvidMetamorphoses15.html"
+      ],
+      "flavor": "A translucent serpent coils protectively around a wrist.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d4 temporary HP for 2 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "1d4",
+        "resolution": "temporary_hp",
+        "duration_rounds": 2
+      }
+    },
+    "harmless_flame": {
+      "display_name": "Harmless Flame",
+      "is_new": true,
+      "level": 0,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "5 feet",
+      "duration": "2 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "The harmless fire of Iulus settles upon a companion's hair.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d4 temporary HP for 2 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 5,
+        "target_count": 1,
+        "damage_dice": "1d4",
+        "resolution": "temporary_hp",
+        "duration_rounds": 2
+      }
+    },
+    "arrival_by_ship": {
+      "display_name": "Arrival by Ship",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 15, Aesculapius in Rome",
+        "https://www.theoi.com/Text/OvidMetamorphoses15.html"
+      ],
+      "flavor": "The healer's serpent crosses a ribbon of water to reach the wounded.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 1d8 plus your casting modifier HP to one ally.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "1d8",
+        "resolution": "healing"
+      }
+    },
+    "tassel_of_panic": {
+      "display_name": "Tassel of Panic",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 5.738–742, aegis of Athena",
+        "https://www.theoi.com/Text/HomerIliad5.html"
+      ],
+      "flavor": "Fear shakes loose from Athena's fringed aegis.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 2d6 psychic and applies frightened through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "2d6",
+        "damage_type": "psychic",
+        "half_on_save": false,
+        "condition_on_failure": "frightened",
+        "condition_rounds": 1
+      }
+    },
+    "arrows_at_the_camp": {
+      "display_name": "Arrows at the Camp",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "90 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 1, Chryses and Apollo",
+        "https://www.theoi.com/Text/HomerIliad1.html"
+      ],
+      "flavor": "Separated rays descend on the enemy line like Apollo's shafts.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes. Failed Constitution save deals 2d6 radiant. Half damage on success.",
+      "combat": {
+        "range_ft": 90,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "2d6",
+        "damage_type": "radiant",
+        "half_on_save": true
+      }
+    },
+    "household_ember": {
+      "display_name": "Household Ember",
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "A coal carried out of Troy glows above the one you shelter.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one. The ally adds 2 to their next saving throw. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "1d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10,
+        "rider": "save"
+      }
+    },
+    "shed_the_sick_skin": {
+      "display_name": "Shed the Sick Skin",
+      "is_new": true,
+      "level": 2,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "5 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 15, Aesculapius in Rome",
+        "https://www.theoi.com/Text/OvidMetamorphoses15.html"
+      ],
+      "flavor": "The god of Tiber Island draws an affliction away like a slough.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 2d4 plus your casting modifier HP to one ally. Also clear poison tracks, poisoned, frightened and blinded.",
+      "combat": {
+        "range_ft": 5,
+        "target_count": 1,
+        "damage_dice": "2d4",
+        "resolution": "healing",
+        "cleanse": [
+          "poisoned",
+          "frightened",
+          "blinded"
+        ]
+      }
+    },
+    "far_shooter": {
+      "display_name": "Far Shooter",
+      "is_new": true,
+      "level": 2,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "90 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 1, Chryses and Apollo",
+        "https://www.theoi.com/Text/HomerIliad1.html"
+      ],
+      "flavor": "A long silver arrow finds a gap through a forest of spears.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 4d8 radiant. Half damage on success.",
+      "combat": {
+        "range_ft": 90,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "4d8",
+        "damage_type": "radiant",
+        "half_on_save": true
+      }
+    },
+    "breast_of_athena": {
+      "display_name": "Breast of Athena",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 5.738–742, aegis of Athena",
+        "https://www.theoi.com/Text/HomerIliad5.html"
+      ],
+      "flavor": "A fold of the goddess's mantle stiffens over a friend.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 3d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one. The ally adds 2 to their next saving throw. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "3d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10,
+        "rider": "save"
+      }
+    },
+    "island_guardian": {
+      "display_name": "Island Guardian",
+      "is_new": true,
+      "level": 3,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 15, Aesculapius in Rome",
+        "https://www.theoi.com/Text/OvidMetamorphoses15.html"
+      ],
+      "flavor": "The island serpent patrols a foe's shadow with burning eyes.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 4d6 radiant. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 4 radiant at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "4d6",
+        "damage_type": "radiant",
+        "half_on_save": true,
+        "spirit_damage": 4
+      }
+    },
+    "noon_at_chryse": {
+      "display_name": "Noon at Chryse",
+      "is_new": true,
+      "level": 4,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 1, Chryses and Apollo",
+        "https://www.theoi.com/Text/HomerIliad1.html"
+      ],
+      "flavor": "The god answers a priest with unbearable daylight.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 5d6 radiant and applies blinded through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "5d6",
+        "damage_type": "radiant",
+        "half_on_save": false,
+        "condition_on_failure": "blinded",
+        "condition_rounds": 1
+      }
+    },
+    "pilgrim_s_return": {
+      "display_name": "Pilgrim's Return",
+      "is_new": true,
+      "level": 4,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 15, Aesculapius in Rome",
+        "https://www.theoi.com/Text/OvidMetamorphoses15.html"
+      ],
+      "flavor": "A wounded ally hears the oars that brought the healer to Rome.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 4d8 plus your casting modifier HP to one ally.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "4d8",
+        "resolution": "healing"
+      }
+    },
+    "torches_of_the_penates": {
+      "display_name": "Torches of the Penates",
+      "is_new": true,
+      "level": 5,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "fire",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "The fleeing household gods leave a line of watchfires behind them.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Dexterity save deals 6d6 fire. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "6d6",
+        "damage_type": "fire",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "sanctuary_of_the_serpent": {
+      "display_name": "Sanctuary of the Serpent",
+      "is_new": true,
+      "level": 5,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 15, Aesculapius in Rome",
+        "https://www.theoi.com/Text/OvidMetamorphoses15.html"
+      ],
+      "flavor": "A sick companion dreams of white coils beneath the temple floor.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 5d4 plus your casting modifier HP to one ally. Also clear poison tracks, poisoned, frightened and blinded.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "5d4",
+        "resolution": "healing",
+        "cleanse": [
+          "poisoned",
+          "frightened",
+          "blinded"
+        ]
+      }
+    },
+    "procession_of_terror": {
+      "display_name": "Procession of Terror",
+      "is_new": true,
+      "level": 6,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 5.738–742, aegis of Athena",
+        "https://www.theoi.com/Text/HomerIliad5.html"
+      ],
+      "flavor": "The powers of rout walk out from the woven border.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 7d6 psychic and applies frightened through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "7d6",
+        "damage_type": "psychic",
+        "half_on_save": false,
+        "condition_on_failure": "frightened",
+        "condition_rounds": 1
+      }
+    },
+    "roof_of_anchises": {
+      "display_name": "Roof of Anchises",
+      "is_new": true,
+      "level": 6,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "An ember marks the one roof spared by the burning city.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 6d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one. The ally adds 2 to their next saving throw. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "6d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10,
+        "rider": "save"
+      }
+    },
+    "wrath_of_chryses": {
+      "display_name": "Wrath of Chryses",
+      "is_new": true,
+      "level": 7,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "90 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 1, Chryses and Apollo",
+        "https://www.theoi.com/Text/HomerIliad1.html"
+      ],
+      "flavor": "A priest's unanswered appeal returns as a single searing shaft.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 9d8 radiant. Half damage on success.",
+      "combat": {
+        "range_ft": 90,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "9d8",
+        "damage_type": "radiant",
+        "half_on_save": true
+      }
+    },
+    "vow_of_epidaurus": {
+      "display_name": "Vow of Epidaurus",
+      "is_new": true,
+      "level": 7,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 15, Aesculapius in Rome",
+        "https://www.theoi.com/Text/OvidMetamorphoses15.html"
+      ],
+      "flavor": "A sacred snake drinks the pain of a companion from a shallow cup.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 7d8 plus your casting modifier HP to one ally.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "7d8",
+        "resolution": "healing"
+      }
+    },
+    "gaze_over_the_rampart": {
+      "display_name": "Gaze over the Rampart",
+      "is_new": true,
+      "level": 8,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 5.738–742, aegis of Athena",
+        "https://www.theoi.com/Text/HomerIliad5.html"
+      ],
+      "flavor": "The terrible face looks down the length of the enemy line.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Wisdom save deals 9d6 psychic. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "9d6",
+        "damage_type": "psychic",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "renewal_of_the_island": {
+      "display_name": "Renewal of the Island",
+      "is_new": true,
+      "level": 8,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 15, Aesculapius in Rome",
+        "https://www.theoi.com/Text/OvidMetamorphoses15.html"
+      ],
+      "flavor": "The island takes the shape of the healing ship once more.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 8d4 plus your casting modifier HP to one ally. Also clear poison tracks, poisoned, frightened and blinded.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "8d4",
+        "resolution": "healing",
+        "cleanse": [
+          "poisoned",
+          "frightened",
+          "blinded"
+        ]
+      }
+    },
+    "archer_at_the_ships": {
+      "display_name": "Archer at the Ships",
+      "is_new": true,
+      "level": 9,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "90 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 1, Chryses and Apollo",
+        "https://www.theoi.com/Text/HomerIliad1.html"
+      ],
+      "flavor": "A silver figure walks beside a foe, loosing an arrow with each step.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 10d6 radiant. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 10 radiant at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 90,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "10d6",
+        "damage_type": "radiant",
+        "half_on_save": true,
+        "spirit_damage": 10
+      }
+    },
+    "last_hearth_of_troy": {
+      "display_name": "Last Hearth of Troy",
+      "is_new": true,
+      "level": 9,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "The promise of a future city burns around one threatened life.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 9d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one. The ally adds 2 to their next saving throw. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "9d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10,
+        "rider": "save"
+      }
+    },
+    "horn_of_the_monoceros": {
+      "display_name": "Horn of the Monoceros",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 8.76–79, monoceros, catoblepas and basilisk",
+        "https://www.attalus.org/pliny/hn8a.html"
+      ],
+      "flavor": "A shadow of the Indian single horn thrusts from the soil.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 1d8 piercing. No effect on success. Gains one die at levels 5, 11 and 17.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "1d8",
+        "damage_type": "piercing",
+        "half_on_save": false
+      }
+    },
+    "basilisk_trace": {
+      "display_name": "Basilisk Trace",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 8.76–79, monoceros, catoblepas and basilisk",
+        "https://www.attalus.org/pliny/hn8a.html"
+      ],
+      "flavor": "A withered line in the grass runs towards a foe's feet.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 1d8 poison. No effect on success. Gains one die at levels 5, 11 and 17.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "1d8",
+        "damage_type": "poison",
+        "half_on_save": false
+      }
+    },
+    "linden_bark": {
+      "display_name": "Linden Bark",
+      "is_new": true,
+      "level": 0,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "2 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "A flexible strip of bark winds around an exposed joint.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d4 temporary HP for 2 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "1d4",
+        "resolution": "temporary_hp",
+        "duration_rounds": 2
+      }
+    },
+    "red_branch": {
+      "display_name": "Red Branch",
+      "is_new": true,
+      "level": 0,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "5 feet",
+      "duration": "2 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 4, Perseus and the coral",
+        "https://www.theoi.com/Text/OvidMetamorphoses4.html"
+      ],
+      "flavor": "A wet twig hardens to coral over a friend's skin.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d4 temporary HP for 2 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 5,
+        "target_count": 1,
+        "damage_dice": "1d4",
+        "resolution": "temporary_hp",
+        "duration_rounds": 2
+      }
+    },
+    "roots_of_the_listening_oak": {
+      "display_name": "Roots of the Listening Oak",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "earth",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "Roots turn towards the music and catch a passing ankle.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Strength save deals 2d6 bludgeoning and applies restrained through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "2d6",
+        "damage_type": "bludgeoning",
+        "half_on_save": false,
+        "condition_on_failure": "restrained",
+        "condition_rounds": 1
+      }
+    },
+    "herd_of_axis": {
+      "display_name": "Herd of Axis",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 8.76–79, monoceros, catoblepas and basilisk",
+        "https://www.attalus.org/pliny/hn8a.html"
+      ],
+      "flavor": "Spotted hides flicker through the line as spectral antlers pass.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Dexterity save deals 2d6 piercing. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "2d6",
+        "damage_type": "piercing",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "white_flower_of_hermes": {
+      "display_name": "White Flower of Hermes",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "5 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 10, gift of Hermes",
+        "https://www.theoi.com/Text/HomerOdyssey10.html"
+      ],
+      "flavor": "A black root and white flower draw a harmful influence from the blood.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 1d4 plus your casting modifier HP to one ally. Also clear poison tracks, poisoned, frightened and blinded. Living bark absorbs up to 3 further points of direct attack or spell damage. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 5,
+        "target_count": 1,
+        "damage_dice": "1d4",
+        "resolution": "healing",
+        "cleanse": [
+          "poisoned",
+          "frightened",
+          "blinded"
+        ],
+        "rider": "guard"
+      }
+    },
+    "breath_of_the_little_king": {
+      "display_name": "Breath of the Little King",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 8.76–79, monoceros, catoblepas and basilisk",
+        "https://www.attalus.org/pliny/hn8a.html"
+      ],
+      "flavor": "A basilisk's passing leaves a foul air on one enemy.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 2d6 poison and applies poisoned through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "2d6",
+        "damage_type": "poison",
+        "half_on_save": false,
+        "condition_on_failure": "poisoned",
+        "condition_rounds": 1
+      }
+    },
+    "reef_underfoot": {
+      "display_name": "Reef Underfoot",
+      "is_new": true,
+      "level": 2,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 4, Perseus and the coral",
+        "https://www.theoi.com/Text/OvidMetamorphoses4.html"
+      ],
+      "flavor": "A sudden shelf of red coral trips a running foe.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 3d6 piercing and applies prone through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "3d6",
+        "damage_type": "piercing",
+        "half_on_save": false,
+        "condition_on_failure": "prone",
+        "condition_rounds": 1
+      }
+    },
+    "hound_of_the_wood": {
+      "display_name": "Hound of the Wood",
+      "is_new": true,
+      "level": 2,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "A hunting shape made of moving branches pursues a single scent.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 3d6 slashing. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 3 slashing at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "3d6",
+        "damage_type": "slashing",
+        "half_on_save": true,
+        "spirit_damage": 3
+      }
+    },
+    "gaze_of_the_catoblepas": {
+      "display_name": "Gaze of the Catoblepas",
+      "is_new": true,
+      "level": 3,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 8.76–79, monoceros, catoblepas and basilisk",
+        "https://www.attalus.org/pliny/hn8a.html"
+      ],
+      "flavor": "The heavy head lifts just far enough to meet one gaze.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 5d8 necrotic. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "5d8",
+        "damage_type": "necrotic",
+        "half_on_save": true
+      }
+    },
+    "gift_on_the_path": {
+      "display_name": "Gift on the Path",
+      "is_new": true,
+      "level": 3,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 10, gift of Hermes",
+        "https://www.theoi.com/Text/HomerOdyssey10.html"
+      ],
+      "flavor": "A white flower springs up where a wounded traveller stumbles.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 3d8 plus your casting modifier HP to one ally. Living bark absorbs up to 3 further points of direct attack or spell damage. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "3d8",
+        "resolution": "healing",
+        "rider": "guard"
+      }
+    },
+    "coral_carapace": {
+      "display_name": "Coral Carapace",
+      "is_new": true,
+      "level": 4,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 4, Perseus and the coral",
+        "https://www.theoi.com/Text/OvidMetamorphoses4.html"
+      ],
+      "flavor": "Overlapping fans of red stone shelter one companion.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 4d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "4d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10
+      }
+    },
+    "procession_of_pines": {
+      "display_name": "Procession of Pines",
+      "is_new": true,
+      "level": 4,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "The trees that followed the singer lower their needles together.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Dexterity save deals 5d6 piercing. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "5d6",
+        "damage_type": "piercing",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "basilisk_of_cyrene": {
+      "display_name": "Basilisk of Cyrene",
+      "is_new": true,
+      "level": 5,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 8.76–79, monoceros, catoblepas and basilisk",
+        "https://www.attalus.org/pliny/hn8a.html"
+      ],
+      "flavor": "A pale crowned serpent circles its quarry in a ring of dead grass.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 6d6 poison. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 6 poison at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "6d6",
+        "damage_type": "poison",
+        "half_on_save": true,
+        "spirit_damage": 6
+      }
+    },
+    "embrace_of_the_plane_tree": {
+      "display_name": "Embrace of the Plane Tree",
+      "is_new": true,
+      "level": 5,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "earth",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "A broad trunk divides into two arms around a struggling foe.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Strength save deals 6d6 bludgeoning and applies restrained through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "6d6",
+        "damage_type": "bludgeoning",
+        "half_on_save": false,
+        "condition_on_failure": "restrained",
+        "condition_rounds": 1
+      }
+    },
+    "garden_against_circe": {
+      "display_name": "Garden Against Circe",
+      "is_new": true,
+      "level": 6,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 10, gift of Hermes",
+        "https://www.theoi.com/Text/HomerOdyssey10.html"
+      ],
+      "flavor": "Every footprint of the afflicted sprouts a white blossom.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 6d4 plus your casting modifier HP to one ally. Also clear poison tracks, poisoned, frightened and blinded. Living bark absorbs up to 3 further points of direct attack or spell damage. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "6d4",
+        "resolution": "healing",
+        "cleanse": [
+          "poisoned",
+          "frightened",
+          "blinded"
+        ],
+        "rider": "guard"
+      }
+    },
+    "stone_tide": {
+      "display_name": "Stone Tide",
+      "is_new": true,
+      "level": 6,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 4, Perseus and the coral",
+        "https://www.theoi.com/Text/OvidMetamorphoses4.html"
+      ],
+      "flavor": "The sea nymphs lift a reef in branching red sprays.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Dexterity save deals 7d6 piercing. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "7d6",
+        "damage_type": "piercing",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "bellow_of_the_monoceros": {
+      "display_name": "Bellow of the Monoceros",
+      "is_new": true,
+      "level": 7,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 8.76–79, monoceros, catoblepas and basilisk",
+        "https://www.attalus.org/pliny/hn8a.html"
+      ],
+      "flavor": "A deep cry shakes the courage of the hunter.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 8d6 thunder and applies frightened through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "8d6",
+        "damage_type": "thunder",
+        "half_on_save": false,
+        "condition_on_failure": "frightened",
+        "condition_rounds": 1
+      }
+    },
+    "grove_of_orpheus": {
+      "display_name": "Grove of Orpheus",
+      "is_new": true,
+      "level": 7,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "A travelling grove closes ranks around a friend.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 7d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "7d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10
+      }
+    },
+    "pasture_of_the_catoblepas": {
+      "display_name": "Pasture of the Catoblepas",
+      "is_new": true,
+      "level": 8,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 8.76–79, monoceros, catoblepas and basilisk",
+        "https://www.attalus.org/pliny/hn8a.html"
+      ],
+      "flavor": "Several heavy heads turn at once across a blackened pasture.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes. Failed Constitution save deals 9d6 necrotic. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "9d6",
+        "damage_type": "necrotic",
+        "half_on_save": true
+      }
+    },
+    "daughter_of_the_reef": {
+      "display_name": "Daughter of the Reef",
+      "is_new": true,
+      "level": 8,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 4, Perseus and the coral",
+        "https://www.theoi.com/Text/OvidMetamorphoses4.html"
+      ],
+      "flavor": "A sea nymph trails a quarry with a thorny coral switch.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 9d6 piercing. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 9 piercing at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "9d6",
+        "damage_type": "piercing",
+        "half_on_save": true,
+        "spirit_damage": 9
+      }
+    },
+    "march_of_the_forest": {
+      "display_name": "March of the Forest",
+      "is_new": true,
+      "level": 9,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "earth",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "The whole listening forest takes one immense step forward.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Strength save deals 10d6 bludgeoning and applies prone through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "10d6",
+        "damage_type": "bludgeoning",
+        "half_on_save": false,
+        "condition_on_failure": "prone",
+        "condition_rounds": 1
+      }
+    },
+    "root_no_mortal_digs": {
+      "display_name": "Root No Mortal Digs",
+      "is_new": true,
+      "level": 9,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 10, gift of Hermes",
+        "https://www.theoi.com/Text/HomerOdyssey10.html"
+      ],
+      "flavor": "Hermes lifts the impossible root for a companion at the brink.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 9d8 plus your casting modifier HP to one ally. Living bark absorbs up to 3 further points of direct attack or spell damage. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "9d8",
+        "resolution": "healing",
+        "rider": "guard"
+      }
+    },
+    "first_chord": {
+      "display_name": "First Chord",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "A lyre string shakes loose the dust on an enemy's cloak.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 1d8 thunder. No effect on success. Gains one die at levels 5, 11 and 17.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "1d8",
+        "damage_type": "thunder",
+        "half_on_save": false
+      }
+    },
+    "sweet_false_note": {
+      "display_name": "Sweet False Note",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 12, Sirens",
+        "https://www.theoi.com/Text/HomerOdyssey12.html"
+      ],
+      "flavor": "A voice from the rocks sings a listener's name slightly wrong.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 1d8 psychic. No effect on success. Gains one die at levels 5, 11 and 17.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "1d8",
+        "damage_type": "psychic",
+        "half_on_save": false
+      }
+    },
+    "wax_of_the_oarsmen": {
+      "display_name": "Wax of the Oarsmen",
+      "is_new": true,
+      "level": 0,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "2 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 12, Sirens",
+        "https://www.theoi.com/Text/HomerOdyssey12.html"
+      ],
+      "flavor": "An oarsman's wax becomes a soft seal against a blow.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d4 temporary HP for 2 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "1d4",
+        "resolution": "temporary_hp",
+        "duration_rounds": 2
+      }
+    },
+    "laurel_cadence": {
+      "display_name": "Laurel Cadence",
+      "is_new": true,
+      "level": 0,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "2 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "A laurel bends in time to shield a fellow performer.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d4 temporary HP for 2 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "1d4",
+        "resolution": "temporary_hp",
+        "duration_rounds": 2
+      }
+    },
+    "song_at_the_mast": {
+      "display_name": "Song at the Mast",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 12, Sirens",
+        "https://www.theoi.com/Text/HomerOdyssey12.html"
+      ],
+      "flavor": "Remembered ropes tighten around the listener who longs to follow.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 2d6 psychic and applies restrained through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "2d6",
+        "damage_type": "psychic",
+        "half_on_save": false,
+        "condition_on_failure": "restrained",
+        "condition_rounds": 1
+      }
+    },
+    "dancing_stones": {
+      "display_name": "Dancing Stones",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "Three stones beat time on separate shields.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Constitution save deals 2d6 thunder. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "2d6",
+        "damage_type": "thunder",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "thracian_lament": {
+      "display_name": "Thracian Lament",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "A falling phrase calls a wounded companion back to the dance.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 1d8 plus your casting modifier HP to one ally. The ally adds 2 to their next attack roll. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "1d8",
+        "resolution": "healing",
+        "rider": "accuracy"
+      }
+    },
+    "hymn_to_rout": {
+      "display_name": "Hymn to Rout",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 5.738–742, aegis of Athena",
+        "https://www.theoi.com/Text/HomerIliad5.html"
+      ],
+      "flavor": "The names of the powers on Athena's shield become a marching song.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Charisma save deals 2d6 psychic and applies frightened through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "charisma",
+        "damage_dice": "2d6",
+        "damage_type": "psychic",
+        "half_on_save": false,
+        "condition_on_failure": "frightened",
+        "condition_rounds": 1
+      }
+    },
+    "catalogue_of_sorrows": {
+      "display_name": "Catalogue of Sorrows",
+      "is_new": true,
+      "level": 2,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 12, Sirens",
+        "https://www.theoi.com/Text/HomerOdyssey12.html"
+      ],
+      "flavor": "A singer recites one secret grief from the war at Troy.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Intelligence save deals 4d8 psychic. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "intelligence",
+        "damage_dice": "4d8",
+        "damage_type": "psychic",
+        "half_on_save": true
+      }
+    },
+    "echo_in_the_grove": {
+      "display_name": "Echo in the Grove",
+      "is_new": true,
+      "level": 2,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "A walking echo repeats the same violent chord beside its quarry.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 3d6 thunder. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 3 thunder at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "3d6",
+        "damage_type": "thunder",
+        "half_on_save": true,
+        "spirit_damage": 3
+      }
+    },
+    "countermelody_of_ithaca": {
+      "display_name": "Countermelody of Ithaca",
+      "is_new": true,
+      "level": 3,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 12, Sirens",
+        "https://www.theoi.com/Text/HomerOdyssey12.html"
+      ],
+      "flavor": "The measured dip of oars breaks a companion's troubled reverie.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 3d4 plus your casting modifier HP to one ally. Also clear poison tracks, poisoned, frightened and blinded. The ally adds 2 to their next attack roll. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "3d4",
+        "resolution": "healing",
+        "cleanse": [
+          "poisoned",
+          "frightened",
+          "blinded"
+        ],
+        "rider": "accuracy"
+      }
+    },
+    "dance_of_the_oaks": {
+      "display_name": "Dance of the Oaks",
+      "is_new": true,
+      "level": 3,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "earth",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "A misplaced downbeat brings an oak branch down across a knee.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Strength save deals 4d6 bludgeoning and applies prone through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "4d6",
+        "damage_type": "bludgeoning",
+        "half_on_save": false,
+        "condition_on_failure": "prone",
+        "condition_rounds": 1
+      }
+    },
+    "three_voices_astern": {
+      "display_name": "Three Voices Astern",
+      "is_new": true,
+      "level": 4,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 12, Sirens",
+        "https://www.theoi.com/Text/HomerOdyssey12.html"
+      ],
+      "flavor": "Voices call to different sailors from the same invisible shore.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes. Failed Wisdom save deals 5d6 psychic. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "5d6",
+        "damage_type": "psychic",
+        "half_on_save": true
+      }
+    },
+    "chorus_of_the_cypress": {
+      "display_name": "Chorus of the Cypress",
+      "is_new": true,
+      "level": 4,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "The cypress bends low as the chorus gathers around a friend.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 4d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one. The ally adds 2 to their next attack roll. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "4d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10,
+        "rider": "accuracy"
+      }
+    },
+    "shattered_lyre": {
+      "display_name": "Shattered Lyre",
+      "is_new": true,
+      "level": 5,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "A burst of strings scatters bright splinters before one pair of eyes.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 6d6 thunder and applies blinded through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "6d6",
+        "damage_type": "thunder",
+        "half_on_save": false,
+        "condition_on_failure": "blinded",
+        "condition_rounds": 1
+      }
+    },
+    "singer_on_the_reef": {
+      "display_name": "Singer on the Reef",
+      "is_new": true,
+      "level": 5,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 12, Sirens",
+        "https://www.theoi.com/Text/HomerOdyssey12.html"
+      ],
+      "flavor": "An unseen singer keeps pace with a listener who tries to leave.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 6d6 psychic. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 6 psychic at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "6d6",
+        "damage_type": "psychic",
+        "half_on_save": true,
+        "spirit_damage": 6
+      }
+    },
+    "refrain_for_eurydice": {
+      "display_name": "Refrain for Eurydice",
+      "is_new": true,
+      "level": 6,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "A refrain from the journey upward carries a companion towards daylight.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 6d8 plus your casting modifier HP to one ally. The ally adds 2 to their next attack roll. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "6d8",
+        "resolution": "healing",
+        "rider": "accuracy"
+      }
+    },
+    "paean_of_panic": {
+      "display_name": "Paean of Panic",
+      "is_new": true,
+      "level": 6,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Iliad 5.738–742, aegis of Athena",
+        "https://www.theoi.com/Text/HomerIliad5.html"
+      ],
+      "flavor": "The shield's terrifying ornaments each take a voice in the choir.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Charisma save deals 7d6 psychic. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "charisma",
+        "damage_dice": "7d6",
+        "damage_type": "psychic",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "all_that_happened_at_troy": {
+      "display_name": "All That Happened at Troy",
+      "is_new": true,
+      "level": 7,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 12, Sirens",
+        "https://www.theoi.com/Text/HomerOdyssey12.html"
+      ],
+      "flavor": "An impossible flood of remembered battles holds one listener still.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Intelligence save deals 8d6 psychic and applies restrained through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "intelligence",
+        "damage_dice": "8d6",
+        "damage_type": "psychic",
+        "half_on_save": false,
+        "condition_on_failure": "restrained",
+        "condition_rounds": 1
+      }
+    },
+    "final_string": {
+      "display_name": "Final String",
+      "is_new": true,
+      "level": 7,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "The last string breaks with the sound of a falling grove.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 9d8 thunder. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "9d8",
+        "damage_type": "thunder",
+        "half_on_save": true
+      }
+    },
+    "beyond_the_singing_rocks": {
+      "display_name": "Beyond the Singing Rocks",
+      "is_new": true,
+      "level": 8,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 12, Sirens",
+        "https://www.theoi.com/Text/HomerOdyssey12.html"
+      ],
+      "flavor": "A companion hears silence at last as the ship clears the rocks.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 8d4 plus your casting modifier HP to one ally. Also clear poison tracks, poisoned, frightened and blinded. The ally adds 2 to their next attack roll. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "8d4",
+        "resolution": "healing",
+        "cleanse": [
+          "poisoned",
+          "frightened",
+          "blinded"
+        ],
+        "rider": "accuracy"
+      }
+    },
+    "chorus_of_wild_things": {
+      "display_name": "Chorus of Wild Things",
+      "is_new": true,
+      "level": 8,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "The singer's gathered beasts follow one foe with claws unsheathed.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 9d6 slashing. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 9 slashing at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "9d6",
+        "damage_type": "slashing",
+        "half_on_save": true,
+        "spirit_damage": 9
+      }
+    },
+    "knowledge_of_all_shores": {
+      "display_name": "Knowledge of All Shores",
+      "is_new": true,
+      "level": 9,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 12, Sirens",
+        "https://www.theoi.com/Text/HomerOdyssey12.html"
+      ],
+      "flavor": "The singers pour the affairs of every land into mortal minds.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes. Failed Wisdom save deals 10d6 psychic. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "10d6",
+        "damage_type": "psychic",
+        "half_on_save": true
+      }
+    },
+    "song_before_the_throne_below": {
+      "display_name": "Song Before the Throne Below",
+      "is_new": true,
+      "level": 9,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Ovid, Metamorphoses 10, Orpheus and the trees",
+        "https://www.theoi.com/Text/OvidMetamorphoses10.html"
+      ],
+      "flavor": "The plea that moved the dead shakes the living with dread.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 10d6 thunder and applies frightened through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "10d6",
+        "damage_type": "thunder",
+        "half_on_save": false,
+        "condition_on_failure": "frightened",
+        "condition_rounds": 1
+      }
+    },
+    "spark_of_iulus": {
+      "display_name": "Spark of Iulus",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "fire",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "A prophetic spark leaps away from the child's brow.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 1d8 fire. No effect on success. Gains one die at levels 5, 11 and 17.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "1d8",
+        "damage_type": "fire",
+        "half_on_save": false
+      }
+    },
+    "contrary_gust": {
+      "display_name": "Contrary Gust",
+      "is_new": true,
+      "level": 0,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "A sudden headwind strikes the one who advances against the signs.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Strength save deals 1d8 thunder. No effect on success. Gains one die at levels 5, 11 and 17.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "1d8",
+        "damage_type": "thunder",
+        "half_on_save": false
+      }
+    },
+    "star_to_the_left": {
+      "display_name": "Star to the Left",
+      "is_new": true,
+      "level": 0,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "2 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "A small star marks the safer side of a companion's path.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d4 temporary HP for 2 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "1d4",
+        "resolution": "temporary_hp",
+        "duration_rounds": 2
+      }
+    },
+    "turn_of_the_vane": {
+      "display_name": "Turn of the Vane",
+      "is_new": true,
+      "level": 0,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "2 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "A last change in the wind turns the edge of a blow.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d4 temporary HP for 2 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "1d4",
+        "resolution": "temporary_hp",
+        "duration_rounds": 2
+      }
+    },
+    "trail_of_the_falling_star": {
+      "display_name": "Trail of the Falling Star",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "A line of light lingers across an enemy's sight.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 2d6 radiant and applies blinded through the next round. No effect on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "2d6",
+        "damage_type": "radiant",
+        "half_on_save": false,
+        "condition_on_failure": "blinded",
+        "condition_rounds": 1
+      }
+    },
+    "unlucky_quarter": {
+      "display_name": "Unlucky Quarter",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "A gust comes from the one quarter the enemy left unguarded.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Strength save deals 2d6 thunder and applies prone through the next round. No effect on success. On a failed save, the foe subtracts 2 from their next attack roll. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "2d6",
+        "damage_type": "thunder",
+        "half_on_save": false,
+        "condition_on_failure": "prone",
+        "condition_rounds": 1,
+        "rider": "penalty"
+      }
+    },
+    "scattered_signs": {
+      "display_name": "Scattered Signs",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "fire",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "A fiery track breaks into smaller portents above several heads.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes. Failed Dexterity save deals 2d6 fire. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "2d6",
+        "damage_type": "fire",
+        "half_on_save": true
+      }
+    },
+    "bound_horizon": {
+      "display_name": "Bound Horizon",
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Homer, Odyssey 10, winds of Aeolus",
+        "https://www.theoi.com/Text/HomerOdyssey10.html"
+      ],
+      "flavor": "A sailor's knot holds a protective wind around a friend.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 1d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "1d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10
+      }
+    },
+    "stroke_before_thunder": {
+      "display_name": "Stroke Before Thunder",
+      "is_new": true,
+      "level": 2,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "The sign arrives a heartbeat before its report.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 4d8 lightning. Half damage on success. On a failed save, the foe subtracts 2 from their next attack roll. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "4d8",
+        "damage_type": "lightning",
+        "half_on_save": true,
+        "rider": "penalty"
+      }
+    },
+    "star_over_ida": {
+      "display_name": "Star over Ida",
+      "is_new": true,
+      "level": 2,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "A travelling star refuses to leave a marked foe behind.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 3d6 radiant. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 3 radiant at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "3d6",
+        "damage_type": "radiant",
+        "half_on_save": true,
+        "spirit_damage": 3
+      }
+    },
+    "open_the_oxhide": {
+      "display_name": "Open the Oxhide",
+      "is_new": true,
+      "level": 3,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Homer, Odyssey 10, winds of Aeolus",
+        "https://www.theoi.com/Text/HomerOdyssey10.html"
+      ],
+      "flavor": "Winds escape the sack and buffet several enemies off course.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Strength save deals 4d6 thunder. Half damage on success.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "4d6",
+        "damage_type": "thunder",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "assent_of_anchises": {
+      "display_name": "Assent of Anchises",
+      "is_new": true,
+      "level": 3,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "A reassuring sign restores a companion's nerve.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Restore 3d4 plus your casting modifier HP to one ally. Also clear poison tracks, poisoned, frightened and blinded.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "damage_dice": "3d4",
+        "resolution": "healing",
+        "cleanse": [
+          "poisoned",
+          "frightened",
+          "blinded"
+        ]
+      }
+    },
+    "stillness_before_hail": {
+      "display_name": "Stillness Before Hail",
+      "is_new": true,
+      "level": 4,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "water",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "An ominous silence binds a foe in frost.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 5d6 cold and applies restrained through the next round. No effect on success. On a failed save, the foe subtracts 2 from their next attack roll. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "5d6",
+        "damage_type": "cold",
+        "half_on_save": false,
+        "condition_on_failure": "restrained",
+        "condition_rounds": 1,
+        "rider": "penalty"
+      }
+    },
+    "road_of_light": {
+      "display_name": "Road of Light",
+      "is_new": true,
+      "level": 4,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "A shining track shows a friend where to stand unharmed.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 4d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "4d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10
+      }
+    },
+    "exiled_wind": {
+      "display_name": "Exiled Wind",
+      "is_new": true,
+      "level": 5,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Homer, Odyssey 10, winds of Aeolus",
+        "https://www.theoi.com/Text/HomerOdyssey10.html"
+      ],
+      "flavor": "A wind denied its voyage returns to harry one sailor.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Strength save deals 6d6 thunder. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 6 thunder at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "strength",
+        "damage_dice": "6d6",
+        "damage_type": "thunder",
+        "half_on_save": true,
+        "spirit_damage": 6
+      }
+    },
+    "sulphur_in_the_wake": {
+      "display_name": "Sulphur in the Wake",
+      "is_new": true,
+      "level": 5,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "The smell left by the falling star warns a foe of ruin.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 6d6 radiant and applies frightened through the next round. No effect on success. On a failed save, the foe subtracts 2 from their next attack roll. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "6d6",
+        "damage_type": "radiant",
+        "half_on_save": false,
+        "condition_on_failure": "frightened",
+        "condition_rounds": 1,
+        "rider": "penalty"
+      }
+    },
+    "divided_sky": {
+      "display_name": "Divided Sky",
+      "is_new": true,
+      "level": 6,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "Lightning follows the lines an observer draws across the sky.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes. Failed Dexterity save deals 7d6 lightning. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "7d6",
+        "damage_type": "lightning",
+        "half_on_save": true
+      }
+    },
+    "last_knot": {
+      "display_name": "Last Knot",
+      "is_new": true,
+      "level": 6,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Homer, Odyssey 10, winds of Aeolus",
+        "https://www.theoi.com/Text/HomerOdyssey10.html"
+      ],
+      "flavor": "The smallest knot releases the loudest wind.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Constitution save deals 8d8 thunder. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "8d8",
+        "damage_type": "thunder",
+        "half_on_save": true
+      }
+    },
+    "guide_of_the_exiles": {
+      "display_name": "Guide of the Exiles",
+      "is_new": true,
+      "level": 7,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "The star that guided the exiles now follows a pursuer.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 8d6 radiant. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 8 radiant at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "8d6",
+        "damage_type": "radiant",
+        "half_on_save": true,
+        "spirit_damage": 8
+      }
+    },
+    "eye_of_the_gale": {
+      "display_name": "Eye of the Gale",
+      "is_new": true,
+      "level": 7,
+      "school": "abjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "10 rounds",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "The winds leave one quiet space around a chosen ally.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One ally gains 7d8 temporary HP for 10 rounds or until combat ends. Only a larger buffer replaces the old one.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "damage_dice": "7d8",
+        "resolution": "temporary_hp",
+        "duration_rounds": 10
+      }
+    },
+    "written_in_lightning": {
+      "display_name": "Written in Lightning",
+      "is_new": true,
+      "level": 8,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "A brilliant line writes judgment across one enemy's vision.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 9d6 lightning and applies blinded through the next round. No effect on success. On a failed save, the foe subtracts 2 from their next attack roll. Expires after the next round and does not stack.",
+      "combat": {
+        "range_ft": 30,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "9d6",
+        "damage_type": "lightning",
+        "half_on_save": false,
+        "condition_on_failure": "blinded",
+        "condition_rounds": 1,
+        "rider": "penalty"
+      }
+    },
+    "return_to_aeolia": {
+      "display_name": "Return to Aeolia",
+      "is_new": true,
+      "level": 8,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "water",
+      "pliny_refs": [
+        "Homer, Odyssey 10, winds of Aeolus",
+        "https://www.theoi.com/Text/HomerOdyssey10.html"
+      ],
+      "flavor": "The fleet's lost winds return in a freezing rush.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "Up to three foes within 15 feet of the primary target, each within casting range. Failed Constitution save deals 9d6 cold. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 3,
+        "resolution": "saving_throw",
+        "save_ability": "constitution",
+        "damage_dice": "9d6",
+        "damage_type": "cold",
+        "half_on_save": true,
+        "radius_ft": 15
+      }
+    },
+    "star_beyond_the_roof": {
+      "display_name": "Star Beyond the Roof",
+      "is_new": true,
+      "level": 9,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Virgil, Aeneid 2.679–704, signs of departure",
+        "https://www.theoi.com/Text/VirgilAeneid2.html"
+      ],
+      "flavor": "A star clears the roof and falls upon the bearer of an ill omen.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Wisdom save deals 11d8 radiant. Half damage on success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "11d8",
+        "damage_type": "radiant",
+        "half_on_save": true
+      }
+    },
+    "witness_of_the_storm": {
+      "display_name": "Witness of the Storm",
+      "is_new": true,
+      "level": 9,
+      "school": "conjuration",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "concentration, 3 target turns",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "air",
+      "pliny_refs": [
+        "Pliny, Natural History 2, winds and thunderbolts",
+        "https://www.attalus.org/pliny/hn2b.html"
+      ],
+      "flavor": "A storm spirit follows the condemned with repeated forks of light.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One foe. Failed Dexterity save deals 10d6 lightning. Half damage on success. Summon a manifestation even on a save. Concentrate to deal 10 lightning at the end of each of the next three target turns.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "10d6",
+        "damage_type": "lightning",
+        "half_on_save": true,
+        "spirit_damage": 10
+      }
+    },
+    "remora_on_the_blade": {
+      "display_name": "Remora on the Blade",
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "0 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "bithynia-ship-stopper · Pliny the Elder 32, chapter 1",
+        "https://plinys.org/book-32/chapter-1/"
+      ],
+      "flavor": "The fish said to halt ships clings to the edge of a weapon.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "On a hit against you, spend your reaction to reduce attack-roll damage by 8 before resistance.",
+      "combat": {
+        "range_ft": 0,
+        "target_count": 1,
+        "resolution": "reaction",
+        "reduction": 8
+      }
+    },
+    "bronze_intercession": {
+      "display_name": "Bronze Intercession",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "0 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "asia_minor-didyma-bronze · Pliny the Elder 34, chapter 19",
+        "https://plinys.org/book-34/chapter-19/"
+      ],
+      "flavor": "The bronze archer catches a shaft on his extended hand.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "On a hit against you, spend your reaction to reduce attack-roll damage by 22 before resistance.",
+      "combat": {
+        "range_ft": 0,
+        "target_count": 1,
+        "resolution": "reaction",
+        "reduction": 22
+      }
+    },
+    "weight_of_the_heart": {
+      "display_name": "Weight of the Heart",
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "0 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "aegyptus-nauny · Egyptian maker unknown 30.3.31",
+        "https://www.metmuseum.org/art/collection/search/548344"
+      ],
+      "flavor": "A painted balance tips and a blow loses its weight.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "On a hit against you, spend your reaction to reduce attack-roll damage by 9 before resistance.",
+      "combat": {
+        "range_ft": 0,
+        "target_count": 1,
+        "resolution": "reaction",
+        "reduction": 9
+      }
+    },
+    "lion_at_the_gate": {
+      "display_name": "Lion at the Gate",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "0 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "aethiopia_kush-naqa · National Corporation for Antiquities and Museums, Sudan Naqa monument descriptions, Lion Temple A and Temple of Amun D",
+        "https://whc.unesco.org/document/168997#page=8"
+      ],
+      "flavor": "The shadow of the Lion Temple stands between you and a weapon.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "On a hit against you, spend your reaction to reduce attack-roll damage by 21 before resistance.",
+      "combat": {
+        "range_ft": 0,
+        "target_count": 1,
+        "resolution": "reaction",
+        "reduction": 21
+      }
+    },
+    "sandstone_lotus": {
+      "display_name": "Sandstone Lotus",
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "0 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "india_trade-bharhut · Metropolitan Museum of Art 1972.215",
+        "https://www.metmuseum.org/art/collection/search/38364"
+      ],
+      "flavor": "A carved lotus opens stone petals across the path of a strike.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "On a hit against you, spend your reaction to reduce attack-roll damage by 8 before resistance.",
+      "combat": {
+        "range_ft": 0,
+        "target_count": 1,
+        "resolution": "reaction",
+        "reduction": 8
+      }
+    },
+    "shoal_of_gold": {
+      "display_name": "Shoal of Gold",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "0 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "syria-fish · Pliny the Elder 32, chapter 8",
+        "https://plinys.org/book-32/chapter-8/"
+      ],
+      "flavor": "The adorned fish of the sacred pool swim across a descending edge.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "On a hit against you, spend your reaction to reduce attack-roll damage by 23 before resistance.",
+      "combat": {
+        "range_ft": 0,
+        "target_count": 1,
+        "resolution": "reaction",
+        "reduction": 23
+      }
+    },
+    "chorus_at_the_altar": {
+      "display_name": "Chorus at the Altar",
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "0 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "gallia_lugdunensis-altar · Strabo 4.3.2",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/4C%2A.html#3.2"
+      ],
+      "flavor": "Voices from the sanctuary at the confluence take up your cry.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "On a hit against you, spend your reaction to reduce attack-roll damage by 8 before resistance.",
+      "combat": {
+        "range_ft": 0,
+        "target_count": 1,
+        "resolution": "reaction",
+        "reduction": 8
+      }
+    },
+    "measure_of_comana": {
+      "display_name": "Measure of Comana",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "0 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "cappadocia-ma · Strabo 12.2.3",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/12B%2A.html#2.3"
+      ],
+      "flavor": "A marching beat in honour of Ma steals the rhythm of a strike.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "On a hit against you, spend your reaction to reduce attack-roll damage by 22 before resistance.",
+      "combat": {
+        "range_ft": 0,
+        "target_count": 1,
+        "resolution": "reaction",
+        "reduction": 22
+      }
+    },
+    "threefold_light": {
+      "display_name": "Threefold Light",
+      "is_new": true,
+      "level": 1,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "0 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "germania_magna-luminaries · Julius Caesar 6.21",
+        "https://classics.mit.edu/Caesar/gallic.6.6.html"
+      ],
+      "flavor": "Sun, moon and fire cast three misleading shadows at your feet.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "On a hit against you, spend your reaction to reduce attack-roll damage by 9 before resistance.",
+      "combat": {
+        "range_ft": 0,
+        "target_count": 1,
+        "resolution": "reaction",
+        "reduction": 9
+      }
+    },
+    "delphic_warning": {
+      "display_name": "Delphic Warning",
+      "is_new": true,
+      "level": 3,
+      "school": "abjuration",
+      "casting_time": "1 reaction",
+      "range": "0 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "achaea-oracle · Strabo 9.3.5",
+        "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/9C%2A.html#3.5"
+      ],
+      "flavor": "A second line of prophecy tells you where the spear will land.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "On a hit against you, spend your reaction to reduce attack-roll damage by 21 before resistance.",
+      "combat": {
+        "range_ft": 0,
+        "target_count": 1,
+        "resolution": "reaction",
+        "reduction": 21
       }
     }
   }

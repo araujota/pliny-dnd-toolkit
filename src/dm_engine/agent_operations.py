@@ -26,6 +26,7 @@ INTENT_TERMS = {
     "regional_workshop": ("equipment","shop","trade","stock","relic","craft","alchemy"),
     "craft_item": ("forge","brew","alchemy","recharge","artifex","workshop"),
     "encounter_tactic": ("disarm_relic","counter_marvel", "counterplay", "tactic", "morale", "surrender"),
+    "resolve_combat_action": ("spell", "cantrip", "reaction", "combat magic", "relic", "volley"),
     "regional_magic": ("spellbook", "concentration", "spell slots"),
     "cast_regional_spell": ("cast", "spell", "ritual", "regional magic"),
     "use_regional_effect": ("sustain", "dispel", "spell", "regional magic"),
@@ -119,7 +120,7 @@ POLICIES = {
     "claim_enemy_loot": "Defeated opponent, accessible remains and eligible recipient in the encounter.",
     "claim_dungeon_loot": "Accessible container and eligible recipient in the current dungeon.",
     "claim_container_loot": "Accessible outside container with stable claim ID.",
-    "resolve_combat_action": "Active encounter, current actor, legal action, target, distance and resources.",
+    "resolve_combat_action": "Current actor, legal action, target, distance and resources. For a volley pass additional_targets mapping up to two other enemy IDs to distances. For a declared reaction pass defense on the incoming hit attempt.",
     "advance_combat_turn": "Active encounter. Match current actor and round.",
     "start_dungeon_encounter": "Current dungeon room with an unresolved encounter.",
     "use_profile_option": "Spend a legendary, lair or untyped recharge option by zero-based index. DM adjudicates text effects.",
@@ -292,6 +293,14 @@ def compact(manager, *, actor_id=None, encounter_key=None, since_revision=None, 
             temp_hp=a.temp_hp, ac=a.ac, form=a.profile.get("wild_shape"), actions=sorted(a.actions), spell_slots=a.spell_slots,
             conditions=sorted(a.conditions), is_dead=a.is_dead, is_stable=a.is_stable,
             death_saves=[a.death_save_successes,a.death_save_failures],captured_by=a.profile.get("captured_by"))
+        defenses = [k for k,v in a.actions.items() if v.get("resolution")=="reaction"]
+        if defenses:
+            out["actors"][aid]["reactions"] = sorted(defenses)
+            out["actors"][aid]["actions"] = sorted(set(a.actions)-set(defenses))
+            if encounter_key is not None:
+                ledger=(encounter.get("battlefield") or {}).get("reactions",encounter.get("regional_reactions",{}))
+                out["actors"][aid]["reaction_spent"]=ledger.get(aid)==state.current_round
+                out["actors"][aid]["aegis"]=encounter.get("aegis",{}).get(aid)==state.current_round
         if aid in sides:
             out["actors"][aid]["side"] = sides[aid]
             if aid in positions:

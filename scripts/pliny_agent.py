@@ -119,9 +119,9 @@ def read_handlers(manager):
         "receipt": manager.get_turn_receipt,
     }
     def player_options(category, *, region_id=None, class_id=None, subclass_id=None,
-                       level=1, option_id=None, ancestry_id=None):
+                       level=1, option_id=None, ancestry_id=None, combat_only=False):
         return player_guide(manager).choices(category, region_id=region_id, class_id=class_id,
-            subclass_id=subclass_id, level=level, option_id=option_id, ancestry_id=ancestry_id)
+            subclass_id=subclass_id, level=level, option_id=option_id, ancestry_id=ancestry_id, combat_only=combat_only)
 
     handlers["player_options"] = player_options
     handlers["compact"] = partial(compact, manager)
@@ -137,7 +137,7 @@ def run(cli):
     request = request_object()
     manager = CampaignModeManager(root)
     if cli.command == "options" and cli.campaign is None:
-        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id","compact"), required=("category",))
+        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id","compact","combat_only"), required=("category",))
         return {"ok": True, "result": player_guide(manager).choices(**request)}
     if cli.command in {"list", "create"}:
         if cli.campaign is not None:
@@ -169,7 +169,7 @@ def run(cli):
             raise ValueError("budget_tokens must be an integer in 50..50000")
         result = manager.get_turn_context(budget_tokens=budget, query=request.get("query",""))
     elif cli.command == "options":
-        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id","compact"), required=("category",))
+        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id","compact","combat_only"), required=("category",))
         result = player_guide(manager).choices(**request)
     elif cli.command == "read":
         result = do_read(manager, request)

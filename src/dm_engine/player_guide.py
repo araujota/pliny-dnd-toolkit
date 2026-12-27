@@ -86,7 +86,9 @@ class PlayerGuide:
     def _local(self,pack,key,id):
         return id in pack.get(key,[])
 
-    def choices(self,category,*,region_id=None,class_id=None,subclass_id=None,level=1,option_id=None,ancestry_id=None,compact=False):
+    def choices(self,category,*,region_id=None,class_id=None,subclass_id=None,level=1,option_id=None,ancestry_id=None,compact=False,combat_only=False):
+        if type(combat_only) is not bool or combat_only and category!="spell":
+            raise ValueError("combat_only is a boolean spell filter")
         if type(compact) is not bool:
             raise ValueError("compact must be a boolean")
         """All options, with exact IDs and player-ready text. Local is a suggestion, not a lock."""
@@ -185,9 +187,15 @@ class PlayerGuide:
                 d=self.world.lookup("spell",id)
                 lvl=d["level"]; action=self.factory.spell_actions([id],"wisdom").get(id)
                 available=eligible is None or id in eligible
+                if combat_only and (not available or not action):
+                    continue
                 name=d["display_name"]
                 if id in SPELL_GLOSSES:name+=f" ({SPELL_GLOSSES[id]})"
-                if action:
+                if d.get("combat"):
+                    effect=d["effect"]+f" Range: {action['range_ft']} feet."
+                    if action["resolution"]=="reaction":
+                        effect+=" Declare as defense on the incoming action."
+                elif action:
                     resolution=action["resolution"];dice=action["damage_dice"];reach=action["range_ft"]
                     if resolution=="healing":
                         effect=f"Restores {dice} plus the caster's magic ability modifier hit points to one {'beast' if action.get('target_filter')=='beast' else 'ally'}."
@@ -216,7 +224,7 @@ class PlayerGuide:
                 if not available:leveltext+="; unavailable to your current class and level"
                 add(self._row(id,name,self.guidance["spell"][id],leveltext+". "+effect,available=available,
                               spell_level=lvl,automatic_combat=bool(action),local=self._local(pack,"spell_ids",id),
-                              suggested=bool(class_id and id in CLASS_SPELLS.get(class_id,[]))))
+                              suggested=bool(available and class_id and (d.get("combat") or id in CLASS_SPELLS.get(class_id,[])))))
         elif category=="item":
             reg=self.factory.generation["regions"].get(region_id,{})
             for id in self.world.ids("item"):
@@ -262,8 +270,13 @@ class PlayerGuide:
                 text=f"{title(d['rarity'])} magical treasure. Intended effect: {with_sentence(d['effect'])} "
                 text+=("Requires attunement in the authored rules. " if d["attunement"] else "")
                 if d.get("power"):
+                    from dm_engine.workshops import alternative
+                    text+=alternative(d,id)["description"]+" "
                     text+=f"Equip in the {d['slot']} slot for {d['charges']} charges. The encounter tracks each use."
                 else:
+                    from dm_engine.treasure_magic import description
+                    if description(id):
+                        text+="Combat rules. "+description(id)+" "
                     text+="The DM adjudicates its powers unless a supported rule explicitly applies them; not automatically granted at character creation."
                 add(self._row(id,d["display_name"],self.guidance.get("magic_item",{}).get(id) or d["description"],text,available=False,local=bool(region_id and d.get("workshop")==region_id) or self._local(pack,"magic_item_ids",id)))
         elif category=="language":

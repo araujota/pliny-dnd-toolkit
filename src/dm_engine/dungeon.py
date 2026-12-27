@@ -448,6 +448,8 @@ class DungeonDirector:
         if entry["state"]["status"]=="active":
             entry["state"]["status"]="suspended"
             entry.pop("ongoing",None)
+            from dm_engine.combat_magic import expire_rites
+            expire_rites(self.gs,entry)
             cell["status"]="retreated"
             for actor_id in entry["party_ids"] + entry["enemy_ids"]:
                 actor=self.d.actor(actor_id)
@@ -519,6 +521,8 @@ class DungeonDirector:
                     a.hit_dice_current=min(a.hit_dice_max,dice+(a.hit_dice_max+1)//2)
                     a.spell_slots={k:(maximum,maximum) for k,(_,maximum) in a.spell_slots.items()}
                     a.temp_hp=0
+                    from dm_engine.treasure_magic import refresh
+                    refresh(a.inventory)
                 self.d._save_actor(a)
             changes[a.id]={"hp_before":hp,"hp_after":a.hp_current,"hit_dice_before":dice,
                            "hit_dice_after":a.hit_dice_current,"rolls":rolls,"skip_reason":skip}

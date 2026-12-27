@@ -216,7 +216,39 @@ def issue(d, actor):
     actor.equipment.append(uid)
     actor.profile["relic_id"] = uid
     actor.actions[uid] = power(rule, item)
+    actor.actions["aid_" + uid] = alternative(rule, uid)
     d._save_actor(actor)
+
+
+# A second use of the same object, never a second inventory entry.
+# Form determines reach, dice and whether to ward, heal or purify.
+AID = {
+    "Pin": ("Fasten", 5, "1d6", "ward"),
+    "Bracer": ("Brace", 15, "1d8", "heal"),
+    "Staff": ("Purify", 30, "1d6", "cleanse"),
+    "Mantle": ("Shelter", 30, "2d8", "ward"),
+    "Diadem": ("Recall", 60, "2d6", "cleanse"),
+    "Blade": ("Bind wounds", 5, "4d8", "heal"),
+    "Aegis": ("Interpose", 60, "4d8", "ward"),
+}
+
+
+def alternative(rule, uid):
+    name, reach, dice, kind = AID[rule["form"]]
+    action = dict(name=name + " · " + rule["display_name"], source="relic",
+                  requires_equipped=uid, target_count=1, range_ft=reach, damage_dice=dice)
+    text = f"Alternatively, {name} spends one shared charge on an ally within {reach} feet. "
+    if kind == "ward":
+        action.update(resolution="temporary_hp", duration_rounds=3)
+        text += f"Grants {dice} temporary HP for three rounds without stacking."
+    else:
+        action["resolution"] = "healing"
+        text += f"Restores {dice} HP."
+        if kind == "cleanse":
+            action["cleanse"] = ["poisoned", "frightened", "blinded"]
+            text += " Clears venom, poisoned, frightened and blinded."
+    action["description"] = text
+    return action
 
 
 def power(rule, item):
@@ -288,6 +320,7 @@ def project(world, actor):
             rule = world.lookup("magic_item", uid)
             if rule.get("power"):
                 actor.actions[uid] = power(rule, item)
+                actor.actions["aid_" + uid] = alternative(rule, uid)
         if item.get("maker") and sum(x["item_id"] == uid for x in actor.inventory) != 1:
             continue
         if (
@@ -314,6 +347,7 @@ def discharge(actor, uid):
     item["charges"] -= 1
     if not item["charges"]:
         actor.actions.pop(uid, None)
+        actor.actions.pop("aid_" + uid, None)
     return dict(instance_id=item["instance_id"], remaining=item["charges"])
 
 
@@ -644,6 +678,7 @@ def disarm(d, actor, foe, uid):
     foe.inventory.remove(item)
     foe.equipment.remove(uid)
     foe.actions.pop(uid, None)
+    foe.actions.pop("aid_" + uid, None)
     item["attuned"] = False
     item["history"].append(actor.id)
     actor.inventory.append(item)

@@ -204,7 +204,7 @@ Search terms include fare, passage, paid, purse, balance, coins, bribe.
 
 ## read · player_options
 
-`player_options(category, *, region_id=None, class_id=None, subclass_id=None, level=1, option_id=None, ancestry_id=None)`
+`player_options(category, *, region_id=None, class_id=None, subclass_id=None, level=1, option_id=None, ancestry_id=None, combat_only=False)`
 
 Selected campaign and valid referenced IDs.
 
@@ -654,9 +654,11 @@ Outside combat. Use persisted skills for investigation, persuasion, disguise (de
 
 ## turn · resolve_combat_action
 
-`resolve_combat_action(encounter_key: str, action_key: str, actor_id: str, target_id: str, action_id: str, *, distance_ft: int, nonlethal: bool = False)`
+`resolve_combat_action(encounter_key: str, action_key: str, actor_id: str, target_id: str, action_id: str, *, distance_ft: int, nonlethal: bool = False, additional_targets: dict | None = None, defense: str | None = None)`
 
-Active encounter, current actor, legal action, target, distance and resources.
+Current actor, legal action, target, distance and resources. For a volley pass additional_targets mapping up to two other enemy IDs to distances. For a declared reaction pass defense on the incoming hit attempt.
+
+Search terms include spell, cantrip, reaction, combat magic, relic, volley.
 
 ## turn · resolve_scene
 

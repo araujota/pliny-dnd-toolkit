@@ -1542,9 +1542,11 @@ class CampaignModeManager:
                                             amount=amount,damage_type=damage_type,rounds=rounds,slot_level=slot_level)
 
     def resolve_combat_action(self, encounter_key: str, action_key: str, actor_id: str,
-                              target_id: str, action_id: str, *, distance_ft: int, nonlethal: bool=False):
+                              target_id: str, action_id: str, *, distance_ft: int, nonlethal: bool=False,
+                              additional_targets: dict | None=None, defense: str | None=None):
         return self._mechanical_transaction("action", encounter_key, action_key, actor_id,
-                                            target_id, action_id, distance_ft=distance_ft, nonlethal=nonlethal)
+                                            target_id, action_id, distance_ft=distance_ft, nonlethal=nonlethal,
+                                            additional_targets=additional_targets, defense=defense)
 
     def advance_combat_turn(self, encounter_key: str, turn_key: str, *, actor_id: str, round_no: int):
         return self._mechanical_transaction("advance", encounter_key, turn_key,
@@ -2048,6 +2050,8 @@ class CampaignModeManager:
                 raise ValueError("Ineligible character cannot spend hit dice")
             if not skip:
                 if kind=="long":
+                    from dm_engine.treasure_magic import refresh
+                    refresh(row.get("inventory",[]))
                     row.update(hp_current=a.hp_max,hp_max=a.hp_max,hit_dice_current=min(a.hit_dice_max,a.hit_dice_current+(a.hit_dice_max+1)//2),temp_hp=0,spell_slots={str(k):[m,m] for k,(_,m) in a.spell_slots.items()});row.pop("combat_runtime",None)
                 else:
                     count=(hit_dice or {}).get(cid,0)
