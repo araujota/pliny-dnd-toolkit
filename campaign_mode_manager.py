@@ -1290,8 +1290,9 @@ class CampaignModeManager(ContinuityAPI):
                                  (" (historical: party departed)" if not set(d["party_ids"]) <= active_ids else "")
                                  for d in known[-8:]) or "none"
             dungeon_context=("## Dungeon discovery (GM-only)\n"
-                "For a meaningful new exploration opportunity, use /dungeonroll <stable-event-key>; "
-                "do not reroll a miss or prepopulate the world. /dungeonenter <key> enters a discovered site. "
+                "On entry to a hostile or suspicious multi-room site, reuse its key or generate_dungeon "
+                "with place_type and all player_ids, then enter_dungeon. No discovery check. "
+                "Ordinary social visits need no map. "
                 f"Known generated dungeons in region (latest eight): {known_text}.")
         # Build GameTime if we have day/hour
         gt = self.active_campaign["game_state"].get("game_time", {})
@@ -1488,9 +1489,6 @@ class CampaignModeManager(ContinuityAPI):
         result = getattr(director, method)(*args, **kwargs)
         if getattr(result, "to_dict", None):result = result.to_dict()
         return deepcopy(result)
-
-    def discover_dungeon(self, event_key: str, **options):
-        return self._mechanical_transaction("discover_dungeon", event_key, **options)
 
     def generate_dungeon(self, dungeon_key: str, **options):
         return self._mechanical_transaction("generate_dungeon", dungeon_key, **options)
@@ -1831,7 +1829,7 @@ class CampaignModeManager(ContinuityAPI):
 
     _TURN_METHODS = frozenset(WRITES) | frozenset({"use_class_feature","recover_relic","use_draught","craft_item","cast_regional_spell","use_regional_effect","travel","resolve_travel_encounter","schedule_deadline","establish_office","record_incident","report_incident","study_script","record_local_reader","record_inscription","attune_item","sell_asset","convert_coins","custody","claim_named_possessions","pay_coins","resolve_scene","resolve_check","survival","wild_shape","revert_shape","adjudicate_effect","confirm_character","correct_ancestry","correct_spells","create_character","import_character","depart_character","set_active_character","add_session","add_plot_hook","complete_plot_hook",
         "add_npc_relationship","add_faction_reputation","set_game_time","set_world_flag","set_current_region",
-        "claim_container_loot","discover_dungeon","generate_dungeon","enter_dungeon","move_dungeon","leave_dungeon",
+        "claim_container_loot","generate_dungeon","enter_dungeon","move_dungeon","leave_dungeon",
         "rest_dungeon","note_dungeon","generate_named_npc","start_regional_encounter","use_profile_option","encounter_tactic","resolve_combat_action",
         "advance_combat_turn","finish_mechanical_encounter","claim_enemy_loot","create_regional_dungeon",
         "claim_dungeon_loot","start_named_boss_encounter","start_dungeon_encounter","award_xp","apply_level_up",

@@ -79,14 +79,13 @@ create_regional_dungeon Generate local ruins|regional dungeon
 custody Confiscate or deposit valuables|seize,stash items
 deliver_narration Mark successful publication|record delivery,mark delivered
 depart_character Retire a party member|remove character
-discover_dungeon Reveal a ruin entrance|find dungeon
 draft_narration Draft outcome before publication|regenerate narration
 encounter_tactic Use battlefield tactics|reposition
 enter_dungeon Enter a ruin|go inside
 equip_item Wield weapons and wear armor|put on,draw sword
 establish_office Create court or office|magistracy
 finish_mechanical_encounter Close a resolved battle|finish encounter
-generate_dungeon Build a dungeon|generate tomb
+generate_dungeon Build a dungeon|generate tomb,hostile temple,mine,raider house,smuggler vaults,discover ruins
 generate_named_npc Generate recurring named rival|create npc
 import_character Bring a passport into campaign|import hero
 learn_language Acquire spoken language|learn greek

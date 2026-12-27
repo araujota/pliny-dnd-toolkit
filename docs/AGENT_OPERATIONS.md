@@ -612,7 +612,7 @@ Confirm culture, class, choices and ability_scores allocation with the player.
 
 ## turn · create_regional_dungeon
 
-`create_regional_dungeon(dungeon_key: str, location_id: str | None = None, *, tier: int | None = None, rooms: int | None = None, type_id=None, size=None, player_ids=None, difficulty=None)`
+`create_regional_dungeon(dungeon_key: str, location_id: str | None = None, *, tier: int | None = None, rooms: int | None = None, place_type=None, type_id=None, size=None, player_ids=None, difficulty=None)`
 
 Selected campaign and valid referenced IDs.
 
@@ -635,12 +635,6 @@ Search terms include publish, delivery, digest.
 `depart_character(departure_key: str, character_id: str, destination_campaign_id: str, *, expected_export_digest: str)`
 
 Quiet checkpoint. Preview destination and explicitly confirm retirement first.
-
-## turn · discover_dungeon
-
-`discover_dungeon(event_key: str, *, player_ids=None, location_id=None)`
-
-Selected campaign and valid referenced IDs.
 
 ## turn · draft_narration
 
@@ -686,9 +680,9 @@ End friendly sparring or mutual disengagement without victory XP or surrender. D
 
 ## turn · generate_dungeon
 
-`generate_dungeon(dungeon_key: str, *, type_id=None, size=None, player_ids=None, location_id=None, difficulty=None)`
+`generate_dungeon(dungeon_key: str, *, place_type=None, type_id=None, size=None, player_ids=None, location_id=None, difficulty=None)`
 
-Selected campaign and valid referenced IDs.
+Reuse existing keys. For new hostile interiors pass all player_ids and place_type from dungeon_types, then enter_dungeon. Omit type_id when using place_type.
 
 ## turn · generate_named_npc
 

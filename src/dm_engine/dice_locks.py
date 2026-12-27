@@ -250,7 +250,6 @@ def consume(c, method, params, result, draws, options):
             "start_regional_encounter",
             "start_dungeon_encounter",
             "generate_dungeon",
-            "discover_dungeon",
             "create_regional_dungeon",
             "generate_named_npc",
             "create_character",

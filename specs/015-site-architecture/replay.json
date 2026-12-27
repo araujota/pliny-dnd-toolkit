@@ -1,0 +1,173 @@
+[
+  {
+    "batch": 0,
+    "case": "A"
+  },
+  {
+    "batch": 0,
+    "case": "F",
+    "title": "Temple precinct of the Silent Oracle",
+    "plan": "temple",
+    "layout": "axis",
+    "label": "Sacred Gate",
+    "detail": "A wick smoulders in a shallow offering lamp."
+  },
+  {
+    "batch": 0,
+    "case": "B"
+  },
+  {
+    "batch": 0,
+    "case": "E",
+    "title": "Storage vaults of the Old Vintage",
+    "plan": "cellar",
+    "layout": "gallery",
+    "label": "Cellar Steps",
+    "detail": "Twin grooves mark where heavy jars were dragged downstairs."
+  },
+  {
+    "batch": 0,
+    "case": "C"
+  },
+  {
+    "batch": 0,
+    "case": "D",
+    "title": "Household compound of the Ivory Latch",
+    "plan": "house",
+    "layout": "court",
+    "label": "Vestibule",
+    "detail": "A small handprint survives in the plaster beside the latch."
+  },
+  {
+    "batch": 0,
+    "case": "G",
+    "title": "Mine workings of the Bent Pick",
+    "plan": "mine",
+    "layout": "gallery",
+    "label": "Pit Mouth",
+    "detail": "The lower timbers shine where baskets brush them."
+  },
+  {
+    "batch": 0,
+    "case": "H",
+    "title": "Watchtower of the Dying Beacon",
+    "plan": "tower",
+    "layout": "stairs",
+    "label": "Foot Gate",
+    "detail": "Stair treads dip in the middle."
+  },
+  {
+    "batch": 1,
+    "case": "D",
+    "title": "Household compound of the Painted Hound",
+    "plan": "house",
+    "layout": "court",
+    "label": "Vestibule",
+    "detail": "A door pivot has worn a deep cup in the sill."
+  },
+  {
+    "batch": 1,
+    "case": "C"
+  },
+  {
+    "batch": 1,
+    "case": "G",
+    "title": "Mine workings of the Bent Pick",
+    "plan": "mine",
+    "layout": "gallery",
+    "label": "Pit Mouth",
+    "detail": "The lower timbers shine where baskets brush them."
+  },
+  {
+    "batch": 1,
+    "case": "A"
+  },
+  {
+    "batch": 1,
+    "case": "F",
+    "title": "Temple precinct of the Veiled Flame",
+    "plan": "temple",
+    "layout": "axis",
+    "label": "Sacred Gate",
+    "detail": "Oil from a libation has pooled in the threshold grooves."
+  },
+  {
+    "batch": 1,
+    "case": "B"
+  },
+  {
+    "batch": 1,
+    "case": "E",
+    "title": "Storage vaults of the Cracked Jar",
+    "plan": "cellar",
+    "layout": "gallery",
+    "label": "Cellar Steps",
+    "detail": "The steps are sticky with old must."
+  },
+  {
+    "batch": 1,
+    "case": "H",
+    "title": "Watchtower of the Hawk Watch",
+    "plan": "tower",
+    "layout": "stairs",
+    "label": "Foot Gate",
+    "detail": "Stair treads dip in the middle."
+  },
+  {
+    "batch": 2,
+    "case": "E",
+    "title": "Storage vaults of the Old Vintage",
+    "plan": "cellar",
+    "layout": "gallery",
+    "label": "Cellar Steps",
+    "detail": "Twin grooves mark where heavy jars were dragged downstairs."
+  },
+  {
+    "batch": 2,
+    "case": "G",
+    "title": "Mine workings of the Bent Pick",
+    "plan": "mine",
+    "layout": "gallery",
+    "label": "Pit Mouth",
+    "detail": "Water runs in a narrow cut beside the haulage track."
+  },
+  {
+    "batch": 2,
+    "case": "B"
+  },
+  {
+    "batch": 2,
+    "case": "C"
+  },
+  {
+    "batch": 2,
+    "case": "D",
+    "title": "Household compound of the Painted Hound",
+    "plan": "house",
+    "layout": "court",
+    "label": "Vestibule",
+    "detail": "A small handprint survives in the plaster beside the latch."
+  },
+  {
+    "batch": 2,
+    "case": "A"
+  },
+  {
+    "batch": 2,
+    "case": "F",
+    "title": "Temple precinct of the Last Libation",
+    "plan": "temple",
+    "layout": "axis",
+    "label": "Sacred Gate",
+    "detail": "Oil from a libation has pooled in the threshold grooves."
+  },
+  {
+    "batch": 2,
+    "case": "H",
+    "title": "Watchtower of the Hawk Watch",
+    "plan": "tower",
+    "layout": "stairs",
+    "label": "Foot Gate",
+    "detail": "Stair treads dip in the middle."
+  }
+]

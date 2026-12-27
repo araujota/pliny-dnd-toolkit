@@ -11,7 +11,6 @@ FORWARDED = {
     "start_regional_encounter": EncounterDirector.start,
     "start_named_boss_encounter": EncounterDirector.boss,
     "start_dungeon_encounter": EncounterDirector.dungeon_encounter,
-    "discover_dungeon": DungeonDirector.discover,
     "generate_dungeon": DungeonDirector.generate,
     "create_regional_dungeon": DungeonDirector.generate,
     "rest_dungeon": DungeonDirector.rest,
@@ -105,6 +104,7 @@ EXAMPLES = {
 }
 # Each entry names a precondition to check before submitting a request.
 POLICIES = {
+    "generate_dungeon": "Reuse existing keys. For new hostile interiors pass all player_ids and place_type from dungeon_types, then enter_dungeon. Omit type_id when using place_type.",
     "resolve_check":"Use one check key per attempt. For a distinct repeat supply attempt_id and new_attempt_reason. For an explicit correction supply reroll_of and new_attempt_reason. Optional operation-level dice policy controls visibility and hide_dc.",
     "record_claim":"Specify source, audience and sensitivity. Use supersedes for a correction. Use record_knowledge for actual witnesses.",
     "record_knowledge":"Use one claim and actor per update. Supply acquired_via and optional cover_claim_id. A positive edge grants the actor access.",

@@ -29,7 +29,7 @@ For each DM post use `reply` from the [rendering guide](references/narration.md)
 
 - [Character creation](references/characters.md) — player option guide, `options --campaign ID`.
 - [Training and class abilities](references/techniques.md) · [Character transfers](references/portability.md)
-- [Travel, lore and local inquiries](references/world.md) · [Exploration](references/exploration.md) — discover_dungeon, GM-only dungeon_map.
+- [Travel, lore and local inquiries](references/world.md) · [Exploration](references/exploration.md) — on entering a suspicious temple, defended house, mine or other hostile complex, reuse or generate_dungeon by place_type and enter_dungeon. GM-only dungeon_map.
 - [Combat and transformations](references/combat.md) · [Magic](references/magic.md)
 - [Gear and crafting](references/workshops.md) · [Merchants](references/merchants.md)
 - [Loot, payment and advancement](references/rewards.md) — never award combat XP again.

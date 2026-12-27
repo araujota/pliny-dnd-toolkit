@@ -899,9 +899,6 @@ class EncounterDirector:
         from dm_engine.dungeon import DungeonDirector
         return DungeonDirector(self)
 
-    def discover_dungeon(self,key,**options):
-        return self.dungeon().discover(key,**options)
-
     def generate_dungeon(self,key,**options):
         return self.dungeon().generate(key,**options)
 

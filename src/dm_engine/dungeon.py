@@ -18,8 +18,6 @@ from dm_engine.loot_integration import add_loot_to_character
 
 SIZE_BANDS = {"small": (5, 7), "medium": (8, 12), "large": (13, 18)}
 RARITIES = ("mundane", "common", "uncommon", "rare", "very_rare", "legendary")
-# Independent rolls: no chance result changes if a loot/container roll is added.
-DISCOVERY_THRESHOLD = 4   # d20, 20% per declared exploration opportunity
 MAX_PARTY = 6
 MAX_ENEMIES = 6
 MAX_NOTES_PER_CELL = 12
@@ -48,13 +46,15 @@ def distances(graph, start):
     return result
 
 
-def build_graph(num, size, rng):
+def build_graph(num, size, rng, layout="axis"):
     """Link a short spine, then small wings, then at most two cross-links.
 
     No graph has >18 cells, degree >3, depth >7, or more than two extra
     connections beyond a spanning tree. Entrance stays a leaf.
     """
     spine = {"small": 3, "medium": 4, "large": 5}[size]
+    if layout in {"gallery", "stairs"}:
+        spine += 1
     graph = {str(n): [] for n in range(1, num + 1)}
     def link(a, b):
         graph[a].append(b)
@@ -65,9 +65,12 @@ def build_graph(num, size, rng):
     while next_id <= num:
         depth = distances(graph, "1")
         candidates = [i for i in depth if i != "1" and len(graph[i]) < 3 and depth[i] < 6]
-        # Prefer branching from the spine and shallower wings.
-        anchor = rng.choices(candidates, weights=[1/(1+depth[i]) for i in candidates])[0]
-        length = min(num-next_id+1, rng.choice((1, 1, 2)), 7-depth[anchor])
+        # Keep courts shallow, favor deeper workings in galleries.
+        power = {"court": -2, "gallery": 1, "stairs": 0, "axis": -1}[layout]
+        weights = [(1+depth[i])**power for i in candidates]
+        anchor = rng.choices(candidates, weights=weights)[0]
+        lengths = (1, 2, 2) if layout=="gallery" else (1, 1, 2)
+        length = min(num-next_id+1, rng.choice(lengths), 7-depth[anchor])
         for _ in range(length):
             new = str(next_id)
             link(anchor, new)
@@ -76,7 +79,8 @@ def build_graph(num, size, rng):
     depth = distances(graph, "1")
     far = max((i for i in graph if len(graph[i]) == 1 and i != "1"), key=lambda n: (depth[n], int(n)))
     cap = {"small": 0, "medium": 1, "large": 2}[size]
-    for _ in range(rng.randint(0, cap)):
+    loops = 0 if layout=="stairs" else cap if layout=="court" else rng.randint(0, cap)
+    for _ in range(loops):
         pairs = [(a,b) for a in graph for b in graph if int(a)<int(b)
                  and a not in {"1",far} and b not in {"1",far}
                  and len(graph[a])<3 and len(graph[b])<3 and b not in graph[a]
@@ -89,6 +93,26 @@ def build_graph(num, size, rng):
     return {n: sorted(neighbors,key=int) for n,neighbors in graph.items()}, far
 
 
+def room_tiers(graph, guards, rng):
+    """Spend a separate stream in graph order. Only occupied cells can be legendary."""
+    result = {"1": "common"}
+    awarded = False
+    for cell in graph:
+        if cell == "1":
+            continue
+        roll = rng.randrange(100)
+        if cell in guards and not awarded and roll < 2:
+            result[cell] = "legendary"
+            awarded = True
+        elif roll < (12 if cell in guards else 6):
+            result[cell] = "rare"
+        elif roll < 30:
+            result[cell] = "uncommon"
+        else:
+            result[cell] = "common"
+    return result
+
+
 class DungeonDirector:
     def __init__(self, director):
         self.d = director
@@ -98,7 +122,6 @@ class DungeonDirector:
         self.world = director.world
         self.region = director.region
         self.seed = director.seed
-        self.discoveries = self.gs.setdefault("dungeon_discoveries", {})
 
     def rng(self, key, purpose):
         return RNGService(self.seed).get_stream(f"dungeon-v2:{self.region}:{key}:{purpose}")
@@ -135,31 +158,6 @@ class DungeonDirector:
 
     def _ids(self,ids):
         return list(ids) if isinstance(ids,list) else [self.d.campaign["characters"].get("active_character_id")] if ids is None else ids
-
-    def discover(self,event_key,*,player_ids=None,location_id=None):
-        """Call once for a meaningful exploration opportunity outside a dungeon.
-
-        Same event is a durable result, even a failed discovery. No global
-        dungeon seeding, and no automatic creation for routine movement.
-        """
-        _key(event_key)
-        request={"region_id":self.region,"party_ids":self._ids(player_ids),"location_id":location_id}
-        if event_key in self.discoveries:
-            saved=self.discoveries[event_key]
-            if saved["request"]!=request: raise ValueError("Discovery key already used")
-            return deepcopy(saved)
-        self._idle()
-        if self.gs.get("active_dungeon"): raise ValueError("Already exploring a dungeon")
-        self._party(player_ids);self._location(location_id)
-        roll=self.rng(event_key,"discovery").randint(1,20)
-        result={"request":request,"roll":roll,"threshold":DISCOVERY_THRESHOLD,
-                "discovered":roll<=DISCOVERY_THRESHOLD,"dungeon_key":None,"name":None}
-        if result["discovered"]:
-            key=stable_id("dungeon",self.d.cid,event_key)
-            row=self.generate(key,player_ids=request["party_ids"],location_id=location_id)
-            result.update(dungeon_key=key,name=row["name"])
-        self.discoveries[event_key]=result
-        return deepcopy(result)
 
     def _options(self, typ):
         # A regional type has an authored habitat-appropriate local pool.
@@ -241,27 +239,32 @@ class DungeonDirector:
                 "boss":bool(boss and i==0)})
         return enemy_ids,planned,sum(p[3] for p in picks)
 
-    def _cache(self,key,cell,party,boss):
+    def _cache(self,key,cell,party,boss,legendary=False):
         rng=self.rng(key,"loot-tier:"+cell)
         level=round(sum(p.level for p in party)/len(party))
         max_rank=2 if level<5 else 3 if level<11 else 4 if level<17 else 5
         # The grade is fixed now, not the item, amount, gems or currency.
         available=["mundane"]+[r for r in RARITIES[1:max_rank+1] if self.d.loot._magic_candidates(r,self.region,strict_region=True)]
         weights={"mundane":65 if not boss else 25,"common":24,"uncommon":13,"rare":7,"very_rare":3,"legendary":1}
-        rarity=rng.choices(available,weights=[weights[r] for r in available])[0]
+        rarity=available[-1] if legendary else rng.choices(available,weights=[weights[r] for r in available])[0]
         richness=1 if level<5 else 2 if level<11 else 3 if level<17 else 4
-        if boss: richness=min(4,richness+1)
+        if legendary: richness=min(4,richness+2)
+        elif boss: richness=min(4,richness+1)
         container_type=("small_chest","ruin_cache","large_chest","hoard_dragon_lair")[richness-1]
         id=stable_id("cache",self.d.cid,key,cell)
         label=("Small storage chest","Sealed cache","Large strongbox","Reinforced treasure chest")[richness-1]
         return {"id":id,"room":int(cell),"cell_id":cell,"type":container_type,"label":label,
                 "rarity":rarity,"richness":richness,"receipt":None}
 
-    def generate(self,key,*,type_id=None,size=None,player_ids=None,location_id=None,difficulty=None):
+    def generate(self,key,*,place_type=None,type_id=None,size=None,player_ids=None,location_id=None,difficulty=None):
         _key(key)
         if size is not None and size not in SIZE_BANDS: raise ValueError("Unknown size")
         request={"region_id":self.region,"type_id":type_id,"size":size,"location_id":location_id,
                  "party_ids":self._ids(player_ids),"difficulty":difficulty}
+        if place_type is not None:
+            if type_id is not None:
+                raise ValueError("Choose place_type or type_id, never both")
+            request["place_type"]=place_type
         if key in self.dungeons:
             existing=self._get(key)
             if existing["request"]!=request: raise ValueError("Dungeon key already used for a different request")
@@ -274,13 +277,29 @@ class DungeonDirector:
         if danger not in {"easy","standard","hard"}: raise ValueError("Dungeon difficulty must be easy, standard or hard")
         types=self.available_types()
         rng=self.rng(key,"shape")
-        if type_id is not None and type_id not in types: raise ValueError("Dungeon type unavailable in this region")
-        type_id=type_id or rng.choices(list(types),weights=[8 if "all" not in t["region_ids"] else 1 for t in types.values()])[0]
+        plans={t["place_type"]:t for t in types.values() if "place_type" in t}
+        local=types[self.region+"_dungeon"]
+        if place_type is not None:
+            if not isinstance(place_type,str) or place_type not in plans:
+                raise ValueError("Choose place_type from "+", ".join(plans))
+            type_id=plans[place_type]["id"]
+        if type_id is not None and (not isinstance(type_id,str) or type_id not in types): raise ValueError("Dungeon type unavailable in this region")
+        # Unspecified sites retain the historical region-first distribution.
+        if type_id is None:
+            type_id=rng.choices(["bandit_hideout","abandoned_storehouse","natural_cavern",
+                                 "border_redoubt",local["id"]],weights=[1,1,1,1,8])[0]
         typ=types[type_id]
+        architecture=typ.get("place_type",local["architecture"])
+        plan=plans[architecture]
+        labels=typ["room_labels"]
+        regional=local["regional_plan"]
+        if typ.get("place_type")==regional["place_type"]:
+            labels={**labels,**regional["labels"]}
         size_roll=rng.randint(1,20)
         actual_size=size or ("small" if size_roll<=11 else "medium" if size_roll<=17 else "large")
         count=rng.randint(*SIZE_BANDS[actual_size])
-        graph,far=build_graph(count,actual_size,rng)
+        layout=typ.get("layout","axis")
+        graph,far=build_graph(count,actual_size,rng,layout)
         boss=actual_size=="large" or rng.random()<{"small":.15,"medium":.45,"large":1}[actual_size]
         depth=distances(graph,"1")
         combat_n=min(8,max(1,round((count-1)*rng.uniform(.40,.57))))
@@ -295,29 +314,47 @@ class DungeonDirector:
         if boss and (actual_size=="large" or rng.random()<.8): caches.add(far)
         for c in rng.sample([c for c in graph if c!="1" and c not in caches],min(max(0,loot_n-len(caches)),count-1-len(caches))):
             caches.add(c)
+        tiers=room_tiers(graph,guards,self.rng(key,"room-rarity"))
+        for c,tier in tiers.items():
+            if tier=="legendary" and c not in caches:
+                if len(caches)>=6:
+                    # Protect the boss and at least one quiet cache.
+                    protected={next(n for n in safe if n in caches)}
+                    if boss: protected.add(far)
+                    caches.remove(next(n for n in graph if n in caches-protected))
+                caches.add(c)
+        decor=self.rng(key,"architecture")
+        details={"1":decor.choice(plan["thresholds"]),
+                 decor.choice(safe):local["local_detail"]}
         cells={};containers={}
         base=round(self.d._budget(party,"standard")*{"easy":.75,"standard":1,"hard":1.3}[danger])
         for c in graph:
             kind="entry" if c=="1" else "boss" if boss and c==far else "guard" if c in guards else "cache" if c in caches else rng.choice(("passage","feature"))
+            tier=tiers[c]
+            legendary=tier=="legendary"
             if kind in {"guard","boss"}:
                 # Raw XP is a heuristic (named NPCs can be dangerous at
                 # the same budget); use encounter fractions appropriate to a
                 # sustained multi-room expedition rather than road fights.
-                budget=max(55,int(base*(1.0 if kind=="boss" else (.25+.25*depth[c]/max(depth.values())))))
+                budget=max(55,int(base*(1.0 if kind=="boss" or legendary else (.25+.25*depth[c]/max(depth.values())))))
                 ids,planned,xp=self._populate(key,c,typ,party,budget,kind=="boss")
             else: budget=0;ids=[];planned=[];xp=0
             container_ids=[]
             if c in caches:
-                box=self._cache(key,c,party,kind=="boss")
+                box=self._cache(key,c,party,kind=="boss",legendary)
                 containers[box["id"]]=box
                 container_ids.append(box["id"])
             descriptors={"entry":"A defensible threshold; the only outside access.",
                          "passage":"A traversable connecting cell with no planned encounter or container.",
-                         "guard":"An occupied chamber; its listed enemies block onward exploration.",
+                         "guard":"A guard position. Only unresolved enemies block onward exploration.",
                          "cache":"A quiet storage or recovery cell with a registered container.",
                          "feature":"A quiet place for inspection and local narrative details; no mechanical hazard assumed.",
-                         "boss":"An inner stronghold with a persistent named leader and its planned retinue."}
-            cells[c]={"id":c,"label":typ["room_labels"][kind],"kind":kind,"description":descriptors[kind],
+                         "boss":"An inner stronghold. Check the saved status of its leader and retinue."}
+            detail=plan["legendary_scene"] if legendary else details.get(c,"")
+            variant=plan.get(tier+"_room")
+            cells[c]={"id":c,"label":labels[kind],"kind":kind,
+                      "room_rarity":tier,"variant":variant,"detail":detail,
+                      "description":" ".join(filter(None,[variant,detail,descriptors[kind]])),
                       "links":graph[c],"depth":depth[c],"encounter_key":f"dungeon-v2:{key}:room:{c}" if ids else None,
                       "enemy_ids":ids,"planned_enemies":planned,"budget":budget,"estimated_xp":xp,
                       "budget_warning":bool(ids and xp<.60*budget),
@@ -327,7 +364,8 @@ class DungeonDirector:
         # Make even a repeated base name independently identifiable.
         if any(d.get("name")==title for d in self.dungeons.values()):
             title+=f" ({stable_id('site',self.d.cid,key)[-6:]})"
-        dungeon={"schema_version":2,"key":key,"name":title,"request":request,"region_id":self.region,"anchor":anchor,
+        dungeon={"layout":layout,"place_type":architecture,"source_refs":list(dict.fromkeys(typ["source_refs"]+local["source_refs"])),
+                 "schema_version":2,"key":key,"name":title,"request":request,"region_id":self.region,"anchor":anchor,
                  "type_id":type_id,"type_title":typ["title"],"setting":typ["setting"],"evidence_note":typ["evidence_note"],
                  "size":actual_size,"size_roll":size_roll,"difficulty":danger,"cell_count":count,"entry_cell":"1","boss_cell":far if boss else None,
                  "party_ids":[p.id for p in party],"party_levels":{p.id:p.level for p in party},
@@ -613,6 +651,7 @@ class DungeonDirector:
         return (f"## Active dungeon: {d['name']} [{d['key']}] (authoritative DM-only map)\n"
                 f"Type: {d['type_title']}; {d['setting']}; {d['size']}; fictional. Anchor: {d['anchor']['name'] if d.get('anchor') else d['region_id']}. Current cell {cell['id']} {cell['label']}; "
                 f"status {cell['status']}; exits {', '.join(cell['links'])}; retreat to {cur['from_cell']}.\n"
+                f"Room: {cell.get('description','')}\n"
                 f"Enemies: {enemies}. Containers: {boxes}. Notes: {notes}. Rest hours {d.get('rest_hours',0)}.\n"
                 f"Ground-truth links (cell:neighbors): {graph}.\n"
                 "Do not invent cells, enemies, exits or treasure. Use /dungeonlook, /dungeonmap <key>, "

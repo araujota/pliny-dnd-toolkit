@@ -57,7 +57,6 @@ Available Commands:
   /advance <key> <turn-key> <actor> <round>
   /disengage <key>         - End encounter without granting victory
   /enemyloot <key> <enemy> - Claim accessible defeated opponent
-  /dungeonroll <event-key> [JSON options] - Roll discovery once on an adventure
   /dungeontypes - List common and local types
   /dungeon <key> [JSON options] - Generate a named procedural dungeon on demand
   /dungeonenter <key> | /dungeonmove <move-key> <cell> | /dungeonexit
@@ -401,14 +400,14 @@ def cmd_mechanical(manager, command, args):
         expect(1,"<key>");result=manager.finish_mechanical_encounter(args[0])
     elif command=="enemyloot":
         expect(2,"<key> <enemy>");result=manager.claim_enemy_loot(*args,accessible_remains=True)
-    elif command in {"dungeon","dungeonroll"}:
+    elif command=="dungeon":
         if not args: raise ValueError("Usage: /"+command+" <key> [JSON options]")
         if command=="dungeon" and len(args)==4 and not args[1].startswith("{"):
             result=manager.create_regional_dungeon(args[0],args[1],tier=int(args[2]),rooms=int(args[3]))
         else:
             options=json.loads(" ".join(args[1:])) if len(args)>1 else {}
             if not isinstance(options,dict): raise ValueError("Options must be a JSON object")
-            result=(manager.generate_dungeon if command=="dungeon" else manager.discover_dungeon)(args[0],**options)
+            result=manager.generate_dungeon(args[0],**options)
     elif command=="dungeontypes":
         expect(0,""); result=manager.get_dungeon_types()
     elif command=="dungeonenter":
@@ -520,7 +519,7 @@ def main():
                         print(json.dumps(result,ensure_ascii=False,indent=2))
                     except (ValueError,KeyError,TypeError,OSError) as error:
                         print(f"Error: {error}")
-                elif command in {"profile","npc","actor","encounter","boss","dungeonfight","combat","act","advance","disengage","enemyloot","dungeon","dungeonloot","dungeonroll","dungeontypes","dungeonenter","dungeonmove","dungeonexit","dungeonlook","dungeonmap","dungeonnote","dungeonrest"}:
+                elif command in {"profile","npc","actor","encounter","boss","dungeonfight","combat","act","advance","disengage","enemyloot","dungeon","dungeonloot","dungeontypes","dungeonenter","dungeonmove","dungeonexit","dungeonlook","dungeonmap","dungeonnote","dungeonrest"}:
                     from dm_engine.state import RuleViolationError
                     try:
                         cmd_mechanical(manager,command,args)

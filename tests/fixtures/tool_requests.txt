@@ -76,7 +76,6 @@ create_regional_dungeon|Create local ruins|Generate a regional dungeon
 custody|Confiscate the prisoner's equipment|Deposit my valuables
 deliver_narration|Record a successful publication|Mark narration delivered
 depart_character|Remove a character from the party|Retire this hero
-discover_dungeon|Reveal a dungeon entrance|Discover the ruins
 draft_narration|Draft the outcome|Regenerate narration
 encounter_tactic|Use a battlefield tactic|Reposition during combat
 enter_dungeon|Go inside the tomb|Enter the ruins

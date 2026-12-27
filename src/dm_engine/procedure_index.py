@@ -43,7 +43,7 @@ people|world|Established|named npc rival create person relationship guard keeper
 witness|world|Witnesses|witness inscription decipher translate reader letters carved language testimony crime incident|read_inscription local_inquiry record_incident record_local_reader report_incident||recall
 travel|world|Travel|journey travel route road voyage pass departure arrival sail deadline distance pursuit interruption sunset sunrise noon nightfall dawn dusk arrive reach destination hours overland river|travel travel_status schedule_deadline resolve_travel_encounter||survival
 community|world|People and|community peoples historical culture settlement tribe customs|regional_content||sources
-dungeon|exploration|Dungeons|explore dungeon ruins entrance map hidden door room mortar altar exits gaps trap search chamber|discover_dungeon dungeon_map dungeon_room move_dungeon enter_dungeon||check
+dungeon|exploration|Dungeons|explore dungeon temple mine barricade vaults hideout tomb ruins entrance map hidden door room mortar altar exits gaps trap search chamber|generate_dungeon dungeon_map dungeon_room move_dungeon enter_dungeon||check
 combat|combat|Encounter decisions|attack fight hit strike combat initiative weapon opponent roll sparring duel draw swords cease truce disengage mutual surrender melee shoot armor|resolve_combat_action encounter actor finish_mechanical_encounter||end
 end|combat|End one|end turn pass next round done initiative finish action completed order ending player|advance_combat_turn||combat
 effect|combat|Adjudicated|adjudicate effect ruling improvised power fire damage hazard environmental falling trap poison wounds healing injury burn|adjudicate_effect||combat

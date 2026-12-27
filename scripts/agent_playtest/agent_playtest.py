@@ -141,7 +141,7 @@ check('story grounded in next-turn context',lambda: (assert_eq(all(x in m.get_tu
 def catalog():
  counts={k:len(W.ids(k)) for k in ('region','bible','book','source','location','faction','creature','resource','phenomenon','people','hybrid','era','war','patron','language','magic_item','spell','class','dungeon_type')};assert counts['region']==32 and counts['creature']==92
  for region in W.ids('region'):
-  m.set_current_region(region);ctx=m.get_turn_context();assert W.region_bible(region);assert ctx;assert W.region_creatures(region);assert len(m.get_dungeon_types())==5
+  m.set_current_region(region);ctx=m.get_turn_context();assert W.region_bible(region);assert ctx;assert W.region_creatures(region);assert len(m.get_dungeon_types())==23
   for k in ('creature','patron','spell','magic_item','item','people','hybrid','location','faction','dungeon_type'):W.regional_content(region,k)
  m.set_current_region('aegyptus');return str(counts)
 check('all 32 region contexts and catalog projections',catalog)
@@ -149,15 +149,11 @@ check('all 32 region contexts and catalog projections',catalog)
 def expedition():
  global m
  assert not m.active_campaign['game_state'].get('mechanical_dungeons');found=None
- for i in range(40):
-  r=m.discover_dungeon(f'nile-path-{i}',player_ids=ids);assert_eq(m.discover_dungeon(f'nile-path-{i}',player_ids=ids),r);COUNTS['discovery_rolls']+=1
-  if r['discovered']:found=r;break
- assert found;key=found['dungeon_key'];
- if os.environ.get('PLINY_CONTROLLED_SIZE'):
-  # The discovery outcome is retained. This is an explicit second site for
-  # a controlled completion-path test, not a reroll of the first discovery.
-  key='controlled-path';m.generate_dungeon(key,type_id='aegyptus_dungeon',size=os.environ['PLINY_CONTROLLED_SIZE'],difficulty='easy',player_ids=ids)
- d=m.get_dungeon_map(key);traces.append({'discovery':found,'dungeon':d['name'],'type':d['type_id'],'size':d['cell_count']});original_links={i:cell['links'] for i,cell in d['cells'].items()};m.enter_dungeon(key);assert 'Ground-truth links' in m.get_turn_context(budget_tokens=120);assert rejected(lambda:m.move_dungeon('invalid','999'));assert rejected(lambda:m.set_current_region('italia'));assert rejected(lambda:m.claim_container_loot('invented','small_chest'))
+ key='nile-path'
+ options=dict(place_type='tomb',size=os.environ.get('PLINY_CONTROLLED_SIZE'),difficulty='easy',player_ids=ids)
+ found=m.generate_dungeon(key,**options)
+ assert_eq(m.generate_dungeon(key,**options),found)
+ d=m.get_dungeon_map(key);traces.append({'place_type':found['place_type'],'dungeon':d['name'],'type':d['type_id'],'size':d['cell_count']});original_links={i:cell['links'] for i,cell in d['cells'].items()};m.enter_dungeon(key);assert 'Ground-truth links' in m.get_turn_context(budget_tokens=120);assert rejected(lambda:m.move_dungeon('invalid','999'));assert rejected(lambda:m.set_current_region('italia'));assert rejected(lambda:m.claim_container_loot('invented','small_chest'))
  visited=set();move_id=0;retreat_done=False;exits=0;last_rest_fight=0
  def move(dest):
   nonlocal move_id

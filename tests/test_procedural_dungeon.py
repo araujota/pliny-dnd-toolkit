@@ -48,7 +48,7 @@ def test_thousands_of_bounded_linked_cell_graphs():
 def test_each_region_thematic_content_budget_and_no_prerolled_chest(region,size,level,party_size):
     c,ids=campaign(region,level,party_size,79)
     d=EncounterDirector(c,DATA); service=d.dungeon()
-    assert len(service.available_types())==5
+    assert len(service.available_types())==23
     assert not d.dungeons and not d.actors
     typ=region+"_dungeon"
     row=service.generate("map",type_id=typ,size=size,player_ids=ids)
@@ -115,26 +115,21 @@ def test_common_types_in_every_region(region):
                 if TYPES[typ]["population"]=="human": assert enemy["kind"]=="named"
     assert len(d.dungeons)==4
 
-def test_discovery_roll_no_world_prepopulation_and_retry():
-    c,ids=campaign("italia",2,1,79);d=EncounterDirector(c,DATA);svc=d.dungeon()
+def test_legacy_miss_survives_direct_entry_and_replay():
+    c,ids=campaign("italia",2,1,79)
+    c["game_state"]["dungeon_discoveries"]={"temple":{"discovered":False,"roll":15}}
+    d=EncounterDirector(c,DATA)
     assert not d.dungeons
-    # Verify deterministic search stream outcomes, while avoiding creation on
-    # every roll here; successes/failures go through the real API below.
-    rolls=[svc.rng(f"event{i}","discovery").randint(1,20) for i in range(1000)]
-    assert .16<sum(x<=4 for x in rolls)/len(rolls)<.24
-    for i in [rolls.index(x) for x in (1,4,5,20)]:
-        key=f"event{i}"
-        result=svc.discover(key,player_ids=ids)
-        assert result["roll"]==rolls[i]
-        assert result["discovered"]==(rolls[i]<=4)
-        assert svc.discover(key,player_ids=ids)==result
-        if result["discovered"]:
-            assert result["dungeon_key"] in d.dungeons
-        else:
-            assert result["dungeon_key"] is None
-    assert len(d.dungeons)==2
+    svc=d.dungeon()
+    assert not hasattr(svc,"discover")
+    site=svc.generate("temple",place_type="temple",player_ids=ids)
     restored=EncounterDirector(json.loads(json.dumps(c)),DATA).dungeon()
-    assert restored.discover("event"+str(rolls.index(5)),player_ids=ids)["discovered"] is False
+    assert restored.generate("temple",place_type="temple",player_ids=ids)==site
+    assert restored.gs["dungeon_discoveries"]["temple"]["roll"]==15
+    for kw in [dict(place_type="house"),dict(place_type="temple",type_id="temple"),dict(place_type="bogus")]:
+        with pytest.raises(ValueError):
+            svc.generate("temple" if kw.get("place_type")=="house" else "other",player_ids=ids,**kw)
+    assert len(d.dungeons)==1
 
 def test_seed_variation_and_strength_scaling():
     rows=[]
@@ -346,24 +341,21 @@ def test_rest_spends_dice_and_preserves_dungeon_state_and_partial_party():
     assert "unarmed" in d.actor(ids[0]).actions
 
 def test_catalog_types_and_protected_world_anchor():
-    assert len(WORLD.ids("dungeon_type"))==36
+    assert len(WORLD.ids("dungeon_type"))==54
     for region in REGIONS:
         rows=WORLD.regional_content(region,"dungeon_type")
-        assert len(rows)==5 and any(row["id"]==region+"_dungeon" for row in rows)
+        assert len(rows)==23 and any(row["id"]==region+"_dungeon" for row in rows)
     c,ids=campaign("serica_trade",6,3,79);d=EncounterDirector(c,DATA)
     row=d.dungeon().generate("han",type_id="serica_trade_dungeon",size="large",player_ids=ids,location_id="han_western_routes")
     assert row["anchor"]["id"]=="han_western_routes"
     assert "fictional" in row["evidence_note"].lower()
     assert not any(e["creature_id"] in {"phoenix","phoenix_ash_hatchling"} for cell in row["cells"].values() for e in cell["planned_enemies"])
 
-def test_discovery_split_save_chest_order_and_unrelated_rng():
+def test_generation_split_save_chest_order_and_unrelated_rng():
     c,ids=campaign("italia",6,3,79);d=EncounterDirector(c,DATA);svc=d.dungeon()
-    miss=next(f"miss-{i}" for i in range(30) if svc.rng(f"miss-{i}","discovery").randint(1,20)>4)
-    assert not svc.discover(miss,player_ids=ids)["discovered"] and not d.dungeons
-    r=svc.discover("exploration-13",player_ids=ids)
-    assert r["discovered"] and svc.discover("exploration-13",player_ids=ids)==r
-    assert len(d.dungeons)==1
-    key=r["dungeon_key"];row=svc.sheet(key)
+    key="3"
+    row=svc.generate(key,size="large",player_ids=ids)
+    assert svc.generate(key,size="large",player_ids=ids)==row
     safe=[b for b in row["containers"].values() if all(not row["cells"][n]["enemy_ids"] for n in path_to(row,"1",b["cell_id"]))]
     assert len(safe)>=2
     boxes=safe[:2]
@@ -467,3 +459,118 @@ def test_room_memory_across_visits_and_fresh_session(mgr, tmp_path):
     assert saved["move_receipts"]["back"]["from"] == second
     fresh.move_dungeon("again", second)
     assert "ochre handprint" in fresh.get_turn_context()
+
+
+@pytest.mark.parametrize("region", REGIONS)
+def test_every_architecture_in_each_region(region):
+    plans = {t["place_type"]:t for t in TYPES.values() if "place_type" in t}
+    assert len(plans) == 22
+    local = TYPES[region + "_dungeon"]
+    for place, plan in plans.items():
+        c, ids = campaign(region, 3, 2, 79)
+        svc = EncounterDirector(c, DATA).dungeon()
+        site = svc.generate(place, place_type=place, size="small", player_ids=ids)
+        assert site["type_id"] == plan["id"] and site["place_type"] == place
+        assert site["region_id"] == region and site["party_ids"] == ids
+        assert set(local["source_refs"]) <= set(site["source_refs"])
+        assert svc.enter(place)["current_cell"]["detail"] in plan["thresholds"]
+        assert site["cells"]["1"]["detail"] in svc.context()
+        assert sum(cell["detail"] == local["local_detail"] for cell in site["cells"].values()) == 1
+        labels = plan["room_labels"]
+        if local["regional_plan"]["place_type"] == place:
+            labels = {**labels, **local["regional_plan"]["labels"]}
+        rooms = list(site["cells"].values())
+        assert sum(r["room_rarity"] == "legendary" for r in rooms) <= 1
+        assert any(r["kind"] == "cache" for r in rooms)
+        for r in rooms:
+            assert r["label"] == labels[r["kind"]]
+            assert r["estimated_xp"] <= r["budget"]
+            assert r["variant"] == plan.get(r["room_rarity"] + "_room")
+            if r["room_rarity"] == "legendary":
+                assert r["enemy_ids"] and r["detail"] == plan["legendary_scene"]
+                box = site["containers"][r["container_ids"][0]]
+                assert box["receipt"] is None and box["richness"] == 3
+                assert RARITIES.index(box["rarity"]) <= 2
+
+
+def test_room_distribution_and_uniqueness():
+    from dm_engine.dungeon import room_tiers
+    rng = random.Random(495)
+    counts = Counter()
+    for _ in range(20000):
+        values = room_tiers(["1","2","3","4"], {"2","4"}, rng)
+        assert values["1"] == "common" and values["3"] != "legendary"
+        assert list(values.values()).count("legendary") <= 1
+        counts[values["2"]] += 1
+    for tier, p in dict(common=.70, uncommon=.18, rare=.10, legendary=.02).items():
+        assert abs(counts[tier]/20000-p) < .012
+
+
+def test_legendary_combat_and_sealed_reward(mgr, tmp_path):
+    m, ids = mgr
+    cid = m.active_campaign_id
+    site = m.generate_dungeon("114", place_type="temple", size="small", difficulty="easy", player_ids=ids)
+    m.enter_dungeon("114")
+    m.move_dungeon("inner","2")
+    room = m.get_dungeon_room()["current_cell"]
+    assert room["room_rarity"] == "legendary"
+    assert room["variant"] == "Sanctuary of the Returning Voice"
+    assert room["detail"] in m.get_turn_context()
+    box = site["containers"][room["container_ids"][0]]
+    assert box["richness"] == 4 and box["rarity"] == "uncommon"
+    with pytest.raises(ValueError, match="enemies"):
+        m.claim_dungeon_loot("114", box["id"], accessible=True, recipient_id=ids[0])
+    encounter = m.start_dungeon_encounter("114", 2)
+    fight_manager(m, encounter["key"])
+    reward = m.claim_dungeon_loot("114", box["id"], accessible=True, recipient_id=ids[0])
+    assert reward["loot"]["magic_items"][0]["rarity"] == box["rarity"]
+    fresh = CampaignModeManager(tmp_path)
+    fresh.enter_mode(cid, select=False)
+    assert fresh.get_dungeon_room()["current_cell"]["status"] == "cleared"
+    assert fresh.claim_dungeon_loot("114",box["id"],accessible=True,recipient_id=ids[0])["already_claimed"]
+
+
+@pytest.mark.parametrize("profile", ["axis", "court", "gallery", "stairs"])
+def test_architectural_profiles_stay_bounded(profile):
+    for size, (lo, hi) in SIZE_BANDS.items():
+        for count in range(lo, hi+1):
+            for seed in range(96):
+                graph, far = build_graph(count, size, random.Random(seed), profile)
+                assert len(graph["1"]) == len(graph[far]) == 1
+                assert len(distances(graph, "1")) == count
+                assert max(distances(graph, "1").values()) <= 7
+                assert all(1 <= len(links) <= 3 for links in graph.values())
+                assert all(n in graph[m] for n in graph for m in graph[n])
+                loops = sum(map(len, graph.values()))//2 - count + 1
+                assert 0 <= loops <= {"small":0, "medium":1, "large":2}[size]
+                if profile == "stairs":
+                    assert loops == 0
+
+
+def test_entry_families_are_distinct_and_replayable():
+    names, scenes = set(), set()
+    for place in ("house","temple","mine","cellar","tower"):
+        plan = TYPES[place]
+        assert names.isdisjoint(plan["name_fragments"])
+        assert scenes.isdisjoint(plan["thresholds"])
+        names.update(plan["name_fragments"])
+        scenes.update(plan["thresholds"])
+    assert TYPES["italia_dungeon"]["regional_plan"]["labels"]["entry"] == "Vestibule"
+    assert TYPES["hispania_tarraconensis_dungeon"]["regional_plan"]["labels"]["entry"] == "Sluice Gate"
+
+
+def test_old_site_without_room_flavor_can_resume():
+    c, ids = campaign("italia", 6, 2, 79)
+    svc = EncounterDirector(c, DATA).dungeon()
+    svc.generate("old", type_id="italia_dungeon", player_ids=ids)
+    site = svc.dungeons["old"]
+    for field in ("place_type", "layout", "source_refs"):
+        del site[field]
+    for room in site["cells"].values():
+        for field in ("variant", "room_rarity", "detail"):
+            del room[field]
+    restored = EncounterDirector(json.loads(json.dumps(c)), DATA).dungeon()
+    assert restored.generate("old", type_id="italia_dungeon", player_ids=ids) == site
+    restored.enter("old")
+    assert "Active dungeon" in restored.context()
+    assert restored.look()["current_cell"]["id"] == "1"
