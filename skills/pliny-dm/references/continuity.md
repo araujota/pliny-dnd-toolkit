@@ -4,7 +4,7 @@ Only a trusted solo DM or host runs these queries. Never give a player shell acc
 
 ## Before dialogue and consequential choices
 
-Use read with `{"method":"operations","args":["who knows"]}` to discover signatures. Read `scene_brief(["guard"])` before voicing the guard. Use only that speaker's knowledge. Silence means no evidence. Check `view_as` for the listener and `open_threads` for loose ends. Never infer shared knowledge from proximity, a similar name or a search hit.
+Use read with `{"method":"search_tools","args":["who knows"]}` to discover methods and describe_tool for signatures. Read `scene_brief(["guard"])` before voicing the guard. Use only that speaker's knowledge. Silence means no evidence. Check `view_as` for the listener and `open_threads` for loose ends. Never infer shared knowledge from proximity, a similar name or a search hit.
 
 Record durable revelations, promises, evidence, cover stories and corrections with the action that establishes them. These are individual operations inside a turn.
 

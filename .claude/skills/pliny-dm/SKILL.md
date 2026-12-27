@@ -30,7 +30,7 @@ Every turn, query context stdin with distinctive terms, e.g. `{"query":"Hori bro
 
 For a solo recap, stop when context answers the question. For missing facts send `{"method":"character_sheet","args":["CHARACTER_ID"]}` or `{"method":"spell_rule","args":["SPELL_ID"]}` on stdin to `read --campaign ID`. Open references only as needed.
 
-Resolve links relative to this skill directory. If a required procedure is missing, stop that action and report the missing path. Use read method `operations` for signatures, `compact` for current actors and changes. Never guess methods.
+Resolve links locally. Stop if required procedures are missing. Before actions or dialogue request [turn_guide](references/turns.md) through context guide or read. Use search_tools for quick lookup, describe_tool for signatures, compact for state. Never guess methods.
 
 - [Start or resume](references/session.md) — setup, selection and context. New game only after list and player request. `create` takes `campaign_name` and optional `starting_region` on stdin.
 - [Turn examples and recovery](references/turns.md) — read/write envelopes, interrupted or rejected operations.

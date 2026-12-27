@@ -1,8 +1,22 @@
 # Every state-changing turn: read → decide → commit → narrate
 
+## Find the right tool
+
+To save a shell call, include guide in context input, for example `{"query":"Hori bronze","guide":{"intent":"Ask Hori about the bronze","audience":"actor:hori","cast_ids":["hori"]}}`. The guide is a separate field outside the text budget. Omit intent to reuse query. The context itself stays private to the DM.
+
+Alternatively use the trusted host bridge with read and send the player’s intent. Keep their original response intact for decisions. For example,
+
+```json
+{"method":"turn_guide","args":["Sneak past the guard and enter the warehouse under my alias"],"kwargs":{"audience":"actor:guard","cast_ids":["guard"]}}
+```
+
+Inspect check_first before acting. Read the scoped facts as reminders. Host audience adds plot and cast name matching. Use actor scope for what that speaker perceives. Only the facts list is scoped. Never forward the guide. Check scene_brief for each speaker and context_packet for missing details. A conditional route is a set of possibilities. Confirm prerequisites, turn ownership and legal targets. Stop at each uncertain result or player choice. Never assume a successful theft, access or knockout.
+
+For a single lookup use `{"method":"search_tools","args":["attack"],"kwargs":{"mode":"turn"}}`. Default five results. Pass next_offset back as offset for more. Omit mode for both reads and writes. For the exact contract use `{"method":"describe_tool","args":["resolve_combat_action"]}`. If unclear, search one action at a time or ask. Reserve operations for the full catalog.
+
 - Read the committed context and, if relevant, query the exact actor, active encounter, dungeon cell, current region, or rules entry. Do not trust a previous transcript or narrative memory over the saved sheet. Read-only explanation and player deliberation do not require a state write.
 - Establish the player's intent, access, actual distance, target and relevant rules. Choose only mechanically valid actions and stable IDs; never supply invented dice results, XP, item names, enemy stats, or arbitrary HP changes to override an outcome. Narrator-only actions can be adjudicated honestly, then recorded using appropriate state operations.
-- Prepare all **known** state writes for this decision as a JSON `operations` array. With a fresh observed revision and a unique stable turn key, call `turn` below. The key identifies the player decision, not an error retry. Reuse stable action, encounter, discovery, movement, reward and rest keys across retry. Each operation is `{ "method": "...", "args": [...], "kwargs": {...} }`, omitting unused fields. Query read method `operations` with the intended action, then consult `docs/AGENT_OPERATIONS.md` in the checkout; do not invent method names. If the next action depends on a roll, HP, an opponent's defeat, or a generated ID, commit the first operation and read its result before deciding the next; do not guess the next turn or advance a defeated encounter.
+- Prepare all **known** state writes for this decision as a JSON `operations` array. With a fresh observed revision and a unique stable turn key, call `turn` below. The key identifies the player decision, not an error retry. Reuse stable action, encounter, discovery, movement, reward and rest keys across retry. Each operation is `{ "method": "...", "args": [...], "kwargs": {...} }`, omitting unused fields. Use `describe_tool` for exact arguments and consult `docs/AGENT_OPERATIONS.md` if needed; do not invent method names. If the next action depends on a roll, HP, an opponent's defeat, or a generated ID, commit the first operation and read its result before deciding the next; do not guess the next turn or advance a defeated encounter.
 - Wait for a successful **`ok: true` response and committed receipt** (`result.turn_key`, `result.revision`, `result.results`). Only then narrate those outcomes or present the next decision. A failure means the entire batch was rolled back, not that some actions worked. Do not continue as if it succeeded. Do not send a separate state-mutating call to patch around a failed commit.
 - On lost response, timeout or ambiguous transport failure, query `read` method `receipt` with the original turn key. If no receipt exists, retry the exact same key, expected revision and operations; do not roll again, reissue a purchase/reward with a new key, or invent a new turn. A committed duplicate returns the original receipt with `already_applied: true`; narrate it once if not yet narrated, never grant the outcome a second time. A different request under the same key rejects. A genuinely new stale-revision request requires fresh context and a new decision. Never reuse a key with altered inputs. If unsure whether a prior committed action was communicated to the player, report its saved outcome as already resolved, not as a new action.
 - No direct JSON edits, no separate combat-state database, no SQLite writers, no calls to standalone XP/loot helpers to award state on the side, no direct file writes for notes that belong to the campaign. Use versioned manager mutations through `turn`. `get_campaign_snapshot()` is a detached export, not a file to rewrite. Even if a player asks to retcon a legitimate outcome, do not falsify rolls or bypass the authority; discuss the retcon and use explicitly supported transactions if appropriate.
@@ -25,7 +39,7 @@ JSON
 
 These are examples, not instructions to create those facts in the current campaign. Never hard-code sample IDs, revision numbers or outcomes into a real turn.
 
-For a witness or temple use read input `{"method":"operations","args":["witness temple"]}`. Check the returned signatures and current IDs. For a short view use `{"method":"compact","kwargs":{"since_revision":0}}` with your observed cursor. Inspect full receipts for consequences before narrating. Use `validate_operations` with the operations array and keyword `expected_revision` for a read-only shape check. Unresolved fields still require a committed decision.
+Check signatures and current IDs. For a short view use `{"method":"compact","kwargs":{"since_revision":0}}` with your observed cursor. Inspect full receipts for consequences before narrating. Use `validate_operations` with the operations array and keyword `expected_revision` for a read-only shape check. Unresolved fields still require a committed decision.
 
 ## Optional solo journal
 

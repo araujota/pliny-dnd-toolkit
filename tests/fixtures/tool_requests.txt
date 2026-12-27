@@ -1,0 +1,138 @@
+actor|Inspect a single combatant|What stats does this opponent have?
+advancement|How much XP until the next level?|Show my progression
+campaign_recall|Find an old clue about the river|Recall what the ferryman told us
+changes_since|What changed since revision 18?|Catch me up on recent events
+character_departure|Can my hero leave this campaign?|Check departure eligibility
+character_export|Export my character passport|Take my hero to another table
+character_import_preview|Preview an incoming passport|Check an import before joining
+character_review|Review my build|Audit the character choices
+character_sheet|Pull up my sheet|Show equipped gear and inventory
+characters|List our heroes|Who's on the roster?
+check_history|When did I last attempt this check?|Find a previous skill check
+claim_provenance|Where did this claim come from?|Trace a correction back to its source
+class_options|What class features can I use?|List available techniques
+compact|Give me a quick state summary|Current turn at a glance
+context_packet|Prepare a handoff for another DM|Restore context after compaction
+creature_profile|Wolf stat block|Inspect a monster profile
+delivery_history|What narration did we actually publish?|Which messages were delivered?
+dungeon_map|Show a map of the tomb|Draw the dungeon layout
+dungeon_room|Describe this room|Which exits are here?
+dungeon_types|What dungeon templates exist?|List kinds of ruins
+encounter|Whose turn is it?|Inspect the ongoing battle
+fauna_evidence|Find ancient sources for this beast|Show evidence for local fauna
+ids|List catalog identifiers|Available rule IDs
+inspect_custody|Who holds our confiscated gear?|Inspect the stash
+item_rule|Show rules for this weapon|Look up the stats of this item
+local_inquiry|Ask around town for rumors|Question a local witness
+lookup|Look up a rule by ID|Get a specific rules entry
+open_threads|Which promises remain unresolved?|List unfinished hooks
+operations|Show the full tool catalog|List all operations
+payment_history|Review previous payments|Did we already pay the fare?
+pending_decisions|Are we waiting on a player?|Which reactions are pending?
+player_options|Show character creation options|List build choices
+preview_character|Preview a new character|Try a build before committing
+read_inscription|Decipher the carving|Can anyone read this inscription?
+receipt|Did the last write commit?|Recover the receipt after timeout
+regional_content|What is in this region?|Show local world content
+regional_evidence|Check historical evidence for this region|Find regional archaeology
+regional_magic|What magic traditions are local?|List regional spells
+regional_workshop|Find a local workshop|What is for sale here?
+roll_history|Show the dice rolled earlier|Recover the original roll
+scene_brief|Who knows the prince is disguised?|Which witnesses know my alias?
+search|Search the rules by keyword|Find catalog matches
+snapshot|Show the complete save|Get the whole campaign snapshot
+spell_rule|What does this spell do?|Look up casting rules
+status_card|Render the Muse footer|Show a character status card
+suggest_creature|Recommend a monster for the area|Suggest an enemy
+travel_status|How much longer on this journey?|Check the route
+validate_operations|Check my operations before committing|Preflight the proposed turn
+view_as|Show the spectator view|What can this audience see?
+visible_npc|Which NPC is visible?|Inspect a public NPC
+what_did_actor_know|What did the guard know yesterday?|Show prior beliefs
+wild_shape_forms|What animals can I turn into?|List possible beast forms
+add_faction_reputation|Gain standing with the guild|Adjust faction reputation
+add_npc_relationship|Befriend the magistrate|Create an NPC relationship
+add_plot_hook|Start a new plot hook|Add a quest
+add_session|Log a session|Record a session summary
+adjudicate_effect|Rule on a magical effect|Adjudicate an effect
+advance_combat_turn|End my turn|Move to the next combatant
+apply_level_up|Level me up|Choose a subclass
+attune_item|Bond with this relic|Attune the ring
+award_xp|Grant experience points|Reward the party with XP
+buy_item|Purchase a shield|Buy supplies
+cast_regional_spell|Cast a regional ritual|Invoke a local spell
+claim_container_loot|Loot a chest|Take treasure from a container
+claim_dungeon_loot|Collect dungeon treasure|Loot this room
+claim_enemy_loot|Loot a defeated monster|Search the corpse for drops
+claim_named_possessions|Take the named guard's possessions|Claim a named foe's weapons
+complete_plot_hook|Finish this quest|Close a plot hook
+confirm_character|Approve the proposed character|Confirm the build
+convert_coins|Exchange currency|Change money
+correct_ancestry|Fix my ancestry|Correct a race selection
+correct_spells|Repair a spell selection|Fix my known spells
+craft_item|Forge a blade|Brew a potion
+create_character|Create a new hero|Make a character
+create_regional_dungeon|Create local ruins|Generate a regional dungeon
+custody|Confiscate the prisoner's equipment|Deposit my valuables
+deliver_narration|Record a successful publication|Mark narration delivered
+depart_character|Remove a character from the party|Retire this hero
+discover_dungeon|Reveal a dungeon entrance|Discover the ruins
+draft_narration|Draft the outcome|Regenerate narration
+encounter_tactic|Use a battlefield tactic|Reposition during combat
+enter_dungeon|Go inside the tomb|Enter the ruins
+equip_item|Wield a sword|Put on armor
+establish_office|Create a temple office|Establish a court
+finish_mechanical_encounter|Finish the battle|Close the encounter
+generate_dungeon|Generate a dungeon|Build a tomb
+generate_named_npc|Generate a named rival|Create a recurring NPC
+import_character|Import my hero|Bring a passport into this campaign
+learn_language|Learn Greek|Acquire another language
+leave_dungeon|Exit the ruins|Get out of the dungeon
+move_dungeon|Move to another room|Go through the doorway
+note_dungeon|Annotate the map|Mark a dungeon room
+open_decision|Ask for a vote|Open a reaction window
+pay_coins|Pay the ferryman|Bribe the guard
+record_claim|Record a secret|Register a cover story
+record_incident|Log a crime|Record an incident
+record_inscription|Register the carved text|Save an inscription
+record_knowledge|Tell the guard my alias|Record who heard this
+record_local_reader|Register a translator|Add a local reader
+record_location|Save a new landmark|Record a location
+record_narrative_beat|Remember a party fact|Save a narrative beat
+record_npc|Save an NPC|Register a witness
+recover_relic|Buy back my relic|Recover a sold artifact
+report_incident|Report the crime|Notify the authorities
+resolve_check|Sneak past a sentry|Attempt a persuasion check
+resolve_combat_action|Attack|I shoot the wolf with my bow
+resolve_decision|Clarify stale intent|Resolve a sealed decision
+resolve_scene|Resolve a social scene|Award a scene outcome
+resolve_travel_encounter|Finish the roadside encounter|Resolve a journey interruption
+respond_decision|Submit my exact words|Reply to a pending decision
+rest_dungeon|Camp inside the dungeon|Rest in the tomb
+rest_party|Take a long rest|Sleep at the inn
+reveal_roll|Show a sealed roll|Reveal hidden dice
+revert_shape|Resume my human form|Revert from beast shape
+review_narration|Dispute a published outcome|Accept the narration
+schedule_deadline|Set a deadline|Start a countdown
+seal_decision|Seal all replies|Lock the responses
+sell_asset|Sell a gem|Liquidate trade goods
+sell_item|Sell my sword|Trade away equipment
+set_active_character|Switch heroes|Select the active character
+set_current_region|Change the current region|Set our region
+set_extension|Save custom metadata|Set an extension
+set_game_time|Set the campaign clock|Update game time
+set_relationship|Change a relationship|Update an existing bond
+set_world_flag|Set a world flag|Toggle a story flag
+start_dungeon_encounter|Start a fight in this room|Trigger a dungeon encounter
+start_named_boss_encounter|Challenge the boss|Begin a named boss fight
+start_regional_encounter|Start combat|Begin a regional encounter
+study_script|Study a writing system|Learn a script
+survival|Forage for food|Track hunger
+transfer_item|Give my dagger to Dido|Hand over an item
+travel|Sail to Alexandria|Travel by road
+update_character_hp|Adjust hit points|Change my HP
+use_class_feature|Activate a class ability|Use my technique
+use_draught|Drink a potion|Consume an elixir
+use_profile_option|Use a profile option|Activate a profile power
+use_regional_effect|Apply a regional effect|Use a local magical effect
+wild_shape|Transform into a wolf|Use wild shape

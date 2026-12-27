@@ -101,3 +101,13 @@ The main entry retains role selection, authority, secrecy and receipt checks. Th
 For Muse play by post, follow [the Muse procedure](../.agents/skills/pliny-dm/references/muse.md) and end every player-facing Muse message with an audience-appropriate Character Status Card.
 
 For play by post, see [Muse setup and the status card preview](MUSE.md).
+
+## Finding the next operation
+
+On the trusted host, use `context` with `{"query":"Hori bronze","guide":{"intent":"Sneak past the sentry","audience":"party","cast_ids":["sentry"]}}` to get context and planning guidance for one revision. The optional guide is outside the context text budget. Without guide the envelope still lists relevant state checks. Consult [the turn procedure](../.agents/skills/pliny-dm/references/turns.md) before resolving anything.
+
+For quick discovery use `read` with `{"method":"search_tools","args":["attack"],"kwargs":{"mode":"turn"}}`. Omit mode to include reads. Get the exact contract separately with `{"method":"describe_tool","args":["resolve_combat_action"]}`. The full operations catalog remains available. The ordinary search method searches game rules.
+
+Search uses normalized words, reviewed phrases and inverse document frequency. Method names and exact phrases take precedence. A matching leading verb and informational question influence close scores. Partial strings are unreliable. Rephrase one action at a time if results are poor. The ordering does not authorize a write.
+
+The guide checks pending decisions, combat, journey interruptions, active dungeons and advancement. It returns up to five conditional routes and up to five matching accounts within 900 characters of statement text. Omitted counts refer to matching accounts. Match terms come from the intent, current region, supplied cast IDs and, for host scope, cast names and active hook titles. Use a specific actor's audience for beliefs and cover stories. A party view cannot stand in for that check. Only the facts list uses audience filtering. Keep the whole response private. The skill's continuity protocol still applies.

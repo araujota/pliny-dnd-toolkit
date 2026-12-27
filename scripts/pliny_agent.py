@@ -128,6 +128,9 @@ def read_handlers(manager):
     handlers["player_options"] = player_options
     handlers["compact"] = partial(compact, manager)
     handlers["validate_operations"] = partial(validate, manager)
+    from dm_engine.tool_delivery import search_tools, describe_tool, turn_guide
+    for fn in (search_tools, describe_tool, turn_guide):
+        handlers[fn.__name__] = partial(fn, manager, handlers)
     handlers["operations"] = partial(discover, manager, handlers)
     return handlers
 
@@ -165,7 +168,7 @@ def run(cli):
         require_keys(request, allowed=())
         return {"ok": True, **manager.get_campaign_status()}
     if cli.command == "context":
-        require_keys(request, allowed=("budget_tokens","query"))
+        require_keys(request, allowed=("budget_tokens","query","guide"))
         budget = request.get("budget_tokens", 4000)
         if type(budget) is not int or not 50 <= budget <= 50000:
             raise ValueError("budget_tokens must be an integer in 50..50000")
@@ -186,6 +189,19 @@ def run(cli):
                 "schema_version": manager.active_campaign["schema_version"],
                 "revision": manager.active_campaign["revision"], "result": result}
     if cli.command == "context":
+        from dm_engine.tool_delivery import cues
+        response["tools"] = {"search":"search_tools","detail":"describe_tool","plan":"turn_guide",
+                             "check_first":cues(manager.active_campaign)}
+        if "guide" in request:
+            guide = request["guide"]
+            if not isinstance(guide, dict):
+                raise ValueError("Supply guide as an object")
+            require_keys(guide, allowed=("audience", "cast_ids", "intent"))
+            response["guide"] = read_handlers(manager)["turn_guide"](
+                guide.get("intent", request.get("query","")),
+                audience=guide.get("audience","party"), cast_ids=guide.get("cast_ids"))
+            if response["guide"]["revision"] != response["revision"]:
+                raise ValueError("Campaign changed during context assembly. Refresh.")
         # Host routing only. Keep secret payloads and player replies out of the hint.
         log = manager.active_campaign.get("continuity", {})
         pending = sum(d["resolved_revision"] is None for d in log.get("decisions", {}).values())

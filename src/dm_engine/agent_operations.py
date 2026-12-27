@@ -46,7 +46,7 @@ INTENT_TERMS = {
     "regional_workshop": ("equipment","shop","trade","stock","relic","craft","alchemy"),
     "craft_item": ("forge","brew","alchemy","recharge","artifex","workshop"),
     "encounter_tactic": ("disarm_relic","counter_marvel", "counterplay", "tactic", "morale", "surrender"),
-    "resolve_combat_action": ("spell", "cantrip", "reaction", "combat magic", "relic", "volley"),
+    "resolve_combat_action": ("attack", "strike", "shoot", "spell", "cantrip", "reaction", "combat magic", "relic", "volley"),
     "regional_magic": ("spellbook", "concentration", "spell slots"),
     "cast_regional_spell": ("cast", "spell", "ritual", "regional magic"),
     "use_regional_effect": ("sustain", "dispel", "spell", "regional magic"),
@@ -76,6 +76,9 @@ EXAMPLE_KWARGS = {
 }
 
 EXAMPLES = {
+    "search_tools":["attack"],
+    "describe_tool":["resolve_combat_action"],
+    "turn_guide":["Who knows the prince is disguised?"],
     "record_claim":["alias","cover","The visitor sells oil."],
     "record_knowledge":["guard","alias","believes_false"],
     "open_decision":["gate","reaction","Raise the shield?"],
@@ -246,7 +249,8 @@ def describe(name, method, mode):
 def discover(manager, reads, query="", *, mode=None):
     if not isinstance(query, str) or mode not in (None, "read", "turn"):
         raise ValueError("Use a string query and read or turn mode")
-    tokens = query.casefold().split()
+    from dm_engine.tool_delivery import terms
+    tokens = terms(query)
     entries = []
     for kind, methods in (("read", reads), ("turn", {k:getattr(manager,k) for k in manager._TURN_METHODS})):
         if mode and kind != mode:
@@ -254,7 +258,7 @@ def discover(manager, reads, query="", *, mode=None):
         for name, fn in sorted(methods.items()):
             row = describe(name, fn, kind)
             searchable = " ".join((name, row["requires"], *row.get("intent_terms", ()))).casefold()
-            if not tokens or any(t in searchable for t in tokens):
+            if not query.strip() or name==query.casefold() or tokens & terms(searchable):
                 entries.append(row)
     if tokens:
         # Exact IDs and complete intent phrases first. Keep partial matches

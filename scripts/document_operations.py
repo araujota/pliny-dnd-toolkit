@@ -28,9 +28,11 @@ Generated with `uv run python scripts/document_operations.py --write`. During pl
 
 ```sh
 .venv/bin/python scripts/pliny_agent.py read --campaign "$CAMPAIGN_ID" <<'JSON'
-{"method":"operations","args":["witness temple"]}
+{"method":"search_tools","args":["attack"]}
 JSON
 ```
+
+Use `turn_guide` for compound intent and scoped reminders. Review check_first. Use `search_tools` for five compact matches and pass next_offset as offset to continue. Fetch a signature with `describe_tool`. Reserve `operations` for detailed catalog access. Guidance is host-only and advisory.
 
 The selected campaign is required for reads and turns. Send a method with optional args and kwargs. Read results are in result. A turn wraps one or more operations with a fresh expected_revision and a stable turn_key. Replace sample keys and IDs. Examples with revision zero assume an untouched fixture. Each example is independent. Reuse all domain keys and the original request on ambiguous retry. In multiplayer only the host connector may process sealed writes. Never show GM data to players.
 

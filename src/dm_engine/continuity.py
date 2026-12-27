@@ -403,6 +403,9 @@ class Continuity:
         return out
 
     def view_as(self, actor_or_player, revision=None):
+        return self._view(actor_or_player, revision)
+
+    def _view(self, actor_or_player, revision=None, *, include_terms=False):
         rev = self.at(revision)
         who, actor = self.viewer(actor_or_player)
         latest = self.latest(actor, rev) if actor else {}
@@ -432,6 +435,7 @@ class Continuity:
                         created_revision=r["created_revision"],
                         pin=r["pin"],
                         section=r.get("section"),
+                        **({"terms": r.get("terms", [])} if include_terms else {}),
                     )
                 )
         return dict(

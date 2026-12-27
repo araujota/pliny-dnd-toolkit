@@ -4,9 +4,11 @@ Generated with `uv run python scripts/document_operations.py --write`. During pl
 
 ```sh
 .venv/bin/python scripts/pliny_agent.py read --campaign "$CAMPAIGN_ID" <<'JSON'
-{"method":"operations","args":["witness temple"]}
+{"method":"search_tools","args":["attack"]}
 JSON
 ```
+
+Use `turn_guide` for compound intent and scoped reminders. Review check_first. Use `search_tools` for five compact matches and pass next_offset as offset to continue. Fetch a signature with `describe_tool`. Reserve `operations` for detailed catalog access. Guidance is host-only and advisory.
 
 The selected campaign is required for reads and turns. Send a method with optional args and kwargs. Read results are in result. A turn wraps one or more operations with a fresh expected_revision and a stable turn_key. Replace sample keys and IDs. Examples with revision zero assume an untouched fixture. Each example is independent. Reuse all domain keys and the original request on ambiguous retry. In multiplayer only the host connector may process sealed writes. Never show GM data to players.
 
@@ -152,6 +154,16 @@ Search terms include publication, told, narration, dispute.
 
 ```json
 {"method": "delivery_history", "args": ["party"]}
+```
+
+## read · describe_tool
+
+`describe_tool(name)`
+
+Selected campaign and valid referenced IDs.
+
+```json
+{"method": "describe_tool", "args": ["resolve_combat_action"]}
 ```
 
 ## read · dungeon_map
@@ -366,6 +378,16 @@ Search terms include witness, cover story, secret, alias, who knows, cast.
 
 Selected campaign and valid referenced IDs.
 
+## read · search_tools
+
+`search_tools(query, *, mode=None, limit=5, offset=0)`
+
+Selected campaign and valid referenced IDs.
+
+```json
+{"method": "search_tools", "args": ["attack"]}
+```
+
 ## read · snapshot
 
 `snapshot()`
@@ -399,6 +421,16 @@ Selected campaign and valid referenced IDs.
 Read routes, access restrictions, elapsed time, active journey, chases and deadlines.
 
 Search terms include journey, route, duration, travel encounter.
+
+## read · turn_guide
+
+`turn_guide(query, *, audience='party', cast_ids=None)`
+
+Selected campaign and valid referenced IDs.
+
+```json
+{"method": "turn_guide", "args": ["Who knows the prince is disguised?"]}
+```
 
 ## read · validate_operations
 
@@ -820,7 +852,7 @@ Outside combat. Use persisted skills for investigation, persuasion, disguise (de
 
 Current actor, legal action, target, distance and resources. For a volley pass additional_targets mapping up to two other enemy IDs to distances. For a declared reaction pass defense on the incoming hit attempt.
 
-Search terms include spell, cantrip, reaction, combat magic, relic, volley.
+Search terms include attack, strike, shoot, spell, cantrip, reaction, combat magic, relic, volley.
 
 ## turn · resolve_decision
 
