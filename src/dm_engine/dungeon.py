@@ -93,20 +93,36 @@ def build_graph(num, size, rng, layout="axis"):
     return {n: sorted(neighbors,key=int) for n,neighbors in graph.items()}, far
 
 
-def room_tiers(graph, guards, rng):
+# Minimum party mean, inclusive small and medium d20 ceilings.
+SIZE_CUTOFFS = ((17, 5, 12), (11, 7, 14), (5, 9, 16), (1, 11, 17))
+# Exclusive percentile ceilings for legendary, guarded rare+, quiet rare+, uncommon+.
+ROOM_CUTOFFS = {"small": (2, 12, 6, 30), "medium": (3, 16, 9, 37),
+                "large": (4, 20, 12, 44)}
+
+
+def rolled_size(levels, roll):
+    total = sum(levels)
+    for minimum, small, medium in SIZE_CUTOFFS:
+        if total >= minimum * len(levels):
+            return "small" if roll <= small else "medium" if roll <= medium else "large"
+    raise ValueError("Party levels must start at one")
+
+
+def room_tiers(graph, guards, rng, size):
     """Spend a separate stream in graph order. Only occupied cells can be legendary."""
+    legendary, guarded, quiet, special = ROOM_CUTOFFS[size]
     result = {"1": "common"}
     awarded = False
     for cell in graph:
         if cell == "1":
             continue
         roll = rng.randrange(100)
-        if cell in guards and not awarded and roll < 2:
+        if cell in guards and not awarded and roll < legendary:
             result[cell] = "legendary"
             awarded = True
-        elif roll < (12 if cell in guards else 6):
+        elif roll < (guarded if cell in guards else quiet):
             result[cell] = "rare"
-        elif roll < 30:
+        elif roll < special:
             result[cell] = "uncommon"
         else:
             result[cell] = "common"
@@ -296,7 +312,7 @@ class DungeonDirector:
         if typ.get("place_type")==regional["place_type"]:
             labels={**labels,**regional["labels"]}
         size_roll=rng.randint(1,20)
-        actual_size=size or ("small" if size_roll<=11 else "medium" if size_roll<=17 else "large")
+        actual_size=size or rolled_size([p.level for p in party],size_roll)
         count=rng.randint(*SIZE_BANDS[actual_size])
         layout=typ.get("layout","axis")
         graph,far=build_graph(count,actual_size,rng,layout)
@@ -314,7 +330,7 @@ class DungeonDirector:
         if boss and (actual_size=="large" or rng.random()<.8): caches.add(far)
         for c in rng.sample([c for c in graph if c!="1" and c not in caches],min(max(0,loot_n-len(caches)),count-1-len(caches))):
             caches.add(c)
-        tiers=room_tiers(graph,guards,self.rng(key,"room-rarity"))
+        tiers=room_tiers(graph,guards,self.rng(key,"room-rarity"),actual_size)
         for c,tier in tiers.items():
             if tier=="legendary" and c not in caches:
                 if len(caches)>=6:

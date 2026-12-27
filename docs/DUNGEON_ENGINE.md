@@ -44,11 +44,16 @@ The source dossiers inform regional materials and motifs. [Pliny NH 33](https://
 
 Rarity is a separate seeded draw from the room's mechanical role. The entrance is always common. Percentages apply per eligible cell in graph order.
 
-| Cell | Common | Uncommon | Rare | Legendary |
+| Size and cell | Common | Uncommon | Rare | Legendary |
 | --- | ---: | ---: | ---: | ---: |
-| Quiet interior | 70 | 24 | 6 | 0 |
-| Guard or boss before first legendary | 70 | 18 | 10 | 2 |
-| Guard or boss after first legendary | 70 | 18 | 12 | 0 |
+| Small quiet | 70 | 24 | 6 | 0 |
+| Small guard or boss | 70 | 18 | 10 | 2 |
+| Medium quiet | 63 | 28 | 9 | 0 |
+| Medium guard or boss | 63 | 21 | 13 | 3 |
+| Large quiet | 56 | 32 | 12 | 0 |
+| Large guard or boss | 56 | 24 | 16 | 4 |
+
+After the first legendary chamber in a site, later legendary draws become rare. A large dungeon with eight occupied rooms has a 27.86% chance of a legendary chamber, given by 1 − 0.96⁸. Roll once per eligible room at generation. No reroll occurs on entry.
 
 Uncommon and rare variants add a named feature. A legendary chamber carries the full encounter budget and a guaranteed sealed cache, two richness bands above baseline up to four, at the best grade eligible for both party level and region. The party must overcome the actual occupants to claim it. At six caches the exceptional cache replaces another while protecting the unguarded cache and boss reward. Item contents roll only on first claim. Never disclose the grade. Describe visible warnings, use actual combatants and consult cleared status on return. A cracked mine prop is scenery, never automatic damage.
 
@@ -56,11 +61,22 @@ A generated dungeon stores one region and 1–6 party members with their levels 
 
 ## Bounded layout
 
-| Rolled size | d20 | Cells | Maximum extra links | Boss chance |
-|---|---:|---:|---:|---:|
-| Small | 1–11 | 5–7 | 0 | 15% |
-| Medium | 12–17 | 8–12 | 1 | 45% |
-| Large | 18–20 | 13–18 | 2 | 100% |
+Automatic size uses the unrounded arithmetic mean of the participating party levels. Explicit size overrides the d20. All maps keep their size on reload.
+
+| Mean level | Small | Medium | Large |
+| --- | --- | --- | --- |
+| 1 to below 5 | 1–11 (55%) | 12–17 (30%) | 18–20 (15%) |
+| 5 to below 11 | 1–9 (45%) | 10–16 (35%) | 17–20 (20%) |
+| 11 to below 17 | 1–7 (35%) | 8–14 (35%) | 15–20 (30%) |
+| 17 to 20 | 1–5 (25%) | 6–12 (35%) | 13–20 (40%) |
+
+| Size | Cells | Maximum extra links | Boss chance |
+|---|---:|---:|---:|
+| Small | 5–7 | 0 | 15% |
+| Medium | 8–12 | 1 | 45% |
+| Large | 13–18 | 2 | 100% |
+
+[Open the interactive GM atlas](atlas/index.html) or [read the PDF](atlas/atlas.pdf). Run `uv run python scripts/dungeon_atlas.py docs/atlas/index.html` with Graphviz neato installed to regenerate the standalone HTML. The gallery uses selected synthetic seeds for contrast. The survey separately samples 1,000 graphs per profile and size. No rendering dependencies are needed for play.
 
 A short spine connects 1–2-cell modular wings, then bounded cross-links. There is exactly one outside entrance, which is a safe leaf. Every room is reachable; max degree 3, graph distance from entrance 7, at most two independent loops. There are no infinite levels, teleports, recursive branches or hidden procedural rooms. Bosses occupy the deepest available leaf. Guards block movement farther into their room; backtracking is permitted. There are up to 8 encounter cells, 6 enemies per cell, and 6 loot containers total. At least one unguarded cache is placed. Large boss rooms always have a container and a mechanically generated named leader.
 

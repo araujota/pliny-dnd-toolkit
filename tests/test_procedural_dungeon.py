@@ -498,7 +498,7 @@ def test_room_distribution_and_uniqueness():
     rng = random.Random(495)
     counts = Counter()
     for _ in range(20000):
-        values = room_tiers(["1","2","3","4"], {"2","4"}, rng)
+        values = room_tiers(["1","2","3","4"], {"2","4"}, rng, "small")
         assert values["1"] == "common" and values["3"] != "legendary"
         assert list(values.values()).count("legendary") <= 1
         counts[values["2"]] += 1
@@ -574,3 +574,58 @@ def test_old_site_without_room_flavor_can_resume():
     restored.enter("old")
     assert "Active dungeon" in restored.context()
     assert restored.look()["current_cell"]["id"] == "1"
+
+
+def test_level_bands_and_mixed_parties():
+    from dm_engine.dungeon import rolled_size
+    for levels, counts in [
+        ([1], (11,6,3)), ([4,5], (11,6,3)), ([1,9], (9,7,4)),
+        ([10,11], (9,7,4)), ([11], (7,7,6)), ([16,17], (7,7,6)),
+        ([14,20], (5,7,8)), ([20], (5,7,8)),
+    ]:
+        outcomes = Counter(rolled_size(levels, roll) for roll in range(1,21))
+        assert tuple(outcomes[s] for s in SIZE_BANDS) == counts
+    for roll in range(1,21):
+        sizes = [list(SIZE_BANDS).index(rolled_size([n],roll)) for n in range(1,21)]
+        assert sizes == sorted(sizes)
+
+
+@pytest.mark.parametrize("size,occupied,quiet", [
+    ("small",(70,18,10,2),(70,24,6,0)),
+    ("medium",(63,21,13,3),(63,28,9,0)),
+    ("large",(56,24,16,4),(56,32,12,0)),
+])
+def test_exact_percentiles(size, occupied, quiet):
+    from dm_engine.dungeon import room_tiers
+    class Fixed:
+        def randrange(self, stop):
+            assert stop == 100
+            return roll
+    counts = [Counter(), Counter()]
+    for roll in range(100):
+        tiers = room_tiers(["1","2","3","4"], {"2","4"}, Fixed(), size)
+        assert tiers["1"] == "common"
+        if tiers["2"] == "legendary":
+            assert tiers["4"] == "rare"
+        counts[0][tiers["2"]] += 1
+        counts[1][tiers["3"]] += 1
+    for counter, expected in zip(counts,(occupied,quiet)):
+        assert tuple(counter[t] for t in ("common","uncommon","rare","legendary")) == expected
+
+
+def test_generated_size_uses_participants_and_override():
+    from dm_engine.dungeon import rolled_size, room_tiers
+    c,ids=campaign("italia",20,2,79)
+    c["characters"]["roster"][1]["character_level"]=1
+    svc=EncounterDirector(c,DATA).dungeon()
+    key=next(str(i) for i in range(100) if svc.rng(str(i),"shape").randint(1,20)==13)
+    row=svc.generate(key,place_type="mine",player_ids=ids[:1])
+    assert row["size"]=="large" and row["size_roll"]==13
+    assert rolled_size([20,1],13)=="medium"
+    for size in SIZE_BANDS:
+        site=svc.generate(size,place_type="house",size=size,player_ids=ids[:1])
+        assert site["size"]==size
+        cells=site["cells"]
+        guards={k for k,v in cells.items() if v["enemy_ids"]}
+        assert room_tiers(cells, guards,svc.rng(size,"room-rarity"),size)=={
+            k:v["room_rarity"] for k,v in cells.items()}
