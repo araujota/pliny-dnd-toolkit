@@ -36,6 +36,10 @@ Run `uv run python -m pytest` in a separate test checkout. Some tests create loc
 
 ## Agent-facing state protocol
 
+Every DM response ends with a rendered Character Status Card, including questions, setup and waiting. See the [phone preview](docs/examples/pliny-dm/phone.png), [desktop preview](docs/examples/pliny-dm/desktop.png) and [section lookup and reply guide](docs/AGENT_SKILLS.md#procedure-directory-and-final-replies).
+
+During play, use the [continuity guide](.agents/skills/pliny-dm/references/continuity.md) to track who knows a secret, recover a committed roll and resume a pending decision. The [operation catalog](docs/AGENT_OPERATIONS.md) includes examples for the shell bridge.
+
 **Install/play with an agent:** the repository includes the portable [Pliny DM skill](.agents/skills/pliny-dm/SKILL.md), native Claude Code and OpenClaw mirrors, and a JSON shell bridge for Hermes, Codex, Gemini CLI, Copilot, and compatible agents. See [agent setup and invocation](docs/AGENT_SKILLS.md). The skill codifies the blocking write-and-receipt rule; no agent installation or global permission changes are performed automatically.
 
 **Use `CampaignModeManager.apply_turn(turn_key, expected_revision, operations)`**
@@ -92,7 +96,7 @@ See [regional workshops](.agents/skills/pliny-dm/references/workshops.md) for lo
 
 ### Regional spellbook and bestiary
 
-The [regional index](openspec/changes/expand-regional-magic-and-beasts/README.md) links each of 32 regions to two new creatures, three new spells and their sources. The catalog contains 156 creature profiles and 145 Plinian spells. Read the [casting and counterplay guide](.agents/skills/pliny-dm/references/magic.md) for scene inputs, combat saves, ongoing effects and DM rulings. The [class matrix](openspec/changes/expand-regional-magic-and-beasts/class-matrix.md) identifies the 20 shared additions and their recipients. The other 76 have one eligible class each.
+The [regional index](openspec/changes/expand-regional-magic-and-beasts/README.md) links each of 32 regions to two new creatures, three new spells and their sources. The catalog contains 156 creature profiles and 275 Plinian spells. The [combat magic guide](docs/COMBAT_MAGIC.md) covers 130 new rites, class specialties and enchanted equipment. Read the [casting and counterplay guide](.agents/skills/pliny-dm/references/magic.md) for scene inputs, combat saves, ongoing effects and DM rulings. The [class matrix](openspec/changes/expand-regional-magic-and-beasts/class-matrix.md) identifies the 20 shared additions and their recipients. The other 76 have one eligible class each.
 
 ### Regional encounters and persistent named opponents
 
@@ -103,7 +107,7 @@ Python manager expose the same persistent state.
 
 ### Procedural dungeon exploration
 
-Use `/dungeonroll <stable-event-key>` at meaningful adventure exploration opportunities, or `/dungeon <key> [JSON options]` for an explicit GM-created site. The engine generates named, regional cell graphs (5–18 rooms), freezes real encounters, rolls loot grades separately from contents, and persists the party's position, visits, cleared fights, opened boxes and notes. Enter, inspect and traverse through `/dungeonenter`, `/dungeonlook`, `/dungeonmap`, `/dungeonmove`, `/dungeonfight`, `/dungeonloot`, and `/dungeonexit`. See [Dungeon engine](docs/DUNGEON_ENGINE.md) for the full narrator protocol, examples exporter, recovery rules and compatibility.
+On entering a suspicious or defended complex, reuse its saved map or create one directly with `/dungeon mine-west {"place_type":"mine"}` and enter with `/dungeonenter mine-west`. Ordinary social visits stay unmapped. The engine generates named, regional cell graphs (5–18 rooms), freezes real encounters, rolls loot grades separately from contents, and persists the party's position, visits, cleared fights, opened boxes and notes. Enter, inspect and traverse through `/dungeonenter`, `/dungeonlook`, `/dungeonmap`, `/dungeonmove`, `/dungeonfight`, `/dungeonloot`, and `/dungeonexit`. See [Dungeon engine](docs/DUNGEON_ENGINE.md) for the full narrator protocol, examples exporter, recovery rules and compatibility.
 
 **Bring an existing adventurer to another campaign:** use the [versioned character passport workflow](docs/CHARACTER_PORTABILITY.md) for independent copies or explicit, recoverable transfers.
 

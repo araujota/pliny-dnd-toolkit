@@ -1,0 +1,20 @@
+resolve_check|I hide behind the altar until he's gone|Let me try to convince the old man he's wrong
+resolve_combat_action|I stab the nearest pirate with my pugio|I'll hurl my spear at his chest
+advance_combat_turn|I'll pass the turn to the next player|That's it for my turn
+turn_guide|What next for the current player intent?|Can we get a workflow for this action?
+scene_brief|Exactly who knows my name here?|Who was told about the disguise?
+campaign_recall|Refresh my memory about the green chest from last week|Remind me where the temple clue came from
+travel|We march back towards the port tonight|I want to ride my horse to Sicilia
+travel_status|When is our arrival in Ostia?|How much of our journey remains?
+spell_rule|What components does that spell need?|Give me its casting time and duration
+class_options|Which techniques do I have access to right now?|Do I have any inspiration left?
+open_threads|What vows have I failed to fulfil?|What's left on our list of errands?
+status_card|Can I have a Muse card for this post?|Update the status footer please
+buy_item|I want to purchase new armor for my friend|Buy another ration while we're in the city
+sell_item|I sell all the spare spears|Can I pawn this old breastplate?
+rest_party|Could we take a short rest before pushing on?|I'll sleep until the sun is up
+character_sheet|Read me everything in my pack|How much weight can I carry?
+local_inquiry|Let's ask around for news of the cult|Question the witnesses at the port
+roll_history|Can you show those dice again?|I'd like to see my roll numbers
+context_packet|Get a summary ready for the new DM|We need to resume after a context reset
+receipt|Check whether that last write went through|Did my previous turn commit successfully?

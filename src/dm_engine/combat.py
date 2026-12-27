@@ -143,6 +143,10 @@ class CombatEngine:
                 hp_at_start=spec.get("hp_at_start", 0),
                 side=spec.get("side", "pc"),
             )
+            from dm_engine.dice_locks import mark
+            mark(combatant.character_id,offset=len(combatant_specs)-i-1,
+                 total=combatant.initiative+combatant.dex_modifier,modifiers={"dexterity":combatant.dex_modifier},
+                 purpose="initiative")
             combatants.append(combatant)
 
         # Sort by initiative (descending), with DEX modifier as tiebreaker

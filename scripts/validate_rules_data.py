@@ -328,6 +328,9 @@ def validate_dungeon_types(errors: list[str]) -> None:
     creatures=load_json(WORLD_DIR/"natural_history.json").get("creatures",{})
     classes=load_json(RULES_DIR/"npc_generation.json").get("classes",{})
     regional=set()
+    places=[t.get("place_type") for t in types.values() if t.get("region_ids")==["all"]]
+    if len(places)!=len(set(places)) or not all(places):
+        errors.append("Dungeon architecture keys must be present and unique")
     for key,row in types.items():
         try:
             assert row["id"]==key and row["title"] and row["setting"] and row["evidence_note"]
@@ -336,6 +339,15 @@ def validate_dungeon_types(errors: list[str]) -> None:
             if ids!={"all"}:
                 regional.update(ids)
                 assert row["creature_ids"], "regional type has no thematic inhabitants"
+                assert row["architecture"] in places and row["local_detail"].strip()
+                variant=row["regional_plan"]
+                assert variant["place_type"] in places
+                assert set(variant["labels"])=={"entry","passage","boss"} and all(variant["labels"].values())
+            else:
+                assert row.get("layout","axis") in {"axis","court","gallery","stairs"}
+                assert len(set(row["thresholds"]))>=2 and all(row["thresholds"])
+                assert all(row[k].strip() for k in ("uncommon_room","rare_room","legendary_room","legendary_scene"))
+            assert row["source_refs"]
             assert set(row["room_labels"])=={"entry","passage","guard","cache","feature","boss"}
             assert all(row["room_labels"].values()) and len(row["name_fragments"])>=3
             assert row["population"] in {"mixed","human"}

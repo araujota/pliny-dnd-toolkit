@@ -428,6 +428,8 @@ class EncounterDirector:
                 pending[defeated.id]=self.loot.roll_creature_loot(
                     defeated,state.id,accessible_remains=True).to_dict()
         if state.status=="completed":
+            from dm_engine.combat_magic import expire_rites
+            expire_rites(self.gs,e)
             for member in state.combatants:
                 combatant=self.actor(member.character_id)
                 combatant.conditions={k:v for k,v in combatant.conditions.items() if v.get("encounter_id")!=state.id}
@@ -441,9 +443,14 @@ class EncounterDirector:
         if e.get("dungeon_key"):
             self.dungeon().sync(self.dungeons[e["dungeon_key"]]["cells"][e["dungeon_cell"]])
 
-    def action(self,key:str,action_key:str,actor_id:str,target_id:str,action_id:str,*,distance_ft:int,nonlethal=False,_reaction=False,_companion=None)->dict:
+    def action(self,key:str,action_key:str,actor_id:str,target_id:str,action_id:str,*,distance_ft:int,nonlethal=False,additional_targets=None,defense=None,_reaction=False,_companion=None)->dict:
         e=self.encounters[key]
         fingerprint={"actor_id":actor_id,"target_id":target_id,"action_id":action_id,"distance_ft":distance_ft}
+        from dm_engine import combat_magic, treasure_magic, dice_locks
+        if additional_targets is not None:
+            fingerprint["additional_targets"]=deepcopy(additional_targets)
+        if defense is not None:
+            fingerprint["defense"]=defense
         if type(nonlethal)!=bool:
             raise ValueError("Nonlethal must be boolean")
         if nonlethal:
@@ -472,13 +479,23 @@ class EncounterDirector:
             raise ValueError("Actor cannot take combat actions")
         spec=_companion or actor.actions.get(action_id)
         if spec is None: raise ValueError("Action is not implemented or available to actor")
+        if spec["resolution"]=="reaction":
+            raise ValueError("Declare a reaction on the incoming action")
+        if defense is not None and spec["resolution"] not in ("single_attack_roll","automatic_damage"):
+            raise ValueError("Cannot react to this action")
+        if type(distance_ft) is not int or not 0<=distance_ft<=spec["range_ft"]:
+            raise ValueError("Target outside action range")
+        volley_targets=[]
+        if additional_targets is not None:
+            if spec.get("source") not in ("spell","treasure") or spec.get("target_count")!=3:
+                raise ValueError("This action does not allow additional targets")
+            volley_targets=combat_magic.additional_targets(self,e,state,participants,actor,target_id,distance_ft,spec,additional_targets)
         if nonlethal and (spec["resolution"]!="single_attack_roll" or spec["range_ft"]!=5
                           or spec.get("source")=="spell" or spec.get("ammo_item_id")):
             raise ValueError("Nonlethal capture requires a melee strike")
         if spec.get("requires_equipped") and (spec["requires_equipped"] not in actor.equipment or
                 actor.character_type=="npc" and not any(x.get("item_id")==spec["requires_equipped"] and x.get("quantity",0)>0 for x in actor.inventory)):
             raise ValueError("Weapon not equipped")
-        if type(distance_ft) is not int or not 0<=distance_ft<=spec["range_ft"]: raise ValueError("Target outside action range")
         healing=spec["resolution"] in {"healing","temporary_hp"}
         if spec.get("target_filter")=="beast" and target.profile.get("creature_type")!="beast":
             raise ValueError("This spell heals a willing beast only")
@@ -541,6 +558,7 @@ class EncounterDirector:
             roll_info["follow_up"]=True
         if e.get("battlefield"):
             roll_info["tactics"]=dict(cover=cover,dodge=dodging,help=helped)
+        charm=treasure_magic.defend(actor,target,spec)
         if resolution=="single_attack_roll":
             roll=rng.roll_d20(stream+":hit")
             # Basic deterministic condition rules; mutually cancelling adv/disadv.
@@ -556,6 +574,8 @@ class EncounterDirector:
             attack=resolve_attack(roll,adjust(self.gs,key,actor_id,target_id,action_id,spec,"attack",roll_info,distance_ft)+modifier(scores[spec["attack_ability"]])+spec.get("proficiency_bonus",actor.proficiency_bonus),target.ac+cover)
             if roll>=actor.profile.get("critical_threshold",20) and roll!=1 and spec.get("source")=="weapon":
                 attack=replace(attack,outcome=Outcome.CRITICAL_SUCCESS,narrative_hooks=("improved critical",))
+            attack=combat_magic.reaction(e,state,target,action_id,resolution,defense,attack,roll_info)
+            dice_locks.resolution(actor_id,attack,count=2 if adv!=disadv else 1,advantage=adv,source="attack")
             roll_info["attack"]=asdict(attack)
             effect=attack.outcome in (Outcome.HIT,Outcome.CRITICAL_SUCCESS)
             if effect:
@@ -570,19 +590,24 @@ class EncounterDirector:
                     and any(p.get("profile_id")=="sphinx_of_giza" and p["regional_effect"] for p in state.profiles.values()))
             if ward:
                 roll_info["regional_ward"]=True
-            if (dex and dodging) or ward:
+            if (dex and dodging) or ward or charm:
                 rolls+=(rng.roll_d20(stream+":dodge"),)
             extra=adjust(self.gs,key,target_id,actor_id,action_id,spec,"save",roll_info,distance_ft)
             if spec["save_ability"]=="constitution" and target.profile.get("training",{}).get("specialty")=="endurance":extra+=2
-            save=resolve_saving_throw(rolls,extra+modifier(tscores[spec["save_ability"]])+(cover if dex else 0),dc,advantage=(dex and dodging) or ward)
+            save=resolve_saving_throw(rolls,extra+modifier(tscores[spec["save_ability"]])+(cover if dex else 0),dc,advantage=(dex and dodging) or ward or charm)
             effect=save.outcome==Outcome.FAILURE
+            dice_locks.resolution(target_id,save,count=len(rolls),advantage=len(rolls)>1)
             roll_info["save"]=asdict(save)
             if effect or spec.get("half_on_save"):
                 die=self._roll_dice(rng,stream+":damage",spec["damage_dice"])
                 adjusted_roll=world_damage(max(0,die.total));raw=adjusted_roll if effect else adjusted_roll//2;roll_info["damage"]=asdict(die)
         elif resolution=="automatic_damage":
+            combat_magic.reaction(e,state,target,action_id,resolution,defense,None,roll_info)
             rolls=[self._roll_dice(rng,stream+f":missile:{i}",spec["damage_dice"]) for i in range(spec.get("missiles",1))]
             raw=world_damage(sum(max(0,x.total) for x in rolls));effect=True;roll_info["missiles"]=[asdict(x) for x in rolls]
+            if roll_info.get("aegis"):
+                raw=0
+                effect=False
         elif healing:
             bonus=spec.get("healing_bonus",0)
             if resolution=="temporary_hp": bonus=0
@@ -599,6 +624,8 @@ class EncounterDirector:
                 target.temp_hp=raw
                 target.profile["temp_hp_effect"]={"encounter_id":state.id,"expiry_round":state.current_round+spec["duration_rounds"]}
         elif healing:
+            if spec.get("cleanse"):
+                combat_magic.cleanse(e,target,spec,roll_info)
             target.hp_current=min(target.hp_max,target.hp_current+raw)
             if before==0 and target.hp_current:
                 from dm_engine.survival import reset
@@ -614,9 +641,11 @@ class EncounterDirector:
             if palm:
                 dc=8+actor.proficiency_bonus+modifier(scores["wisdom"])
                 save=resolve_saving_throw((rng.roll_d20(stream+":palm"),),modifier(tscores["constitution"]),dc)
+                dice_locks.resolution(target_id,save)
                 roll_info["palm_save"]=asdict(save)
                 raw+=palm if save.outcome==Outcome.FAILURE else palm//2
             raw=adjust(self.gs,key,target_id,actor_id,action_id,spec,"defend",roll_info,distance_ft,spec.get("damage_type"),raw)
+            raw=max(0,raw-roll_info.get("reduction",0))
             adjusted=damage(target,raw,spec.get("damage_type"))
             save=check(self,e,target,adjusted,"action:"+action_key)
             if save:
@@ -624,6 +653,7 @@ class EncounterDirector:
             if "stunning_strike" in roll_info.get("techniques",{}) and target.hp_current>0:
                 dc=8+actor.proficiency_bonus+modifier(scores["wisdom"])
                 stun=resolve_saving_throw((rng.roll_d20(stream+":stun"),),modifier(tscores["constitution"]),dc)
+                dice_locks.resolution(target_id,stun)
                 roll_info["stun_save"]=asdict(stun)
                 if stun.outcome==Outcome.FAILURE and "stunned" not in target.conditions:
                     target.conditions["stunned"]=dict(encounter_id=state.id,expiry_round=state.current_round+2,source="stunning_strike")
@@ -633,8 +663,19 @@ class EncounterDirector:
             if effect and spec.get("condition_on_failure") and target.hp_current>0:
                 condition=spec["condition_on_failure"]
                 # Conditions last through one complete round after application.
-                if condition not in target.conditions or target.conditions[condition].get("encounter_id")==state.id:
+                if condition in target.immunities:
+                    roll_info["immune_condition"]=condition
+                elif condition not in target.conditions or target.conditions[condition].get("encounter_id")==state.id:
                     target.conditions[condition]={"encounter_id":state.id,"expiry_round":state.current_round+spec.get("condition_rounds",1)+1,"source":action_id}
+        if volley_targets:
+            roll_info["additional_targets"]=combat_magic.volley(
+                self,e,engine,state,actor,spec,action_id,action_key,volley_targets,dc,rng,stream,world_damage)
+        if effect and spec.get("rider") and target.hp_current:
+            combat_magic.rider(self.gs,key,actor,target,spec,roll_info)
+        if spec.get("spirit_damage"):
+            combat_magic.summon(self,e,actor,target,action_id,spec,roll_info)
+        if spec.get("source")=="treasure":
+            roll_info["spent_treasure"]=treasure_magic.spend(actor,action_id)
         if spec.get("source")=="preparation":
             dose=next(i for i in actor.inventory if i["item_id"]==action_id and i.get("preparation")
                       and i["quantity"]>0 and not i.get("owner_id"))
@@ -642,7 +683,7 @@ class EncounterDirector:
             actor.inventory.remove(dose)
         if spec.get("source")=="relic":
             from dm_engine.workshops import discharge
-            roll_info["relic"]=discharge(actor,action_id)
+            roll_info["relic"]=discharge(actor,spec["requires_equipped"])
         if level:
             current,maximum=actor.spell_slots[level];actor.spell_slots[level]=(current-1,maximum)
         if consumes:
@@ -767,6 +808,8 @@ class EncounterDirector:
         engine=self._engine(e);state=engine.end_combat(e["state"]["id"])
         e["state"]=state.to_dict()
         e.pop("ongoing",None)
+        from dm_engine.combat_magic import expire_rites
+        expire_rites(self.gs,e)
         # Remove only temporary encounter conditions after disengagement.
         for id in e["party_ids"]+e["enemy_ids"]:
             actor=self.actor(id);actor.conditions={k:v for k,v in actor.conditions.items() if v.get("encounter_id")!=state.id}
@@ -855,9 +898,6 @@ class EncounterDirector:
     def dungeon(self):
         from dm_engine.dungeon import DungeonDirector
         return DungeonDirector(self)
-
-    def discover_dungeon(self,key,**options):
-        return self.dungeon().discover(key,**options)
 
     def generate_dungeon(self,key,**options):
         return self.dungeon().generate(key,**options)

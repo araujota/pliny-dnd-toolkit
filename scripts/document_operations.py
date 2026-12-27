@@ -28,11 +28,15 @@ Generated with `uv run python scripts/document_operations.py --write`. During pl
 
 ```sh
 .venv/bin/python scripts/pliny_agent.py read --campaign "$CAMPAIGN_ID" <<'JSON'
-{"method":"operations","args":["witness temple"]}
+{"method":"search_tools","args":["attack"]}
 JSON
 ```
 
+Use `turn_guide` for compound intent and scoped reminders. Review check_first. Use `search_tools` for five compact matches and pass next_offset as offset to continue. Fetch a signature with `describe_tool`. Reserve `operations` for detailed catalog access. Guidance is host-only and advisory.
+
 The selected campaign is required for reads and turns. Send a method with optional args and kwargs. Read results are in result. A turn wraps one or more operations with a fresh expected_revision and a stable turn_key. Replace sample keys and IDs. Examples with revision zero assume an untouched fixture. Each example is independent. Reuse all domain keys and the original request on ambiguous retry. In multiplayer only the host connector may process sealed writes. Never show GM data to players.
+
+Use [continuity procedures](../.agents/skills/pliny-dm/references/continuity.md) for private knowledge, decisions and delivery. On rolling operations an optional sibling of kwargs is `"dice":{"visibility":"host_until_reveal","hidden_reason":"unseen sentry","hide_dc":true}`. Only share audience-filtered projections. Treat receipts and scene briefs as host material.
 
 Use compact with since_revision for changed methods and current actors. Use private receipt recovery after uncertain delivery. For previously heard testimony prefer campaign_recall. validate_operations takes operations and keyword expected_revision. It checks call shape and selected prerequisites only. State-dependent results are unresolved until commit. Unknown mechanics require clarification or narrative treatment without changing mechanical state. On error inspect the returned reason. Recover uncertain results by original key before any new decision.
 """]

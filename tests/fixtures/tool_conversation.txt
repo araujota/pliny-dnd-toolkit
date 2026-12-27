@@ -1,0 +1,20 @@
+resolve_combat_action|I loose an arrow at the nearest bandit|Can I stab him before he runs?
+resolve_check|Do I notice anything odd with perception?|Roll stealth to get through unnoticed
+campaign_recall|Remind me of that old clue from the villa|Have we heard any testimony about the mill?
+scene_brief|Does anyone here know the cover story?|Who knows about my false identity in this crowd?
+roll_history|Can I see the dice from last turn?|Which numbers came up on my roll?
+travel|We ride east at dawn|Book passage and sail back to Rome
+travel_status|How many hours left on the route?|Are we still on the same journey?
+encounter|Where are we in initiative order?|Whose turn comes after mine?
+buy_item|I'd like to buy some bread from the vendor|Purchase two more torches
+rest_party|We should sleep until morning|Is it safe for a short rest here?
+spell_rule|Tell me the range of this spell|How long does the spell last?
+character_sheet|What's in my inventory right now?|Do I still have the ring equipped?
+record_knowledge|I tell the boatman everything|The innkeeper heard our plan too
+open_threads|Are there outstanding promises we made?|Check for loose ends at the harbor
+pay_coins|I slip the watchman a bribe|Pay him three denarii
+equip_item|I'll wear that helmet|Can I wield the captured spear?
+context_packet|We need a handoff for tomorrow's session|I'm running out of context budget
+resolve_travel_encounter|Conclude the roadside scene|Wrap up the random encounter
+start_named_boss_encounter|Have the boss challenge us|Let's begin the fight against the boss
+advance_combat_turn|I'm done so end my turn now|Pass turn to the next person

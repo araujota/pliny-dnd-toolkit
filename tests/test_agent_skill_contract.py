@@ -39,7 +39,7 @@ def test_skill_mirrors_are_identical_and_portable():
     text = raw.decode()
     assert text.startswith('---\nname: pliny-dm\ndescription: ')
     assert '\n---\n' in text and len(text.splitlines()) < 500
-    for token in ('apply_turn', 'expected_revision', 'already_applied', 'receipt', 'discover_dungeon', 'dungeon_map', 'never award combat XP again'):
+    for token in ('apply_turn', 'expected_revision', 'already_applied', 'receipt', 'generate_dungeon', 'dungeon_map', 'never award combat XP again'):
         assert token.lower() in text.lower()
     assert '.venv/bin/python scripts/pliny_agent.py' in text
     assert len(text.split()) <= 800
@@ -78,7 +78,7 @@ def test_explicit_selection_no_default_or_config_rewrite(agent):
     assert call('status', campaign=a['campaign_id'])['revision'] == 0
 
 
-def test_live_shell_turn_retry_rollback_discovery_and_navigation(agent):
+def test_live_shell_turn_retry_rollback_generation_and_navigation(agent):
     call, root = agent
     a = call('create', {'campaign_name': 'Road', 'starting_region': 'italia', 'master_seed': 79})
     cid = a['campaign_id']
@@ -101,9 +101,12 @@ def test_live_shell_turn_retry_rollback_discovery_and_navigation(agent):
     assert stale['error_type']=='StateConflict'
     changed = call('turn', {'turn_key':'setup','expected_revision':0,'operations':[make_pc]},cid, success=False)
     assert changed['error_type']=='StateConflict'
-    # Real on-demand discovery: one stable event, exact reasoned retry, no reroll.
-    roll = turn('search', [{'method':'discover_dungeon','args':['road-search']}],1)
-    repeat = turn('search', [{'method':'discover_dungeon','args':['road-search']}],1)
+    retired = call("turn", {"turn_key":"old","expected_revision":1,
+        "operations":[{"method":"discover_dungeon","args":["temple"]}]},cid,success=False)
+    assert "Unsupported turn operation" in retired["error"]
+    # Real on-demand generation: one stable event, exact reasoned retry, no reroll.
+    roll = turn('search', [{'method':'generate_dungeon','args':['road-search'],'kwargs':{'place_type':'mine'}}],1)
+    repeat = turn('search', [{'method':'generate_dungeon','args':['road-search'],'kwargs':{'place_type':'mine'}}],1)
     assert repeat['result']['already_applied'] and repeat['result']['results']==roll['result']['results']
     # Make a separate explicit GM site for deterministic navigation-path testing.
     d = turn('site',[{'method':'generate_dungeon','args':['road-cellar'],'kwargs':{'type_id':'italia_dungeon','size':'small','player_ids':[pid]}}],2)
@@ -186,11 +189,12 @@ def test_discover_validate_and_compact_external(agent):
     before = read("snapshot")
     rows = read("operations","witness temple")["operations"]
     assert {row["method"] for row in rows} == {"record_npc","record_location","establish_office",
-                                             "record_incident","report_incident","local_inquiry"}
+                                             "record_incident","report_incident","local_inquiry",
+                                             "scene_brief","record_claim","record_knowledge"}
     rows=[row for row in rows if row["method"] in {"record_npc","record_location"}]
     ops = [row["example"]["operations"][0] for row in rows]
     assert all([p["name"] for p in row["parameters"]][-1]=="data" for row in rows)
-    roll = {"method":"discover_dungeon","args":["seeded-event"]}
+    roll = {"method":"generate_dungeon","args":["seeded-event"]}
     check = read("validate_operations",ops+[roll],expected_revision=0)
     assert not check["committed"] and "random results" in check["checks"][-1]["unresolved"]
     for bad in ({"method":"record_npc","args":["missing"]},{"method":"unlisted"},
@@ -292,7 +296,7 @@ def test_stable_intent_terms_survive_policy_edits(monkeypatch, tmp_path):
         return {r["method"] for r in discover(query, mode=mode)["operations"]}
 
     assert matches("witness temple") == {"record_npc", "record_location", "establish_office",
-                                         "record_incident", "report_incident", "local_inquiry"}
+                                         "record_incident", "report_incident", "local_inquiry", "scene_brief", "record_knowledge"}
     assert "campaign_recall" in matches("forgotten clue", "read")
     assert "record_narrative_beat" in matches("promise", "turn")
     assert "campaign_recall" not in matches("testimony", "turn")

@@ -1,0 +1,2 @@
+# Formal continuity
+The [verbatim handoff](pliny-formal-continuity-spec-2026-12-26.md) defines the requirements and eleven acceptance cases. Preserve snapshot authority and existing host trust boundaries. Offer all ten named queries through the agent bridge and discoverable typed writes for claims, secrets, knowledge, locked rolls, decisions and narration. A host can audit history. A player sees only their audience. A cast member gets only their acquired perspective. The packet must fail visibly when mandatory material does not fit.

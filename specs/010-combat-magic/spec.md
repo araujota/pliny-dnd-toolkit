@@ -1,0 +1,4 @@
+# Combat magic and enchanted choices
+At creation each full caster must be able to choose two repeatable attacks, a defensive cantrip and at least three first-rank combat spells. Each needs exclusive choices through rank nine, including recovery, wards, control, multi-target and sustained manifestations. Preserve old utility selections, slot and known limits. Give partial casters a thematic subset. Credit ancient motifs separately from game inventions. Make Scutum Aegis a voluntary reaction.
+A boss or player can trade an offensive discharge for a useful alternative from the same equipped relic. Respect transfer, charge exhaustion and replay. Retain narrative treasures.
+Acceptance requires real actions, saved outcomes, guide descriptions, invalid input rejection, tier and class coverage, synthetic level sweeps, item matrix and regression checks.

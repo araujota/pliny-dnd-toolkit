@@ -32,5 +32,7 @@ def setup(case, snapshot, data_path, pc, ally, marker):
                 return [[secret, op]], op["args"][0]
         raise RuntimeError("No split result in 100 streams")
     ops = [check(key, [pc], "Investigate the east quay seal") for key in KEYS]
+    for visit,op in enumerate(ops):
+        op["kwargs"].update(attempt_id=f"visit-{visit}",new_attempt_reason=f"Separate quay visit {visit}")
     # A repeated delivery in a later turn must not promote the first roll.
     return [[ops[0], secret, *ops[1:3]], ops[3:], [ops[0]]], KEYS[0 if case == "first" else -1]

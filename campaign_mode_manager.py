@@ -30,7 +30,31 @@ def campaign_write(method):
         if self._in_transaction:
             return method(self, *args, **kwargs)
         if method.__name__=="apply_turn" and self._dirty():raise StateConflict("Submit only explicit turn operations; commit or discard local draft first")
-        return self._write_operation(lambda:method(self,*args,**kwargs))
+        def run():
+            from dm_engine.dice_locks import capture,consume
+            name=method.__name__
+            if name=="apply_turn":return method(self,*args,**kwargs)
+            data=self.active_campaign
+            key="direct:"+str(data["revision"]+1)
+            if data.get("continuity",{}).get("decisions"):
+                Continuity(data,key).guard(name)
+            if name=="resolve_check":
+                from inspect import signature
+                from dm_engine.dice_locks import check_request
+                bound=signature(method).bind(self,*args,**kwargs)
+                bound.apply_defaults()
+                check_request(Continuity(data,key),bound.arguments)
+            with capture() as draws:
+                result=method(self,*args,**kwargs)
+            if draws or name=="record_narrative_beat":
+                from inspect import signature
+                params=signature(method).bind(self,*args,**kwargs).arguments
+                c=Continuity(data,key)
+                consume(c,name,params,result,draws,{})
+            if data.get("continuity",{}).get("decisions") and not same_json(data,self._baseline):
+                data["continuity"]["world_revision"]=data["revision"]+1
+            return result
+        return self._write_operation(run)
     return wrapped
 
 
@@ -163,7 +187,10 @@ class PlinyLanguageRoster:
         return ldef["display_name"] if ldef else language_id
 
 
-class CampaignModeManager:
+from dm_engine.continuity import ContinuityAPI, Continuity, WRITES
+
+
+class CampaignModeManager(ContinuityAPI):
     """Manages campaign mode entry/exit and state persistence."""
     
     def __init__(self, dm_engine_dir: Path = None):
@@ -1263,8 +1290,9 @@ class CampaignModeManager:
                                  (" (historical: party departed)" if not set(d["party_ids"]) <= active_ids else "")
                                  for d in known[-8:]) or "none"
             dungeon_context=("## Dungeon discovery (GM-only)\n"
-                "For a meaningful new exploration opportunity, use /dungeonroll <stable-event-key>; "
-                "do not reroll a miss or prepopulate the world. /dungeonenter <key> enters a discovered site. "
+                "On entry to a hostile or suspicious multi-room site, reuse its key or generate_dungeon "
+                "with place_type and all player_ids, then enter_dungeon. No discovery check. "
+                "Ordinary social visits need no map. "
                 f"Known generated dungeons in region (latest eight): {known_text}.")
         # Build GameTime if we have day/hour
         gt = self.active_campaign["game_state"].get("game_time", {})
@@ -1462,9 +1490,6 @@ class CampaignModeManager:
         if getattr(result, "to_dict", None):result = result.to_dict()
         return deepcopy(result)
 
-    def discover_dungeon(self, event_key: str, **options):
-        return self._mechanical_transaction("discover_dungeon", event_key, **options)
-
     def generate_dungeon(self, dungeon_key: str, **options):
         return self._mechanical_transaction("generate_dungeon", dungeon_key, **options)
 
@@ -1542,9 +1567,11 @@ class CampaignModeManager:
                                             amount=amount,damage_type=damage_type,rounds=rounds,slot_level=slot_level)
 
     def resolve_combat_action(self, encounter_key: str, action_key: str, actor_id: str,
-                              target_id: str, action_id: str, *, distance_ft: int, nonlethal: bool=False):
+                              target_id: str, action_id: str, *, distance_ft: int, nonlethal: bool=False,
+                              additional_targets: dict | None=None, defense: str | None=None):
         return self._mechanical_transaction("action", encounter_key, action_key, actor_id,
-                                            target_id, action_id, distance_ft=distance_ft, nonlethal=nonlethal)
+                                            target_id, action_id, distance_ft=distance_ft, nonlethal=nonlethal,
+                                            additional_targets=additional_targets, defense=defense)
 
     def advance_combat_turn(self, encounter_key: str, turn_key: str, *, actor_id: str, round_no: int):
         return self._mechanical_transaction("advance", encounter_key, turn_key,
@@ -1712,7 +1739,8 @@ class CampaignModeManager:
     @campaign_write
     def resolve_check(self, check_key: str, actor_ids: list, ability: str, *, reason: str, dc=None,
                       skill=None, save=False, advantage=False, disadvantage=False, opponent_ids=None,
-                      opposing_ability=None, opposing_skill=None, impact=None, consequences=None, chase_key=None, context=None, capture_on_loss=False):
+                      opposing_ability=None, opposing_skill=None, impact=None, consequences=None, chase_key=None, context=None, capture_on_loss=False,
+                      attempt_id=None, new_attempt_reason=None, reroll_of=None):
         from dm_engine.campaign_checks import resolve
         from dm_engine.encounter_director import EncounterDirector
         director = EncounterDirector(self.active_campaign,self.dm_engine_dir/"data")
@@ -1799,9 +1827,9 @@ class CampaignModeManager:
         row["wealth"]=wallet.to_dict()
         return {"before":before,"after":deepcopy(wallet.coins)}
 
-    _TURN_METHODS = frozenset({"use_class_feature","recover_relic","use_draught","craft_item","cast_regional_spell","use_regional_effect","travel","resolve_travel_encounter","schedule_deadline","establish_office","record_incident","report_incident","study_script","record_local_reader","record_inscription","attune_item","sell_asset","convert_coins","custody","claim_named_possessions","pay_coins","resolve_scene","resolve_check","survival","wild_shape","revert_shape","adjudicate_effect","confirm_character","correct_ancestry","correct_spells","create_character","import_character","depart_character","set_active_character","add_session","add_plot_hook","complete_plot_hook",
+    _TURN_METHODS = frozenset(WRITES) | frozenset({"use_class_feature","recover_relic","use_draught","craft_item","cast_regional_spell","use_regional_effect","travel","resolve_travel_encounter","schedule_deadline","establish_office","record_incident","report_incident","study_script","record_local_reader","record_inscription","attune_item","sell_asset","convert_coins","custody","claim_named_possessions","pay_coins","resolve_scene","resolve_check","survival","wild_shape","revert_shape","adjudicate_effect","confirm_character","correct_ancestry","correct_spells","create_character","import_character","depart_character","set_active_character","add_session","add_plot_hook","complete_plot_hook",
         "add_npc_relationship","add_faction_reputation","set_game_time","set_world_flag","set_current_region",
-        "claim_container_loot","discover_dungeon","generate_dungeon","enter_dungeon","move_dungeon","leave_dungeon",
+        "claim_container_loot","generate_dungeon","enter_dungeon","move_dungeon","leave_dungeon",
         "rest_dungeon","note_dungeon","generate_named_npc","start_regional_encounter","use_profile_option","encounter_tactic","resolve_combat_action",
         "advance_combat_turn","finish_mechanical_encounter","claim_enemy_loot","create_regional_dungeon",
         "claim_dungeon_loot","start_named_boss_encounter","start_dungeon_encounter","award_xp","apply_level_up",
@@ -1826,19 +1854,23 @@ class CampaignModeManager:
             if not matches_turn_receipt(saved, turn_key, expected_revision, operations):raise StateConflict("Turn key already used for different writes")
             return {**deepcopy(saved),"already_applied":True}
         if self.active_campaign["revision"]!=expected_revision:raise StateConflict("Stale turn revision; refresh campaign context")
+        continuity=Continuity(self.active_campaign,turn_key)
         results=[]
         for operation in operations:
-            if not isinstance(operation,dict) or set(operation)-{"method","args","kwargs"}:raise ValueError("Invalid turn operation")
+            if not isinstance(operation,dict) or set(operation)-{"method","args","kwargs","dice"}:raise ValueError("Invalid turn operation")
             name=operation.get("method")
             if name not in self._TURN_METHODS:raise ValueError(f"Unsupported turn operation: {name}")
             args=operation.get("args",[]);kwargs=operation.get("kwargs",{})
             if not isinstance(args,list) or not isinstance(kwargs,dict):raise ValueError("Invalid operation arguments")
-            results.append(json_copy(getattr(self,name)(*args,**kwargs)))
+            results.append(json_copy(continuity.execute(self,name,args,kwargs,operation.get("dice",{}))))
             if (name == "travel" and results[-1].get("encounter") and not results[-1]["already_applied"]
                     and len(results) < len(operations)):
                 raise ValueError("End the turn at the travel encounter. Submit travel last and offer a choice.")
         receipt={"turn_key":turn_key,"expected_revision":expected_revision,"revision":expected_revision+1,
                  "operations":operations,"results":results,"already_applied":False}
+        if continuity.new_roll_ids:
+            receipt["roll_ids"]=continuity.new_roll_ids
+            receipt["public_dice"]=continuity.receipt_dice()
         receipts[turn_key]=receipt
         return deepcopy(receipt)
 
@@ -2048,6 +2080,8 @@ class CampaignModeManager:
                 raise ValueError("Ineligible character cannot spend hit dice")
             if not skip:
                 if kind=="long":
+                    from dm_engine.treasure_magic import refresh
+                    refresh(row.get("inventory",[]))
                     row.update(hp_current=a.hp_max,hp_max=a.hp_max,hit_dice_current=min(a.hit_dice_max,a.hit_dice_current+(a.hit_dice_max+1)//2),temp_hp=0,spell_slots={str(k):[m,m] for k,(_,m) in a.spell_slots.items()});row.pop("combat_runtime",None)
                 else:
                     count=(hit_dice or {}).get(cid,0)

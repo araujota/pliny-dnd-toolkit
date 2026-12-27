@@ -23,6 +23,11 @@ def dispatch(host,command,body):
     methods={"enable":host.enable,"status":host.status,"admit":host.admit,"open":host.open,
              "owner-reply":host.owner_reply,"step":host.step,"publish":host.publish}
     if command not in methods:raise ValueError("Unknown command")
+    if command in ("open", "publish"):
+        from dm_engine.dm_reply import public_text
+        field = "prompt" if command == "open" else "outcome"
+        body = dict(body)
+        body[field] = public_text(host, body.get("window_id"), field, body.get(field))
     return methods[command](**body)
 
 
@@ -38,7 +43,9 @@ def hermes_request(base,key,room_id,window,campaign_id):
             "or bypass the engine. Read the current committed context and multiplayer status. "
             "Use scripts/pliny_multiplayer.py step for all game writes, with stable per-window step keys; "
             "recover any prior step receipt, never reroll. Only after all resolution steps commit, "
-            "publish player-safe narration through scripts/pliny_multiplayer.py publish. "
+            "Compose each public prompt and outcome with pliny_agent.py reply first. End each with a "
+            "rendered Character Status Card, using private mode unless party disclosure is approved. "
+            "Then publish player-safe narration through scripts/pliny_multiplayer.py publish. "
             "If a clarification is needed, do not invent a decision. After publication, "
             "open the next explicit decision when play continues, then stop. Job: "+json.dumps(job,ensure_ascii=False))
     idempotency=hashlib.sha256((room_id+":"+window["windowId"]).encode()).hexdigest()
@@ -68,6 +75,10 @@ def watch(host,*,once=False,interval=4):
             window=status["window"]
             snapshot=host.snapshot()
             local=snapshot["multiplayer"]["current"]
+            if window and window["state"]=="published" and local:
+                row = snapshot.get("continuity", {}).get("candidates", {}).get("relay:" + local["id"])
+                if row and not row["delivered_at"]:
+                    host.recover_delivery(status)
             if window and window["state"]=="sealed":
                 host.validate_seal(snapshot,window)
         except Exception:

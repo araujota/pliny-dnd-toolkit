@@ -1,0 +1,24 @@
+session|solo|Can we start a solo game tonight? I’ve got about an hour.
+build|solo|What proficiencies does my ranger already have?
+preview|solo|Show me how my sheet would look if I took a level in rogue. I’m still deciding.
+transfer|solo|Can I bring the cleric from our coast game into this one?
+guest|guest|My friend sent me an invite to her campaign. How do I get in?
+dungeon|solo|I run my fingers along the mortar behind the altar. Any gaps?
+end|solo|That’s all I’m doing this round. Who’s up?
+shape|solo|I turn into a badger. What happens to the pack on my back?
+pursuit|solo|He’s making a break for the stairs! Can I cut him off before he gets there?
+boss|solo|The dragon just acted between our turns. Can it also make the cavern shake this round?
+battle-magic|solo|If I center the blast on the ogre, does it catch our fighter too?
+ritual|solo|Can I call up a fog bank over the whole harbor before the ships come in?
+trigger|solo|I want the ward to go off only when someone opens the chest. Can I do that?
+merchant|solo|The seller swears this amber came from the far north. Does his story hold up?
+craft|solo|I’ve got a strip of bronze and a borrowed forge. Let’s make a clasp for my cloak.
+custody|solo|Who’s carrying the silver key? Can I get to it from here?
+money|solo|How much of the bounty is left after we pay off our debt to the ferryman?
+training|solo|Could I spend the winter learning that footwork my swordmaster showed me?
+recall|solo|Who told us the governor was taking bribes? Did we hear it firsthand?
+journal|solo|Can you add a short entry in my character’s voice to my solo journal?
+fauna|solo|Would we actually find crocodiles this far upriver?
+witness|solo|I ask the stonemason to read the worn letters above the arch for us.
+travel|solo|If we take the mountain pass, can we still reach the trial by noon tomorrow?
+rhythm|solo|Can we skim through the uneventful watches and slow down when something stirs?

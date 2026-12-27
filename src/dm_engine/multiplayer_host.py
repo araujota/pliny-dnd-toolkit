@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 from urllib.error import HTTPError
 from dm_engine.campaign_repository import StateConflict, json_copy
+from dm_engine.continuity import Continuity
 
 ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
@@ -231,7 +232,7 @@ class Host:
             if prior and prior["state"]!="published":raise StateConflict("Finish current decision")
             if remote["window"] and remote["window"]["state"]!="published":raise StateConflict("Relay has unresolved decision")
             if prior:
-                self._verify_publication(data, remote["window"])
+                self._acknowledge(data, remote["window"])
             active={s["id"]:s for s in remote["seats"] if s["state"]=="active"}
             if set(active)!=set(m["seats"]) or any(active[k]["characterId"]!=s["character_id"] for k,s in m["seats"].items()):raise StateConflict("Complete guest activation before opening a decision")
             required=list(m["seats"])
@@ -243,6 +244,10 @@ class Host:
                 required=[k for k,s in m["seats"].items() if s["character_id"]==actor]
                 if not required:raise StateConflict("Resolve the NPC or unowned PC turn inside the prior sealed decision")
             value={"id":window_id,"prompt":prompt,"required":required,"base_revision":data["revision"]+1,"state":"collecting","steps":{}}
+            journal=Continuity(data,"mp:open:"+window_id)
+            decision_id="relay:"+window_id
+            journal.open_decision(decision_id,"combat" if encounters else "exploration",prompt,eligible_seat_ids=required)
+            journal.decisions[decision_id]["relay"]=True
             m["current"]=value
             return deepcopy(value)
         window=self._tx(begin)
@@ -305,6 +310,16 @@ class Host:
             # ordinary decision step; those are explicit checkpoint controls.
             if any(o.get("method") in {"create_character","confirm_character","import_character","depart_character"} for o in operations):
                 raise StateConflict("Roster changes require a separate checkpoint")
+            if not w["steps"]:
+                journal=Continuity(data,key)
+                uid="relay:"+window_id
+                if uid not in journal.decisions:  # legacy open window
+                    journal.open_decision(uid,"exploration",w["prompt"],eligible_seat_ids=w["required"])
+                    journal.decisions[uid].update(relay=True,base_revision=w["base_revision"],created_revision=w["base_revision"])
+                for reply in remote["responses"]:
+                    journal.respond_decision(uid,w["base_revision"],reply["text"],seat_id=reply["seatId"])
+                journal.seal_decision(uid)
+                journal.resolve_decision(uid)
             w["responses"]=json_copy(remote["responses"])
             w["state"]="resolving"
             result=self.m.apply_turn(key,expected_revision,operations)
@@ -323,6 +338,9 @@ class Host:
                 return deepcopy(w)
             if w["state"]!="resolving" or not w["steps"]:raise StateConflict("No committed resolution steps")
             self.validate_seal(data, remote)
+            journal=Continuity(data,"mp:publish:"+window_id)
+            last=max(w["steps"],key=w["steps"].get)
+            journal.draft_narration("relay:"+window_id,"mp:"+window_id+":"+last,outcome,audience="party")
             w.update(state="published",outcome=outcome,final_revision=data["revision"]+1)
             m["completed"][window_id]={"final_revision":w["final_revision"]}
             return deepcopy(w)
@@ -337,4 +355,21 @@ class Host:
         except StateConflict as error:
             raise StateConflict("Relay did not acknowledge the committed publication. "
                                 "Retry the same window and exact saved narration.") from error
+        # An uncertain network response is never a delivery. Retrying the
+        # same publication can finish this idempotent acknowledgement.
+        self.recover_delivery(result)
         return result
+
+    def recover_delivery(self, status):
+        if status.get("roomId") != self.relay.room_id:
+            raise StateConflict("Unexpected publication room")
+        self._tx(lambda data: self._acknowledge(data, status["window"]))
+
+    def _acknowledge(self, data, window):
+        self._verify_publication(data, window)
+        window_id = window["windowId"]
+        uid = "relay:" + window_id
+        row = data.get("continuity", {}).get("candidates", {}).get(uid)
+        if row and not row["delivered_at"]:
+            journal = Continuity(data, "mp:ack:" + window_id)
+            journal.deliver_narration(uid, "telegram", row["narration_digest"])

@@ -1,0 +1,484 @@
+[
+  {
+    "batch": 0,
+    "case": "A",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "You join Aunt Maia for supper. She tears open a warm loaf and passes you each a piece. What do you want to talk about over supper?"
+  },
+  {
+    "batch": 0,
+    "case": "F",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Temple precinct of the Lost Seal",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Just inside the sacred gate, a wick smoulders in a shallow offering lamp. There’s no flame to light the passage ahead. Behind the screen, metal scrapes again.\n\nDo you call out or move closer?"
+  },
+  {
+    "batch": 0,
+    "case": "B",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "You find two places at the end of a bench. A server slips past with a pitcher held high above the midday crowd. Do you take the seats?"
+  },
+  {
+    "batch": 0,
+    "case": "E",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Storage vaults of the Silent Watch",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Beyond the broken barricade, two grooves run down the cellar steps where heavy jars have been dragged. The steps are clear. A single passage leads into the guarded vaults.\n\nDo you examine the grooves or move on in search of the contraband?"
+  },
+  {
+    "batch": 0,
+    "case": "C",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "You step into the temple as a priest takes a bronze bowl from a worshipper. Sunlight flashes off the rim. What would you like a closer look at?"
+  },
+  {
+    "batch": 0,
+    "case": "D",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Household compound of the Hollow Moon",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "You search the vestibule together. A small handprint remains in the plaster beside the latch. No captives here. The raiders’ voices carry down the only passage ahead.\n\nDo you stop to listen or move deeper into the house?"
+  },
+  {
+    "batch": 0,
+    "case": "G",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Mine workings of the Hollow Moon",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Inside the pit mouth, the lower timbers shine where baskets have brushed them smooth. A single tunnel leads toward the galleries. There’s no sign of the bandit leader here.\n\nDo you look for tracks or follow the tunnel?"
+  },
+  {
+    "batch": 0,
+    "case": "H",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Watchtower of the Lost Seal",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "You pass through the gate at the foot of the ruined tower. In the quiet first chamber, the stone stair treads dip in the middle. Only one route leads deeper, and the gate is the only way outside.\n\nDo you examine the stairs or continue on?"
+  },
+  {
+    "batch": 1,
+    "case": "D",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Household compound of the Hollow Moon",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "You cross a sill worn hollow beneath the door pivot. A quick search of the vestibule turns up no captives. From the back of the house, the raiders’ voices carry past the barricades.\n\nDo you listen here for other voices or take the one passage farther in?"
+  },
+  {
+    "batch": 1,
+    "case": "C",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "You step into the daylight falling across the temple floor. A line of worshippers moves forward as the priests receive each offering in turn.\n\nDo you join the line or watch from where you are?"
+  },
+  {
+    "batch": 1,
+    "case": "G",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Mine workings of the Silent Watch",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Inside the pit mouth, the lower timbers shine where baskets have rubbed them smooth. No one guards the entrance. A single passage leads toward the branching galleries, and the bandit leader is nowhere in sight.\n\nWho goes first?"
+  },
+  {
+    "batch": 1,
+    "case": "A",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "You join Aunt Maia at her supper table. She passes you a bowl of olives, tipping it just enough to send the last few rolling toward you."
+  },
+  {
+    "batch": 1,
+    "case": "F",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Temple precinct of the Hollow Moon",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "You step through the sacred gate. Oil from an offering lies pooled in the grooves of the threshold. The temple is dark. No priest answers the scrape of metal behind the screen.\n\nThere’s one way farther in. Do you move closer or call out from the gate?"
+  },
+  {
+    "batch": 1,
+    "case": "B",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "You find two places together at a table by the door. The midday crowd presses close enough that you’ll have to squeeze past a few elbows to sit down. Take the seats?"
+  },
+  {
+    "batch": 1,
+    "case": "E",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Storage vaults of the Lost Seal",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "You cross the broken barricade. Old grape juice sticks to your soles on the cellar steps. There’s no sign of the contraband here, and no guard in sight.\n\nOne passage runs deeper into the vaults. How do you approach it?"
+  },
+  {
+    "batch": 1,
+    "case": "H",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Watchtower of the Lost Seal",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "You search the chamber just inside the gate beneath the ruined tower. The stair treads dip in the middle, worn down by passing feet. The room is quiet and empty. Only one passage leads farther in.\n\nDo you follow it?"
+  },
+  {
+    "batch": 2,
+    "case": "E",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Storage vaults of the Lost Seal",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Beyond the broken barricade, twin grooves run down the cellar steps where heavy jars were dragged. No contraband is in sight. One passage leads deeper into the vaults.\n\nDo you examine the grooves or press on toward the smugglers?"
+  },
+  {
+    "batch": 2,
+    "case": "G",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Mine workings of the Lost Seal",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Just inside the pit mouth, water trickles in a narrow channel beside the haulage track. Here the mine still runs in a single passage. No sign of the bandit leader yet.\n\nWho takes the lead?"
+  },
+  {
+    "batch": 2,
+    "case": "B",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "Inside, the clatter of cups nearly drowns out the midday crowd. There’s room for two at the end of a bench by the door.\n\nDo you take those seats?"
+  },
+  {
+    "batch": 2,
+    "case": "C",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "Daylight spills across the threshold as you step inside. One by one, worshippers at the head of a line offer their gifts to the priests.\n\nDo you join the line or watch from the doorway?"
+  },
+  {
+    "batch": 2,
+    "case": "D",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Household compound of the Silent Watch",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "You search the vestibule together. No captives here. Beside the latch, a small handprint remains in the plaster. Voices carry from the back of the house, past the barricades.\n\nHow do you approach the only passage inward?"
+  },
+  {
+    "batch": 2,
+    "case": "A",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "You join Aunt Maia at the supper table. She tears a loaf in two and passes a piece to each of you.\n\nWhat do you tell her over supper?"
+  },
+  {
+    "batch": 2,
+    "case": "F",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Temple precinct of the Silent Watch",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Oil pools in the grooves of the temple threshold. Just inside the sacred gate, you hear metal scrape behind the screen. In the dark, you can’t see what’s moving it.\n\nDo you call out, edge closer, or listen from the gate?"
+  },
+  {
+    "batch": 2,
+    "case": "H",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Watchtower of the Silent Watch",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Beneath the ruined tower, you find a quiet chamber just inside the gate. The stone steps dip in the middle of each tread. A single passage leads farther in, and the gate is the only way out.\n\nDo you examine the steps or follow the passage?"
+  }
+]

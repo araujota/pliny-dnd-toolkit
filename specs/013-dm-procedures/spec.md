@@ -1,0 +1,7 @@
+# A DM who stays in the scene
+
+Every player-facing DM reply, including a clarification, rejected action, recap, setup, guest wait or private message, ends in a rendered Character Status Card. Place choices before it. Use the established sheet renderer for verified PCs. Default to a safe draft, private or awaiting panel when a sheet cannot be shown. No guesses, unverified owner data or staff messages. Voice takes precedence over process commentary. Give concrete consequences, a playable beat, period detail when supported and honest limits. Keep visible rolls and meaningful costs. Preserve exact machine transport and committed delivery text.
+
+Retain a 400–600 word entry with direct links to all reference files and always-on safety rules. Index sections with stable IDs, cues, operations, prerequisites, priority, audience modes, related procedures and measured costs. Support standalone setup and guest lookup, section reads, ranked suggestions inside turn_guide and bounded whole-section delivery. No campaign access required to read instructions. Fail closed on missing mandatory procedures or insufficient space.
+
+Measure 100% mandatory inclusion, ≥98% top five, ≥90% first, <5% unnecessary full reads, zero broken links, disclosure failures or missing critical instructions. Lock a separate validation set before evaluating. Assess actual agent prose for voice, cadence, fidelity, agency, privacy and terminal cards. Use synthetic roots only.

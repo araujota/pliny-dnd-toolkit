@@ -199,14 +199,21 @@ class ActorFactory:
         actions["unarmed"]={"name":"Unarmed strike","resolution":"single_attack_roll","attack_ability":"dexterity" if class_id=="monachus" else "strength","damage_ability":"dexterity" if class_id=="monachus" else "strength","proficiency_bonus":pb,"damage_dice":die,"damage_type":"bludgeoning","range_ft":5,"target_count":1,"source":"weapon"}
         return actions
 
-    def spell_actions(self, ids: list[str], casting_ability: str | None) -> dict:
+    def spell_actions(self, ids: list[str], casting_ability: str | None, level: int = 1) -> dict:
         actions={}
         if not casting_ability:
             return actions
         for spell_id in ids:
             spell=self.world.lookup("spell",spell_id)
-            # Only typed instantaneous spells supported: single target damage,
-            # missile damage, and healing; all other known spells remain lore.
+            if "combat" in spell:
+                action = dict(spell["combat"], name=spell["display_name"], source="spell",
+                              slot_level=spell["level"], casting_ability=casting_ability)
+                if not spell["level"] and action["resolution"] == "saving_throw":
+                    dice = 1 + sum(level >= gate for gate in (5, 11, 17))
+                    action["damage_dice"] = f"{dice}d8"
+                actions[spell_id] = action
+                continue
+            # Older rules expose only typed instantaneous actions and buffers.
             if spell.get("duration")!="instantaneous" and not spell.get("temporary_hp_dice"):
                 continue
             reach=5 if spell.get("range")=="touch" else None
@@ -272,6 +279,18 @@ class ActorFactory:
             for spell_id in dict.fromkeys(class_cfg.get("spells",[]) + CLASS_SPELLS.get(class_id,[]) + pack.get("spell_ids",[])):
                 spell=self.world.lookup("spell",spell_id)
                 if spell["level"]==0 or spell["level"] in slots: known.append(spell_id)
+            # Generated casters retain the existing regional repertoire.
+            # Add one legal at-will attack and a signature at the highest available rank.
+            from dm_engine.player_spells import options
+            eligible = options(self, class_id, subclass_id, level)["eligible"]
+            by_tier = {}
+            for sid in eligible:
+                rite = self.world.lookup("spell", sid)
+                if rite.get("combat", {}).get("resolution") == "saving_throw":
+                    by_tier.setdefault(rite["level"], sid)
+            for tier in sorted({0, max(by_tier, default=0)}):
+                if tier in by_tier and by_tier[tier] not in known:
+                    known.append(by_tier[tier])
         if facts:
             from dm_engine.player_spells import assess
             chosen=facts.get("spells")
@@ -279,7 +298,7 @@ class ActorFactory:
                          strict=chosen is not None)["known"]
         pb=proficiency(level)
         actions=self.weapon_actions(equipment,scores,level,class_id,pb)
-        actions.update(self.spell_actions(known,class_cfg["spellcasting_ability"]))
+        actions.update(self.spell_actions(known,class_cfg["spellcasting_ability"],level))
         actions.update(self.class_actions(class_id,subclass_id,level))
         # Choose a historically inspired name + stable fictional epithet rather
         # than identify the NPC with a known ancient historical figure.
@@ -402,7 +421,7 @@ class ActorFactory:
         spell_review = assess(self, class_id, subclass_id, level, record.get("spells", []))
         known = spell_review["known"]
         pb=proficiency(level);actions=self.weapon_actions(equipped,scores,level,class_id,pb)
-        actions.update(self.spell_actions(known,cfg["spellcasting_ability"]))
+        actions.update(self.spell_actions(known,cfg["spellcasting_ability"],level))
         actions.update(self.class_actions(class_id,subclass_id,level))
         conditions=record.get("conditions",old.get("conditions",{}))
         if isinstance(conditions,list): conditions={c:{} for c in conditions if isinstance(c,str)}
@@ -434,5 +453,7 @@ class ActorFactory:
         apply_gear(self.world,actor)
         from dm_engine.mastery import project as apply_mastery
         apply_mastery(self,actor,record,shield,armors)
+        from dm_engine.treasure_magic import project as apply_charms
+        apply_charms(actor)
         from dm_engine.wild_shape import project
         return project(self, actor, record)

@@ -13,7 +13,7 @@ from stress_procedural_dungeons import sample_campaign, FACTORY
 def render(output: Path,json_output: Path):
     lines=["# 32 procedural dungeon examples from the Pliny world",
            "", "Generated directly by the engine, not pre-authored campaign instances. All are **fictional** sites inspired by regional places, material culture and mythology circa 79 CE.",
-           "Sample setup: three level-6 characters, seed 79, region-specific template forced for illustration; the size and boss presence are rolled. Actual campaigns normally roll discovery and type. GM-only: never reveal unvisited rooms or unopened treasure rarity to the player.",
+           "Sample setup: three level-6 characters, seed 79, region-specific template forced for illustration; the size and boss presence are rolled. During play choose place_type for a known site. GM-only: never reveal unvisited rooms or unopened treasure rarity to the player.",
            "Each row is one cell; links are actual bidirectional passage IDs, HP/AC are frozen at generation; the listed rarity is a promised grade, not a pre-rolled item.",
            "", "## Regional overview", "", "| Region | Dungeon name | Size / cells | Encounters | Boss | Containers |", "|---|---|---|---:|---|---:|"]
     examples={}

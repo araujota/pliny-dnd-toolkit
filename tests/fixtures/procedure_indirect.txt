@@ -1,0 +1,24 @@
+options|solo|I want to play someone who keeps the party alive without wearing heavy armor. Which classes should I look at?
+combat|solo|We both lower our practice swords. Let’s call it a draw.
+effect|solo|The brazier already tipped over onto me. How much fire damage did I take?
+belief|solo|I ask the porter who he thinks I am. Remember, we only gave him the false name.
+decision|solo|I vote to let the prisoner go. Has everyone else weighed in?
+commit|solo|The chat cut out just as I drank that potion. Did it go through?
+dungeon|solo|Can we get straight back to the flooded chamber from here?
+host|host|I’m hosting our usual Telegram game. Are we still waiting on anyone this round?
+setup|host|I own this solo campaign and want to open it up to my friends on Telegram for the first time.
+casting|solo|I cast Palm Canopy over the caravan ten feet ahead of me.
+trigger|solo|Let the ward drop. I’m done with it.
+comparison|solo|We’re playing by post on Muse. Walk me through making my first character one choice per post.
+targets|solo|For my Muse turn, can I get a short list of shots I can take from behind this wall?
+setbacks|solo|The sentry turned me away. What other ways in can I actually see?
+levels|solo|Did beating the bandits put me over the line for my next level?
+money|solo|Can I give this amulet to Lucia while I’m still attuned to it?
+class|solo|Has the field I planted here ripened yet?
+gear|solo|What can I afford at this armorer’s stall that was made locally?
+craft|solo|Can I line the armor I made last week? How long would that take?
+check|solo|We all try to slip past the watch together. Roll for the group.
+sources|solo|Was that shrine really there in 79 CE, or did we invent it for the game?
+world|solo|We’ve locked the inn door and have an hour to spare. Let’s take a short rest.
+feedback|solo|My arrows vanished twice after a single shot. Please report the bug without including our campaign details.
+session|solo|I’ve got two saves called The Crossing. Help me pick up the one where we were in Egypt.

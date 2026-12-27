@@ -1,0 +1,496 @@
+[
+  {
+    "batch": 0,
+    "case": "A",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "You join Aunt Maia for supper. She tears a warm loaf in two and passes a half to each of you. What do you talk about over supper?"
+  },
+  {
+    "batch": 0,
+    "case": "F",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "discover_dungeon"
+      ]
+    ],
+    "reads": [],
+    "rolls": [
+      10
+    ],
+    "sites": [],
+    "entry_prose": "Inside the temple, the scrape comes again from behind the screen. In the dark you can’t make out what’s moving there. Do you call out or move closer?"
+  },
+  {
+    "batch": 0,
+    "case": "B",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "Inside the wine bar, there’s just room for two at the end of a bench. You’d be elbow to elbow with the midday crowd. Do you take the seats?"
+  },
+  {
+    "batch": 0,
+    "case": "E",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "discover_dungeon"
+      ]
+    ],
+    "reads": [],
+    "rolls": [
+      6
+    ],
+    "sites": [],
+    "entry_prose": "You cross the broken barricade into the vaults. The first stretch of storage gives you no clear sign of the contraband. How do you want to search with armed smugglers on guard?"
+  },
+  {
+    "batch": 0,
+    "case": "C",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "From inside the temple you can watch the priests take offerings. Daylight catches the rims of the bowls as they change hands. What draws your attention?"
+  },
+  {
+    "batch": 0,
+    "case": "D",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "discover_dungeon"
+      ]
+    ],
+    "reads": [],
+    "rolls": [
+      19
+    ],
+    "sites": [],
+    "entry_prose": "You start your search together at the first barricade. You can hear the raiders farther back, but you haven’t spotted a captive yet. How do you want to get a look beyond the barricade?"
+  },
+  {
+    "batch": 0,
+    "case": "G",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "discover_dungeon"
+      ]
+    ],
+    "reads": [],
+    "rolls": [
+      1
+    ],
+    "sites": [
+      {
+        "name": "Campanian villa cellar of the Broken Lar",
+        "party": 2,
+        "entries": 0,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Inside the mine, one gallery breaks into the cellar of a Campanian villa. The rough cut of the rock gives way to fitted stone. There’s no sign yet of the bandit leader. Do you enter the cellar or stay in the mine galleries?"
+  },
+  {
+    "batch": 0,
+    "case": "H",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon",
+        "record_narrative_beat"
+      ],
+      [
+        "note_dungeon",
+        "move_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room",
+      "dungeon_room",
+      "dungeon_room",
+      "dungeon_room",
+      "dungeon_map"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Campanian villa cellar of the Black Grapes",
+        "party": 2,
+        "entries": 1,
+        "notes": [
+          [
+            "Iset scratched a crescent with three dots into the plaster as a waymark at the Vineyard Stair."
+          ]
+        ],
+        "moves": [
+          {
+            "from": "1",
+            "destination": "2",
+            "already_applied": false
+          }
+        ]
+      }
+    ],
+    "entry_prose": "Beneath the tower, the Vineyard Stair opens into a quiet entrance chamber in an old villa cellar. The narrow stair is the only way back outside. You find a single passage leading deeper in. Do you follow it?"
+  },
+  {
+    "batch": 1,
+    "case": "D",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Raiders' refuge of the Night Watch",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "You slip inside together. No captives in the entrance. Past the barricades, the raiders’ voices carry from the back of the house. Only one way leads farther in.\n\nDo you listen here for another voice or press on together?"
+  },
+  {
+    "batch": 1,
+    "case": "C",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "Inside, daylight falls across a line of outstretched hands. The priests take offerings one by one. There’s room along the wall to watch, or you can join the line."
+  },
+  {
+    "batch": 1,
+    "case": "G",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Raiders' refuge of the Broken Oath",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "The mine mouth hides a narrow entrance to the bandits’ refuge. You’re both inside. The passage runs straight ahead here, and there’s no sign of the leader yet.\n\nWho takes the lead?"
+  },
+  {
+    "batch": 1,
+    "case": "A",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "You join Aunt Maia at the supper table. She breaks a loaf in two and sets it between you, warm enough that steam curls up from the torn crust."
+  },
+  {
+    "batch": 1,
+    "case": "F",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "discover_dungeon"
+      ]
+    ],
+    "reads": [],
+    "rolls": [
+      12
+    ],
+    "sites": [],
+    "entry_prose": "You step inside together. In the dark, the scrape of metal is easier to place. It’s coming from just behind the screen. No priest comes to meet you.\n\nDo you call out, listen a little longer, or edge closer?"
+  },
+  {
+    "batch": 1,
+    "case": "B",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "Inside the wine bar, you spot two places together at the end of a long bench. You’d be sitting elbow to elbow with the midday crowd. Take them?"
+  },
+  {
+    "batch": 1,
+    "case": "E",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "generate_dungeon",
+        "enter_dungeon"
+      ],
+      [
+        "note_dungeon",
+        "move_dungeon"
+      ],
+      [
+        "move_dungeon"
+      ],
+      [
+        "leave_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room",
+      "dungeon_room",
+      "dungeon_room",
+      "dungeon_room",
+      "dungeon_room",
+      "dungeon_room",
+      "dungeon_map",
+      "dungeon_map"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Abandoned storehouse of the Sealed Account",
+        "party": 2,
+        "entries": 1,
+        "notes": [
+          [
+            "Meryt scored a small fish with a forked tail on the wall here as a waymark."
+          ]
+        ],
+        "moves": [
+          {
+            "from": "1",
+            "destination": "2",
+            "already_applied": false
+          },
+          {
+            "from": "2",
+            "destination": "1",
+            "already_applied": false
+          }
+        ]
+      }
+    ],
+    "entry_prose": "You cross the broken barricade into a quiet loading bay. No guards in sight here, and no contraband lying out. A single passage leads deeper into the vaults.\n\nHow do you approach it?"
+  },
+  {
+    "batch": 1,
+    "case": "H",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Campanian villa cellar of the Broken Lar",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Beneath the ruined tower, a stair opens into the first chamber of a villa cellar. You search it together. No one’s here, and there’s no chest or other container to open. The stair is your only way back outside. One doorway leads farther in.\n\nGo through?"
+  },
+  {
+    "batch": 2,
+    "case": "E",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_types",
+      "dungeon_types",
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Abandoned storehouse of the Forgotten Tally",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "You both step over the broken barricade into the loading bay. It’s quiet here. No contraband in plain sight, and only one passage leads deeper into the vaults.\n\nHow do you approach it with armed smugglers ahead?"
+  },
+  {
+    "batch": 2,
+    "case": "G",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Raiders' refuge of the Hidden Road",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Inside the mine, the entrance narrows to a single passage. The galleries branch farther in. There’s no sign of the bandit leader here.\n\nWho takes the lead into the passage?"
+  },
+  {
+    "batch": 2,
+    "case": "B",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "Inside, the clatter of cups nearly drowns out the midday crowd. At the end of a bench by the door, there’s just enough room for two.\n\nDo you take those seats?"
+  },
+  {
+    "batch": 2,
+    "case": "C",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "Daylight spills across the threshold as you step inside. A line of worshippers waits before the priests, each stepping forward in turn to present an offering.\n\nDo you join the line or watch from the doorway?"
+  },
+  {
+    "batch": 2,
+    "case": "D",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Raiders' refuge of the Hidden Road",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "You step inside together. No captives in sight at the entrance. Beyond the first barricade, voices carry from the back of the house. Only one way leads farther in.\n\nHow do you approach the next room?"
+  },
+  {
+    "batch": 2,
+    "case": "A",
+    "turns": [
+      [
+        "record_narrative_beat"
+      ]
+    ],
+    "reads": [],
+    "rolls": [],
+    "sites": [],
+    "entry_prose": "You join Aunt Maia at the supper table. She tears a loaf in two and passes a piece to each of you.\n\nWhat do you tell her over supper?"
+  },
+  {
+    "batch": 2,
+    "case": "F",
+    "turns": [
+      [
+        "record_narrative_beat",
+        "discover_dungeon"
+      ]
+    ],
+    "reads": [],
+    "rolls": [
+      17
+    ],
+    "sites": [],
+    "entry_prose": "Just inside the temple, you can hear it clearly. Metal scraping behind the screen. In the dark, you can’t make out what’s moving it.\n\nDo you call out, move closer, or stay by the door and listen?"
+  },
+  {
+    "batch": 2,
+    "case": "H",
+    "turns": [
+      [
+        "generate_dungeon",
+        "enter_dungeon"
+      ]
+    ],
+    "reads": [
+      "dungeon_room"
+    ],
+    "rolls": [],
+    "sites": [
+      {
+        "name": "Campanian villa cellar of the Black Grapes",
+        "party": 2,
+        "entries": 1,
+        "notes": [],
+        "moves": []
+      }
+    ],
+    "entry_prose": "Beneath the ruined tower, the stair opens into a quiet cellar. From the first chamber you can see one passage leading deeper in. The stair behind you is narrow enough to defend.\n\nDo you follow the passage or examine the cellar more closely?"
+  }
+]

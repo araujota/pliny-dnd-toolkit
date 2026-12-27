@@ -32,7 +32,16 @@
       "source_refs": [
         "NH 3–6 (regional geography and settlements); generic fictional cell model"
       ],
-      "inspiration_site_ids": []
+      "inspiration_site_ids": [],
+      "place_type": "hideout",
+      "uncommon_room": "Lookout Screen",
+      "rare_room": "Hostage Pen",
+      "legendary_room": "Den of the Broken Oath",
+      "legendary_scene": "Split oath tokens litter the floor. A cord threaded through their halves leads to a single iron clasp.",
+      "thresholds": [
+        "A woven screen brushes the ground.",
+        "Loose brush has been cut to conceal the way in."
+      ]
     },
     "abandoned_storehouse": {
       "id": "abandoned_storehouse",
@@ -65,7 +74,16 @@
       "source_refs": [
         "NH 3–6 (regional geography and settlements); generic fictional cell model"
       ],
-      "inspiration_site_ids": []
+      "inspiration_site_ids": [],
+      "place_type": "warehouse",
+      "uncommon_room": "Sorting Bay",
+      "rare_room": "Double Wall",
+      "legendary_room": "Store of the Vanished Cargo",
+      "legendary_scene": "Crates form a maze around a shipment with every merchant's mark cut away.",
+      "thresholds": [
+        "A tally of loads climbs the doorpost.",
+        "A split sack trails grain across the threshold."
+      ]
     },
     "natural_cavern": {
       "id": "natural_cavern",
@@ -97,7 +115,16 @@
       "source_refs": [
         "NH 3–6 (regional geography and settlements); generic fictional cell model"
       ],
-      "inspiration_site_ids": []
+      "inspiration_site_ids": [],
+      "place_type": "cave",
+      "uncommon_room": "Crystal Seam",
+      "rare_room": "Sunless Beach",
+      "legendary_room": "Throat of the Earth",
+      "legendary_scene": "Air pulses through a fissure. A stone bridge runs the length of the fault, trembling with each breath.",
+      "thresholds": [
+        "Cold air stirs the grass at the mouth.",
+        "Droplets fall in pairs from the rock lip."
+      ]
     },
     "border_redoubt": {
       "id": "border_redoubt",
@@ -129,7 +156,16 @@
       "source_refs": [
         "NH 3–6 (regional geography and settlements); generic fictional cell model"
       ],
-      "inspiration_site_ids": []
+      "inspiration_site_ids": [],
+      "place_type": "redoubt",
+      "uncommon_room": "Sling Platform",
+      "rare_room": "Buried Sally Port",
+      "legendary_room": "Rampart of the Last Legion",
+      "legendary_scene": "A wall of battered shields leans inward. The spearheads that pierced them still point into the room.",
+      "thresholds": [
+        "A rough plank bridges the ditch.",
+        "Fresh axe cuts pale the tips of the stakes."
+      ]
     },
     "achaea_dungeon": {
       "id": "achaea_dungeon",
@@ -169,7 +205,17 @@
       "inspiration_site_ids": [
         "delphi_apollo",
         "gymnasium_votive"
-      ]
+      ],
+      "architecture": "cave",
+      "local_detail": "Terracotta votive hands line a shallow niche.",
+      "regional_plan": {
+        "place_type": "temple",
+        "labels": {
+          "entry": "Votive Steps",
+          "passage": "Painted Stoa",
+          "boss": "Tripod Court"
+        }
+      }
     },
     "aegyptus_dungeon": {
       "id": "aegyptus_dungeon",
@@ -213,7 +259,17 @@
       "inspiration_site_ids": [
         "alexandria_serapeum",
         "nilometer_reed_jetty"
-      ]
+      ],
+      "architecture": "tomb",
+      "local_detail": "Blue faience beads gleam against pale desert dust.",
+      "regional_plan": {
+        "place_type": "tomb",
+        "labels": {
+          "entry": "Descent Shaft",
+          "passage": "Rock-cut Corridor",
+          "boss": "Sarcophagus Hall"
+        }
+      }
     },
     "aethiopia_kush_dungeon": {
       "id": "aethiopia_kush_dungeon",
@@ -256,7 +312,17 @@
       "inspiration_site_ids": [
         "meroe",
         "lion_plaque_granary"
-      ]
+      ],
+      "architecture": "temple",
+      "local_detail": "A ram in low relief guards a painted sun disc.",
+      "regional_plan": {
+        "place_type": "temple",
+        "labels": {
+          "entry": "Ram Gate",
+          "passage": "Pylon Passage",
+          "boss": "Solar Chapel"
+        }
+      }
     },
     "africa_byzacium_dungeon": {
       "id": "africa_byzacium_dungeon",
@@ -296,7 +362,17 @@
       "inspiration_site_ids": [
         "hadrumetum",
         "three_stone_mill"
-      ]
+      ],
+      "architecture": "villa",
+      "local_detail": "Olive pulp darkens the joints of a reused press beam.",
+      "regional_plan": {
+        "place_type": "villa",
+        "labels": {
+          "entry": "Olive Yard",
+          "passage": "Press Walk",
+          "boss": "Oil Factor's Hall"
+        }
+      }
     },
     "africa_proconsularis_dungeon": {
       "id": "africa_proconsularis_dungeon",
@@ -336,7 +412,17 @@
       "inspiration_site_ids": [
         "carthago",
         "measureless_granary"
-      ]
+      ],
+      "architecture": "warehouse",
+      "local_detail": "A Punic stamp survives on a broken jar handle.",
+      "regional_plan": {
+        "place_type": "warehouse",
+        "labels": {
+          "entry": "Amphora Ramp",
+          "passage": "Jar Gallery",
+          "boss": "Merchant's Vault"
+        }
+      }
     },
     "armenia_minor_dungeon": {
       "id": "armenia_minor_dungeon",
@@ -375,7 +461,17 @@
       "inspiration_site_ids": [
         "euphrates_pass",
         "three_cairn_pass"
-      ]
+      ],
+      "architecture": "tower",
+      "local_detail": "A pass signal has been cut into a wind-scoured slab.",
+      "regional_plan": {
+        "place_type": "tower",
+        "labels": {
+          "entry": "Pass Gate",
+          "passage": "Rock Stair",
+          "boss": "Ridge Beacon"
+        }
+      }
     },
     "asia_minor_dungeon": {
       "id": "asia_minor_dungeon",
@@ -415,7 +511,17 @@
       "inspiration_site_ids": [
         "ephesus_artemision",
         "bee_seal_workshop"
-      ]
+      ],
+      "architecture": "temple",
+      "local_detail": "A carved bee catches the light on a votive plaque.",
+      "regional_plan": {
+        "place_type": "temple",
+        "labels": {
+          "entry": "Marble Approach",
+          "passage": "Columned Walk",
+          "boss": "Votive Treasury"
+        }
+      }
     },
     "bithynia_dungeon": {
       "id": "bithynia_dungeon",
@@ -454,7 +560,17 @@
       "inspiration_site_ids": [
         "nicomedia",
         "mooring_of_the_lost_pilot"
-      ]
+      ],
+      "architecture": "harbor",
+      "local_detail": "A Pontic shipping mark survives on a salt-stiff rope tag.",
+      "regional_plan": {
+        "place_type": "harbor",
+        "labels": {
+          "entry": "Pontic Landing",
+          "passage": "Timber Jetty",
+          "boss": "Pitch Store"
+        }
+      }
     },
     "britannia_dungeon": {
       "id": "britannia_dungeon",
@@ -494,7 +610,17 @@
       "inspiration_site_ids": [
         "aquae_sulis",
         "lead_road_shrine"
-      ]
+      ],
+      "architecture": "temple",
+      "local_detail": "A bronze pin lies in a crust of spring minerals.",
+      "regional_plan": {
+        "place_type": "temple",
+        "labels": {
+          "entry": "Spring Steps",
+          "passage": "Timber Walk",
+          "boss": "Votive Pool"
+        }
+      }
     },
     "cappadocia_dungeon": {
       "id": "cappadocia_dungeon",
@@ -532,7 +658,17 @@
       "inspiration_site_ids": [
         "cappadocian_comana",
         "argaeus_shelter"
-      ]
+      ],
+      "architecture": "hideout",
+      "local_detail": "Tool marks cross a block of soft volcanic tuff.",
+      "regional_plan": {
+        "place_type": "hideout",
+        "labels": {
+          "entry": "Tuff-cut Door",
+          "passage": "Hewn Crawlway",
+          "boss": "Rock Hall"
+        }
+      }
     },
     "cyrenaica_dungeon": {
       "id": "cyrenaica_dungeon",
@@ -574,7 +710,17 @@
       "inspiration_site_ids": [
         "cyrene_apollo",
         "silphium_walled_garden"
-      ]
+      ],
+      "architecture": "villa",
+      "local_detail": "A silphium stalk appears on a worn coin.",
+      "regional_plan": {
+        "place_type": "villa",
+        "labels": {
+          "entry": "Herb Yard",
+          "passage": "Drying Walk",
+          "boss": "Estate Counting Hall"
+        }
+      }
     },
     "galatia_dungeon": {
       "id": "galatia_dungeon",
@@ -613,7 +759,17 @@
       "inspiration_site_ids": [
         "pessinus",
         "black_pebble_station"
-      ]
+      ],
+      "architecture": "temple",
+      "local_detail": "A dark votive stone sits in a folded wool sling.",
+      "regional_plan": {
+        "place_type": "temple",
+        "labels": {
+          "entry": "Boundary Rock",
+          "passage": "Votive Path",
+          "boss": "Dark Stone Shrine"
+        }
+      }
     },
     "gallia_aquitania_dungeon": {
       "id": "gallia_aquitania_dungeon",
@@ -652,7 +808,17 @@
       "inspiration_site_ids": [
         "burdigala",
         "three_tributaries"
-      ]
+      ],
+      "architecture": "cave",
+      "local_detail": "A mountain spring has left a fan of white crystals.",
+      "regional_plan": {
+        "place_type": "cave",
+        "labels": {
+          "entry": "Limestone Arch",
+          "passage": "Mountain Cleft",
+          "boss": "Spring Hollow"
+        }
+      }
     },
     "gallia_belgica_dungeon": {
       "id": "gallia_belgica_dungeon",
@@ -691,7 +857,17 @@
       "inspiration_site_ids": [
         "durocortorum",
         "saltmarsh_ferry"
-      ]
+      ],
+      "architecture": "warehouse",
+      "local_detail": "Marsh reeds bind a stack of salt-stained boards.",
+      "regional_plan": {
+        "place_type": "warehouse",
+        "labels": {
+          "entry": "Ferry Stage",
+          "passage": "Reed Walk",
+          "boss": "Salt Store"
+        }
+      }
     },
     "gallia_lugdunensis_dungeon": {
       "id": "gallia_lugdunensis_dungeon",
@@ -732,7 +908,17 @@
       "inspiration_site_ids": [
         "lugudunum_altar",
         "oak_of_three_petitions"
-      ]
+      ],
+      "architecture": "grove",
+      "local_detail": "Small oak figures stand beneath a scrap of linen.",
+      "regional_plan": {
+        "place_type": "grove",
+        "labels": {
+          "entry": "Oak Boundary",
+          "passage": "Carvers' Path",
+          "boss": "Votive Oak"
+        }
+      }
     },
     "gallia_narbonensis_dungeon": {
       "id": "gallia_narbonensis_dungeon",
@@ -772,7 +958,17 @@
       "inspiration_site_ids": [
         "narbo_martius",
         "rhodanus_mooring_shrine"
-      ]
+      ],
+      "architecture": "warehouse",
+      "local_detail": "A Rhône boatman's tally hangs from a jar neck.",
+      "regional_plan": {
+        "place_type": "warehouse",
+        "labels": {
+          "entry": "River Ramp",
+          "passage": "Boatmen's Walk",
+          "boss": "Freight Vault"
+        }
+      }
     },
     "germania_inferior_dungeon": {
       "id": "germania_inferior_dungeon",
@@ -810,7 +1006,17 @@
       "inspiration_site_ids": [
         "noviomagus",
         "empty_barge_landing"
-      ]
+      ],
+      "architecture": "redoubt",
+      "local_detail": "A Rhine patrol mark survives on a split oar.",
+      "regional_plan": {
+        "place_type": "fort",
+        "labels": {
+          "entry": "Rhine Gate",
+          "passage": "Timber Rampart",
+          "boss": "River Command"
+        }
+      }
     },
     "germania_magna_dungeon": {
       "id": "germania_magna_dungeon",
@@ -851,7 +1057,17 @@
       "inspiration_site_ids": [
         "rhine_east_bank",
         "amber_birch_grove"
-      ]
+      ],
+      "architecture": "redoubt",
+      "local_detail": "Raw amber chips cling to a piece of hide.",
+      "regional_plan": {
+        "place_type": "redoubt",
+        "labels": {
+          "entry": "Earth Bank",
+          "passage": "Oak Walk",
+          "boss": "Shield Hall"
+        }
+      }
     },
     "hispania_lusitania_dungeon": {
       "id": "hispania_lusitania_dungeon",
@@ -891,7 +1107,17 @@
       "inspiration_site_ids": [
         "emerita_augusta",
         "western_spring_oath"
-      ]
+      ],
+      "architecture": "cistern",
+      "local_detail": "A Tagus river pebble bears a tiny carved eye.",
+      "regional_plan": {
+        "place_type": "cistern",
+        "labels": {
+          "entry": "Spring Mouth",
+          "passage": "Stone Conduit",
+          "boss": "River Basin"
+        }
+      }
     },
     "hispania_tarraconensis_dungeon": {
       "id": "hispania_tarraconensis_dungeon",
@@ -931,7 +1157,17 @@
       "inspiration_site_ids": [
         "las_medulas",
         "sluice_of_consuls"
-      ]
+      ],
+      "architecture": "mine",
+      "local_detail": "Red grit fills the seams of a wooden washing trough.",
+      "regional_plan": {
+        "place_type": "mine",
+        "labels": {
+          "entry": "Sluice Gate",
+          "passage": "Water-cut Drift",
+          "boss": "Gold Washing Floor"
+        }
+      }
     },
     "india_trade_dungeon": {
       "id": "india_trade_dungeon",
@@ -973,7 +1209,17 @@
       "inspiration_site_ids": [
         "barygaza",
         "yaksha_pool"
-      ]
+      ],
+      "architecture": "grove",
+      "local_detail": "A carved Yaksha watches over a water bowl.",
+      "regional_plan": {
+        "place_type": "grove",
+        "labels": {
+          "entry": "Pool Steps",
+          "passage": "Root Causeway",
+          "boss": "Yaksha Pool"
+        }
+      }
     },
     "insularum_graeciae_dungeon": {
       "id": "insularum_graeciae_dungeon",
@@ -1016,7 +1262,17 @@
       "inspiration_site_ids": [
         "delos",
         "dolphin_islet"
-      ]
+      ],
+      "architecture": "cave",
+      "local_detail": "An Aegean shell is set into a lamp handle.",
+      "regional_plan": {
+        "place_type": "cave",
+        "labels": {
+          "entry": "Surf Arch",
+          "passage": "Tidal Shelf",
+          "boss": "Sea Hollow"
+        }
+      }
     },
     "italia_dungeon": {
       "id": "italia_dungeon",
@@ -1057,7 +1313,17 @@
       "inspiration_site_ids": [
         "misenum",
         "campanian_vineyard_lararium"
-      ]
+      ],
+      "architecture": "villa",
+      "local_detail": "Black volcanic grit peppers a painted plaster fragment.",
+      "regional_plan": {
+        "place_type": "house",
+        "labels": {
+          "entry": "Vestibule",
+          "passage": "Atrium Walk",
+          "boss": "Tablinum"
+        }
+      }
     },
     "iudaea_dungeon": {
       "id": "iudaea_dungeon",
@@ -1096,7 +1362,17 @@
       "inspiration_site_ids": [
         "caesarea_maritima",
         "wadi_deed_courtyard"
-      ]
+      ],
+      "architecture": "hideout",
+      "local_detail": "A folded deed rests in a dry clay jar.",
+      "regional_plan": {
+        "place_type": "hideout",
+        "labels": {
+          "entry": "Wadi Ledge",
+          "passage": "Dry Fissure",
+          "boss": "Deed Chamber"
+        }
+      }
     },
     "magna_graecia_dungeon": {
       "id": "magna_graecia_dungeon",
@@ -1138,7 +1414,17 @@
       "inspiration_site_ids": [
         "locri",
         "oath_rock_strand"
-      ]
+      ],
+      "architecture": "cave",
+      "local_detail": "A lead net weight bears the mark of a strait fisherman.",
+      "regional_plan": {
+        "place_type": "cave",
+        "labels": {
+          "entry": "Strait Arch",
+          "passage": "Net Passage",
+          "boss": "Salvage Hollow"
+        }
+      }
     },
     "mauretania_tingitana_dungeon": {
       "id": "mauretania_tingitana_dungeon",
@@ -1178,7 +1464,17 @@
       "inspiration_site_ids": [
         "volubilis",
         "atlantic_oil_press"
-      ]
+      ],
+      "architecture": "villa",
+      "local_detail": "An Atlantic shell lies embedded in a press weight.",
+      "regional_plan": {
+        "place_type": "villa",
+        "labels": {
+          "entry": "Press Gate",
+          "passage": "Oil Run",
+          "boss": "Overseer's Court"
+        }
+      }
     },
     "mesopotamia_rome_dungeon": {
       "id": "mesopotamia_rome_dungeon",
@@ -1218,7 +1514,17 @@
       "inspiration_site_ids": [
         "harran",
         "euphrates_clay_archive"
-      ]
+      ],
+      "architecture": "archive",
+      "local_detail": "A clay envelope retains the impression of a rolled seal.",
+      "regional_plan": {
+        "place_type": "archive",
+        "labels": {
+          "entry": "Scribe's Gate",
+          "passage": "Tablet Walk",
+          "boss": "Seal Chamber"
+        }
+      }
     },
     "numidia_dungeon": {
       "id": "numidia_dungeon",
@@ -1259,7 +1565,17 @@
       "inspiration_site_ids": [
         "theveste",
         "lion_well"
-      ]
+      ],
+      "architecture": "hideout",
+      "local_detail": "Lion tracks surround a water bowl in shallow relief.",
+      "regional_plan": {
+        "place_type": "hideout",
+        "labels": {
+          "entry": "Well Gate",
+          "passage": "Dry Channel",
+          "boss": "Lion Court"
+        }
+      }
     },
     "parthia_core_dungeon": {
       "id": "parthia_core_dungeon",
@@ -1300,7 +1616,17 @@
       "inspiration_site_ids": [
         "ctesiphon",
         "oath_brazier_court"
-      ]
+      ],
+      "architecture": "caravan",
+      "local_detail": "A brazier engraved with an oath scene stands cold.",
+      "regional_plan": {
+        "place_type": "caravan",
+        "labels": {
+          "entry": "Escort Gate",
+          "passage": "Pack Walk",
+          "boss": "Oath Court"
+        }
+      }
     },
     "sarmatia_dungeon": {
       "id": "sarmatia_dungeon",
@@ -1339,7 +1665,17 @@
       "inspiration_site_ids": [
         "borysthenes_routes",
         "seven_stag_mounds"
-      ]
+      ],
+      "architecture": "tomb",
+      "local_detail": "A horse harness plaque glitters in a fold of felt.",
+      "regional_plan": {
+        "place_type": "tomb",
+        "labels": {
+          "entry": "Mound Cut",
+          "passage": "Timber Passage",
+          "boss": "Horse Burial"
+        }
+      }
     },
     "serica_trade_dungeon": {
       "id": "serica_trade_dungeon",
@@ -1379,7 +1715,17 @@
       "inspiration_site_ids": [
         "han_western_routes",
         "lacquer_case_inn"
-      ]
+      ],
+      "architecture": "warehouse",
+      "local_detail": "A splinter of red lacquer clings to a silk tie.",
+      "regional_plan": {
+        "place_type": "warehouse",
+        "labels": {
+          "entry": "Bale Ramp",
+          "passage": "Silk Aisle",
+          "boss": "Lacquer Store"
+        }
+      }
     },
     "syria_dungeon": {
       "id": "syria_dungeon",
@@ -1420,7 +1766,791 @@
       "inspiration_site_ids": [
         "palmyra_bel",
         "caravan_seal_cistern"
-      ]
+      ],
+      "architecture": "cistern",
+      "local_detail": "A caravan tally counts water skins in groups of ten.",
+      "regional_plan": {
+        "place_type": "cistern",
+        "labels": {
+          "entry": "Caravan Steps",
+          "passage": "Plastered Conduit",
+          "boss": "Deep Settling Tank"
+        }
+      }
+    },
+    "house": {
+      "id": "house",
+      "title": "Household compound",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Household compound",
+      "room_labels": {
+        "entry": "Outer Door",
+        "passage": "Side Court",
+        "guard": "Servants' Quarters",
+        "cache": "Family Store",
+        "feature": "Hearth",
+        "boss": "Master's Hall"
+      },
+      "name_fragments": [
+        "Painted Hound",
+        "Twin Lamps",
+        "Ivory Latch"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "house",
+      "uncommon_room": "Painted Alcove",
+      "rare_room": "False Partition",
+      "legendary_room": "Hall of the Second Household",
+      "legendary_scene": "At each place a wax face looks toward the living. Only the chair at the head of the table is empty.",
+      "thresholds": [
+        "A door pivot has worn a deep cup in the sill.",
+        "A small handprint survives in the plaster beside the latch."
+      ],
+      "layout": "court"
+    },
+    "villa": {
+      "id": "villa",
+      "title": "Country estate",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Country estate",
+      "room_labels": {
+        "entry": "Estate Gate",
+        "passage": "Garden Walk",
+        "guard": "Overseer's Lodge",
+        "cache": "Oil Store",
+        "feature": "Press Floor",
+        "boss": "Audience Court"
+      },
+      "name_fragments": [
+        "Black Fig",
+        "Three Presses",
+        "Broken Yoke"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "villa",
+      "uncommon_room": "Fruit Drying Loft",
+      "rare_room": "Hidden Rent Office",
+      "legendary_room": "Court of the Bronze Harvest",
+      "legendary_scene": "Bronze fruit hangs from chains. A single pear swings low over a hollow in the paving.",
+      "thresholds": [
+        "A cart rut curves around a broken paving stone.",
+        "A pruning hook hangs beside the gate."
+      ],
+      "layout": "court"
+    },
+    "tavern": {
+      "id": "tavern",
+      "title": "Wine house",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Wine house",
+      "room_labels": {
+        "entry": "Street Door",
+        "passage": "Service Passage",
+        "guard": "Back Table",
+        "cache": "Jar Store",
+        "feature": "Dice Corner",
+        "boss": "Keeper's Loft"
+      },
+      "name_fragments": [
+        "Red Cup",
+        "Loaded Dice",
+        "Laughing Goat"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "tavern",
+      "uncommon_room": "Wine Mixing Bench",
+      "rare_room": "Rigged Dice Den",
+      "legendary_room": "Banquet of the Last Cup",
+      "legendary_scene": "A cup rolls uphill across the tilted boards. A dark stain reaches from the highest table to the door.",
+      "thresholds": [
+        "Wine has dried in a crescent around the foot of a jar.",
+        "A row of cup marks runs along the counter."
+      ],
+      "layout": "court"
+    },
+    "cellar": {
+      "id": "cellar",
+      "title": "Storage vaults",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Storage vaults",
+      "room_labels": {
+        "entry": "Cellar Steps",
+        "passage": "Barrel Run",
+        "guard": "Porters' Bay",
+        "cache": "Sealed Bin",
+        "feature": "Tasting Niche",
+        "boss": "Lower Vault"
+      },
+      "name_fragments": [
+        "Cracked Jar",
+        "Old Vintage",
+        "Pitch Seal"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "cellar",
+      "uncommon_room": "Pitching Bench",
+      "rare_room": "Counterfeit Seal Room",
+      "legendary_room": "Vault of the Hollow Jars",
+      "legendary_scene": "The jars ring like bells. One note carries on long after the others have faded.",
+      "thresholds": [
+        "The steps are sticky with old must.",
+        "Twin grooves mark where heavy jars were dragged downstairs."
+      ],
+      "layout": "gallery"
+    },
+    "temple": {
+      "id": "temple",
+      "title": "Temple precinct",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Temple precinct",
+      "room_labels": {
+        "entry": "Sacred Gate",
+        "passage": "Processional Way",
+        "guard": "Wardens' Court",
+        "cache": "Offering Store",
+        "feature": "Wash Basin",
+        "boss": "Inner Sanctuary"
+      },
+      "name_fragments": [
+        "Silent Oracle",
+        "Last Libation",
+        "Veiled Flame"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "temple",
+      "uncommon_room": "Incense Court",
+      "rare_room": "Veiled Oracle",
+      "legendary_room": "Sanctuary of the Returning Voice",
+      "legendary_scene": "A bronze throat repeats the last prayer in a stranger's voice. A line of fresh blood runs down its chin.",
+      "thresholds": [
+        "A wick smoulders in a shallow offering lamp.",
+        "Oil from a libation has pooled in the threshold grooves."
+      ],
+      "layout": "axis"
+    },
+    "tomb": {
+      "id": "tomb",
+      "title": "Burial complex",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Burial complex",
+      "room_labels": {
+        "entry": "Grave Door",
+        "passage": "Funeral Passage",
+        "guard": "Watch Chamber",
+        "cache": "Grave Store",
+        "feature": "Memorial Niche",
+        "boss": "Burial Hall"
+      },
+      "name_fragments": [
+        "Empty Bier",
+        "Seven Mourners",
+        "Gilded Mask"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "tomb",
+      "uncommon_room": "Anointing Bench",
+      "rare_room": "Decoy Burial",
+      "legendary_room": "Chamber of the Unburied King",
+      "legendary_scene": "A bier hangs above a dry pit. Beneath it, the rock lip narrows to the width of a sandal.",
+      "thresholds": [
+        "Dust has settled in the letters of a name.",
+        "A burial wreath crumbles in the draught."
+      ],
+      "layout": "gallery"
+    },
+    "mine": {
+      "id": "mine",
+      "title": "Mine workings",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Mine workings",
+      "room_labels": {
+        "entry": "Pit Mouth",
+        "passage": "Haulage Drift",
+        "guard": "Winch Station",
+        "cache": "Ore Bin",
+        "feature": "Drainage Cut",
+        "boss": "Deep Working"
+      },
+      "name_fragments": [
+        "Drowned Vein",
+        "Bent Pick",
+        "Blind Shaft"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "mine",
+      "uncommon_room": "Survey Niche",
+      "rare_room": "Abandoned Assay Floor",
+      "legendary_room": "Gallery of the Hanging Mountain",
+      "legendary_scene": "Cracked props carry a mountain of shattered rock. Fine dust pours down like hourglass sand.",
+      "thresholds": [
+        "The lower timbers shine where baskets brush them.",
+        "Water runs in a narrow cut beside the haulage track."
+      ],
+      "layout": "gallery"
+    },
+    "quarry": {
+      "id": "quarry",
+      "title": "Stone quarry",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Stone quarry",
+      "room_labels": {
+        "entry": "Cut Gate",
+        "passage": "Sledge Track",
+        "guard": "Rope Station",
+        "cache": "Tool Shed",
+        "feature": "Splitter's Yard",
+        "boss": "Master Cut"
+      },
+      "name_fragments": [
+        "Fallen Giant",
+        "Split Wedge",
+        "Uncut Column"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "quarry",
+      "uncommon_room": "Wedge Bench",
+      "rare_room": "Buried Stone Face",
+      "legendary_room": "Court of the Unfinished Giant",
+      "legendary_scene": "A colossal face lies half cut from the wall. Rough steps cross its teeth and end at a blackened tongue.",
+      "thresholds": [
+        "A line of wedge holes crosses a block of waste stone.",
+        "Stone chips lie in the folds of an abandoned sling."
+      ],
+      "layout": "gallery"
+    },
+    "fort": {
+      "id": "fort",
+      "title": "Garrison fort",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Garrison fort",
+      "room_labels": {
+        "entry": "Gatehouse",
+        "passage": "Rampart Walk",
+        "guard": "Barracks",
+        "cache": "Armoury",
+        "feature": "Drill Yard",
+        "boss": "Command Post"
+      },
+      "name_fragments": [
+        "Broken Standard",
+        "Red Rampart",
+        "Winter Guard"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "fort",
+      "uncommon_room": "Signal Platform",
+      "rare_room": "Sealed Postern",
+      "legendary_room": "Hall of Captured Standards",
+      "legendary_scene": "Captured standards hang point down. Each socket in the paving holds a broken spear.",
+      "thresholds": [
+        "A spear butt has worn a pit beside the gate.",
+        "Hobnails have scored the threshold."
+      ],
+      "layout": "court"
+    },
+    "tower": {
+      "id": "tower",
+      "title": "Watchtower",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Watchtower",
+      "room_labels": {
+        "entry": "Foot Gate",
+        "passage": "Stair Turn",
+        "guard": "Guard Landing",
+        "cache": "Supply Loft",
+        "feature": "Lamp Platform",
+        "boss": "Upper Watch"
+      },
+      "name_fragments": [
+        "Dying Beacon",
+        "Hawk Watch",
+        "Missing Step"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "tower",
+      "uncommon_room": "Wind Screen",
+      "rare_room": "Blind Stair",
+      "legendary_room": "Beacon of the Black Sun",
+      "legendary_scene": "Oil burns behind a pierced bronze disc. Rings of light climb the stonework as the disc turns.",
+      "thresholds": [
+        "Stair treads dip in the middle.",
+        "Soot from a watch lamp darkens the lintel."
+      ],
+      "layout": "stairs"
+    },
+    "palace": {
+      "id": "palace",
+      "title": "Royal residence",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Royal residence",
+      "room_labels": {
+        "entry": "Petition Gate",
+        "passage": "Audience Walk",
+        "guard": "Bodyguard Hall",
+        "cache": "Treasury",
+        "feature": "Petition Court",
+        "boss": "Throne Hall"
+      },
+      "name_fragments": [
+        "Ivory Throne",
+        "Nameless Heir",
+        "Purple Veil"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "palace",
+      "uncommon_room": "Robing Alcove",
+      "rare_room": "Private Tribunal",
+      "legendary_room": "Court of Two Thrones",
+      "legendary_scene": "Identical thrones face one another. Between them the floor is worn into a single deep rut.",
+      "thresholds": [
+        "A strip of dyed fringe is caught under the door.",
+        "A polished sill reflects the hem of a robe."
+      ],
+      "layout": "court"
+    },
+    "archive": {
+      "id": "archive",
+      "title": "Record house",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Record house",
+      "room_labels": {
+        "entry": "Clerk's Door",
+        "passage": "Shelf Walk",
+        "guard": "Seal Office",
+        "cache": "Document Store",
+        "feature": "Copy Desk",
+        "boss": "Keeper's Hall"
+      },
+      "name_fragments": [
+        "Erased Names",
+        "Bronze Stylus",
+        "Last Decree"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "archive",
+      "uncommon_room": "Witness Bench",
+      "rare_room": "Erased Register",
+      "legendary_room": "Archive of the Condemned",
+      "legendary_scene": "Names have been scraped from every record but one. A fresh wax seal covers the final line.",
+      "thresholds": [
+        "A broken seal lies under the clerk's bench.",
+        "A reed pen has split along the shaft."
+      ],
+      "layout": "axis"
+    },
+    "workshop": {
+      "id": "workshop",
+      "title": "Artisan compound",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Artisan compound",
+      "room_labels": {
+        "entry": "Yard Gate",
+        "passage": "Fuel Passage",
+        "guard": "Work Floor",
+        "cache": "Material Store",
+        "feature": "Cooling Basin",
+        "boss": "Master's Bench"
+      },
+      "name_fragments": [
+        "Lost Mould",
+        "Cold Furnace",
+        "Crooked Hammer"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "workshop",
+      "uncommon_room": "Pattern Loft",
+      "rare_room": "Lost Mould Room",
+      "legendary_room": "Foundry of the Bronze Serpent",
+      "legendary_scene": "A cast serpent winds around the anvil. Its scales still glow a dull red near the tail.",
+      "thresholds": [
+        "A fine dust of filings clings to the doorpost.",
+        "A cracked mould props the gate open."
+      ],
+      "layout": "court"
+    },
+    "cistern": {
+      "id": "cistern",
+      "title": "Waterworks",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Waterworks",
+      "room_labels": {
+        "entry": "Access Shaft",
+        "passage": "Supply Channel",
+        "guard": "Valve Station",
+        "cache": "Maintenance Store",
+        "feature": "Settling Pool",
+        "boss": "Head Reservoir"
+      },
+      "name_fragments": [
+        "Dry Spring",
+        "Black Water",
+        "Seventh Sluice"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "cistern",
+      "uncommon_room": "Overflow Lip",
+      "rare_room": "Blind Sluice",
+      "legendary_room": "Chamber of the Reversed River",
+      "legendary_scene": "Water appears to climb the wall by lamplight. The narrow spillway below it is polished smooth.",
+      "thresholds": [
+        "Mineral rings mark earlier water levels.",
+        "A rope has sawn a groove into the lip of the shaft."
+      ],
+      "layout": "gallery"
+    },
+    "bath": {
+      "id": "bath",
+      "title": "Bath complex",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Bath complex",
+      "room_labels": {
+        "entry": "Changing Court",
+        "passage": "Service Walk",
+        "guard": "Furnace Room",
+        "cache": "Linen Store",
+        "feature": "Cold Basin",
+        "boss": "Hot Hall"
+      },
+      "name_fragments": [
+        "White Mist",
+        "Dolphin Floor",
+        "Copper Boiler"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "bath",
+      "uncommon_room": "Oil Bench",
+      "rare_room": "Hidden Steam Duct",
+      "legendary_room": "Bath of the Boiling Mirror",
+      "legendary_scene": "A polished metal ceiling doubles every silhouette in the steam. The rim of the pool hisses.",
+      "thresholds": [
+        "A film of oil shines on the wet floor.",
+        "Steam beads along a row of pegs."
+      ],
+      "layout": "court"
+    },
+    "harbor": {
+      "id": "harbor",
+      "title": "Harbour works",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Harbour works",
+      "room_labels": {
+        "entry": "Landing Steps",
+        "passage": "Towpath",
+        "guard": "Dock Watch",
+        "cache": "Cargo Shed",
+        "feature": "Repair Slip",
+        "boss": "Customs Hall"
+      },
+      "name_fragments": [
+        "Shattered Keel",
+        "Braided Rope",
+        "Salt Wind"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "harbor",
+      "uncommon_room": "Net Loft",
+      "rare_room": "Smuggler's Cut",
+      "legendary_room": "Dock of the Dry Fleet",
+      "legendary_scene": "Stripped hulls balance on timber cradles. One keel has slipped a handspan from its supports.",
+      "thresholds": [
+        "Wet cordage smells of pitch.",
+        "A mooring ring rattles against the landing."
+      ],
+      "layout": "axis"
+    },
+    "caravan": {
+      "id": "caravan",
+      "title": "Caravan enclosure",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Caravan enclosure",
+      "room_labels": {
+        "entry": "Pack Gate",
+        "passage": "Tether Walk",
+        "guard": "Escort Lodge",
+        "cache": "Bale Store",
+        "feature": "Watering Court",
+        "boss": "Factor's Hall"
+      },
+      "name_fragments": [
+        "Empty Saddle",
+        "Three Weights",
+        "Night Bell"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "caravan",
+      "uncommon_room": "Weighing Bench",
+      "rare_room": "Secret Toll Office",
+      "legendary_room": "Court of the Thousand Bells",
+      "legendary_scene": "Bells hang from every crossbeam. One sounds, then another, all the way to the far wall.",
+      "thresholds": [
+        "A woven girth hangs from the gate.",
+        "Loose fodder collects in the hoofprints."
+      ],
+      "layout": "court"
+    },
+    "grove": {
+      "id": "grove",
+      "title": "Sacred grove",
+      "region_ids": [
+        "all"
+      ],
+      "setting": "Sacred grove",
+      "room_labels": {
+        "entry": "Boundary Stones",
+        "passage": "Root Path",
+        "guard": "Watch Clearing",
+        "cache": "Offering Shelter",
+        "feature": "Spring",
+        "boss": "Inner Glade"
+      },
+      "name_fragments": [
+        "White Hind",
+        "Iron Branch",
+        "Painted Stones"
+      ],
+      "creature_ids": [],
+      "npc_classes": [
+        "miles",
+        "augeo",
+        "sagittarius"
+      ],
+      "population": "human",
+      "evidence_note": "Fictional site. Regional material and occupants reflect the campaign setting.",
+      "source_refs": [
+        "NH 3–6, 33, 36. Vitruvius, De architectura IV–VI. Fictional functional plan."
+      ],
+      "inspiration_site_ids": [],
+      "place_type": "grove",
+      "uncommon_room": "Garland Tree",
+      "rare_room": "Hollow Trunk",
+      "legendary_room": "Glade of the Iron Bough",
+      "legendary_scene": "An iron branch has grown into living wood. Fresh sap beads on the points of its thorns.",
+      "thresholds": [
+        "A strand of wool binds two saplings together.",
+        "Old libations have stained the boundary stones."
+      ],
+      "layout": "axis"
     }
   }
 }

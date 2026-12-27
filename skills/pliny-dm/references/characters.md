@@ -1,5 +1,7 @@
 # Guided character creation and advancement
 
+For combat choices use `options` with e.g. `{"category":"spell","level":1,"class_id":"augeo","combat_only":true}`. This returns available direct encounter actions and reactions. Omit the filter for regional scene spells and utility magic. Offer a repeatable attack, a defensive choice and a class specialty alongside lore options. Respect the preview limits and let the player decide. A complete legal replacement via `correct_spells` can update an existing character in a quiet scene with their approval.
+
 For a complete player build with known IDs, go straight to the read-only preview below. Use the returned sheet to check every chosen detail. For missing IDs or advice use `options` and a small index such as `{"category":"item","compact":true}`. Match names privately and check availability. For mechanics, restrictions or advice request the selected entry with `{"category":"item","option_id":"pugio"}`. Never infer rules from an index. Keep class and level filters for spells.
 
 ## Read-only build request
@@ -13,6 +15,8 @@ Send this shape on stdin to `.venv/bin/python scripts/pliny_agent.py read --camp
 ```json
 {"method":"preview_character","args":[{"character_name":"Lucia","character_class":"miles","character_race":"romani","character_level":1,"ability_scores":{"method":"standard_array","base_scores":{"strength":15,"dexterity":13,"constitution":14,"intelligence":10,"wisdom":12,"charisma":8}},"kit_region":"italia","spells":[]}]}
 ```
+
+## Choosing a build
 
 Use the engine's **read-only player option guide** before presenting options. It draws lore from authored material and mechanics from the same actual class, progression, spell, equipment, language and region rules used in play. Read the `name`, `blurb` and `gameplay` as source material; **never paste the JSON or expose the `id`, flags, or other internal fields**. Resolve the chosen displayed name back to its exact ID privately. The guide is also available before any campaign is created, so the agent can discuss the setting without manufacturing a save.
 

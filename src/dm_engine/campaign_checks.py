@@ -65,7 +65,8 @@ def roll_check(d, rng, key, actor, ability, skill, save, adv, disadv, dc, contex
                 break
     if stream is None:
         stream=f"check:{key}:{actor.id}"
-    rolls=tuple(rng.roll_d20(stream) for _ in range(2 if adv!=disadv else 1))
+    draw_count=2 if adv!=disadv else 1
+    rolls=tuple(rng.roll_d20(stream) for _ in range(draw_count))
     from dm_engine.class_systems import check_bonus
     rolls,extra,used=check_bonus(d.gs,actor.id,skill,save,rolls)
     kept=apply_advantage(rolls,adv)
@@ -82,6 +83,11 @@ def roll_check(d, rng, key, actor, ability, skill, save, adv, disadv, dc, contex
     bonus=modifier(getattr(actor.ability_scores,ability))
     result=(resolve_saving_throw if save else resolve_ability_check)(
         rolls,bonus+item_bonus+extra,dc,proficient,actor.proficiency_bonus,adv)
+    from dm_engine.dice_locks import mark
+    mark(actor.id,count=draw_count,effective_faces=rolls,total=result.total,dc=dc,outcome=result.outcome,
+         advantage=("advantage" if adv else "disadvantage") if draw_count>1 else "normal",
+         modifiers=dict(ability=bonus,item=item_bonus,proficiency=actor.proficiency_bonus if proficient else 0,techniques=extra),
+         purpose=skill or ability)
     return dict(actor_id=actor.id,ability=ability,skill=skill,proficient=proficient,
                 proficiency_bonus=actor.proficiency_bonus if proficient else 0,ability_modifier=bonus,
                 modifier=result.modifier,item_bonus=item_bonus,rolls=list(rolls),kept=kept,total=result.total,dc=dc,
@@ -223,7 +229,13 @@ def history(campaign, character_id, query, *, cursor=None):
     scope = terms | {f"check-history-v2:{character_id}"}
     offset = _position(campaign, scope, cursor)
     matches = []
+    sealed = {
+        r["check_key"] for r in campaign.get("continuity", {}).get("rolls", {}).values()
+        if r["visibility"] == "host_until_reveal" or r["hide_dc"]
+    }
     for key, receipt in campaign["game_state"].get("check_receipts", {}).items():
+        if key in sealed:
+            continue
         request = receipt["request"]
         roll = next((r for r in receipt["rolls"] if r["actor_id"] == character_id), None)
         if roll is None:

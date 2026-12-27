@@ -11,13 +11,32 @@ FORWARDED = {
     "start_regional_encounter": EncounterDirector.start,
     "start_named_boss_encounter": EncounterDirector.boss,
     "start_dungeon_encounter": EncounterDirector.dungeon_encounter,
-    "discover_dungeon": DungeonDirector.discover,
     "generate_dungeon": DungeonDirector.generate,
     "create_regional_dungeon": DungeonDirector.generate,
     "rest_dungeon": DungeonDirector.rest,
 }
 # Intent terms are part of the public lookup contract and survive prose edits.
 INTENT_TERMS = {
+    "view_as": ("perspective","audience","belief","as of","spectator"),
+    "scene_brief": ("witness","cover story","secret","alias","who knows","cast"),
+    "changes_since": ("catch up","resume","delta","revision"),
+    "what_did_actor_know": ("belief history","knowledge","suspect"),
+    "claim_provenance": ("source","correction","supersedes","truth"),
+    "record_claim": ("secret","alias","disguise","promise","fact","cover","correction"),
+    "record_knowledge": ("witness","heard","told","must not learn","suspect","belief"),
+    "context_packet": ("continuity","compaction","handoff","renew","catch up","budget"),
+    "roll_history": ("dice","roll","regenerate","check","DC"),
+    "reveal_roll": ("dice","sealed","hidden","reveal"),
+    "delivery_history": ("publication","told","narration","dispute"),
+    "draft_narration": ("regenerate","candidate","committed"),
+    "deliver_narration": ("publish","delivery","digest"),
+    "review_narration": ("dispute","correction","acceptance"),
+    "pending_decisions": ("reaction","roll gate","vote","pending","level up"),
+    "open_decision": ("prompt","consent","reaction","clarification","vote","roll gate"),
+    "seal_decision": ("seal replies","all responses","lock intent"),
+    "resolve_decision": ("clarify","stale intent","unblock","resolve choice"),
+    "respond_decision": ("exact words","intent","seat"),
+    "open_threads": ("promise","hook","unresolved"),
     "use_draught": ("drink","potion","elixir","healing"),
     "recover_relic": ("resale","repurchase","buyback"),
     "status_card": ("muse","card","footer","status","hud"),
@@ -26,6 +45,7 @@ INTENT_TERMS = {
     "regional_workshop": ("equipment","shop","trade","stock","relic","craft","alchemy"),
     "craft_item": ("forge","brew","alchemy","recharge","artifex","workshop"),
     "encounter_tactic": ("disarm_relic","counter_marvel", "counterplay", "tactic", "morale", "surrender"),
+    "resolve_combat_action": ("attack", "strike", "shoot", "spell", "cantrip", "reaction", "combat magic", "relic", "volley"),
     "regional_magic": ("spellbook", "concentration", "spell slots"),
     "cast_regional_spell": ("cast", "spell", "ritual", "regional magic"),
     "use_regional_effect": ("sustain", "dispel", "spell", "regional magic"),
@@ -46,7 +66,29 @@ INTENT_TERMS = {
     "resolve_travel_encounter": ("journey", "random encounter", "travel encounter", "roadside"),
 }
 
+EXAMPLE_KWARGS = {
+    "local_inquiry": {"entity_id":"witness"},
+    "record_claim": {"source":"host ruling"},
+    "record_knowledge": {"acquired_via":"witnessed"},
+    "open_decision": {"eligible_actor_ids":["actor-1"]},
+    "respond_decision": {"actor_id":"actor-1"},
+}
+
 EXAMPLES = {
+    "search_tools":["attack"],
+    "describe_tool":["resolve_combat_action"],
+    "turn_guide":["Who knows the prince is disguised?"],
+    "record_claim":["alias","cover","The visitor sells oil."],
+    "record_knowledge":["guard","alias","believes_false"],
+    "open_decision":["gate","reaction","Raise the shield?"],
+    "respond_decision":["gate",1,"I raise it."],
+    "scene_brief": [["scribe","guide"]],
+    "context_packet": ["party","resume",4000],
+    "view_as": ["actor:PC_ID"],
+    "changes_since": [0,"party"],
+    "pending_decisions": ["host"],
+    "roll_history": ["PC_ID",""],
+    "delivery_history": ["party"],
     "check_history": ["PC_ID", "red jar"],
     "payment_history": ["PAYER_ID", "PAYEE_ID"],
     "record_narrative_beat": [{"beat_id": "clerk-visit", "description": "The visitor asked for news."}],
@@ -62,6 +104,20 @@ EXAMPLES = {
 }
 # Each entry names a precondition to check before submitting a request.
 POLICIES = {
+    "generate_dungeon": "Reuse existing keys. For new hostile interiors pass all player_ids and place_type from dungeon_types, then enter_dungeon. Omit type_id when using place_type.",
+    "resolve_check":"Use one check key per attempt. For a distinct repeat supply attempt_id and new_attempt_reason. For an explicit correction supply reroll_of and new_attempt_reason. Optional operation-level dice policy controls visibility and hide_dc.",
+    "record_claim":"Specify source, audience and sensitivity. Use supersedes for a correction. Use record_knowledge for actual witnesses.",
+    "record_knowledge":"Use one claim and actor per update. Supply acquired_via and optional cover_claim_id. A positive edge grants the actor access.",
+    "scene_brief":"Host only. Use only each actor's perceived account and respect constraints.",
+    "claim_provenance":"Host only. Includes hidden truth and sources.",
+    "context_packet":"Use an explicit audience and character budget. Increase the budget if mandatory context overflows.",
+    "roll_history":"Defaults to host. Use audience public for narration and pass a roll ID as query to recover a result.",
+    "open_decision":"Supply eligible_actor_ids or eligible_seat_ids. Default blocks all mechanics until resolved.",
+    "respond_decision":"Use the original decision base_revision and verbatim intent.",
+    "seal_decision":"Collect exactly one response from each eligible participant before sealing.",
+    "resolve_decision":"Resolve a sealed decision before its mechanics in one turn. For stale choices supply clarification alone, then ask again.",
+    "draft_narration":"Use a previous committed receipt ID. Check audience and exact text before delivery.",
+    "deliver_narration":"After actual delivery supply the saved candidate digest and channel.",
     "regional_evidence": "Read one region and year. Use claim_id for one passage. Only editorial review should set include_comparisons to true for later or undated sources.",
     "attune_item": "Quiet outside checkpoint. Use a fresh short rest to attune. Cursed bonds require removal.",
     "convert_coins": "Money changer outside combat and dungeons. Exact integral conversion only.",
@@ -119,7 +175,7 @@ POLICIES = {
     "claim_enemy_loot": "Defeated opponent, accessible remains and eligible recipient in the encounter.",
     "claim_dungeon_loot": "Accessible container and eligible recipient in the current dungeon.",
     "claim_container_loot": "Accessible outside container with stable claim ID.",
-    "resolve_combat_action": "Active encounter, current actor, legal action, target, distance and resources.",
+    "resolve_combat_action": "Current actor, legal action, target, distance and resources. For a volley pass additional_targets mapping up to two other enemy IDs to distances. For a declared reaction pass defense on the incoming hit attempt.",
     "advance_combat_turn": "Active encounter. Match current actor and round.",
     "start_dungeon_encounter": "Current dungeon room with an unresolved encounter.",
     "use_profile_option": "Spend a legendary, lair or untyped recharge option by zero-based index. DM adjudicates text effects.",
@@ -181,7 +237,7 @@ def describe(name, method, mode):
     if name in INTENT_TERMS:
         item["intent_terms"] = list(INTENT_TERMS[name])
     if name in EXAMPLES:
-        kwargs = {"entity_id": "witness"} if name == "local_inquiry" else {}
+        kwargs = EXAMPLE_KWARGS.get(name, {})
         sig.bind(*EXAMPLES[name], **kwargs)
         op = {"method": name, "args": EXAMPLES[name]}
         if kwargs:
@@ -193,7 +249,8 @@ def describe(name, method, mode):
 def discover(manager, reads, query="", *, mode=None):
     if not isinstance(query, str) or mode not in (None, "read", "turn"):
         raise ValueError("Use a string query and read or turn mode")
-    tokens = query.casefold().split()
+    from dm_engine.tool_delivery import terms
+    tokens = terms(query)
     entries = []
     for kind, methods in (("read", reads), ("turn", {k:getattr(manager,k) for k in manager._TURN_METHODS})):
         if mode and kind != mode:
@@ -201,8 +258,17 @@ def discover(manager, reads, query="", *, mode=None):
         for name, fn in sorted(methods.items()):
             row = describe(name, fn, kind)
             searchable = " ".join((name, row["requires"], *row.get("intent_terms", ()))).casefold()
-            if not tokens or any(t in searchable for t in tokens):
+            if not query.strip() or name==query.casefold() or tokens & terms(searchable):
                 entries.append(row)
+    if tokens:
+        # Exact IDs and complete intent phrases first. Keep partial matches
+        # available for discovery and preserve stable order within each rank.
+        def relevance(row):
+            terms=[s.casefold() for s in row.get("intent_terms",())]
+            name=row["method"]
+            return (name==query.casefold(),query.casefold() in terms,
+                    sum(t in name or any(t in s for s in terms) for t in tokens))
+        entries.sort(key=relevance,reverse=True)
     return {"operations": entries, "fallback": "If no typed action fits, stop and explain the limitation. Narrative notes never grant mechanical effects."}
 
 
@@ -219,8 +285,10 @@ def validate(manager, operations, *, expected_revision):
         raise ValueError("Provide 1–64 operations")
     result = []
     for op in operations:
-        if not isinstance(op, dict) or set(op) - {"method","args","kwargs"}:
+        if not isinstance(op, dict) or set(op) - {"method","args","kwargs","dice"}:
             raise ValueError("Invalid operation envelope")
+        from dm_engine.dice_locks import policy
+        policy(op.get("dice",{}))
         name = op.get("method")
         if not isinstance(name, str) or name not in manager._TURN_METHODS:
             raise ValueError(f"Unsupported turn operation: {name}")
@@ -292,6 +360,14 @@ def compact(manager, *, actor_id=None, encounter_key=None, since_revision=None, 
             temp_hp=a.temp_hp, ac=a.ac, form=a.profile.get("wild_shape"), actions=sorted(a.actions), spell_slots=a.spell_slots,
             conditions=sorted(a.conditions), is_dead=a.is_dead, is_stable=a.is_stable,
             death_saves=[a.death_save_successes,a.death_save_failures],captured_by=a.profile.get("captured_by"))
+        defenses = [k for k,v in a.actions.items() if v.get("resolution")=="reaction"]
+        if defenses:
+            out["actors"][aid]["reactions"] = sorted(defenses)
+            out["actors"][aid]["actions"] = sorted(set(a.actions)-set(defenses))
+            if encounter_key is not None:
+                ledger=(encounter.get("battlefield") or {}).get("reactions",encounter.get("regional_reactions",{}))
+                out["actors"][aid]["reaction_spent"]=ledger.get(aid)==state.current_round
+                out["actors"][aid]["aegis"]=encounter.get("aegis",{}).get(aid)==state.current_round
         if aid in sides:
             out["actors"][aid]["side"] = sides[aid]
             if aid in positions:
@@ -323,5 +399,8 @@ def compact(manager, *, actor_id=None, encounter_key=None, since_revision=None, 
                 and all(r["revision"] == i for i,r in enumerate(changes,since_revision+1))):
             out["changes"] = changes
     out["full_refresh"] = "changes" not in out
+    if campaign.get("continuity",{}).get("decisions"):
+        from dm_engine.continuity import Continuity
+        out["pending_decisions"]=[r["decision_id"] for r in Continuity(deepcopy(campaign)).pending_decisions("host")]
     out["details"] = ["actor","encounter","receipt","character_sheet"]
     return out

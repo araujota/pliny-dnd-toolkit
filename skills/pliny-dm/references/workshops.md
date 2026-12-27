@@ -1,5 +1,7 @@
 # Local kits, workshops and heirlooms
 
+A charged relic offers an attack under its item ID and an allied action under `aid_` followed by that ID. Inspect `actor` for range, recovery, purification or temporary HP. Choose one with `resolve_combat_action`. Both draw on the same attuned instance and cease at zero. Apply this to bosses as well as PCs. Check `rolls.relic` before describing the remaining charges. For pre-workshop treasures use only the automatic effects named in the guide. Check the actor for a bonded attack and its long-rest availability.
+
 ## Choosing or buying gear
 
 Use the character’s upbringing, trade, means and service history. Ask about an unresolved origin before treating a campaign starting place as home. Offer a compact local kit alongside meaningful alternatives. In a preview build use `kit_region` with a regional ID, or supply explicit `equipment`. An explicit empty list is a choice. Keep imported weapons available for a grounded backstory. Never assume imperial equipment from a class name.

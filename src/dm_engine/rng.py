@@ -7,6 +7,7 @@ Reproducibility guarantee: same master seed + same stream name -> same sequence.
 
 from __future__ import annotations
 
+from dm_engine.dice_locks import ObservedStream, group
 import hashlib
 import random
 import re
@@ -47,7 +48,7 @@ class RNGService:
         """Get or create the RNG stream for the given name."""
         if stream_name not in self._streams:
             seed = self._derive_seed(stream_name)
-            self._streams[stream_name] = random.Random(seed)
+            self._streams[stream_name] = ObservedStream(seed, stream_name)
         return self._streams[stream_name]
 
     def roll(self, stream_name: str, expression: str) -> DieRoll:
@@ -66,6 +67,7 @@ class RNGService:
 
         stream = self.get_stream(stream_name)
         rolls = tuple(stream.randint(1, die_sides) for _ in range(num_dice))
+        group(stream_name, expression, rolls, modifier)
         total = sum(rolls) + modifier
 
         return DieRoll(

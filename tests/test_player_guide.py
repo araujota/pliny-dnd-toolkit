@@ -24,7 +24,7 @@ def guide():
 
 def test_every_option_has_readable_unique_text_and_names(guide):
     counts={"region":32,"ancestry":54,"class":14,"subclass":42,"ability":6,"allocation":2,
-            "patron":43,"spell":145,"item":537,"magic_item":308,"language":25,
+            "patron":43,"spell":275,"item":537,"magic_item":308,"language":25,
             "skill":18,"background":8,"alignment":9,"humor":4,"affinity":5}
     assert set(CATEGORIES)==set(counts)
     for category,n in counts.items():
@@ -39,7 +39,7 @@ def test_every_option_has_readable_unique_text_and_names(guide):
                 assert ".json" not in value or category=="spell"  # historical source notes aren't paths
             assert len(row["blurb"].split())>=4 and len(row["gameplay"].split())>=5
         assert len({r["blurb"] for r in rows})==n
-    assert sum(counts.values())==1252
+    assert sum(counts.values())==1382
 
 
 def test_region_and_ancestry_lore_match_real_rosters(guide):
@@ -74,7 +74,10 @@ def test_spell_and_subclass_availability_exactly_matches_factory(guide):
                 assert r["automatic_combat"]==(r["id"] in typed)
                 if r["automatic_combat"]:
                     action=typed[r["id"]]
-                    assert action["damage_dice"] in r["gameplay"]
+                    if action["resolution"]=="reaction":
+                        assert "reaction" in r["gameplay"].lower() or "defense" in r["gameplay"]
+                    else:
+                        assert action["damage_dice"] in r["gameplay"]
                     assert str(action["range_ft"])+" feet" in r["gameplay"]
                 else:assert "adjudicated by the DM" in r["gameplay"]
             for s in guide.choices("subclass",class_id=cid,level=level)["options"]:

@@ -78,7 +78,9 @@ def read_handlers(manager):
     # Bind only reviewed read APIs. Never use getattr(manager, method).
     catalog = manager.get_world_catalog()
     rules = manager.get_rules_data()
+    from dm_engine.continuity import READS
     handlers = {
+        **{name:getattr(manager,name) for name in READS},
         "preview_character": manager.preview_character,
         "character_review": manager.character_review,
         "snapshot": manager.get_campaign_snapshot,
@@ -119,13 +121,16 @@ def read_handlers(manager):
         "receipt": manager.get_turn_receipt,
     }
     def player_options(category, *, region_id=None, class_id=None, subclass_id=None,
-                       level=1, option_id=None, ancestry_id=None):
+                       level=1, option_id=None, ancestry_id=None, combat_only=False):
         return player_guide(manager).choices(category, region_id=region_id, class_id=class_id,
-            subclass_id=subclass_id, level=level, option_id=option_id, ancestry_id=ancestry_id)
+            subclass_id=subclass_id, level=level, option_id=option_id, ancestry_id=ancestry_id, combat_only=combat_only)
 
     handlers["player_options"] = player_options
     handlers["compact"] = partial(compact, manager)
     handlers["validate_operations"] = partial(validate, manager)
+    from dm_engine.tool_delivery import search_tools, describe_tool, turn_guide
+    for fn in (search_tools, describe_tool, turn_guide):
+        handlers[fn.__name__] = partial(fn, manager, handlers)
     handlers["operations"] = partial(discover, manager, handlers)
     return handlers
 
@@ -135,9 +140,26 @@ def run(cli):
     if not (root / "campaigns/templates/campaign_template.json").is_file() or not (root / "data/world/regions.json").is_file():
         raise ValueError("Root must contain a Pliny toolkit checkout or isolated copy of its templates and data")
     request = request_object()
+    if cli.command == "procedures":
+        from dm_engine.procedures import procedures
+        if cli.campaign:
+            raise ValueError("Standalone procedures need no campaign")
+        if request.get("directory") is True:
+            from dm_engine.procedures import directory
+            require_keys(request,allowed=("directory","mode"))
+            return {"ok":True, "result":directory(request.get("mode"))}
+        require_keys(request,allowed=("query","section","mode","surface","budget"))
+        return {"ok":True,"result":procedures(**request)}
+    if cli.command == "reply":
+        from dm_engine.dm_reply import compose
+        manager=None
+        if cli.campaign:
+            manager=CampaignModeManager(root)
+            manager.enter_mode(cli.campaign, select=False)
+        return {"ok":True,"result":compose(manager,**request)}
     manager = CampaignModeManager(root)
     if cli.command == "options" and cli.campaign is None:
-        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id","compact"), required=("category",))
+        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id","compact","combat_only"), required=("category",))
         return {"ok": True, "result": player_guide(manager).choices(**request)}
     if cli.command in {"list", "create"}:
         if cli.campaign is not None:
@@ -163,13 +185,13 @@ def run(cli):
         require_keys(request, allowed=())
         return {"ok": True, **manager.get_campaign_status()}
     if cli.command == "context":
-        require_keys(request, allowed=("budget_tokens","query"))
+        require_keys(request, allowed=("budget_tokens","query","guide"))
         budget = request.get("budget_tokens", 4000)
         if type(budget) is not int or not 50 <= budget <= 50000:
             raise ValueError("budget_tokens must be an integer in 50..50000")
         result = manager.get_turn_context(budget_tokens=budget, query=request.get("query",""))
     elif cli.command == "options":
-        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id","compact"), required=("category",))
+        require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id","compact","combat_only"), required=("category",))
         result = player_guide(manager).choices(**request)
     elif cli.command == "read":
         result = do_read(manager, request)
@@ -180,14 +202,41 @@ def run(cli):
         raise ValueError("Unknown command")
     # The manager's bound snapshot is the same one used for the result. A new
     # process may advance state after this point; a stale next turn is rejected.
-    return {"ok": True, "campaign_id": manager.active_campaign_id,
-            "schema_version": manager.active_campaign["schema_version"],
-            "revision": manager.active_campaign["revision"], "result": result}
+    response = {"ok": True, "campaign_id": manager.active_campaign_id,
+                "schema_version": manager.active_campaign["schema_version"],
+                "revision": manager.active_campaign["revision"], "result": result}
+    if cli.command == "context":
+        from dm_engine.tool_delivery import cues
+        response["tools"] = {"search":"search_tools","detail":"describe_tool","plan":"turn_guide",
+                             "check_first":cues(manager.active_campaign)}
+        if "guide" in request:
+            guide = request["guide"]
+            if not isinstance(guide, dict):
+                raise ValueError("Supply guide as an object")
+            require_keys(guide, allowed=("audience", "cast_ids", "intent", "surface", "procedure_budget","section"))
+            response["guide"] = read_handlers(manager)["turn_guide"](
+                guide.get("intent", request.get("query","")),
+                audience=guide.get("audience","party"), cast_ids=guide.get("cast_ids"),
+                surface=guide.get("surface","chat"),procedure_budget=guide.get("procedure_budget"),
+                section=guide.get("section"))
+            if response["guide"]["revision"] != response["revision"]:
+                raise ValueError("Campaign changed during context assembly. Refresh.")
+        # Host routing only. Keep secret payloads and player replies out of the hint.
+        log = manager.active_campaign.get("continuity", {})
+        pending = sum(d["resolved_revision"] is None for d in log.get("decisions", {}).values())
+        if pending or log.get("claims") or log.get("candidates"):
+            response["continuity"] = {
+                "pending_count": pending,
+                "before_action": "pending_decisions" if pending else "view_as",
+                "before_dialogue": "scene_brief",
+                "on_resume": "context_packet",
+            }
+    return response
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("list", "create", "status", "context", "read", "turn", "options"))
+    parser.add_argument("command", choices=("reply", "procedures", "list", "create", "status", "context", "read", "turn", "options"))
     parser.add_argument("--campaign", help="Exact campaign ID, not its display name")
     parser.add_argument("--root", help="Optional explicit engine data/template root (use a disposable root for tests)")
     cli = parser.parse_args()

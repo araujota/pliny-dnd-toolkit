@@ -1,5 +1,19 @@
 # Regional magic and marvels
 
+## Encounter magic
+
+Use `compact` for learned actions, remaining slots and reactions. Read `actor` for the precise scaled dice, range and target count. A cantrip costs an action even at zero slots. A reaction is a choice for the defender. Ask before spending it unless already authorized. Supply its ID as `defense` on the incoming attack. A miss costs nothing. Scutum Aegis can also intercept Invisible Darts and lasts through this round. Check the shared reaction budget, including opportunity attacks.
+
+For multiple targets use one operation. The primary target and up to two other enemies must each be in range. For a burst, establish that all selected foes are within the printed radius of the primary. Without deployed positions the engine can only reject impossible differences in range. With positions, it checks actual separation and cover. Example with fictional IDs follows.
+
+```json
+{"method":"resolve_combat_action","args":["ford","cast-3","caster","wolf-a","herd_of_axis"],"kwargs":{"distance_ft":15,"additional_targets":{"wolf-b":20,"wolf-c":10}}}
+```
+
+Read the primary outcome and each entry in `rolls.additional_targets`. Manifestations are sustained attacks with no independent initiative. Their damage ticks automatically on target turn ends for up to three turns. A new concentration replaces the old one. Check `ongoing` after advancing or taking damage. Never roll or debit the same effect again.
+
+## Regional scene spells
+
 Read `regional_magic` with the PC ID. Compare known spells, slots, casting time, concentration, target, effect, counter and material before offering choices. Zero slots means unavailable. Cantrips have null slots. For a new choice check the class-filtered player guide. Use `regional_content` with kind `spell` or `creature` and evidence_year 79 for local sources. Keep game effects separate from the source claim.
 
 ## Casting

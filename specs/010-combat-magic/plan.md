@@ -1,0 +1,9 @@
+# Design and research
+At GitHub araujota/pliny-dnd-toolkit 6ebc48d the actor factory omits cantrips and reactions. Reuse EncounterDirector.action, ongoing concentration, workshop discharge, player_spell_policy and guide. Supply inspectable typed profiles in the canonical catalog. Additional targets use individually checked distances, saves, defenses and defeat handling. Keep summon damage on the existing concentration clock. Share the regional reaction ledger. Avoid live saves.
+Use the [2014 spellcasting rules](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spellcasting) for resource and concentration concepts. Pliny [II](https://www.attalus.org/pliny/hn2b.html), [VIII](https://www.attalus.org/pliny/hn8a.html), [XXXVII](https://www.attalus.org/translate/pliny_hn37a.html), [Iliad V](https://www.theoi.com/Daimon/Deimos.html) and [Ovid X](https://www.theoi.com/Text/OvidMetamorphoses10.html) supply weather, animals, stones, divine terror and music. Game effects are adaptations.
+
+## Comparison and boundaries
+
+The [baseline actor factory](https://github.com/araujota/pliny-dnd-toolkit/blob/6ebc48d/src/dm_engine/actor_factory.py#L202-L227) accepts only a narrow set of instantaneous spells and buffers. The [workshop](https://github.com/araujota/pliny-dnd-toolkit/blob/6ebc48d/src/dm_engine/workshops.py) already owns persistent charges. An aid action uses the original equipment key so an item cannot acquire a second pool during recovery or transfer.
+
+The [KibblesTasty homebrew catalog](https://www.kthomebrew.com/) served as a comparison for elemental variety, active conjurations and crafted equipment. The engine already runs timed damage and concentration. A manifestation therefore acts on its quarry's turn boundary, costs no new initiative entry and cannot create another independent caster. Defensive alternatives share the same turn and charge budget as the corresponding attack. No third-party spell text is imported.

@@ -1,0 +1,20 @@
+resolve_combat_action|Swing the axe at his head|My archer fires at the closest raider
+resolve_check|Can I bluff my way past the doorman?|Try to pick the lock silently
+scene_brief|Would the prefect recognise my false name?|Who's in on our secret at the docks?
+claim_provenance|Why did we think the ship was missing?|What is the source of this rumor?
+roll_history|Run me through the last dice result again|What was the DC on that roll?
+travel|Set off north on horseback|Head downriver by boat
+equip_item|Swap out my shield for a torch|Don the bronze cuirass
+character_sheet|Open my backpack|Check what weapons I'm carrying
+advance_combat_turn|I yield the rest of my turn|Let the next fighter act
+campaign_recall|What was the password we learned at the shrine?|Remind us about that forgotten promise
+pending_decisions|Has everyone submitted a choice yet?|Are we missing any replies?
+payment_history|How much did the trader charge us last time?|Did anyone already hand over the coins?
+regional_workshop|Can we see the smith's wares?|Where can we shop in this town?
+use_draught|Swallow my healing draught|Quaff the antidote
+class_options|What can I spend my ki on?|Remind me of my maneuvers
+open_threads|Which jobs have we left undone?|Do we still owe someone a favor?
+encounter|Give me the current initiative order|Who's up next in the fight?
+rest_party|Let's make camp for the night|Take an hour to catch our breath
+dungeon_room|Look around the chamber|Where do the passages lead?
+delivery_history|What did you actually say to us?|Which version of the message made it to the players?
