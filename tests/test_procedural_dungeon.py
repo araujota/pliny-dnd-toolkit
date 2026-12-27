@@ -438,3 +438,32 @@ def test_transactional_generation_and_chest_claim_rollback(mgr,monkeypatch):
     r=m.claim_dungeon_loot(key,box["id"],accessible=True,recipient_id=ids[0])
     assert r["loot"] and not r["already_claimed"]
     assert m.claim_dungeon_loot(key,box["id"],accessible=True,recipient_id=ids[0])["already_claimed"]
+
+
+def test_room_memory_across_visits_and_fresh_session(mgr, tmp_path):
+    m, ids = mgr
+    cid = m.active_campaign_id
+    d = m.generate_dungeon("well", size="small", player_ids=ids)
+    m.enter_dungeon("well")
+    marks = ["indigo knot", "chalk fish", "wax bead", "split reed"]
+    for i, mark in enumerate(marks):
+        m.note_dungeon(f"mark{i}", mark)
+    second = d["cells"]["1"]["links"][0]
+    m.move_dungeon("outward", second)
+    m.note_dungeon("warning", "ochre handprint")
+    m.move_dungeon("back", "1")
+    m.leave_dungeon()
+    fresh = CampaignModeManager(tmp_path)
+    fresh.enter_mode(cid, select=False)
+    assert "Active dungeon:" not in fresh.get_turn_context()
+    fresh.enter_dungeon("well")
+    cell = fresh.get_dungeon_room()["current_cell"]
+    assert cell["notes"] == marks and cell["visits"] == 3
+    context = fresh.get_turn_context()
+    assert all(mark in context for mark in marks[1:])
+    assert "indigo knot" not in context and "ochre handprint" not in context
+    saved = fresh.get_dungeon_map("well")
+    assert saved["cells"][second]["notes"] == ["ochre handprint"]
+    assert saved["move_receipts"]["back"]["from"] == second
+    fresh.move_dungeon("again", second)
+    assert "ochre handprint" in fresh.get_turn_context()
