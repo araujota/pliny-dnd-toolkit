@@ -2,11 +2,13 @@
 
 ### An already configured host
 
-Run `.venv/bin/python scripts/pliny_multiplayer.py status --campaign ID` first. If collecting, return the exact waiting message and stop. If sealed, check local_progress before resolving. For a committed step read `{"method":"receipt","args":["RECEIPT_KEY"]}` on stdin to `.venv/bin/python scripts/pliny_agent.py read --campaign ID`. Do not repeat committed operations. If only publication remains, go straight to publish. Stop on conflicts. See “Resume a sealed decision” below for interrupted delivery.
+Run `.venv/bin/python scripts/pliny_multiplayer.py status --campaign ID` first. If collecting, keep the waiting message verbatim above the safe final card and stop. If sealed, check local_progress before resolving. For a committed step read `{"method":"receipt","args":["RECEIPT_KEY"]}` on stdin to `.venv/bin/python scripts/pliny_agent.py read --campaign ID`. Do not repeat committed operations. If only publication remains, go straight to publish. Stop on conflicts. See “Resume a sealed decision” below for interrupted delivery.
 
 Use the same multiplayer command with `step` or `publish` replacing `status`. Supply one JSON body on stdin. Replace all placeholders, including the example revision, with verified values.
 
 - Step — `{"window_id":"WINDOW","step_key":"STABLE_KEY","expected_revision":17,"operations":[{"method":"METHOD","args":[]}]}`
+Compose public prompts and outcomes with the reply command first, including the text card. Use the private-sheet panel unless public details are approved. Preserve the complete text on retry.
+
 - Publish — `{"window_id":"WINDOW","outcome":"CONFIRMED PUBLIC NARRATION"}`
 
 For new effects, read focused campaign context once and follow the relevant gameplay procedure. Request a specific signature through `{"method":"operations","args":["METHOD"]}` only if needed. Keep large reads separate. A successful publish confirms relay acceptance only. Keep private details and raw receipts out of the outcome. Never claim a player has seen it.
@@ -23,7 +25,7 @@ Only when the campaign owner requests multiplayer, back up the real campaign and
 - `PLINY_REGISTER_KEY`: obtain the operator-issued registration capability privately for the **first** registration. It is not the join code, the bot token, the webhook secret, a Convex deploy key, or something the agent can generate. If missing, request secure provisioning from the operator, then stop before `enable`.
 - `PLINY_HOST_SECRET`: a locally generated cryptographically random secret (at least 32 characters; e.g. `secrets.token_urlsafe(48)` written directly to the configured secret store without displaying the value). Generate once for a new host, reuse it across restarts and backups, and require the **original** secret if resuming an enabled save. Never regenerate it to fix an authentication error.
 
-For a shell-equipped host, for example, set the nonsecret URL with `export PLINY_RELAY_URL=https://rightful-wildcat-756.convex.site` (PowerShell: `$env:PLINY_RELAY_URL = "https://rightful-wildcat-756.convex.site"`). Load the secrets using the user's approved private mechanism; a shell export in one tool call may not survive the next call. Check presence without printing values. No bot or Convex admin credential belongs on the host. See [the multiplayer runbook](docs/TELEGRAM_MULTIPLAYER.md) for the exact CLI requests.
+For a shell-equipped host, for example, set the nonsecret URL with `export PLINY_RELAY_URL=https://rightful-wildcat-756.convex.site` (PowerShell: `$env:PLINY_RELAY_URL = "https://rightful-wildcat-756.convex.site"`). Load the secrets using the user's approved private mechanism; a shell export in one tool call may not survive the next call. Check presence without printing values. No bot or Convex admin credential belongs on the host. See the multiplayer runbook at `docs/TELEGRAM_MULTIPLAYER.md` in the checkout for the exact CLI requests.
 
 For automatic wakeups on **Hermes**, use a dedicated restricted profile with the same trusted checkout, Python environment, skill, campaign save and above environment. Follow [Hermes API Server](https://hermesagent.com/docs/user-guide/features/api-server): enable `API_SERVER_ENABLED=true`, bind `API_SERVER_HOST=127.0.0.1` (default port `8642`, or a free port), and provision a distinct `API_SERVER_KEY` privately. Start that profile's gateway through the installed Hermes version's documented command/service. For the Pliny watcher, set `PLINY_HERMES_URL=http://127.0.0.1:8642` (adjust for the actual port or profile prefix), and `PLINY_HERMES_API_KEY` to that profile's `API_SERVER_KEY`. Confirm the API is up and supports `/v1/runs` using the documented authenticated capability discovery. Do not expose the API to Telegram or the public internet; do not repurpose an unrestricted personal-agent profile. With user approval, keep exactly one watcher under a persistent supervisor on the host machine after enablement:
 
@@ -59,6 +61,6 @@ Read host status first. Match local_progress.window_id to the relay window. On a
 
 ### Check the configured watcher once
 
-Use `.venv/bin/python scripts/pliny_multiplayer.py watch --once --campaign ID` for one authorized check on an already configured watcher. Do not start a persistent second watcher. Relay the waiting message verbatim. A dispatched job confirms acceptance only. Leave resolution to the dedicated DM. A recovered publication confirms the relay accepted the saved outcome. Do not narrate again or claim the player saw it. If the saved and remote decisions disagree, stop and preserve the original receipts for review.
+Use `.venv/bin/python scripts/pliny_multiplayer.py watch --once --campaign ID` for one authorized check on an already configured watcher. Do not start a persistent second watcher. Relay the waiting message verbatim above the safe final card. A dispatched job confirms acceptance only. Leave resolution to the dedicated DM. A recovered publication confirms the relay accepted the saved outcome. Do not narrate again or claim the player saw it. If the saved and remote decisions disagree, stop and preserve the original receipts for review.
 
 Hosts follow [continuity](continuity.md) for audience checks, pending decisions and delivery recovery.

@@ -1,0 +1,30 @@
+options|solo|Which starting cultures and languages fit an Egyptian sailor?
+preview|solo|Let the player review the completed character before saving.
+end|solo|Resolve ongoing damage as the wolf finishes its turn.
+effect|solo|Apply injury from falling masonry during a fight.
+shape|solo|Which swimming forms can this druid use at her level?
+pursuit|solo|Run a foot chase between two combatants.
+boss|solo|When can the boss use its lair powers?
+belief|solo|What does the guard know about the visitor’s real identity?
+decision|solo|Pause for a defender to decide whether to react.
+dungeon|solo|Check for a hidden dungeon at a newly discovered ruin.
+host|host|Resume a Telegram round after everyone submitted their moves.
+battle-magic|solo|Resolve a single attack spell against three enemies at different distances.
+ritual|solo|Compare travel spells by duration, ingredients and available slots.
+trigger|solo|What happens when an active enchantment meets its listed counter?
+merchant|solo|Verify a trader’s quoted price for Egyptian linen.
+comparison|solo|Offer the next ancestry choice in a Muse character thread.
+targets|solo|Present legal melee attacks for a Muse battle post.
+transfer|solo|Copy a hero to another campaign while keeping the original playable.
+levels|solo|Award experience for discovering a lost city.
+custody|solo|Retrieve a confiscated sword from a locked stash.
+money|solo|Check whether the party already paid this boatman.
+session|solo|Identify the right solo adventure before resuming play.
+class|solo|Have a bonded beast bite an adjacent foe.
+training|solo|Offer a veteran fighter an unchosen second fighting style.
+commit|solo|Recover an interrupted move without spending the same coins twice.
+journal|solo|Record a solo adventurer’s reflections on yesterday’s defeat.
+gear|solo|Choose a starting kit based on where the hero grew up.
+craft|solo|Find the materials needed for the next alchemy stage.
+check|solo|Settle an opposed strength contest outside battle.
+fauna|solo|Check historical evidence for lions in this province.

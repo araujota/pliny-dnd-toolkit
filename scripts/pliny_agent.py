@@ -140,6 +140,23 @@ def run(cli):
     if not (root / "campaigns/templates/campaign_template.json").is_file() or not (root / "data/world/regions.json").is_file():
         raise ValueError("Root must contain a Pliny toolkit checkout or isolated copy of its templates and data")
     request = request_object()
+    if cli.command == "procedures":
+        from dm_engine.procedures import procedures
+        if cli.campaign:
+            raise ValueError("Standalone procedures need no campaign")
+        if request.get("directory") is True:
+            from dm_engine.procedures import directory
+            require_keys(request,allowed=("directory","mode"))
+            return {"ok":True, "result":directory(request.get("mode"))}
+        require_keys(request,allowed=("query","section","mode","surface","budget"))
+        return {"ok":True,"result":procedures(**request)}
+    if cli.command == "reply":
+        from dm_engine.dm_reply import compose
+        manager=None
+        if cli.campaign:
+            manager=CampaignModeManager(root)
+            manager.enter_mode(cli.campaign, select=False)
+        return {"ok":True,"result":compose(manager,**request)}
     manager = CampaignModeManager(root)
     if cli.command == "options" and cli.campaign is None:
         require_keys(request, allowed=("category","region_id","class_id","subclass_id","level","option_id","ancestry_id","compact","combat_only"), required=("category",))
@@ -196,10 +213,12 @@ def run(cli):
             guide = request["guide"]
             if not isinstance(guide, dict):
                 raise ValueError("Supply guide as an object")
-            require_keys(guide, allowed=("audience", "cast_ids", "intent"))
+            require_keys(guide, allowed=("audience", "cast_ids", "intent", "surface", "procedure_budget","section"))
             response["guide"] = read_handlers(manager)["turn_guide"](
                 guide.get("intent", request.get("query","")),
-                audience=guide.get("audience","party"), cast_ids=guide.get("cast_ids"))
+                audience=guide.get("audience","party"), cast_ids=guide.get("cast_ids"),
+                surface=guide.get("surface","chat"),procedure_budget=guide.get("procedure_budget"),
+                section=guide.get("section"))
             if response["guide"]["revision"] != response["revision"]:
                 raise ValueError("Campaign changed during context assembly. Refresh.")
         # Host routing only. Keep secret payloads and player replies out of the hint.
@@ -217,7 +236,7 @@ def run(cli):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("list", "create", "status", "context", "read", "turn", "options"))
+    parser.add_argument("command", choices=("reply", "procedures", "list", "create", "status", "context", "read", "turn", "options"))
     parser.add_argument("--campaign", help="Exact campaign ID, not its display name")
     parser.add_argument("--root", help="Optional explicit engine data/template root (use a disposable root for tests)")
     cli = parser.parse_args()

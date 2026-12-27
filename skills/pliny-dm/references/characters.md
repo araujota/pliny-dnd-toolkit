@@ -16,6 +16,8 @@ Send this shape on stdin to `.venv/bin/python scripts/pliny_agent.py read --camp
 {"method":"preview_character","args":[{"character_name":"Lucia","character_class":"miles","character_race":"romani","character_level":1,"ability_scores":{"method":"standard_array","base_scores":{"strength":15,"dexterity":13,"constitution":14,"intelligence":10,"wisdom":12,"charisma":8}},"kit_region":"italia","spells":[]}]}
 ```
 
+## Choosing a build
+
 Use the engine's **read-only player option guide** before presenting options. It draws lore from authored material and mechanics from the same actual class, progression, spell, equipment, language and region rules used in play. Read the `name`, `blurb` and `gameplay` as source material; **never paste the JSON or expose the `id`, flags, or other internal fields**. Resolve the chosen displayed name back to its exact ID privately. The guide is also available before any campaign is created, so the agent can discuss the setting without manufacturing a save.
 
 ```sh

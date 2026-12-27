@@ -11,4 +11,4 @@ Read only the needed procedure from the [DM index](.agents/skills/pliny-dm/SKILL
 
 - **Maintainer feedback:** follow the skill's agent-only reporting workflow and [agent feedback guide](docs/AGENT_FEEDBACK.md). Send authorized, sanitized reproducible bugs, missing functionality and usability feedback as freeform text via `scripts/pliny_feedback.py`. No raw campaign data, credentials, or automatic telemetry; this is separate from gameplay and multiplayer.
 
-For Muse play by post, follow [the Muse procedure](.agents/skills/pliny-dm/references/muse.md) and end every player-facing Muse message with an audience-appropriate Character Status Card.
+During play, follow [the card and Muse procedure](.agents/skills/pliny-dm/references/muse.md) and end every player-facing DM response on every surface with a rendered, audience-appropriate Character Status Card. Keep the question above it and all technical work private.

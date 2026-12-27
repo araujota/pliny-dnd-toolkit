@@ -381,6 +381,8 @@ def test_restarted_connectors_over_two_seat_loopback(setup):
             relay.data["seats"].append(dict(id="guest", state="pending", name="Visitor"))
             invoke("admit", seat_id="guest", character_id=guest["character_id"])
             opening = invoke("open", window_id="gate", prompt="Open the gate?")
+            fallback = "\n\nCharacter Status · Private sheet\nDetails visible only to the player"
+            assert relay.data["window"]["prompt"] == "Open the gate?" + fallback
             rev = opening["revision"]
             decision = dict(window_id="gate", step_key="latch", expected_revision=rev,
                             operations=[dict(method="set_world_flag", args=["gate_open", True])])
@@ -416,7 +418,7 @@ def test_restarted_connectors_over_two_seat_loopback(setup):
             invoke("step", success=False, **changed)
             assert invoke("step", **decision)["result"]["already_applied"]
             invoke("publish", window_id="gate", outcome="The gate opens.")
-            assert invoke("status")["result"]["window"]["outcome"] == "The gate opens."
+            assert invoke("status")["result"]["window"]["outcome"] == "The gate opens." + fallback
             assert invoke("watch")["result"] == {"waiting": ""}
             assert len(runs) == 2
             snapshot = invoke("read", solo=True, method="snapshot")["result"]

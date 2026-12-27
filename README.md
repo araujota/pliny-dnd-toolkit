@@ -36,6 +36,8 @@ Run `uv run python -m pytest` in a separate test checkout. Some tests create loc
 
 ## Agent-facing state protocol
 
+Every DM response ends with a rendered Character Status Card, including questions, setup and waiting. See the [phone preview](docs/examples/pliny-dm/phone.png), [desktop preview](docs/examples/pliny-dm/desktop.png) and [section lookup and reply guide](docs/AGENT_SKILLS.md#procedure-directory-and-final-replies).
+
 During play, use the [continuity guide](.agents/skills/pliny-dm/references/continuity.md) to track who knows a secret, recover a committed roll and resume a pending decision. The [operation catalog](docs/AGENT_OPERATIONS.md) includes examples for the shell bridge.
 
 **Install/play with an agent:** the repository includes the portable [Pliny DM skill](.agents/skills/pliny-dm/SKILL.md), native Claude Code and OpenClaw mirrors, and a JSON shell bridge for Hermes, Codex, Gemini CLI, Copilot, and compatible agents. See [agent setup and invocation](docs/AGENT_SKILLS.md). The skill codifies the blocking write-and-receipt rule; no agent installation or global permission changes are performed automatically.

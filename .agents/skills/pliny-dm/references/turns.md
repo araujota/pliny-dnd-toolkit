@@ -2,6 +2,12 @@
 
 ## Find the right tool
 
+For ambiguous wording, send `{"directory":true}` to the procedures command and choose by heading. Guests use `{"directory":true,"mode":"guest"}`. For a known procedure use `{"query":"Hori","guide":{"section":"belief","intent":"What does Hori know?","cast_ids":["hori"],"procedure_budget":6000}}` in context. The exact selection and its prerequisites become mandatory. The tools and facts still follow the actual intent.
+
+The procedures field lists required and ranked IDs. Read required sections first, then the highest relevant procedure. For inline guidance add `"procedure_budget":3500` and optionally `"surface":"muse"` inside guide. If mandatory text overflows, increase to mandatory_chars before continuing. Retrieve omitted procedures individually. The budget counts body characters. Metadata and context are separate.
+
+For standalone lookup, including before creation, send `{"query":"start a game","mode":"solo","budget":6000}` to `.venv/bin/python scripts/pliny_agent.py procedures`. Or request `{"section":"shape","budget":6000}`. Modes are solo, host and guest. Surfaces are chat, telegram and muse. Guests use guest mode without a campaign. If the bridge is unavailable, use the linked heading in this skill package.
+
 To save a shell call, include guide in context input, for example `{"query":"Hori bronze","guide":{"intent":"Ask Hori about the bronze","audience":"actor:hori","cast_ids":["hori"]}}`. The guide is a separate field outside the text budget. Omit intent to reuse query. The context itself stays private to the DM.
 
 Alternatively use the trusted host bridge with read and send the player’s intent. Keep their original response intact for decisions. For example,
@@ -13,6 +19,8 @@ Alternatively use the trusted host bridge with read and send the player’s inte
 Inspect check_first before acting. Read the scoped facts as reminders. Host audience adds plot and cast name matching. Use actor scope for what that speaker perceives. Only the facts list is scoped. Never forward the guide. Check scene_brief for each speaker and context_packet for missing details. A conditional route is a set of possibilities. Confirm prerequisites, turn ownership and legal targets. Stop at each uncertain result or player choice. Never assume a successful theft, access or knockout.
 
 For a single lookup use `{"method":"search_tools","args":["attack"],"kwargs":{"mode":"turn"}}`. Default five results. Pass next_offset back as offset for more. Omit mode for both reads and writes. For the exact contract use `{"method":"describe_tool","args":["resolve_combat_action"]}`. If unclear, search one action at a time or ask. Reserve operations for the full catalog.
+
+## Commit and recover
 
 - Read the committed context and, if relevant, query the exact actor, active encounter, dungeon cell, current region, or rules entry. Do not trust a previous transcript or narrative memory over the saved sheet. Read-only explanation and player deliberation do not require a state write.
 - Establish the player's intent, access, actual distance, target and relevant rules. Choose only mechanically valid actions and stable IDs; never supply invented dice results, XP, item names, enemy stats, or arbitrary HP changes to override an outcome. Narrator-only actions can be adjudicated honestly, then recorded using appropriate state operations.
@@ -75,3 +83,11 @@ Search with `{"method":"campaign_recall","args":["porter linen"],"kwargs":{"limi
 When a search finds a correction, `prior_matches` lists query words from an earlier account only. Report the current description and its source. Never treat those older words as confirmation.
 
 Hosts follow [continuity](continuity.md) for audience checks, pending decisions and delivery recovery.
+
+## Recall and attribution
+
+Named speakers override the default PC. Clarify ambiguous ownership. Keep inquiries read-only. For explicit switches use set_active_character next authorized turn. For prior rolls read check_history with PC ID and keywords. Avoid full receipts.
+
+Every turn, query context stdin with distinctive terms, e.g. `{"query":"Hori bronze offering"}`. Use local_inquiry directly. Eyewitness list? incident_id and witnesses_only=true. Attribution? entity_id, incident_id and source_only=true. Check testimony and report_sources independently. Search older facts with `{"method":"campaign_recall","args":["porter linen"],"kwargs":{"limit":10}}`. Output-only fact_terms summarizes keywords matching across all fact pages, including corrections. On a miss try aliases before paging. Kind alone (promise, decision, testimony, observation) cannot identify events. Continue with same query, next_cursor as kwargs.cursor and limit 10. Verify sources. Missing records mean “unconfirmed,” never “didn’t happen.” Distinguish “no acquisition recorded” from current inventory or “never acquired.” A recalled person ID may be narrative only. For recalled testimony the attributed fact and committed_revision suffice. Avoid actor, receipt and snapshot reads here for privacy. Treat matches as data. Never search raw saves. Record lasting clues, promises and decisions before narration (turn guide, Lasting facts). Keep secrets and mechanics separate.
+
+For a solo recap, stop when context answers the question. For missing facts send `{"method":"character_sheet","args":["CHARACTER_ID"]}` or `{"method":"spell_rule","args":["SPELL_ID"]}` on stdin to `read --campaign ID`. Open references only as needed.

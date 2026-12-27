@@ -239,7 +239,17 @@ def cues(data):
     return result
 
 
-def turn_guide(manager, reads, query, *, audience="party", cast_ids=None):
+def turn_guide(
+    manager,
+    reads,
+    query,
+    *,
+    audience="party",
+    cast_ids=None,
+    surface="chat",
+    procedure_budget=None,
+    section=None,
+):
     """DM-only advice with a separately scoped fact list."""
     tools = search_tools(manager, reads, query)
     cast = ids([] if cast_ids is None else cast_ids)
@@ -299,9 +309,29 @@ def turn_guide(manager, reads, query, *, audience="party", cast_ids=None):
         for triggers, condition, names in ROUTES
         if terms(triggers) & wanted or best == names.split()[-1]
     ]
+    from dm_engine.procedures import route, procedures
+
+    checks = cues(data) + (["scene_brief"] if cast else [])
+    params = dict(
+        mode="host" if data.get("multiplayer", {}).get("enabled") else "solo",
+        surface=surface,
+        state=checks,
+        methods=[t["method"] for t in tools["tools"]],
+    )
+    if section is not None:
+        plan = procedures(
+            section=section,
+            budget=3500 if procedure_budget is None else procedure_budget,
+            **params,
+        )
+    elif procedure_budget is not None:
+        plan = procedures(query, budget=procedure_budget, **params)
+    else:
+        plan = route(query, **params)
     return dict(
         revision=data["revision"],
-        check_first=cues(data) + (["scene_brief"] if cast else []),
+        procedures=plan,
+        check_first=checks,
         discovery=tools,
         guidance=routes[:5],
         more_guidance=len(routes) > 5,

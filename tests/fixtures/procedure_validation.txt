@@ -1,0 +1,24 @@
+preview|solo|Show the player their build before saving it
+end|solo|Pass without moving or attacking
+shape|solo|Which swimming forms can the druid take?
+survival|solo|Can I give first aid to a fallen ally?
+pursuit|solo|Chase a fleeing enemy during combat
+boss|solo|When can the boss use a lair action?
+belief|solo|What does this guard know about the visitor?
+resume|host|Recover a sealed multiplayer turn after a restart
+battle-magic|solo|Check spell range and target count in a fight
+ritual|solo|Which local spells can she cast outside combat?
+trigger|solo|Trigger a spell effect from an earlier cast
+marvel|solo|What clue warns the party before a marvel attacks?
+muse|solo|What goes on a group status card without permission?
+transfer|solo|Bring my old character into a new campaign
+custody|solo|Who is holding the loot from last session?
+money|solo|Did we already pay the ferryman?
+facts|solo|Record a promise for the next session
+recall|solo|Which character made that inquiry?
+craft|solo|Check missing materials and crafting time
+relic|solo|Can the party recover the defeated boss’s relic?
+check|solo|Look up the earlier saving throw
+fauna|solo|Which animals are attested in this region?
+people|solo|Reuse an NPC the party met before
+travel|solo|How many hours remain before the travel deadline?

@@ -98,7 +98,7 @@ Copy the entire skill directory, including `references/`. The entry contains the
 
 The main entry retains role selection, authority, secrecy and receipt checks. The checker rejects absent, divergent or unlisted procedure files. Review stale files before removing them.
 
-For Muse play by post, follow [the Muse procedure](../.agents/skills/pliny-dm/references/muse.md) and end every player-facing Muse message with an audience-appropriate Character Status Card.
+During play, follow [the card and Muse procedure](../.agents/skills/pliny-dm/references/muse.md) and end every player-facing DM response on every surface with a rendered, audience-appropriate Character Status Card. Keep the question above it and all technical work private.
 
 For play by post, see [Muse setup and the status card preview](MUSE.md).
 
@@ -111,3 +111,31 @@ For quick discovery use `read` with `{"method":"search_tools","args":["attack"],
 Search uses normalized words, reviewed phrases and inverse document frequency. Method names and exact phrases take precedence. A matching leading verb and informational question influence close scores. Partial strings are unreliable. Rephrase one action at a time if results are poor. The ordering does not authorize a write.
 
 The guide checks pending decisions, combat, journey interruptions, active dungeons and advancement. It returns up to five conditional routes and up to five matching accounts within 900 characters of statement text. Omitted counts refer to matching accounts. Match terms come from the intent, current region, supplied cast IDs and, for host scope, cast names and active hook titles. Use a specific actor's audience for beliefs and cover stories. A party view cannot stand in for that check. Only the facts list uses audience filtering. Keep the whole response private. The skill's continuity protocol still applies.
+
+## Procedure directory and final replies
+
+The [entry](../.agents/skills/pliny-dm/SKILL.md) is always in force. Use the directory to pick a procedure by meaning. The shell reads the trusted checkout’s canonical references or the available native package. Copy the entire package for Markdown-only play. No global installation is needed.
+
+```sh
+.venv/bin/python scripts/pliny_agent.py procedures <<'JSON'
+{"directory":true}
+JSON
+.venv/bin/python scripts/pliny_agent.py procedures <<'JSON'
+{"section":"belief","budget":6000}
+JSON
+.venv/bin/python scripts/pliny_agent.py context --campaign "$CAMPAIGN_ID" <<'JSON'
+{"query":"Hori seal","guide":{"intent":"Does Hori know the visitor?","cast_ids":["hori"],"section":"belief","procedure_budget":6000}}
+JSON
+```
+
+For standalone ranked search replace section with query. Mode defaults to solo. A guest selects guest without a campaign. Host mode adds the hosted authority procedure. Surface muse adds display rules. A live guide derives host status from the bound save. It returns compact section IDs unless given a section or procedure_budget. An exact section, its prerequisites, voice, footer and applicable state checks are mandatory. If overflow is true no partial text is returned. Increase the body-character budget to mandatory_chars or read the linked procedures manually. The default is 3,500 and the maximum is 48,000. The IDs, metadata, tool matches and campaign context are outside that budget.
+
+Compose the final post only after verifying the relevant result and addressee. `reply` returns the composed text or HTML in result. Never show the technical envelope. It performs no write or send. A draft example follows.
+
+```sh
+.venv/bin/python scripts/pliny_agent.py reply <<'JSON'
+{"body":"What do your neighbors call you?","audience":"draft","draft":"Home · Alexandria"}
+JSON
+```
+
+For owner or party, supply a verified campaign ID, character_ids and revision. Owner accepts one PC. Party accepts up to six approved PCs. Choose html only on a surface that renders it. Otherwise use text. Unknown consent uses private. Unavailable data uses waiting. The composer screens common technical traces and, when bound, checks literal restricted statements. A host must still review implied facts, paraphrases, truthful outcomes, consent and identity. See the [synthetic private post](examples/pliny-dm/post.html) and [editorial evaluation](../specs/013-dm-procedures/table-trials.md).

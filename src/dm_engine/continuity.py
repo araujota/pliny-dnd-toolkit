@@ -687,6 +687,26 @@ class Continuity:
             if "*" in d["blocks"] or method in d["blocks"]:
                 raise StateConflict("Resolve the blocking decision first")
 
+    def check_disclosure(self, narration, group):
+        # Only compare literal account text. Human review remains necessary
+        # for paraphrases, implication, and ground truth.
+        mentioned = {
+            r["statement"].casefold()
+            for r in self.claims.values()
+            if r["statement"].casefold() in narration.casefold()
+        }
+        if mentioned:
+            for recipient in group:
+                if recipient == "host":
+                    continue
+                view = self.view_as(recipient)
+                allowed = {
+                    r["statement"].casefold() for r in view["claims"] + view["beliefs"]
+                }
+                require(
+                    mentioned <= allowed, "Narration contains a restricted statement"
+                )
+
     def draft_narration(
         self,
         candidate_id,
@@ -710,24 +730,7 @@ class Continuity:
                 "Require a delivery to the same audience",
             )
         text(narration, 16000)
-        # Only compare literal account text. Human review remains necessary
-        # for paraphrases, implication, and ground truth.
-        mentioned = {
-            r["statement"].casefold()
-            for r in self.claims.values()
-            if r["statement"].casefold() in narration.casefold()
-        }
-        if mentioned:
-            for recipient in group:
-                if recipient == "host":
-                    continue
-                view = self.view_as(recipient)
-                allowed = {
-                    r["statement"].casefold() for r in view["claims"] + view["beliefs"]
-                }
-                require(
-                    mentioned <= allowed, "Narration contains a restricted statement"
-                )
+        self.check_disclosure(narration, group)
         row = dict(
             candidate_id=candidate_id,
             roll_ids=list(receipt.get("roll_ids", [])),

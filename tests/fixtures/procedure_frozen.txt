@@ -1,0 +1,24 @@
+build|solo|compare two builds without saving
+preview|solo|confirm final stats before creation
+shape|solo|druid turns into a wolf
+survival|solo|death save at zero hp
+pursuit|solo|chase fleeing archer in combat
+boss|solo|lair action initiative
+belief|solo|which alias does the guard know
+dungeon|solo|search an unexplored tomb chamber
+resume|host|resume after all votes locked
+battle-magic|solo|spell targets behind cover
+ritual|solo|cast outside combat in a village
+trigger|solo|release a readied spell
+merchant|solo|verify trader says silk is local
+transfer|solo|bring my old fighter into new game
+custody|solo|who can take the shared loot
+money|solo|pay a debt with coins
+training|solo|learn a new class technique
+commit|solo|turn timed out after submit
+recall|solo|who told us about the ambush
+craft|solo|craft a bronze dagger
+relic|solo|retrieve thrown heirloom after battle
+fauna|solo|are lions found near this town
+witness|solo|compare carved names with witness account
+travel|solo|reach the harbor before sunset

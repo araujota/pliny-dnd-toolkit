@@ -424,7 +424,7 @@ Search terms include journey, route, duration, travel encounter.
 
 ## read · turn_guide
 
-`turn_guide(query, *, audience='party', cast_ids=None)`
+`turn_guide(query, *, audience='party', cast_ids=None, surface='chat', procedure_budget=None, section=None)`
 
 Selected campaign and valid referenced IDs.
 
