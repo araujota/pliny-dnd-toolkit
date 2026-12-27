@@ -30,6 +30,8 @@ def boundary(state, rng, previous=None, old_round=None):
             for name in list(p["spent"]):
                 if p["rules"]["recharge_abilities"][name] == "5-6":
                     roll = rng.get_stream(f"recharge:{state.id}:{owner}:{state.current_round}:{name}").randint(1, 6)
+                    from dm_engine.dice_locks import mark
+                    mark(owner,total=roll,modifiers={},dc=5,outcome="success" if roll>=5 else "failure",purpose="recharge")
                     p["rolls"][name] = dict(round=state.current_round, roll=roll)
                     if roll >= 5:
                         p["spent"].remove(name)

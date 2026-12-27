@@ -186,7 +186,8 @@ def test_discover_validate_and_compact_external(agent):
     before = read("snapshot")
     rows = read("operations","witness temple")["operations"]
     assert {row["method"] for row in rows} == {"record_npc","record_location","establish_office",
-                                             "record_incident","report_incident","local_inquiry"}
+                                             "record_incident","report_incident","local_inquiry",
+                                             "scene_brief","record_claim","record_knowledge"}
     rows=[row for row in rows if row["method"] in {"record_npc","record_location"}]
     ops = [row["example"]["operations"][0] for row in rows]
     assert all([p["name"] for p in row["parameters"]][-1]=="data" for row in rows)
@@ -292,7 +293,7 @@ def test_stable_intent_terms_survive_policy_edits(monkeypatch, tmp_path):
         return {r["method"] for r in discover(query, mode=mode)["operations"]}
 
     assert matches("witness temple") == {"record_npc", "record_location", "establish_office",
-                                         "record_incident", "report_incident", "local_inquiry"}
+                                         "record_incident", "report_incident", "local_inquiry", "scene_brief", "record_knowledge"}
     assert "campaign_recall" in matches("forgotten clue", "read")
     assert "record_narrative_beat" in matches("promise", "turn")
     assert "campaign_recall" not in matches("testimony", "turn")

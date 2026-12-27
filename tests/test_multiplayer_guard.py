@@ -220,7 +220,12 @@ def test_two_seats_watcher_retries_and_publication_recovery(setup,monkeypatch):
     monkeypatch.setattr(relay,"call",transport)
     assert adapter.watch(Host(m,relay),once=True)=={"recovered_publication":"gate"}
     assert relay.data["window"]["outcome"]=="The door opens."
-    assert host.snapshot()==committed
+    acknowledged=host.snapshot()
+    assert acknowledged["revision"]==committed["revision"]+1
+    assert acknowledged["multiplayer"]==committed["multiplayer"]
+    assert acknowledged["turn_receipts"]==committed["turn_receipts"]
+    assert not committed["continuity"]["candidates"]["relay:gate"]["delivered_at"]
+    assert m.delivery_history("party")[0]["narration"]=="The door opens."
     assert committed["game_state"]["world_flags"]=={"door":True}
 
 
@@ -415,7 +420,8 @@ def test_restarted_connectors_over_two_seat_loopback(setup):
             assert invoke("watch")["result"] == {"waiting": ""}
             assert len(runs) == 2
             snapshot = invoke("read", solo=True, method="snapshot")["result"]
-            assert snapshot["campaign_id"] == cid and snapshot["revision"] == rev + 2
+            assert snapshot["campaign_id"] == cid and snapshot["revision"] == rev + 3
+            assert snapshot["multiplayer"]["current"]["final_revision"] == rev + 2
             assert snapshot["game_state"]["world_flags"]["gate_open"]
             assert list(snapshot["turn_receipts"]) == ["mp:gate:latch"]
             assert "LOCAL-ONLY-710" not in json.dumps(messages)
@@ -475,7 +481,13 @@ def test_publish_requires_exact_acknowledgement_after_remote_commit(setup, fault
         host.publish("dock", "We leave.")
     assert Host(manager, relay).publish("dock", "We stay.")["window"]["state"] == "published"
     assert requests[0] == requests[1] and len(requests) == 2
-    assert host.snapshot() == committed
+    acknowledged=host.snapshot()
+    assert acknowledged["revision"]==committed["revision"]+1
+    assert acknowledged["turn_receipts"]==committed["turn_receipts"]
+    assert acknowledged["multiplayer"]==committed["multiplayer"]
+    assert manager.delivery_history("party")[0]["narration"]=="We stay."
+    host.publish("dock","We stay.")
+    assert host.snapshot()==acknowledged
 
 
 def test_unicode_limits_before_irreversible_window_and_publication(setup):
@@ -589,7 +601,8 @@ def test_competing_host_steps_commit_one_roll(setup, identical):
     assert saved["game_state"]["world_flags"] == {key: True}
     assert list(saved["turn_receipts"]) == ["mp:door:" + key]
     host.publish("door", "You examine the door.")
-    assert host.snapshot()["revision"] == rev + 2
+    assert host.snapshot()["revision"] == rev + 3
+    assert host.snapshot()["multiplayer"]["current"]["final_revision"] == rev + 2
     assert "private-marker" not in str(relay.data)
 
 

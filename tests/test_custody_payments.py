@@ -173,7 +173,7 @@ def test_attunement_effects_and_release(manager):
     with pytest.raises(ValueError):m.transfer_item(pc,priest,ring)
     with pytest.raises(ValueError):m.sell_item(ring,10)
     def gold(key):
-        return m.resolve_check(key,[pc],"wisdom",save=True,dc=12,reason="Gold",context="part_with_gold")["rolls"][0]
+        return m.resolve_check(key,[pc],"wisdom",save=True,dc=12,reason="Gold",context="part_with_gold",attempt_id=key,new_attempt_reason="Separate offer under a different curse state")["rolls"][0]
     assert len(gold("temptation")["rolls"])==2
     before=m.get_character_sheet(priest)["spell_slots"]["3"][0]
     m.attune_item(pc,ring,"remove_curse",caster_id=priest)

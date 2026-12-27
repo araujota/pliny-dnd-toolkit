@@ -78,7 +78,9 @@ def read_handlers(manager):
     # Bind only reviewed read APIs. Never use getattr(manager, method).
     catalog = manager.get_world_catalog()
     rules = manager.get_rules_data()
+    from dm_engine.continuity import READS
     handlers = {
+        **{name:getattr(manager,name) for name in READS},
         "preview_character": manager.preview_character,
         "character_review": manager.character_review,
         "snapshot": manager.get_campaign_snapshot,
@@ -180,9 +182,21 @@ def run(cli):
         raise ValueError("Unknown command")
     # The manager's bound snapshot is the same one used for the result. A new
     # process may advance state after this point; a stale next turn is rejected.
-    return {"ok": True, "campaign_id": manager.active_campaign_id,
-            "schema_version": manager.active_campaign["schema_version"],
-            "revision": manager.active_campaign["revision"], "result": result}
+    response = {"ok": True, "campaign_id": manager.active_campaign_id,
+                "schema_version": manager.active_campaign["schema_version"],
+                "revision": manager.active_campaign["revision"], "result": result}
+    if cli.command == "context":
+        # Host routing only. Keep secret payloads and player replies out of the hint.
+        log = manager.active_campaign.get("continuity", {})
+        pending = sum(d["resolved_revision"] is None for d in log.get("decisions", {}).values())
+        if pending or log.get("claims") or log.get("candidates"):
+            response["continuity"] = {
+                "pending_count": pending,
+                "before_action": "pending_decisions" if pending else "view_as",
+                "before_dialogue": "scene_brief",
+                "on_resume": "context_packet",
+            }
+    return response
 
 
 def main():

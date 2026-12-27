@@ -170,6 +170,8 @@ def volley(
             dc,
             advantage=advantage,
         )
+        from dm_engine.dice_locks import resolution
+        resolution(uid,save,count=len(dice),advantage=advantage)
         info["save"] = asdict(save)
         die = d._roll_dice(rng, prefix + ":damage", spec["damage_dice"])
         info["damage"] = asdict(die)

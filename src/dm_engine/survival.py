@@ -139,6 +139,8 @@ def resolve(d, event_key, target_id, action, *, reason, helper_id=None, encounte
                 raise ValueError("Death save already resolved this round")
             last[target_id]=state.current_round
         outcome,successes,failures=roll_death_save(roll)
+        from dm_engine.dice_locks import mark
+        mark(target_id,total=roll,modifiers={},dc=10,outcome=outcome,purpose="death save")
         actor.death_save_successes+=successes
         actor.death_save_failures+=failures
         if outcome==Outcome.CRITICAL_SUCCESS:

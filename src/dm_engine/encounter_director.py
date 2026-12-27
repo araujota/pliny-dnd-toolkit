@@ -446,7 +446,7 @@ class EncounterDirector:
     def action(self,key:str,action_key:str,actor_id:str,target_id:str,action_id:str,*,distance_ft:int,nonlethal=False,additional_targets=None,defense=None,_reaction=False,_companion=None)->dict:
         e=self.encounters[key]
         fingerprint={"actor_id":actor_id,"target_id":target_id,"action_id":action_id,"distance_ft":distance_ft}
-        from dm_engine import combat_magic, treasure_magic
+        from dm_engine import combat_magic, treasure_magic, dice_locks
         if additional_targets is not None:
             fingerprint["additional_targets"]=deepcopy(additional_targets)
         if defense is not None:
@@ -575,6 +575,7 @@ class EncounterDirector:
             if roll>=actor.profile.get("critical_threshold",20) and roll!=1 and spec.get("source")=="weapon":
                 attack=replace(attack,outcome=Outcome.CRITICAL_SUCCESS,narrative_hooks=("improved critical",))
             attack=combat_magic.reaction(e,state,target,action_id,resolution,defense,attack,roll_info)
+            dice_locks.resolution(actor_id,attack,count=2 if adv!=disadv else 1,advantage=adv,source="attack")
             roll_info["attack"]=asdict(attack)
             effect=attack.outcome in (Outcome.HIT,Outcome.CRITICAL_SUCCESS)
             if effect:
@@ -595,6 +596,7 @@ class EncounterDirector:
             if spec["save_ability"]=="constitution" and target.profile.get("training",{}).get("specialty")=="endurance":extra+=2
             save=resolve_saving_throw(rolls,extra+modifier(tscores[spec["save_ability"]])+(cover if dex else 0),dc,advantage=(dex and dodging) or ward or charm)
             effect=save.outcome==Outcome.FAILURE
+            dice_locks.resolution(target_id,save,count=len(rolls),advantage=len(rolls)>1)
             roll_info["save"]=asdict(save)
             if effect or spec.get("half_on_save"):
                 die=self._roll_dice(rng,stream+":damage",spec["damage_dice"])
@@ -639,6 +641,7 @@ class EncounterDirector:
             if palm:
                 dc=8+actor.proficiency_bonus+modifier(scores["wisdom"])
                 save=resolve_saving_throw((rng.roll_d20(stream+":palm"),),modifier(tscores["constitution"]),dc)
+                dice_locks.resolution(target_id,save)
                 roll_info["palm_save"]=asdict(save)
                 raw+=palm if save.outcome==Outcome.FAILURE else palm//2
             raw=adjust(self.gs,key,target_id,actor_id,action_id,spec,"defend",roll_info,distance_ft,spec.get("damage_type"),raw)
@@ -650,6 +653,7 @@ class EncounterDirector:
             if "stunning_strike" in roll_info.get("techniques",{}) and target.hp_current>0:
                 dc=8+actor.proficiency_bonus+modifier(scores["wisdom"])
                 stun=resolve_saving_throw((rng.roll_d20(stream+":stun"),),modifier(tscores["constitution"]),dc)
+                dice_locks.resolution(target_id,stun)
                 roll_info["stun_save"]=asdict(stun)
                 if stun.outcome==Outcome.FAILURE and "stunned" not in target.conditions:
                     target.conditions["stunned"]=dict(encounter_id=state.id,expiry_round=state.current_round+2,source="stunning_strike")

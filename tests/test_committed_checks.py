@@ -23,7 +23,7 @@ def test_skill_resolution_and_replay(manager,skill,ability):
     assert m.resolve_check("find",[pid],ability,**kwargs)["already_applied"]
     with pytest.raises(ValueError):m.resolve_check("find",[pid],ability,**dict(kwargs,dc=14))
     for adv in (True,False):
-        r=m.resolve_check(str(adv),[pid],ability,**dict(kwargs,advantage=adv,disadvantage=not adv))["rolls"][0]
+        r=m.resolve_check(str(adv),[pid],ability,attempt_id=str(adv),new_attempt_reason="Different advantage scenario",**dict(kwargs,advantage=adv,disadvantage=not adv))["rolls"][0]
         assert len(r["rolls"])==2 and r["kept"]==(max if adv else min)(r["rolls"])
     assert m.resolve_check("save",[pid],"wisdom",reason="Resist",save=True,dc=12)["rolls"][0]["proficient"]
 
@@ -119,7 +119,7 @@ def test_check_history_scopes_and_pages_saved_rolls(manager):
                 for n in ("Meryt", "Hori")]
     for i in range(7):
         m.resolve_check(f"jar-{i}", [pc, ally], "intelligence", skill="investigation",
-                        dc=12, reason=f"Red jar number {i}", impact="important",
+                        dc=12, reason=f"Red jar number {i}", attempt_id=f"jar-{i}", new_attempt_reason=f"Distinct jar {i}", impact="important",
                         consequences={"failure": {"secret_flag": True}})
     m.resolve_check("other", [ally], "strength", dc=10, reason="Private jar detail")
     before = m.get_campaign_snapshot()

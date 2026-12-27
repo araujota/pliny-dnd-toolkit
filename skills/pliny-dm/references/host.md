@@ -60,3 +60,5 @@ Read host status first. Match local_progress.window_id to the relay window. On a
 ### Check the configured watcher once
 
 Use `.venv/bin/python scripts/pliny_multiplayer.py watch --once --campaign ID` for one authorized check on an already configured watcher. Do not start a persistent second watcher. Relay the waiting message verbatim. A dispatched job confirms acceptance only. Leave resolution to the dedicated DM. A recovered publication confirms the relay accepted the saved outcome. Do not narrate again or claim the player saw it. If the saved and remote decisions disagree, stop and preserve the original receipts for review.
+
+Hosts follow [continuity](continuity.md) for audience checks, pending decisions and delivery recovery.

@@ -160,8 +160,12 @@ def maneuver(d,e,state,actor,action,target_id,destination,receipt):
             def contest(x,flex):
                 scores=x.ability_scores
                 stat=max(scores.strength,scores.dexterity) if flex else scores.strength
-                return rng.roll_d20(f"contest:{state.id}:{key}:{x.id}")+modifier(stat)
-            own,other=contest(actor,action=="escape"),contest(foe,action!="escape")
+                return rng.roll_d20(f"contest:{state.id}:{key}:{x.id}"),modifier(stat)
+            from dm_engine.dice_locks import mark
+            left,right=contest(actor,action=="escape"),contest(foe,action!="escape")
+            own,other=sum(left),sum(right)
+            mark(actor.id,offset=1,total=own,dc=other+1,modifiers={"ability":left[1]},outcome="success" if own>other else "failure",purpose=action)
+            mark(foe.id,total=other,dc=own,modifiers={"ability":right[1]},outcome="success" if other>=own else "failure",purpose=action)
             receipt.update(roll=own,opposed=other,success=own>other)
             if own>other:
                 if action=="disarm_relic":

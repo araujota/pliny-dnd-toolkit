@@ -10,6 +10,8 @@ JSON
 
 The selected campaign is required for reads and turns. Send a method with optional args and kwargs. Read results are in result. A turn wraps one or more operations with a fresh expected_revision and a stable turn_key. Replace sample keys and IDs. Examples with revision zero assume an untouched fixture. Each example is independent. Reuse all domain keys and the original request on ambiguous retry. In multiplayer only the host connector may process sealed writes. Never show GM data to players.
 
+Use [continuity procedures](../.agents/skills/pliny-dm/references/continuity.md) for private knowledge, decisions and delivery. On rolling operations an optional sibling of kwargs is `"dice":{"visibility":"host_until_reveal","hidden_reason":"unseen sentry","hide_dc":true}`. Only share audience-filtered projections. Treat receipts and scene briefs as host material.
+
 Use compact with since_revision for changed methods and current actors. Use private receipt recovery after uncertain delivery. For previously heard testimony prefer campaign_recall. validate_operations takes operations and keyword expected_revision. It checks call shape and selected prerequisites only. State-dependent results are unresolved until commit. Unknown mechanics require clarification or narrative treatment without changing mechanical state. On error inspect the returned reason. Recover uncertain results by original key before any new decision.
 
 ## read · actor
@@ -35,6 +37,18 @@ Read remaining XP, next level, subclass options, ability points, spells and feat
 Search party facts by keywords or name. Empty query lists recent facts. On paginated keyword reads, fact_terms lists matching words across all party facts including correction history. It excludes identity hints. For older results repeat the same query with cursor=next_cursor and limit up to 10. Identity hints never grant knowledge.
 
 Search terms include testimony, memory, clue, promise, remember, forgotten.
+
+## read · changes_since
+
+`changes_since(revision, audience)`
+
+Selected campaign and valid referenced IDs.
+
+Search terms include catch up, resume, delta, revision.
+
+```json
+{"method": "changes_since", "args": [0, "party"]}
+```
 
 ## read · character_departure
 
@@ -84,6 +98,14 @@ Search terms include roll, previous, prior, check, investigation, result, chase.
 {"method": "check_history", "args": ["PC_ID", "red jar"]}
 ```
 
+## read · claim_provenance
+
+`claim_provenance(claim_id)`
+
+Host only. Includes hidden truth and sources.
+
+Search terms include source, correction, supersedes, truth.
+
 ## read · class_options
 
 `class_options(character_id, *, view='all', technique=None)`
@@ -98,6 +120,18 @@ Search terms include class, subclass, training, style, mastery, discipline, ki, 
 
 Current actors, slots, current round action and bonus usage, and receipt summaries. Omit since_revision for a full refresh.
 
+## read · context_packet
+
+`context_packet(audience, purpose, budget, *, cast_ids=None, since_revision=None, query='')`
+
+Use an explicit audience and character budget. Increase the budget if mandatory context overflows.
+
+Search terms include continuity, compaction, handoff, renew, catch up, budget.
+
+```json
+{"method": "context_packet", "args": ["party", "resume", 4000]}
+```
+
 ## read · creature_profile
 
 `creature_profile(creature_id: 'str') -> 'dict[str, Any]'`
@@ -106,6 +140,18 @@ Selected campaign and valid referenced IDs.
 
 ```json
 {"method": "creature_profile", "args": ["cerastes"]}
+```
+
+## read · delivery_history
+
+`delivery_history(audience, revision_range=None)`
+
+Selected campaign and valid referenced IDs.
+
+Search terms include publication, told, narration, dispute.
+
+```json
+{"method": "delivery_history", "args": ["party"]}
 ```
 
 ## read · dungeon_map
@@ -184,6 +230,14 @@ Search terms include witness, testimony, jurisdiction, relationship, links.
 
 Selected campaign and valid referenced IDs.
 
+## read · open_threads
+
+`open_threads(audience)`
+
+Selected campaign and valid referenced IDs.
+
+Search terms include promise, hook, unresolved.
+
 ## read · operations
 
 `operations(query='', *, mode=None)`
@@ -200,6 +254,18 @@ Search terms include fare, passage, paid, purse, balance, coins, bribe.
 
 ```json
 {"method": "payment_history", "args": ["PAYER_ID", "PAYEE_ID"]}
+```
+
+## read · pending_decisions
+
+`pending_decisions(audience)`
+
+Selected campaign and valid referenced IDs.
+
+Search terms include reaction, roll gate, vote, pending, level up.
+
+```json
+{"method": "pending_decisions", "args": ["host"]}
 ```
 
 ## read · player_options
@@ -270,6 +336,30 @@ Local stock, provenance and relic IDs. Give character_id to check qualified reci
 
 Search terms include equipment, shop, trade, stock, relic, craft, alchemy.
 
+## read · roll_history
+
+`roll_history(actor_id=None, query='', *, audience='host', revision=None)`
+
+Defaults to host. Use audience public for narration and pass a roll ID as query to recover a result.
+
+Search terms include dice, roll, regenerate, check, DC.
+
+```json
+{"method": "roll_history", "args": ["PC_ID", ""]}
+```
+
+## read · scene_brief
+
+`scene_brief(cast_ids, revision=None)`
+
+Host only. Use only each actor's perceived account and respect constraints.
+
+Search terms include witness, cover story, secret, alias, who knows, cast.
+
+```json
+{"method": "scene_brief", "args": [["scribe", "guide"]]}
+```
+
 ## read · search
 
 `search(kind: 'str', query: 'str', *, limit: 'int' = 20) -> 'list[dict[str, Any]]'`
@@ -316,6 +406,18 @@ Search terms include journey, route, duration, travel encounter.
 
 Check shape and deterministic prerequisites only. No dice or predicted outcomes.
 
+## read · view_as
+
+`view_as(actor_or_player, revision=None)`
+
+Selected campaign and valid referenced IDs.
+
+Search terms include perspective, audience, belief, as of, spectator.
+
+```json
+{"method": "view_as", "args": ["actor:PC_ID"]}
+```
+
 ## read · visible_npc
 
 `visible_npc(actor_id: str)`
@@ -325,6 +427,14 @@ Public appearance only. Never share full actor, encounter, build or motive.
 ```json
 {"method": "visible_npc", "args": ["NPC_ID"]}
 ```
+
+## read · what_did_actor_know
+
+`what_did_actor_know(actor_id, revision=None)`
+
+Selected campaign and valid referenced IDs.
+
+Search terms include belief history, knowledge, suspect.
 
 ## read · wild_shape_forms
 
@@ -480,6 +590,14 @@ Selected campaign and valid referenced IDs.
 
 Establish access before confiscation, deposit, recovery or issue_quest_item. Stashes are local to a room.
 
+## turn · deliver_narration
+
+`deliver_narration(candidate_id, delivery_channel, narration_digest)`
+
+After actual delivery supply the saved candidate digest and channel.
+
+Search terms include publish, delivery, digest.
+
 ## turn · depart_character
 
 `depart_character(departure_key: str, character_id: str, destination_campaign_id: str, *, expected_export_digest: str)`
@@ -491,6 +609,14 @@ Quiet checkpoint. Preview destination and explicitly confirm retirement first.
 `discover_dungeon(event_key: str, *, player_ids=None, location_id=None)`
 
 Selected campaign and valid referenced IDs.
+
+## turn · draft_narration
+
+`draft_narration(candidate_id, receipt_id, narration, *, audience='party', correction_of=None)`
+
+Use a previous committed receipt ID. Check audience and exact text before delivery.
+
+Search terms include regenerate, candidate, committed.
 
 ## turn · encounter_tactic
 
@@ -568,11 +694,35 @@ Active dungeon. Verify current room and access before acting.
 
 Active dungeon. Verify current room and access before acting.
 
+## turn · open_decision
+
+`open_decision(decision_id, kind, prompt, *, eligible_actor_ids=None, eligible_seat_ids=None, input_mode='do', deadline_policy='wait', blocks=None)`
+
+Supply eligible_actor_ids or eligible_seat_ids. Default blocks all mechanics until resolved.
+
+Search terms include prompt, consent, reaction, clarification, vote, roll gate.
+
+```json
+{"turn_key": "demo-1", "expected_revision": 0, "operations": [{"method": "open_decision", "args": ["gate", "reaction", "Raise the shield?"], "kwargs": {"eligible_actor_ids": ["actor-1"]}}]}
+```
+
 ## turn · pay_coins
 
 `pay_coins(payment_key: str, payer_id: str | None, payee_id: str | None, amount_cp: int, *, reason: str, purpose: str, allow_change=False, grant_coins=None)`
 
 Quiet outdoors. Use transfer, bribe or passage between tracked purses. For an external cost use expense with null payee. For a grant use null payer and grant_coins. Supply a stable key, exact amount and reason.
+
+## turn · record_claim
+
+`record_claim(claim_id, kind, statement, *, source, truth_status='unknown', audience='host', sensitivity=None, source_refs=None, supersedes=None, reveal_conditions=None, reveal_consequences=None, pin=False, section=None)`
+
+Specify source, audience and sensitivity. Use supersedes for a correction. Use record_knowledge for actual witnesses.
+
+Search terms include secret, alias, disguise, promise, fact, cover, correction.
+
+```json
+{"turn_key": "demo-1", "expected_revision": 0, "operations": [{"method": "record_claim", "args": ["alias", "cover", "The visitor sells oil."], "kwargs": {"source": "host ruling"}}]}
+```
 
 ## turn · record_incident
 
@@ -587,6 +737,18 @@ Search terms include witness, crime.
 `record_inscription(inscription_id, location_id, language_id, script_id, *, clue, translation, minimum='basic', readers=None)`
 
 GM only. Register a visible clue, private translation and optional permitted reader IDs.
+
+## turn · record_knowledge
+
+`record_knowledge(actor_id, claim_id, state, *, acquired_via, confidence=1, cover_claim_id=None, source_actor_id=None)`
+
+Use one claim and actor per update. Supply acquired_via and optional cover_claim_id. A positive edge grants the actor access.
+
+Search terms include witness, heard, told, must not learn, suspect, belief.
+
+```json
+{"turn_key": "demo-1", "expected_revision": 0, "operations": [{"method": "record_knowledge", "args": ["guard", "alias", "believes_false"], "kwargs": {"acquired_via": "witnessed"}}]}
+```
 
 ## turn · record_local_reader
 
@@ -648,7 +810,7 @@ Search terms include witness, complaint.
 
 ## turn · resolve_check
 
-`resolve_check(check_key: str, actor_ids: list, ability: str, *, reason: str, dc=None, skill=None, save=False, advantage=False, disadvantage=False, opponent_ids=None, opposing_ability=None, opposing_skill=None, impact=None, consequences=None, chase_key=None, context=None, capture_on_loss=False)`
+`resolve_check(check_key: str, actor_ids: list, ability: str, *, reason: str, dc=None, skill=None, save=False, advantage=False, disadvantage=False, opponent_ids=None, opposing_ability=None, opposing_skill=None, impact=None, consequences=None, chase_key=None, context=None, capture_on_loss=False, attempt_id=None, new_attempt_reason=None, reroll_of=None)`
 
 Outside combat. Use persisted skills for investigation, persuasion, disguise (deception), stealth, navigation (survival), saves, group checks or opposed chases.
 
@@ -659,6 +821,14 @@ Outside combat. Use persisted skills for investigation, persuasion, disguise (de
 Current actor, legal action, target, distance and resources. For a volley pass additional_targets mapping up to two other enemy IDs to distances. For a declared reaction pass defense on the incoming hit attempt.
 
 Search terms include spell, cantrip, reaction, combat magic, relic, volley.
+
+## turn · resolve_decision
+
+`resolve_decision(decision_id, *, clarification=None)`
+
+Resolve a sealed decision before its mechanics in one turn. For stale choices supply clarification alone, then ask again.
+
+Search terms include clarify, stale intent, unblock, resolve choice.
 
 ## turn · resolve_scene
 
@@ -674,6 +844,18 @@ After a pending DM-chosen travel scene, record its ID, kind and public outcome. 
 
 Search terms include journey, random encounter, travel encounter, roadside.
 
+## turn · respond_decision
+
+`respond_decision(decision_id, base_revision, words, *, actor_id=None, seat_id=None, input_mode=None)`
+
+Use the original decision base_revision and verbatim intent.
+
+Search terms include exact words, intent, seat.
+
+```json
+{"turn_key": "demo-1", "expected_revision": 0, "operations": [{"method": "respond_decision", "args": ["gate", 1, "I raise it."], "kwargs": {"actor_id": "actor-1"}}]}
+```
+
 ## turn · rest_dungeon
 
 `rest_dungeon(dungeon_key: str, rest_key: str, *, kind='short', hit_dice=None)`
@@ -686,17 +868,41 @@ Active dungeon. Verify current room and access before acting.
 
 Quiet scene outside a dungeon. Specify kind by keyword. Short takes one hour, long takes eight. Omitting kind defaults to long. Omit player_ids for the active PC only or list unique IDs for everyone resting. Verify each skip reason.
 
+## turn · reveal_roll
+
+`reveal_roll(roll_id, *, audience='public', reason)`
+
+Selected campaign and valid referenced IDs.
+
+Search terms include dice, sealed, hidden, reveal.
+
 ## turn · revert_shape
 
 `revert_shape(event_key: str, character_id: str, *, encounter_key=None)`
 
 Return to the underlying character. Costs a bonus action on the actor’s turn.
 
+## turn · review_narration
+
+`review_narration(candidate_id, reviewer, action, *, note=None)`
+
+Selected campaign and valid referenced IDs.
+
+Search terms include dispute, correction, acceptance.
+
 ## turn · schedule_deadline
 
 `schedule_deadline(clock_id, thresholds, *, reason)`
 
 Supply increasing after_hours and flag thresholds for a threat or deadline.
+
+## turn · seal_decision
+
+`seal_decision(decision_id)`
+
+Collect exactly one response from each eligible participant before sealing.
+
+Search terms include seal replies, all responses, lock intent.
 
 ## turn · sell_asset
 

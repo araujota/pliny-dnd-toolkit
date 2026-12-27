@@ -68,6 +68,10 @@ def watch(host,*,once=False,interval=4):
             window=status["window"]
             snapshot=host.snapshot()
             local=snapshot["multiplayer"]["current"]
+            if window and window["state"]=="published" and local:
+                row = snapshot.get("continuity", {}).get("candidates", {}).get("relay:" + local["id"])
+                if row and not row["delivered_at"]:
+                    host.recover_delivery(status)
             if window and window["state"]=="sealed":
                 host.validate_seal(snapshot,window)
         except Exception:
