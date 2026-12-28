@@ -50,16 +50,14 @@ def distances(graph, start):
 
 @lru_cache(maxsize=14)
 def _tree_plans(num):
-    """Enumerate (depth, side paths) with the fewest possible terminal rooms."""
-    arms = int(num > 8) + int(num > 14)
+    """Enumerate (depth, side paths) with one or two side paths."""
+    arms = 1 + int(num > 14)
     plans = []
     for depth in range(1, min(num, 8)):
         remaining = num - depth - 1
         # Each attachment has two spine neighbors, so it can take one arm.
         for anchors in combinations(range(1, depth), arms):
-            if not arms and not remaining:
-                plans.append((depth, ()))
-            elif arms == 1 and 1 <= remaining <= depth - anchors[0]:
+            if arms == 1 and 1 <= remaining <= depth - anchors[0]:
                 plans.append((depth, ((anchors[0], remaining),)))
             elif arms == 2:
                 a, b = anchors
@@ -69,23 +67,15 @@ def _tree_plans(num):
     return tuple(plans)
 
 
-def build_graph(num, size, rng, layout="axis"):
-    """A bounded tree with one entrance and at most two side paths."""
-    low, high = SIZE_BANDS[size]
-    if not low <= num <= high:
-        raise ValueError("Room count outside size band")
-    plans = _tree_plans(num)
-    if layout == "court":
-        shallowest = plans[0][0]
-        plans = [plan for plan in plans if plan[0] == shallowest]
-    elif layout == "stairs":
-        plans = [plan for plan in plans if plan[0] == min(num - 1, 7)]
-    elif layout == "gallery":
-        longest = max(max((n for _, n in paths), default=0) for _, paths in plans)
-        plans = [plan for plan in plans if max((n for _, n in plan[1]), default=0) == longest]
-    elif layout != "axis":
-        raise ValueError("Unknown layout")
-    depth, paths = rng.choice(plans)
+BOSS_CHANCE = {"small": 50, "medium": 80, "large": 100}
+LOOP_CHANCE = 75
+
+
+def roll_boss(size, rng):
+    return rng.randint(1, 100) <= BOSS_CHANCE[size]
+
+
+def _make_tree(num, depth, paths):
     graph = {str(i): [] for i in range(1, num + 1)}
 
     def extend(start, first, length):
@@ -99,8 +89,58 @@ def build_graph(num, size, rng, layout="axis"):
     for anchor, length in paths:
         extend(anchor + 1, first, length)
         first += length
+    return graph
+
+
+@lru_cache(maxsize=256)
+def _passages(num, depth, paths):
+    """Legal single shortcuts. Keep a farthest room off the cycle."""
+    graph = _make_tree(num, depth, paths)
+    available = [v for v in graph if v != "1" and len(graph[v]) < 3]
+    choices = []
+    for a, b in combinations(available, 2):
+        if b in graph[a]:
+            continue
+        span = distances(graph, a)[b]
+        graph[a].append(b)
+        graph[b].append(a)
+        levels = distances(graph, "1")
+        deepest = max(levels.values())
+        if any(len(graph[v]) == 1 and levels[v] == deepest for v in graph):
+            choices.append((a, b, span))
+        graph[a].pop()
+        graph[b].pop()
+    # Prefer a real alternative corridor over skipping a single room.
+    return tuple(c for c in choices if c[2] >= 3) or tuple(choices)
+
+
+def build_graph(num, size, rng, layout="axis"):
+    """One safe entrance, at least one fork, and at most one independent cycle."""
+    low, high = SIZE_BANDS[size]
+    if not low <= num <= high:
+        raise ValueError("Room count outside size band")
+    plans = _tree_plans(num)
+    if layout == "court":
+        shallowest = plans[0][0]
+        plans = [plan for plan in plans if plan[0] == shallowest]
+    elif layout == "stairs":
+        plans = [plan for plan in plans if plan[0] == plans[-1][0]]
+    elif layout == "gallery":
+        longest = max(max((n for _, n in paths), default=0) for _, paths in plans)
+        plans = [plan for plan in plans if max((n for _, n in plan[1]), default=0) == longest]
+    elif layout != "axis":
+        raise ValueError("Unknown layout")
+    depth, paths = rng.choice(plans)
+    graph = _make_tree(num, depth, paths)
+    if rng.randint(1, 100) <= LOOP_CHANCE:
+        a, b, _ = rng.choice(_passages(num, depth, paths))
+        graph[a].append(b)
+        graph[b].append(a)
+        graph[a].sort(key=int)
+        graph[b].sort(key=int)
     depths = distances(graph, "1")
-    far = max(graph, key=lambda v: (depths[v], int(v)))
+    leaves = (v for v in graph if len(graph[v]) == 1)
+    far = max(leaves, key=lambda v: (depths[v], int(v)))
     return graph, far
 
 
@@ -329,14 +369,15 @@ class DungeonDirector:
         graph,far=build_graph(count,actual_size,rng,layout)
         depth=distances(graph,"1")
         combat_n=min(8,max(1,round((count-1)*rng.uniform(.40,.57))))
-        # The deepest leader consumes one of the existing encounter slots.
-        choices=[c for c in graph if c not in {"1",far}]
-        guards=set(rng.sample(choices,combat_n-1))
-        guards.add(far)
+        # Independent from the graph and the room rarity stream.
+        boss = far if roll_boss(actual_size, self.rng(key, "boss-presence")) else None
+        choices=[c for c in graph if c not in {"1",boss}]
+        guards=set(rng.sample(choices,combat_n-int(boss is not None)))
+        if boss: guards.add(boss)
         safe=[c for c in graph if c!="1" and c not in guards]
         caches={rng.choice(safe)}
         loot_n=min(6,max(1,round((count-1)*rng.uniform(.25,.40))))
-        if actual_size=="large" or rng.random()<.8: caches.add(far)
+        if boss and (actual_size=="large" or rng.random()<.8): caches.add(boss)
         for c in rng.sample([c for c in graph if c!="1" and c not in caches],min(max(0,loot_n-len(caches)),count-1-len(caches))):
             caches.add(c)
         tiers=room_tiers(graph,guards,self.rng(key,"room-rarity"),actual_size)
@@ -345,7 +386,7 @@ class DungeonDirector:
                 if len(caches)>=6:
                     # Protect the boss and at least one quiet cache.
                     protected={next(n for n in safe if n in caches)}
-                    protected.add(far)
+                    if boss: protected.add(boss)
                     caches.remove(next(n for n in graph if n in caches-protected))
                 caches.add(c)
         decor=self.rng(key,"architecture")
@@ -354,7 +395,7 @@ class DungeonDirector:
         cells={};containers={}
         base=round(self.d._budget(party,"standard")*{"easy":.75,"standard":1,"hard":1.3}[danger])
         for c in graph:
-            kind="entry" if c=="1" else "boss" if c==far else "guard" if c in guards else "cache" if c in caches else rng.choice(("passage","feature"))
+            kind="entry" if c=="1" else "boss" if c==boss else "guard" if c in guards else "cache" if c in caches else rng.choice(("passage","feature"))
             tier=tiers[c]
             legendary=tier=="legendary"
             if kind in {"guard","boss"}:
@@ -392,7 +433,7 @@ class DungeonDirector:
         dungeon={"layout":layout,"place_type":architecture,"source_refs":list(dict.fromkeys(typ["source_refs"]+local["source_refs"])),
                  "schema_version":2,"key":key,"name":title,"request":request,"region_id":self.region,"anchor":anchor,
                  "type_id":type_id,"type_title":typ["title"],"setting":typ["setting"],"evidence_note":typ["evidence_note"],
-                 "size":actual_size,"size_roll":size_roll,"difficulty":danger,"cell_count":count,"entry_cell":"1","boss_cell":far,
+                 "size":actual_size,"size_roll":size_roll,"difficulty":danger,"cell_count":count,"entry_cell":"1","boss_cell":boss,
                  "party_ids":[p.id for p in party],"party_levels":{p.id:p.level for p in party},
                  "cells":cells,"containers":containers,"entry_count":0,"move_receipts":{},"note_receipts":{},
                  "rest_receipts":{},"rest_hours":0}

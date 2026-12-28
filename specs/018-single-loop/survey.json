@@ -1,0 +1,152 @@
+{
+  "small": {
+    "rooms": {
+      "mean": 5.9962,
+      "min": 5,
+      "max": 7,
+      "total": 23985
+    },
+    "depth": {
+      "mean": 3.4777,
+      "min": 3,
+      "max": 5,
+      "total": 13911
+    },
+    "loops": {
+      "mean": 0.7472,
+      "min": 0,
+      "max": 1,
+      "total": 2989
+    },
+    "forks": {
+      "mean": 1.7808,
+      "min": 1,
+      "max": 3,
+      "total": 7123
+    },
+    "ends": {
+      "mean": 1.2862,
+      "min": 1,
+      "max": 2,
+      "total": 5145
+    },
+    "tour": {
+      "mean": 8.6645,
+      "min": 7,
+      "max": 12,
+      "total": 34658
+    },
+    "diameter": {
+      "mean": 3.5587,
+      "min": 3,
+      "max": 5,
+      "total": 14235
+    },
+    "boss": {
+      "mean": 0.514,
+      "min": false,
+      "max": true,
+      "total": 2056
+    }
+  },
+  "medium": {
+    "rooms": {
+      "mean": 10.0053,
+      "min": 8,
+      "max": 12,
+      "total": 40021
+    },
+    "depth": {
+      "mean": 5.5367,
+      "min": 3,
+      "max": 7,
+      "total": 22147
+    },
+    "loops": {
+      "mean": 0.7548,
+      "min": 0,
+      "max": 1,
+      "total": 3019
+    },
+    "forks": {
+      "mean": 2.1172,
+      "min": 1,
+      "max": 3,
+      "total": 8469
+    },
+    "ends": {
+      "mean": 1.6078,
+      "min": 1,
+      "max": 2,
+      "total": 6431
+    },
+    "tour": {
+      "mean": 15.405,
+      "min": 10,
+      "max": 22,
+      "total": 61620
+    },
+    "diameter": {
+      "mean": 6.249,
+      "min": 4,
+      "max": 10,
+      "total": 24996
+    },
+    "boss": {
+      "mean": 0.7953,
+      "min": false,
+      "max": true,
+      "total": 3181
+    }
+  },
+  "large": {
+    "rooms": {
+      "mean": 15.4785,
+      "min": 13,
+      "max": 18,
+      "total": 61914
+    },
+    "depth": {
+      "mean": 6.862,
+      "min": 5,
+      "max": 7,
+      "total": 27448
+    },
+    "loops": {
+      "mean": 0.7545,
+      "min": 0,
+      "max": 1,
+      "total": 3018
+    },
+    "forks": {
+      "mean": 2.8438,
+      "min": 1,
+      "max": 4,
+      "total": 11375
+    },
+    "ends": {
+      "mean": 2.3348,
+      "min": 1,
+      "max": 3,
+      "total": 9339
+    },
+    "tour": {
+      "mean": 25.2115,
+      "min": 15,
+      "max": 34,
+      "total": 100846
+    },
+    "diameter": {
+      "mean": 9.625,
+      "min": 6,
+      "max": 12,
+      "total": 38500
+    },
+    "boss": {
+      "mean": 1,
+      "min": true,
+      "max": true,
+      "total": 4000
+    }
+  }
+}

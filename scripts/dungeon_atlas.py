@@ -90,10 +90,8 @@ def survey():
                 g, _ = build_graph(rng.randint(lo, hi), size, rng, layout)
                 m = metrics(g)
                 assert max(map(len, g.values())) <= 3 and m["depth"] <= 7
-                assert m["loops"] == 0 and m["ends"] == 1 + (m["rooms"] > 8) + (
-                    m["rooms"] > 14
-                )
-                assert m["tour"] == 2 * (len(g) - 1)
+                assert m["loops"] in (0, 1) and 1 <= m["ends"] <= 3
+                assert m["forks"] >= 1 and m["tour"] <= 2 * (len(g) - 1)
                 samples.append(m)
         result[size] = {
             key: [min(vals), statistics.median(vals), max(vals)]
@@ -121,6 +119,21 @@ def examples():
                 cells = site["cells"]
                 g = {k: v["links"] for k, v in cells.items()}
                 m = metrics(g)
+                if (place, size) in {
+                    ("tower", "large"),
+                    ("house", "medium"),
+                    ("tomb", "small"),
+                }:
+                    if m["loops"]:
+                        continue
+                elif not m["loops"]:
+                    continue
+                if size == "small" and bool(site["boss_cell"]) != (
+                    place in {"house", "mine", "tower"}
+                ):
+                    continue
+                if size == "medium" and bool(site["boss_cell"]) != (place != "mine"):
+                    continue
                 if place == "mine" and size == "large" and m["depth"] < 7:
                     continue
                 if (
@@ -136,8 +149,10 @@ def examples():
                 if any(r["site"]["name"] == site["name"] for r in records):
                     continue
                 coords = position(g)
-                assert clearance(coords, g) > 60
-                assert len(routes(g)[site["boss_cell"]]) - 1 == m["depth"]
+                if clearance(coords, g) <= 60:
+                    continue
+                if site["boss_cell"]:
+                    assert len(routes(g)[site["boss_cell"]]) - 1 == m["depth"]
                 xy = {
                     k: [round(v.real, 2), round(v.imag, 2)] for k, v in coords.items()
                 }
@@ -178,20 +193,25 @@ def clearance(pos, g):
 
 
 def position(g):
-    """Lay the entrance at left, one column per step, one lane per leaf."""
-    depth = distances(g, "1")
-    leaves = sum(len(v) == 1 for v in g.values()) - 1
-    width = 636 / max(depth.values())
+    """Use the shortest-path tree for placement, drawing all saved links."""
+    paths = routes(g)
+    children = {v: [] for v in g}
+    for v, path in paths.items():
+        if len(path) > 1:
+            children[path[-2]].append(v)
+    leaves = sum(not links for links in children.values())
+    width = 636 / (max(map(len, paths.values())) - 1)
     coords = {}
-    lanes = iter({1: [250], 2: [126, 374], 3: [60, 250, 440]}[leaves])
+    spacing = min(248, 380 / max(1, leaves - 1))
+    lanes = iter(250 + spacing * (i - (leaves - 1) / 2) for i in range(leaves))
 
-    def visit(v, parent):
-        children = [visit(u, v) for u in g[v] if u != parent]
-        y = sum(children) / len(children) if children else next(lanes)
-        coords[v] = complex(42 + width * depth[v], y)
+    def visit(v):
+        ys = [visit(u) for u in children[v]]
+        y = sum(ys) / len(ys) if ys else next(lanes)
+        coords[v] = complex(42 + width * (len(paths[v]) - 1), y)
         return y
 
-    visit("1", None)
+    visit("1")
     return coords
 
 
@@ -295,7 +315,7 @@ def render(records, stats):
             )
         m = r["m"]
         tiles.append(f"""<a class="tile" href="#p{i}"><em>{i + 1:02d}</em>{diagram(r, True)}
-        <div>{m["rooms"]} rooms  ·  {m["depth"]} deep  ·  {m["forks"]} fork{"s" if m["forks"] != 1 else ""}  ·  {m["tour"]} moves</div></a>""")
+        <div>{m["rooms"]} rooms  ·  {m["depth"]} deep  ·  {"1 loop" if m["loops"] else "no loop"}  ·  {m["tour"]} moves</div></a>""")
     surveyrows = ""
     for size, vals in stats.items():
         surveyrows += (
@@ -318,7 +338,7 @@ def render(records, stats):
     <title>Pliny · Atlas of the Underways</title><style>{STYLE}</style>
     <main id="index"><header>PLINY   /   FIELD ATLAS     <span>79 CE   ·   GM EDITION</span></header>
     <h1>Atlas of the Underways</h1>
-    <p>Read from left to right. Each column is one step deeper. Choose a plan to trace the route to its boss.</p>
+    <p>Read from left to right. Each column is one step deeper. Choose a plan to trace the shortest route to any room.</p>
     {legend()}
     <div class="grid"><h3>Small <span>5–7 rooms</span></h3><h3>Medium <span>8–12 rooms</span></h3><h3>Large <span>13–18 rooms</span></h3>{"".join(tiles)}</div>
     <footer>LINES ARE PASSAGES   ·   DISTANCE IS MEASURED IN ROOM TRANSITIONS <a href="#survey">SEE THE 12,000-MAP SURVEY ↓</a></footer>
@@ -329,8 +349,8 @@ def render(records, stats):
     <table><tr><th>Size</th><th>Rooms</th><th>Depth</th><th>Diameter</th><th>Junctions</th><th>Dead ends</th><th>Loops</th><th>Circuit</th></tr>{surveyrows}</table>
     <section><div><h3>Reading the plans</h3><p>One line means one bidirectional passage. Distances count moves, regardless of line length. Each graph is a schematic. Rooms have no encoded dimensions.</p>
     <p>Depth measures the farthest room from the entrance by the shortest route. Diameter measures the longest such distance between any pair. A junction has three exits. Dead ends exclude the entrance. Loops count independent cycles.</p></div>
-    <div><h3>Counting the retracing</h3><p>The full circuit is the shortest walk that visits every room and returns to the entrance in room 01, ignoring combat and rests. A tree requires two trips along each passage. Every side path must be retraced. The boss always occupies a deepest room.</p>
-    <p>Compare the <a href="#p5">18-room mine</a> with the <a href="#p11">15-room tower</a>. A junction gives at most two onward choices when you arrive. These trees have only two junctions apiece. The mine takes 34 moves to tour and the tower takes 28.</p></div></section>
+    <div><h3>Counting the retracing</h3><p>The full circuit is the shortest walk that visits every room and returns to the entrance in room 01, ignoring combat and rests. A tree requires two trips along each passage. A single loop can save a return trip. When a boss appears, it occupies a deepest terminal room.</p>
+    <p>Compare the <a href="#p5">18-room mine</a> with the <a href="#p11">15-room tower</a>. A junction gives at most two onward choices when you arrive. The mine has a loop. The tower has a fork and no loop. Boss odds are 50% for small, 80% for medium and 100% for large sites.</p></div></section>
     <footer>EXAMPLES SELECTED FOR VARIETY   ·   EQUAL PROFILE WEIGHTS IN SURVEY   ·   FICTIONAL SITES <a href="#index">INDEX ↑</a></footer></article>
     <script>{JS}</script></html>"""
 

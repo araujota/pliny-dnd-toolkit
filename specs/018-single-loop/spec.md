@@ -1,0 +1,2 @@
+# Route choice and boss frequency
+New procedural sites shall offer route choice with zero or one independent loop, one safe entry, at most three exits, seven steps from entry and at most three non-entry leaves. Boss probability shall be 50%, 80% and 100% for small, medium and large. When present the named leader occupies a farthest leaf. Saved maps and replay remain unchanged. Preserve level weighting, encounter slots and reward caps. Refresh the atlas.

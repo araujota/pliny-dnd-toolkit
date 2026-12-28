@@ -59,6 +59,9 @@ def test_every_feasible_tree_fits_atlas():
         def __init__(self, index):
             self.index = index
 
+        def randint(self, low, high):
+            return 100
+
         def choice(self, plans):
             return plans[self.index]
 
@@ -70,6 +73,6 @@ def test_every_feasible_tree_fits_atlas():
                 graph, far = build_graph(count, size, SelectPlan(i))
                 stats = metrics(graph)
                 assert stats["loops"] == 0 and stats["tour"] == 2 * (count - 1)
-                assert stats["ends"] == 1 + (count > 8) + (count > 14)
+                assert stats["ends"] == 2 + (count > 14)
                 assert len(routes(graph)[far]) - 1 == stats["depth"] <= 7
                 assert clearance(position(graph), graph) > 60

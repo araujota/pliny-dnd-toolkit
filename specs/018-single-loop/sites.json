@@ -1,0 +1,18 @@
+{
+  "small": {
+    "tree_regular": 85,
+    "loop_boss": 252,
+    "loop_regular": 265,
+    "tree_boss": 102
+  },
+  "medium": {
+    "loop_boss": 420,
+    "tree_boss": 151,
+    "loop_regular": 104,
+    "tree_regular": 29
+  },
+  "large": {
+    "loop_boss": 532,
+    "tree_boss": 172
+  }
+}
