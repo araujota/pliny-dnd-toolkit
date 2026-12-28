@@ -2,7 +2,7 @@
 from copy import deepcopy
 from dm_engine.rules_data import RulesData
 
-DAMAGE_TYPES = frozenset("acid bludgeoning cold fire force lightning necrotic piercing poison psychic radiant slashing thunder".split())
+DAMAGE_TYPES = frozenset("acid bludgeoning chaos cold fire force lightning necrotic piercing poison psychic radiant slashing thunder".split())
 SOURCES = {"hazard":{"damage","condition"}, "recovery":{"healing","restore_slot"},
            "ritual":{"spend_slot"}, "ability":{"damage","healing","condition"}}
 

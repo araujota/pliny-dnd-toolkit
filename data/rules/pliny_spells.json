@@ -8324,6 +8324,66 @@
         "resolution": "reaction",
         "reduction": 21
       }
+    },
+    "pearl_in_vinegar": {
+      "display_name": "Pearl in Vinegar",
+      "is_new": true,
+      "level": 1,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Pliny, Natural History IX.119–121",
+        "https://attalus.org/pliny/hn9b.html#119"
+      ],
+      "flavor": "A pearl vanishes in a cup. A white line of vinegar hisses across the air.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One creature makes a Dexterity save, taking 3d8 acid damage on a failure or half on a success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "dexterity",
+        "damage_dice": "3d8",
+        "damage_type": "acid",
+        "half_on_save": true
+      }
+    },
+    "wind_before_order": {
+      "display_name": "Wind Before Order",
+      "is_new": true,
+      "level": 2,
+      "school": "evocation",
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "duration": "instantaneous",
+      "components": [
+        "V",
+        "S"
+      ],
+      "elemental_descriptor": "balanced",
+      "pliny_refs": [
+        "Enuma Elish, Tablet IV",
+        "https://www.antichecivilta.it/wp-content/uploads/2025/11/b-9781350297425-Enuma-elish.pdf#page=70"
+      ],
+      "flavor": "The four winds draw tight as a net. For one breath the captive hears the sea before the world took shape.",
+      "evidence_status": "Fictional rite inspired by the cited motif",
+      "effect": "One creature makes a Wisdom save, taking 4d8 chaos damage on a failure or half on a success.",
+      "combat": {
+        "range_ft": 60,
+        "target_count": 1,
+        "resolution": "saving_throw",
+        "save_ability": "wisdom",
+        "damage_dice": "4d8",
+        "damage_type": "chaos",
+        "half_on_save": true
+      }
     }
   }
 }

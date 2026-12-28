@@ -1,6 +1,8 @@
 # Combat magic at the table
 
-Browse [all new spells by class and rank](COMBAT_SPELLBOOK.md). The catalog contains 275 spells. The 130 additions give each full caster four cantrips, five first-rank choices, three at rank three and two at every other rank through nine. Full casters choose two cantrips and two leveled spells at creation before subclass adjustments. Every added spell belongs to just one full caster. Partial casters share selected lower ranks. Nothing rewrites an existing spellbook.
+Browse [all new spells by class and rank](COMBAT_SPELLBOOK.md). The catalog contains 277 spells. The original 130 additions give each full caster four cantrips, five first-rank choices, three at rank three and two at every other rank through nine. Full casters choose two cantrips and two leveled spells at creation before subclass adjustments. Every added spell belongs to just one full caster. Partial casters share selected lower ranks. Nothing rewrites an existing spellbook.
+
+See [player damage types](COMBAT_SPELLBOOK.md#damage-types) for a spell against each vulnerability. Pearl in Vinegar is available to a Rerum Investigator at level 1 and to an Artifex or Alchemist at level 2. An Augur can learn Wind Before Order at level 3. Both spells use ordinary spell selections and slots.
 
 ## First encounters
 

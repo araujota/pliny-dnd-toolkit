@@ -74,7 +74,7 @@ def replay(d, args, kwargs):
 
 
 def test_coverage():
-    assert len(RITES) == 131 and len(BOOK) == 275 and len(FULL) == 5
+    assert len(RITES) == 133 and len(BOOK) == 277 and len(FULL) == 5
     assert len(RELICS) == 308 and sum("power" in r for r in RELICS.values()) == 224
     for cls, paths in F.progression["subclass_definitions"].items():
         for sub in [None, *paths]:

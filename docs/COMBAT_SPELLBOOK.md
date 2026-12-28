@@ -1,10 +1,31 @@
 # The combat supplement
 
-These 130 new rites are fictional. Each source identifies a motif or object. See [combat magic](COMBAT_MAGIC.md) for the rules and sample first-level choices.
+These 132 new rites are fictional. Each source identifies a motif or object. See [combat magic](COMBAT_MAGIC.md) for the rules and sample first-level choices.
 
 [Rerum Investigator](#rerum-investigator) · [Pontifex](#pontifex) · [Augeo](#augeo) · [Auctor Bardus](#auctor-bardus) · [Augur](#augur)
 
 Every entry costs one action unless marked Reaction. A cantrip uses no slot. A numbered rank uses a slot of that rank. Distances are in feet.
+
+## Damage types
+
+One single-target option per type, with its earliest full caster level. Chaos is a separate damage type. The Serpent’s lair eruption uses chaos while its combat breath uses force.
+
+| Damage | Spell | Class | Character level | Spell rank |
+|---|---|---|---|---|
+| Acid | Pearl in Vinegar | Rerum Investigator | 1 | 1 |
+| Bludgeoning | Roots of the Listening Oak | Augeo | 1 | 1 |
+| Chaos | Wind Before Order | Augur | 3 | 2 |
+| Cold | Breath of Boreas | Rerum Investigator | 3 | 2 |
+| Fire | Rivet at White Heat | Rerum Investigator | 1 | Cantrip |
+| Force | Fracture of Adamas | Rerum Investigator | 7 | 4 |
+| Lightning | Amber Snap | Rerum Investigator | 1 | Cantrip |
+| Necrotic | Gaze of the Catoblepas | Augeo | 5 | 3 |
+| Piercing | Horn of the Monoceros | Augeo | 1 | Cantrip |
+| Poison | Basilisk Trace | Augeo | 1 | Cantrip |
+| Psychic | Gorgon Frown | Pontifex | 1 | Cantrip |
+| Radiant | Silver Bowstring | Pontifex | 1 | Cantrip |
+| Slashing | Hound of the Wood | Augeo | 3 | 2 |
+| Thunder | Contrary Gust | Augur | 1 | Cantrip |
 
 ## Rerum Investigator
 
@@ -47,6 +68,12 @@ Every entry costs one action unless marked Reaction. A cantrip uses no slot. A n
 *Twenty bellows breathe white sparks into a single face.* One foe. Failed Dexterity save deals 2d6 fire and applies blinded through the next round. No effect on success.
 
 [Homer, Iliad 18, forge and shield](https://www.theoi.com/Text/HomerIliad18.html) · Also available to Artifex, Miles (Eldritch Knight)
+
+**Pearl in Vinegar** · 60 feet
+
+*A pearl vanishes in a cup. A white line of vinegar hisses across the air.* One creature makes a Dexterity save, taking 3d8 acid damage on a failure or half on a success.
+
+[Pliny, Natural History IX.119–121](https://attalus.org/pliny/hn9b.html#119) · Also available to Artifex, Alchemist
 
 **Remora on the Blade** · Reaction
 
@@ -791,6 +818,12 @@ Every entry costs one action unless marked Reaction. A cantrip uses no slot. A n
 *The sign arrives a heartbeat before its report.* One foe. Failed Dexterity save deals 4d8 lightning. Half damage on success. On a failed save, the foe subtracts 2 from their next attack roll. Expires after the next round and does not stack.
 
 [Pliny, Natural History 2, winds and thunderbolts](https://www.attalus.org/pliny/hn2b.html)
+
+**Wind Before Order** · 60 feet
+
+*The four winds draw tight as a net. For one breath the captive hears the sea before the world took shape.* One creature makes a Wisdom save, taking 4d8 chaos damage on a failure or half on a success.
+
+[Enuma Elish, Tablet IV](https://www.antichecivilta.it/wp-content/uploads/2025/11/b-9781350297425-Enuma-elish.pdf#page=70)
 
 ### Rank 3
 

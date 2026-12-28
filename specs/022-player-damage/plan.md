@@ -1,0 +1,2 @@
+# Plan
+Upstream araujota/pliny-dnd-toolkit data/rules/player_spell_policy.json blob 57effd3cd8663e8d9e5ce3c8697afb95563e8a2f and local player_spells.options separate eligibility from catalog presence. Extend the policy and typed combat rites. Draw acid from Pliny NH IX.119–121 and chaos from Enuma Elish IV. Use actor_effects.DAMAGE_TYPES for legal direct and ongoing damage. Leave Tiamat’s narrative lair under DM control.

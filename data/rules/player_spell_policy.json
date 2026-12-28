@@ -58,7 +58,8 @@
       "collision_of_the_winds",
       "unmaking_of_the_shield",
       "remora_on_the_blade",
-      "bronze_intercession"
+      "bronze_intercession",
+      "pearl_in_vinegar"
     ],
     "pontifex": [
       "avis_renascens",
@@ -184,7 +185,8 @@
       "hammer_of_the_lame_god",
       "citadel_of_crystal",
       "river_of_the_forge",
-      "fracture_of_adamas"
+      "fracture_of_adamas",
+      "pearl_in_vinegar"
     ],
     "augeo": [
       "cura_iumenti",
@@ -331,7 +333,8 @@
       "shed_the_sick_skin",
       "amber_chain",
       "coral_carapace",
-      "basilisk_of_cyrene"
+      "basilisk_of_cyrene",
+      "pearl_in_vinegar"
     ],
     "augur": [
       "aqua_memoriae",
@@ -384,7 +387,8 @@
       "star_beyond_the_roof",
       "witness_of_the_storm",
       "threefold_light",
-      "delphic_warning"
+      "delphic_warning",
+      "wind_before_order"
     ]
   },
   "subclasses": {

@@ -29,7 +29,7 @@ def render():
     out = [
         "# The combat supplement",
         "",
-        "These 130 new rites are fictional. Each source identifies a motif or object. "
+        "These 132 new rites are fictional. Each source identifies a motif or object. "
         "See [combat magic](COMBAT_MAGIC.md) for the rules and sample first-level choices.",
         "",
         " · ".join(
@@ -40,6 +40,30 @@ def render():
         "A numbered rank uses a slot of that rank. Distances are in feet.",
         "",
     ]
+    out += [
+        "## Damage types",
+        "",
+        "One single-target option per type, with its earliest full caster level. "
+        "Chaos is a separate damage type. The Serpent’s lair eruption uses chaos "
+        "while its combat breath uses force.",
+        "",
+        "| Damage | Spell | Class | Character level | Spell rank |",
+        "|---|---|---|---|---|",
+    ]
+    examples = {}
+    for cls, name in CLASSES.items():
+        for sid in policy["classes"][cls]:
+            row = spells[sid]
+            action = row.get("combat", {})
+            if action.get("damage_type") and action["target_count"] == 1:
+                examples.setdefault(action["damage_type"], []).append(
+                    (row["level"], sid, row["display_name"], name)
+                )
+    for kind, choices in sorted(examples.items()):
+        rank, _, spell, caster = min(choices)
+        level = max(1, 2 * rank - 1)
+        out.append(f"| {kind.title()} | {spell} | {caster} | {level} | {rank or 'Cantrip'} |")
+    out.append("")
     seen = set()
     for cls, name in CLASSES.items():
         out += [f"## {name}", ""]
@@ -76,7 +100,7 @@ def render():
                 + (" · Also available to " + ", ".join(owners) if owners else ""),
                 "",
             ]
-    assert len(seen) == 130
+    assert len(seen) == 132
     return "\n".join(out)
 
 
