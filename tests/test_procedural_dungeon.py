@@ -31,7 +31,6 @@ def campaign(region,level,party_size,seed):
 
 def test_thousands_of_bounded_linked_cell_graphs():
     for size,(lo,hi) in SIZE_BANDS.items():
-        loops={"small":0,"medium":1,"large":2}[size]
         for n in range(lo,hi+1):
             for seed in range(128):
                 graph,far=build_graph(n,size,random.Random(seed))
@@ -39,7 +38,8 @@ def test_thousands_of_bounded_linked_cell_graphs():
                 assert len(distances(graph,"1"))==n and max(distances(graph,"1").values())<=7
                 assert all(1<=len(v)<=3 and len(v)==len(set(v)) and k not in v for k,v in graph.items())
                 assert all(a in graph[b] for a,edges in graph.items() for b in edges)
-                assert n-1<=sum(map(len,graph.values()))//2<=n-1+loops
+                assert sum(map(len,graph.values())) == 2*(n-1)
+                assert sum(len(v)==1 for v in graph.values()) == 2+(n>8)+(n>14)
                 assert far==max((k for k,v in graph.items() if len(v)==1 and k!="1"),key=lambda n:(distances(graph,"1")[n],int(n)))
                 assert build_graph(n,size,random.Random(seed))==(graph,far)
 
@@ -62,10 +62,13 @@ def test_each_region_thematic_content_budget_and_no_prerolled_chest(region,size,
     assert sum(bool(x["enemy_ids"]) for x in row["cells"].values())<=8
     if size=="large":
         assert row["boss_cell"] and row["cells"][row["boss_cell"]]["container_ids"]
-    if row["boss_cell"]:
-        boss=row["cells"][row["boss_cell"]]
-        assert len(boss["links"])==1 and boss["kind"]=="boss"
-        assert boss["planned_enemies"][0]["boss"] and boss["planned_enemies"][0]["kind"]=="named"
+    assert row["boss_cell"] is not None
+    assert sum(c["kind"]=="boss" for c in row["cells"].values())==1
+    assert row["cells"][row["boss_cell"]]["depth"]==max(c["depth"] for c in row["cells"].values())
+    boss=row["cells"][row["boss_cell"]]
+    assert len(boss["links"])==1 and boss["kind"]=="boss"
+    assert boss["planned_enemies"][0]["boss"] and boss["planned_enemies"][0]["kind"]=="named"
+    assert sum(a["boss"] for c in row["cells"].values() for a in c["planned_enemies"])==1
     all_ids=[]
     for cid,cell in row["cells"].items():
         assert cell["label"]==TYPES[typ]["room_labels"][cell["kind"]]
@@ -298,8 +301,7 @@ def test_random_size_and_boss_rates_and_no_duplicate_names():
     assert .42<sizes["small"]/180<.68
     assert .15<sizes["medium"]/180<.44
     assert .07<sizes["large"]/180<.24
-    assert bosses["large"]==sizes["large"]
-    assert 0<bosses["small"]<sizes["small"] and 0<bosses["medium"]<sizes["medium"]
+    assert bosses==sizes
     assert .52<local/180<.79
 
 def test_rest_spends_dice_and_preserves_dungeon_state_and_partial_party():
@@ -353,7 +355,7 @@ def test_catalog_types_and_protected_world_anchor():
 
 def test_generation_split_save_chest_order_and_unrelated_rng():
     c,ids=campaign("italia",6,3,79);d=EncounterDirector(c,DATA);svc=d.dungeon()
-    key="3"
+    key="2"
     row=svc.generate(key,size="large",player_ids=ids)
     assert svc.generate(key,size="large",player_ids=ids)==row
     safe=[b for b in row["containers"].values() if all(not row["cells"][n]["enemy_ids"] for n in path_to(row,"1",b["cell_id"]))]
@@ -480,6 +482,8 @@ def test_every_architecture_in_each_region(region):
         if local["regional_plan"]["place_type"] == place:
             labels = {**labels, **local["regional_plan"]["labels"]}
         rooms = list(site["cells"].values())
+        assert sum(r["kind"] == "boss" for r in rooms) == 1
+        assert site["cells"][site["boss_cell"]]["depth"] == max(r["depth"] for r in rooms)
         assert sum(r["room_rarity"] == "legendary" for r in rooms) <= 1
         assert any(r["kind"] == "cache" for r in rooms)
         for r in rooms:
@@ -509,8 +513,8 @@ def test_room_distribution_and_uniqueness():
 def test_legendary_combat_and_sealed_reward(mgr, tmp_path):
     m, ids = mgr
     cid = m.active_campaign_id
-    site = m.generate_dungeon("114", place_type="temple", size="small", difficulty="easy", player_ids=ids)
-    m.enter_dungeon("114")
+    site = m.generate_dungeon("108", place_type="temple", size="small", difficulty="easy", player_ids=ids)
+    m.enter_dungeon("108")
     m.move_dungeon("inner","2")
     room = m.get_dungeon_room()["current_cell"]
     assert room["room_rarity"] == "legendary"
@@ -519,15 +523,15 @@ def test_legendary_combat_and_sealed_reward(mgr, tmp_path):
     box = site["containers"][room["container_ids"][0]]
     assert box["richness"] == 4 and box["rarity"] == "uncommon"
     with pytest.raises(ValueError, match="enemies"):
-        m.claim_dungeon_loot("114", box["id"], accessible=True, recipient_id=ids[0])
-    encounter = m.start_dungeon_encounter("114", 2)
+        m.claim_dungeon_loot("108", box["id"], accessible=True, recipient_id=ids[0])
+    encounter = m.start_dungeon_encounter("108", 2)
     fight_manager(m, encounter["key"])
-    reward = m.claim_dungeon_loot("114", box["id"], accessible=True, recipient_id=ids[0])
+    reward = m.claim_dungeon_loot("108", box["id"], accessible=True, recipient_id=ids[0])
     assert reward["loot"]["magic_items"][0]["rarity"] == box["rarity"]
     fresh = CampaignModeManager(tmp_path)
     fresh.enter_mode(cid, select=False)
     assert fresh.get_dungeon_room()["current_cell"]["status"] == "cleared"
-    assert fresh.claim_dungeon_loot("114",box["id"],accessible=True,recipient_id=ids[0])["already_claimed"]
+    assert fresh.claim_dungeon_loot("108",box["id"],accessible=True,recipient_id=ids[0])["already_claimed"]
 
 
 @pytest.mark.parametrize("profile", ["axis", "court", "gallery", "stairs"])
@@ -542,9 +546,9 @@ def test_architectural_profiles_stay_bounded(profile):
                 assert all(1 <= len(links) <= 3 for links in graph.values())
                 assert all(n in graph[m] for n in graph for m in graph[n])
                 loops = sum(map(len, graph.values()))//2 - count + 1
-                assert 0 <= loops <= {"small":0, "medium":1, "large":2}[size]
-                if profile == "stairs":
-                    assert loops == 0
+                assert loops == 0
+                assert sum(len(v)==3 for v in graph.values()) == (count>8)+(count>14)
+                assert distances(graph,"1")[far] == max(distances(graph,"1").values())
 
 
 def test_entry_families_are_distinct_and_replayable():
@@ -629,3 +633,22 @@ def test_generated_size_uses_participants_and_override():
         guards={k for k,v in cells.items() if v["enemy_ids"]}
         assert room_tiers(cells, guards,svc.rng(size,"room-rarity"),size)=={
             k:v["room_rarity"] for k,v in cells.items()}
+
+
+def test_resume_preexisting_loop_without_boss():
+    c, ids = campaign("italia", 3, 2, 79)
+    svc = EncounterDirector(c, DATA).dungeon()
+    svc.generate("legacy", size="medium", player_ids=ids)
+    site = svc.dungeons["legacy"]
+    # Simulate an older layout with a shortcut and an ordinary final guard.
+    guard = site["cells"][site["boss_cell"]]
+    guard["kind"] = "guard"
+    guard["planned_enemies"][0]["boss"] = False
+    site["boss_cell"] = None
+    for source, target in [("2", "5"), ("5", "2")]:
+        site["cells"][source]["links"].append(target)
+    restored = EncounterDirector(json.loads(json.dumps(c)), DATA).dungeon()
+    assert restored.generate("legacy", size="medium", player_ids=ids) == site
+    restored.enter("legacy")
+    assert restored.look()["boss_defeated"] is None
+    assert "5" in restored.sheet("legacy")["cells"]["2"]["links"]

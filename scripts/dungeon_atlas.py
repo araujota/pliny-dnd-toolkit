@@ -1,13 +1,11 @@
-"""Generate the self-contained GM atlas. Only rendering uses Graphviz neato."""
+"""Generate the self-contained GM atlas."""
 
 import argparse
 from collections import deque
 from html import escape
-import math
 from pathlib import Path
 import random
 import statistics
-import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -92,8 +90,10 @@ def survey():
                 g, _ = build_graph(rng.randint(lo, hi), size, rng, layout)
                 m = metrics(g)
                 assert max(map(len, g.values())) <= 3 and m["depth"] <= 7
-                assert m["loops"] <= dict(small=0, medium=1, large=2)[size]
-                assert m["tour"] <= 2 * (len(g) - 1)
+                assert m["loops"] == 0 and m["ends"] == 1 + (m["rooms"] > 8) + (
+                    m["rooms"] > 14
+                )
+                assert m["tour"] == 2 * (len(g) - 1)
                 samples.append(m)
         result[size] = {
             key: [min(vals), statistics.median(vals), max(vals)]
@@ -121,11 +121,7 @@ def examples():
                 cells = site["cells"]
                 g = {k: v["links"] for k, v in cells.items()}
                 m = metrics(g)
-                if (
-                    place == "mine"
-                    and size == "large"
-                    and (m["loops"] < 2 or m["depth"] < 7)
-                ):
+                if place == "mine" and size == "large" and m["depth"] < 7:
                     continue
                 if (
                     place == "temple"
@@ -139,10 +135,9 @@ def examples():
                     continue
                 if any(r["site"]["name"] == site["name"] for r in records):
                     continue
-                try:
-                    coords = position(g)
-                except ValueError:
-                    continue
+                coords = position(g)
+                assert clearance(coords, g) > 60
+                assert len(routes(g)[site["boss_cell"]]) - 1 == m["depth"]
                 xy = {
                     k: [round(v.real, 2), round(v.imag, 2)] for k, v in coords.items()
                 }
@@ -183,35 +178,21 @@ def clearance(pos, g):
 
 
 def position(g):
-    best = 0
-    for seed in range(1, 7):
-        src = "graph { graph [start=%d]; node [shape=circle,width=.5]; " % seed
-        src += ";".join(f"{a}--{b}" for a, b in edges(g)) + "}"
-        plain = subprocess.check_output(["neato", "-Tplain"], input=src, text=True)
-        points = {
-            r[1]: complex(float(r[2]), float(r[3]))
-            for r in map(str.split, plain.splitlines())
-            if r and r[0] == "node"
-        }
-        gap = clearance(points, g)
-        if not gap:
-            continue
-        for step in range(36):
-            z = complex(math.cos(step * math.pi / 18), math.sin(step * math.pi / 18))
-            raw = {v: z * p for v, p in points.items()}
-            xs = [p.real for p in raw.values()]
-            ys = [p.imag for p in raw.values()]
-            scale = min(644 / (max(xs) - min(xs)), 430 / (max(ys) - min(ys)))
-            center = complex((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2)
-            pos = {v: (p - center) * scale + complex(360, 250) for v, p in raw.items()}
-            score = gap * scale * (1 - 0.20 * pos["1"].real / 720)
-            if score > best:
-                best, chosen = score, pos
-        if best > 87:
-            break
-    if best < 54:
-        raise ValueError(f"insufficient spacing {best}")
-    return chosen
+    """Lay the entrance at left, one column per step, one lane per leaf."""
+    depth = distances(g, "1")
+    leaves = sum(len(v) == 1 for v in g.values()) - 1
+    width = 636 / max(depth.values())
+    coords = {}
+    lanes = iter({1: [250], 2: [126, 374], 3: [60, 250, 440]}[leaves])
+
+    def visit(v, parent):
+        children = [visit(u, v) for u in g[v] if u != parent]
+        y = sum(children) / len(children) if children else next(lanes)
+        coords[v] = complex(42 + width * depth[v], y)
+        return y
+
+    visit("1", None)
+    return coords
 
 
 def diagram(r, mini=False):
@@ -276,7 +257,7 @@ def plate(i, r):
             ("depth", "Entry depth"),
             ("diameter", "Diameter"),
             ("forks", "Junctions"),
-            ("loops", "Loops"),
+            ("ends", "Dead ends"),
             ("tour", "Full circuit"),
         ]
     )
@@ -314,7 +295,7 @@ def render(records, stats):
             )
         m = r["m"]
         tiles.append(f"""<a class="tile" href="#p{i}"><em>{i + 1:02d}</em>{diagram(r, True)}
-        <div>{m["rooms"]} rooms  ·  {m["depth"]} deep  ·  {m["loops"]} loop{"s" if m["loops"] != 1 else ""}  ·  {m["tour"]} moves</div></a>""")
+        <div>{m["rooms"]} rooms  ·  {m["depth"]} deep  ·  {m["forks"]} fork{"s" if m["forks"] != 1 else ""}  ·  {m["tour"]} moves</div></a>""")
     surveyrows = ""
     for size, vals in stats.items():
         surveyrows += (
@@ -337,7 +318,7 @@ def render(records, stats):
     <title>Pliny · Atlas of the Underways</title><style>{STYLE}</style>
     <main id="index"><header>PLINY   /   FIELD ATLAS     <span>79 CE   ·   GM EDITION</span></header>
     <h1>Atlas of the Underways</h1>
-    <p>Five kinds of site at three scales. Choose a plan to inspect its rooms and trace a route.</p>
+    <p>Read from left to right. Each column is one step deeper. Choose a plan to trace the route to its boss.</p>
     {legend()}
     <div class="grid"><h3>Small <span>5–7 rooms</span></h3><h3>Medium <span>8–12 rooms</span></h3><h3>Large <span>13–18 rooms</span></h3>{"".join(tiles)}</div>
     <footer>LINES ARE PASSAGES   ·   DISTANCE IS MEASURED IN ROOM TRANSITIONS <a href="#survey">SEE THE 12,000-MAP SURVEY ↓</a></footer>
@@ -348,8 +329,8 @@ def render(records, stats):
     <table><tr><th>Size</th><th>Rooms</th><th>Depth</th><th>Diameter</th><th>Junctions</th><th>Dead ends</th><th>Loops</th><th>Circuit</th></tr>{surveyrows}</table>
     <section><div><h3>Reading the plans</h3><p>One line means one bidirectional passage. Distances count moves, regardless of line length. Each graph is a schematic. Rooms have no encoded dimensions.</p>
     <p>Depth measures the farthest room from the entrance by the shortest route. Diameter measures the longest such distance between any pair. A junction has three exits. Dead ends exclude the entrance. Loops count independent cycles.</p></div>
-    <div><h3>Counting the retracing</h3><p>The full circuit is the shortest walk that visits every room and returns to the entrance in room 01, ignoring combat and rests. A tree requires two trips along each passage. Loops can shorten the trip.</p>
-    <p>Compare the <a href="#p5">18-room mine</a> with the <a href="#p11">15-room tower</a>. A junction gives at most two onward choices when you arrive. The same fork may need revisiting several times.</p></div></section>
+    <div><h3>Counting the retracing</h3><p>The full circuit is the shortest walk that visits every room and returns to the entrance in room 01, ignoring combat and rests. A tree requires two trips along each passage. Every side path must be retraced. The boss always occupies a deepest room.</p>
+    <p>Compare the <a href="#p5">18-room mine</a> with the <a href="#p11">15-room tower</a>. A junction gives at most two onward choices when you arrive. These trees have only two junctions apiece. The mine takes 34 moves to tour and the tower takes 28.</p></div></section>
     <footer>EXAMPLES SELECTED FOR VARIETY   ·   EQUAL PROFILE WEIGHTS IN SURVEY   ·   FICTIONAL SITES <a href="#index">INDEX ↑</a></footer></article>
     <script>{JS}</script></html>"""
 

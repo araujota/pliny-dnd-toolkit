@@ -7,6 +7,8 @@ The narrator describes player intent; the graph and actor records are authority.
 from __future__ import annotations
 
 from collections import deque
+from functools import lru_cache
+from itertools import combinations
 from copy import deepcopy
 import json
 import math
@@ -46,51 +48,60 @@ def distances(graph, start):
     return result
 
 
-def build_graph(num, size, rng, layout="axis"):
-    """Link a short spine, then small wings, then at most two cross-links.
+@lru_cache(maxsize=14)
+def _tree_plans(num):
+    """Enumerate (depth, side paths) with the fewest possible terminal rooms."""
+    arms = int(num > 8) + int(num > 14)
+    plans = []
+    for depth in range(1, min(num, 8)):
+        remaining = num - depth - 1
+        # Each attachment has two spine neighbors, so it can take one arm.
+        for anchors in combinations(range(1, depth), arms):
+            if not arms and not remaining:
+                plans.append((depth, ()))
+            elif arms == 1 and 1 <= remaining <= depth - anchors[0]:
+                plans.append((depth, ((anchors[0], remaining),)))
+            elif arms == 2:
+                a, b = anchors
+                for length in range(1, depth - a + 1):
+                    if 1 <= remaining - length <= depth - b:
+                        plans.append((depth, ((a, length), (b, remaining - length))))
+    return tuple(plans)
 
-    No graph has >18 cells, degree >3, depth >7, or more than two extra
-    connections beyond a spanning tree. Entrance stays a leaf.
-    """
-    spine = {"small": 3, "medium": 4, "large": 5}[size]
-    if layout in {"gallery", "stairs"}:
-        spine += 1
-    graph = {str(n): [] for n in range(1, num + 1)}
-    def link(a, b):
-        graph[a].append(b)
-        graph[b].append(a)
-    for n in range(1, spine):
-        link(str(n), str(n + 1))
-    next_id = spine + 1
-    while next_id <= num:
-        depth = distances(graph, "1")
-        candidates = [i for i in depth if i != "1" and len(graph[i]) < 3 and depth[i] < 6]
-        # Keep courts shallow, favor deeper workings in galleries.
-        power = {"court": -2, "gallery": 1, "stairs": 0, "axis": -1}[layout]
-        weights = [(1+depth[i])**power for i in candidates]
-        anchor = rng.choices(candidates, weights=weights)[0]
-        lengths = (1, 2, 2) if layout=="gallery" else (1, 1, 2)
-        length = min(num-next_id+1, rng.choice(lengths), 7-depth[anchor])
-        for _ in range(length):
-            new = str(next_id)
-            link(anchor, new)
-            anchor = new
-            next_id += 1
-    depth = distances(graph, "1")
-    far = max((i for i in graph if len(graph[i]) == 1 and i != "1"), key=lambda n: (depth[n], int(n)))
-    cap = {"small": 0, "medium": 1, "large": 2}[size]
-    loops = 0 if layout=="stairs" else cap if layout=="court" else rng.randint(0, cap)
-    for _ in range(loops):
-        pairs = [(a,b) for a in graph for b in graph if int(a)<int(b)
-                 and a not in {"1",far} and b not in {"1",far}
-                 and len(graph[a])<3 and len(graph[b])<3 and b not in graph[a]
-                 and abs(depth[a]-depth[b])<=2 and distances(graph,a)[b]>=3]
-        if not pairs:
-            break
-        link(*rng.choice(pairs))
-    final_depth=distances(graph,"1")
-    far=max((i for i in graph if len(graph[i])==1 and i!="1"),key=lambda n:(final_depth[n],int(n)))
-    return {n: sorted(neighbors,key=int) for n,neighbors in graph.items()}, far
+
+def build_graph(num, size, rng, layout="axis"):
+    """A bounded tree with one entrance and at most two side paths."""
+    low, high = SIZE_BANDS[size]
+    if not low <= num <= high:
+        raise ValueError("Room count outside size band")
+    plans = _tree_plans(num)
+    if layout == "court":
+        shallowest = plans[0][0]
+        plans = [plan for plan in plans if plan[0] == shallowest]
+    elif layout == "stairs":
+        plans = [plan for plan in plans if plan[0] == min(num - 1, 7)]
+    elif layout == "gallery":
+        longest = max(max((n for _, n in paths), default=0) for _, paths in plans)
+        plans = [plan for plan in plans if max((n for _, n in plan[1]), default=0) == longest]
+    elif layout != "axis":
+        raise ValueError("Unknown layout")
+    depth, paths = rng.choice(plans)
+    graph = {str(i): [] for i in range(1, num + 1)}
+
+    def extend(start, first, length):
+        for i in range(first, first + length):
+            graph[str(start)].append(str(i))
+            graph[str(i)].append(str(start))
+            start = i
+
+    extend(1, 2, depth)
+    first = depth + 2
+    for anchor, length in paths:
+        extend(anchor + 1, first, length)
+        first += length
+    depths = distances(graph, "1")
+    far = max(graph, key=lambda v: (depths[v], int(v)))
+    return graph, far
 
 
 # Minimum party mean, inclusive small and medium d20 ceilings.
@@ -316,18 +327,16 @@ class DungeonDirector:
         count=rng.randint(*SIZE_BANDS[actual_size])
         layout=typ.get("layout","axis")
         graph,far=build_graph(count,actual_size,rng,layout)
-        boss=actual_size=="large" or rng.random()<{"small":.15,"medium":.45,"large":1}[actual_size]
         depth=distances(graph,"1")
         combat_n=min(8,max(1,round((count-1)*rng.uniform(.40,.57))))
-        # Guarantee a boss in large dungeons, one combat-free entrance, and
-        # at least one unguarded cache (risk/reward choices outside direct fights).
-        choices=[c for c in graph if c!="1" and (not boss or c!=far)]
-        guards=set(rng.sample(choices,min(combat_n-int(boss),len(choices))))
-        if boss: guards.add(far)
+        # The deepest leader consumes one of the existing encounter slots.
+        choices=[c for c in graph if c not in {"1",far}]
+        guards=set(rng.sample(choices,combat_n-1))
+        guards.add(far)
         safe=[c for c in graph if c!="1" and c not in guards]
         caches={rng.choice(safe)}
         loot_n=min(6,max(1,round((count-1)*rng.uniform(.25,.40))))
-        if boss and (actual_size=="large" or rng.random()<.8): caches.add(far)
+        if actual_size=="large" or rng.random()<.8: caches.add(far)
         for c in rng.sample([c for c in graph if c!="1" and c not in caches],min(max(0,loot_n-len(caches)),count-1-len(caches))):
             caches.add(c)
         tiers=room_tiers(graph,guards,self.rng(key,"room-rarity"),actual_size)
@@ -336,7 +345,7 @@ class DungeonDirector:
                 if len(caches)>=6:
                     # Protect the boss and at least one quiet cache.
                     protected={next(n for n in safe if n in caches)}
-                    if boss: protected.add(far)
+                    protected.add(far)
                     caches.remove(next(n for n in graph if n in caches-protected))
                 caches.add(c)
         decor=self.rng(key,"architecture")
@@ -345,7 +354,7 @@ class DungeonDirector:
         cells={};containers={}
         base=round(self.d._budget(party,"standard")*{"easy":.75,"standard":1,"hard":1.3}[danger])
         for c in graph:
-            kind="entry" if c=="1" else "boss" if boss and c==far else "guard" if c in guards else "cache" if c in caches else rng.choice(("passage","feature"))
+            kind="entry" if c=="1" else "boss" if c==far else "guard" if c in guards else "cache" if c in caches else rng.choice(("passage","feature"))
             tier=tiers[c]
             legendary=tier=="legendary"
             if kind in {"guard","boss"}:
@@ -383,7 +392,7 @@ class DungeonDirector:
         dungeon={"layout":layout,"place_type":architecture,"source_refs":list(dict.fromkeys(typ["source_refs"]+local["source_refs"])),
                  "schema_version":2,"key":key,"name":title,"request":request,"region_id":self.region,"anchor":anchor,
                  "type_id":type_id,"type_title":typ["title"],"setting":typ["setting"],"evidence_note":typ["evidence_note"],
-                 "size":actual_size,"size_roll":size_roll,"difficulty":danger,"cell_count":count,"entry_cell":"1","boss_cell":far if boss else None,
+                 "size":actual_size,"size_roll":size_roll,"difficulty":danger,"cell_count":count,"entry_cell":"1","boss_cell":far,
                  "party_ids":[p.id for p in party],"party_levels":{p.id:p.level for p in party},
                  "cells":cells,"containers":containers,"entry_count":0,"move_receipts":{},"note_receipts":{},
                  "rest_receipts":{},"rest_hours":0}

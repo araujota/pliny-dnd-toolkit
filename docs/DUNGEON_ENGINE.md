@@ -34,7 +34,7 @@ Choose the function of the place, independently of who occupies it. Use house fo
 | Fortified | fort, tower, redoubt, hideout |
 | Sacred and natural | temple, tomb, grove, cave |
 
-The current region supplies inhabitants, local references, a clue in a quiet interior, and a specialized plan for one characteristic building in each region. Examples include the vestibule and tablinum of an Italian house and the sluice gate and washing floor of a Tarraconensian mine. Each plan has two entrance cues, a title pool and three special room variants. Courts favor shallow wings and cross-links, galleries favor longer branches, stair plans avoid loops, and axial plans retain the original spine.
+The current region supplies inhabitants, local references, a clue in a quiet interior, and a specialized plan for one characteristic building in each region. Examples include the vestibule and tablinum of an Italian house and the sluice gate and washing floor of a Tarraconensian mine. Each plan has two entrance cues, a title pool and three special room variants. Where several minimum-branch plans fit, courts use the shallowest, galleries favor the longest side path, stairs use maximum depth and axial sites sample all feasible plans.
 
 For an exact catalog selection use type_id instead of place_type. The 32 local templates and 22 shared templates are in `data/world/dungeon_types.json`. Omitting both retains the legacy random mix for genuinely unspecified sites, with weight eight for the local type and one each for the four original shared templates. location_id is a validated nearby anchor. All generated sites are fictional.
 
@@ -70,15 +70,19 @@ Automatic size uses the unrounded arithmetic mean of the participating party lev
 | 11 to below 17 | 1–7 (35%) | 8–14 (35%) | 15–20 (30%) |
 | 17 to 20 | 1–5 (25%) | 6–12 (35%) | 13–20 (40%) |
 
-| Size | Cells | Maximum extra links | Boss chance |
+| Size | Cells | Junctions | Boss chance |
 |---|---:|---:|---:|
-| Small | 5–7 | 0 | 15% |
-| Medium | 8–12 | 1 | 45% |
-| Large | 13–18 | 2 | 100% |
+| Small | 5–7 | 0 | 100% |
+| Medium | 8–12 | 0–1 | 100% |
+| Large | 13–18 | 1–2 | 100% |
 
-[Open the interactive GM atlas](atlas/index.html) or [read the PDF](atlas/atlas.pdf). Run `uv run python scripts/dungeon_atlas.py docs/atlas/index.html` with Graphviz neato installed to regenerate the standalone HTML. The gallery uses selected synthetic seeds for contrast. The survey separately samples 1,000 graphs per profile and size. No rendering dependencies are needed for play.
+[Open the interactive GM atlas](atlas/index.html) or [read the PDF](atlas/atlas.pdf). Run `uv run python scripts/dungeon_atlas.py docs/atlas/index.html` to regenerate the standalone HTML. The gallery uses selected synthetic seeds for contrast. The survey separately samples 1,000 graphs per profile and size. No rendering dependencies are needed for play.
 
-A short spine connects 1–2-cell modular wings, then bounded cross-links. There is exactly one outside entrance, which is a safe leaf. Every room is reachable; max degree 3, graph distance from entrance 7, at most two independent loops. There are no infinite levels, teleports, recursive branches or hidden procedural rooms. Bosses occupy the deepest available leaf. Guards block movement farther into their room; backtracking is permitted. There are up to 8 encounter cells, 6 enemies per cell, and 6 loot containers total. At least one unguarded cache is placed. Large boss rooms always have a container and a mechanically generated named leader.
+Every newly generated site is a tree. The safe entrance has one passage. Each room has at most three passages and lies within seven moves of the entrance. One named leader always occupies a farthest room. If several rooms tie, the highest numbered one holds the boss. This encounter replaces a regular encounter within the usual count. Previously saved sites keep all their passages and opponents, including any loops or absent bosses.
+
+The generator minimizes endpoints other than the entrance. With 5–8 rooms it builds one chain ending at the boss. With 9–14 rooms it adds one side path. With 15–18 rooms it adds two. Two routes can cover at most 14 rooms because they share the entrance and its neighbor. Even the largest site has just two junctions. A shortest complete walk back to the entrance costs exactly twice the number of passages, up to 34 moves. To minimize retracing before the final fight, the party can finish the side branches first if it has learned which way the boss lies.
+
+Guards block forward movement until resolved. Backtracking is permitted. Each site has up to eight encounter cells, six enemies per cell and six containers in total, including at least one quiet cache. Large boss rooms always have a container. Other bosses retain the existing cache roll.
 
 Room labels are local; the underlying cell roles (entrance, passage, guard, cache, quiet feature, boss) specify how they operate. The graph is topological, not a tactical tile or geometric map. No unimplemented trap, locked door, secret passage or terrain damage may be asserted to be a mechanical effect. The narrator may describe furniture, architecture or mysteries, then record consequences through the actual state APIs.
 
@@ -150,7 +154,7 @@ Examples are created in memory, not loaded into any existing or future world. Th
 
 ## Validation results
 
-- 32 local types and 22 common types validate against every regional creature/class definition. 1,792 seeded graphs cover every possible size and connectivity bound, each generated twice for equality. 128 regional dungeon cases cover four level/party-size combinations including solo level 1 and six level-20 players; another 128 common-type examples span all regions. 180 independently keyed generated maps exercise rolled sizes, optional bosses and unique names. Dedicated split-save and rollback tests check that chest order, an unrelated roll, reload, and failed disk replacement never duplicate or change rewards.
+- 32 local types and 22 common types validate against every regional creature/class definition. 1,792 seeded graphs cover every possible size and connectivity bound, each generated twice for equality. 128 regional dungeon cases cover four level/party-size combinations including solo level 1 and six level-20 players; another 128 common-type examples span all regions. 180 independently keyed generated maps exercise rolled sizes, guaranteed bosses and unique names. Dedicated split-save and rollback tests check that chest order, an unrelated roll, reload, and failed disk replacement never duplicate or change rewards.
 - Actual isolated launcher smoke covers local types, creating/entering a dungeon, /context, invalid nonadjacent move, noting a cell event, leaving, session reload and full map retrieval. Existing saves/config remain outside test roots.
 - Historical two-seed full exploration stress across all 32 regions: 128 generated dungeons, **534 actual fights, 3,438 valid moves, 330 containers opened**, no simulation timeout. Of 64 small level-5 delves, 60 completed and 4 ended in defeat; of 64 large level-10 delves, 42 completed and 22 ended in defeat, with 231 large-dungeon expeditions (including returns to camp). Median visited fraction was 100% in both size groups. The test uses a three-person party, simplified combat strategy, 5-foot assumed range, finite hit-die recovery, and real exit/camp/re-entry. This demonstrates traversability and durable attrition, not statistically calibrated win probabilities. Large maps can be dangerous; retreat early and return, or choose easy difficulty for a less severe campaign.
 - Generation and stress outputs are in-memory synthetic campaigns. The accompanying examples export contains 32 actual region-specific maps, 261 cells total, plus all planned enemies and loot grades. None of those maps is loaded by the runtime as a prebuilt dungeon.

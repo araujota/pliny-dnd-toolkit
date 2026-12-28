@@ -1,0 +1,4 @@
+# Tree construction
+The [current generator](https://github.com/araujota/pliny-dnd-toolkit/blob/056f4e6/src/dm_engine/dungeon.py) adds cross-links and rolls for small and medium bosses. Use the [connected acyclic tree criterion](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.tree.recognition.is_tree.html) and test n−1 edges and reachability. No runtime graph library.
+
+A path from the entrance has at most eight vertices. Two paths must share at least the entrance and its neighbor, hence at most 14 vertices. With three leaves, eight spine vertices and arms of up to six and five vertices fit up to 19. Select among feasible spine lengths and distinct arm attachments with a profile bias. Break deepest ties deterministically. Keep the same guard count by replacing one with a boss. Compare a 12,000-graph survey to the prior atlas and check exact return walks, actor budgets, real DM use and replay.

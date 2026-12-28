@@ -1,0 +1,2 @@
+# Fewer dead ends and a guaranteed boss
+All newly generated procedural sites must be connected and acyclic with one entrance, at most three passages per room, distance at most seven from entry, and the minimum number of non-entry leaves. Place exactly one persistent named boss at a maximum-distance leaf. Include it in the existing encounter count. Keep saved maps, rarity, level weighting, safe entrance and quiet treasure intact. Refresh the atlas and quantify retracing.

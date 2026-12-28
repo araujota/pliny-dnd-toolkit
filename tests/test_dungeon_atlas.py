@@ -49,3 +49,27 @@ def test_svg_matches_actual_passages_and_routes():
     paths = re.findall(r'data-route="([0-9 ]+)"', svg)
     assert [p.split() for p in paths] == [routes(graph)[v] for v in graph]
     assert "A &amp; B" in svg
+
+
+def test_every_feasible_tree_fits_atlas():
+    from dm_engine.dungeon import SIZE_BANDS, _tree_plans
+    from scripts.dungeon_atlas import clearance, position
+
+    class SelectPlan:
+        def __init__(self, index):
+            self.index = index
+
+        def choice(self, plans):
+            return plans[self.index]
+
+    for size, (lo, hi) in SIZE_BANDS.items():
+        for count in range(lo, hi + 1):
+            plans = _tree_plans(count)
+            assert plans
+            for i in range(len(plans)):
+                graph, far = build_graph(count, size, SelectPlan(i))
+                stats = metrics(graph)
+                assert stats["loops"] == 0 and stats["tour"] == 2 * (count - 1)
+                assert stats["ends"] == 1 + (count > 8) + (count > 14)
+                assert len(routes(graph)[far]) - 1 == stats["depth"] <= 7
+                assert clearance(position(graph), graph) > 60

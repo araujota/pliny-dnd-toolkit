@@ -46,10 +46,12 @@ def test_waves_and_exit(manager):
 
 def test_only_adjacent_room_can_send_reinforcement():
     from test_procedural_dungeon import campaign,EncounterDirector,DATA
-    c,ids=campaign("aegyptus",5,2,3)
+    # Seed 1 puts guards in cells 2–4 on the main path.
+    c,ids=campaign("aegyptus",5,2,1)
     director=EncounterDirector(c,DATA)
     service=director.dungeon()
     cells=service.generate("map",type_id="aegyptus_dungeon",size="large",player_ids=ids)["cells"]
+    assert all(cells[n]["kind"]=="guard" for n in ("2","3","4"))
     service.enter("map")
     service.move("enter","2")
     service.fight("map")
