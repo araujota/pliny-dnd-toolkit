@@ -155,6 +155,10 @@ def add_loot_to_character(
 
     # Add magic items to inventory (with metadata)
     for magic_item in loot_result.magic_items:
+        if magic_item.get("instance_id"):
+            character["inventory"].append(deepcopy(magic_item))
+            summary["magic_items_added"] += 1
+            continue
         character["inventory"].append({
             "item_id": magic_item["item_id"],
             "quantity": 1,

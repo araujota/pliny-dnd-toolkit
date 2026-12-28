@@ -117,9 +117,9 @@ def afflict(target, condition, state, source, rounds=1):
 
 def apply(e, state, actor, target, spec, info, dealt):
     rules = traits(actor)
-    if not rules or not target.hp_current:
+    if (not rules and not spec.get("prize_impact")) or not target.hp_current:
         return
-    rider = spec.get("impact")
+    rider = spec.get("prize_impact") or spec.get("impact")
     if spec.get("resolution") and enabled(e, actor, "phase") and actor.hp_current*2 <= actor.hp_max:
         phase = rules.get("phase")
         if phase in RIDERS:

@@ -39,7 +39,8 @@ def bond(manager,character_id,item_id,action,*,rest_key=None,caster_id=None):
             caster["spell_slots"]["3"]=list(actor.spell_slots[3])
         elif action=="remove_curse":
             raise ValueError("The item is not cursed")
-        if definition.get("power") and item_id in row.get("equipment",[]):
+        from dm_engine.rewards import LEGACY
+        if (definition.get("power") or item_id in LEGACY) and item_id in row.get("equipment",[]):
             row["equipment"].remove(item_id)
         item["attuned"]=False
     else:

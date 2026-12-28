@@ -160,6 +160,9 @@ class EncounterDirector:
         treasure.items=[]
         npc.profile["carried_treasure"]=treasure.to_dict()
         npc.profile["generation_request"]=request
+        if treasure_policy=="regional":
+            from dm_engine.rewards import issue_arm
+            issue_arm(self,npc)
         if narrative or facts:
             self.campaign.setdefault("npc_registry",{}).setdefault(key,{"name":npc.name})["actor_id"]=id
         self._save_actor(npc)
@@ -494,6 +497,8 @@ class EncounterDirector:
             raise ValueError("Actor cannot take combat actions")
         spec=_companion or actor.actions.get(action_id)
         if spec is None: raise ValueError("Action is not implemented or available to actor")
+        if actor.conditions.get("charmed",{}).get("compelled_by")==target_id:
+            raise ValueError("Cannot attack the bearer who charmed you")
         if "silenced" in actor.conditions and spec.get("source")=="spell":
             raise ValueError("Silenced until condition expires")
         if creature_combat.broken(e,actor) and creature_combat.traits(actor).get("signature")==action_id:
@@ -592,7 +597,11 @@ class EncounterDirector:
             adv=adv or helped
             if disadv!=adv:
                 other=rng.roll_d20(stream+":adv");roll=max(roll,other) if adv else min(roll,other)
-            attack=resolve_attack(roll,adjust(self.gs,key,actor_id,target_id,action_id,spec,"attack",roll_info,distance_ft)+modifier(scores[spec["attack_ability"]])+spec.get("proficiency_bonus",actor.proficiency_bonus),target.ac+cover)
+            style=spec.get("arm_form")
+            advantage_point=int((style=="mace" and target.ac>=16) or (style=="hammer" and "prone" in target.conditions)
+                    or (style=="sickle" and target.hp_current<target.hp_max) or (style=="axe" and target.hp_current*2<=target.hp_max))
+            if advantage_point:roll_info["weapon_style"]=style
+            attack=resolve_attack(roll,advantage_point+adjust(self.gs,key,actor_id,target_id,action_id,spec,"attack",roll_info,distance_ft)+modifier(scores[spec["attack_ability"]])+spec.get("proficiency_bonus",actor.proficiency_bonus),target.ac+cover)
             if roll>=actor.profile.get("critical_threshold",20) and roll!=1 and spec.get("source")=="weapon":
                 attack=replace(attack,outcome=Outcome.CRITICAL_SUCCESS,narrative_hooks=("improved critical",))
             attack=combat_magic.reaction(e,state,target,action_id,resolution,defense,attack,roll_info)
@@ -600,7 +609,7 @@ class EncounterDirector:
             roll_info["attack"]=asdict(attack)
             effect=attack.outcome in (Outcome.HIT,Outcome.CRITICAL_SUCCESS)
             if effect:
-                die=self._roll_dice(rng,stream+":damage",spec["damage_dice"],modifier(scores[spec["damage_ability"]]),attack.outcome==Outcome.CRITICAL_SUCCESS)
+                die=self._roll_dice(rng,stream+":damage",spec["damage_dice"],modifier(scores[spec["damage_ability"]])+spec.get("weapon_bonus",0),attack.outcome==Outcome.CRITICAL_SUCCESS)
                 roll_info["damage"]=asdict(die);raw=world_damage(max(0,die.total))
         elif resolution=="saving_throw":
             dc=spec.get("save_dc") or 8+actor.proficiency_bonus+modifier(scores[spec.get("ability_dc") or spec["casting_ability"]])
@@ -619,7 +628,7 @@ class EncounterDirector:
             effect=creature_combat.resist(e,target,save.outcome==Outcome.FAILURE,roll_info)
             dice_locks.resolution(target_id,save,count=len(rolls),advantage=len(rolls)>1)
             roll_info["save"]=asdict(save)
-            if effect or spec.get("half_on_save"):
+            if not spec.get("non_damaging") and (effect or spec.get("half_on_save")):
                 die=self._roll_dice(rng,stream+":damage",spec["damage_dice"])
                 adjusted_roll=world_damage(max(0,die.total));raw=adjusted_roll if effect else adjusted_roll//2;roll_info["damage"]=asdict(die)
         elif resolution=="automatic_damage":
@@ -672,6 +681,9 @@ class EncounterDirector:
             adjusted=damage(target,raw,spec.get("damage_type"))
             if effect and adjusted:
                 creature_combat.apply(e,state,actor,target,spec,roll_info,min(before,adjusted))
+            if effect and weapon and adjusted and not target.profile.get("form_ended"):
+                from dm_engine.rewards import on_hit
+                adjusted+=on_hit(e,state,actor,target,spec,roll_info,attack.outcome==Outcome.CRITICAL_SUCCESS,before,distance_ft) or 0
             save=check(self,e,target,adjusted,"action:"+action_key)
             if save:
                 roll_info["concentration"]=save
@@ -692,12 +704,14 @@ class EncounterDirector:
                     roll_info["immune_condition"]=condition
                 elif condition not in target.conditions or target.conditions[condition].get("encounter_id")==state.id:
                     target.conditions[condition]={"encounter_id":state.id,"expiry_round":state.current_round+spec.get("condition_rounds",1)+1,"source":action_id}
+                    if condition=="charmed" and spec.get("non_damaging"):
+                        target.conditions[condition]["compelled_by"]=actor_id
         if volley_targets:
             roll_info["additional_targets"]=combat_magic.volley(
                 self,e,engine,state,actor,spec,action_id,action_key,volley_targets,dc,rng,stream,world_damage)
         if effect and spec.get("rider") and target.hp_current:
             combat_magic.rider(self.gs,key,actor,target,spec,roll_info)
-        if spec.get("spirit_damage"):
+        if spec.get("spirit_damage") and (effect or not spec.get("prize_impact")):
             combat_magic.summon(self,e,actor,target,action_id,spec,roll_info)
         if spec.get("source")=="treasure":
             roll_info["spent_treasure"]=treasure_magic.spend(actor,action_id)
@@ -710,7 +724,11 @@ class EncounterDirector:
             from dm_engine.workshops import discharge
             roll_info["relic"]=discharge(actor,spec["requires_equipped"])
         if level:
-            current,maximum=actor.spell_slots[level];actor.spell_slots[level]=(current-1,maximum)
+            if level==1 and "focus" in actor.profile.get("ornaments",{}) and actor.id not in e.get("focus_used",[]):
+                e.setdefault("focus_used",[]).append(actor.id)
+                roll_info["preserved_slot"]=True
+            else:
+                current,maximum=actor.spell_slots[level];actor.spell_slots[level]=(current-1,maximum)
         if consumes:
             stock["quantity"]-=1
             if stock["quantity"]==0:
@@ -878,6 +896,8 @@ class EncounterDirector:
         else:
             from dm_engine.custody import strip_named
             loot=strip_named(self,actor)
+        from dm_engine.rewards import claim_once
+        claim_once(self.gs,loot)
         recipient=self._pc(recipient_id)
         summary=add_loot_to_character(recipient,loot)
         receipt={"encounter_key":key,"enemy_id":enemy_id,"recipient_id":recipient_id,"region_id":e["region_id"],"loot":loot.to_dict(),"summary":summary,"already_claimed":False}

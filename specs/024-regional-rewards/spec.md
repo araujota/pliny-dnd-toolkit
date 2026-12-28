@@ -1,0 +1,10 @@
+# Regional equipment and named rewards
+Players shall recover usable persistent weapons and worn artifacts. Derive region, world tier, ownership and eligibility from saved sources without DM item selection. All eligible Mythic and Divine creature variants shall grant an authored regional treasure at first recovery. Protected beings remain opt-in, with detached tokens only. No farming by replay, nonfatal exit, ordinary animal or inaccessible remains. Preserve existing possessions and workshop powers. Cover all seven danger tiers, all regions, exact saved cache grades, portable instances, disarm, hand limits and bounded combat. Enforce statistical and behavioral coverage automatically.
+
+## Acceptance matrix
+
+- For every variant take the larger of its danger floor and the band containing that variant's XP. Only the three approved carrier families draw lesser equipment. Preserve material drops and deny inaccessible claims. No special equipment on generic corpse rolls.
+- Resolve every grade in all 32 regions including missing legacy grades. Retain stored grades. Generate local weapons and ammunition from workshop definitions. Use the same combat object before and after lawful recovery.
+- At least 26 forms, all registered damage types, 15 impact families and 1,200 mechanically distinct profiles in 64 rolls per grade per region. Require at least 20 generated results per grade and region, 100 distinct profiles in each region and no form or impact above 18% globally. No cosmetic fields, price, DC or dice size in the fingerprint. No duplicated static profile.
+- Cap average base invocation damage by grade at 4, 8, 12, 16 and 20 with at most four charges and DC 17. Conditional hit damage is once per wielder per round. Test primary attacks, spending, depletion, disarm, slot conflicts, curse removal, sale, return, portability, replay and loss of ownership.
+- A future rank crossing into the top two tiers must fail validation without a named prize. Reject animal or sacred trophy assignments. Expose charges and exact actions through existing inventory, workshop and DM guidance.

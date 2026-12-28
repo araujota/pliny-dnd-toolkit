@@ -401,6 +401,10 @@ class ActorFactory:
                 shield=max(shield,item["ac_bonus"])
             if cat in {"heavy_armor","medium_armor","light_armor"}:
                 armors.append(item["ac_bonus"]+(0 if cat=="heavy_armor" else min(2,modifier(scores["dexterity"])) if cat=="medium_armor" else modifier(scores["dexterity"])))
+        for i in record.get("inventory",[]):
+            if (i.get("attuned") and i.get("form")=="cuirass" and i.get("item_id") in record.get("equipment",[])
+                    and str(i.get("item_id")).startswith("gift1__")):
+                armors.append(14+min(2,modifier(scores["dexterity"])))
         if armors: ac=max(armors)
         ac+=shield
         hp=cfg["hit_die"]+modifier(scores["constitution"])+(level-1)*max(1,cfg["hit_die"]//2+1+modifier(scores["constitution"]))
@@ -449,7 +453,7 @@ class ActorFactory:
         from dm_engine.workshops import project as apply_gear
         for entry in record.get("equipment",[]):
             uid=entry if isinstance(entry,str) else entry.get("item_id")
-            if uid not in equipped and uid in self.world._entries("magic_item"):
+            if uid not in equipped and (uid in self.world._entries("magic_item") or isinstance(uid,str) and uid.startswith("gift1__")):
                 actor.equipment.append(uid)
         apply_gear(self.world,actor)
         from dm_engine.mastery import project as apply_mastery

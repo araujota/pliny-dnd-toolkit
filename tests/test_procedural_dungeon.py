@@ -102,12 +102,12 @@ def test_each_region_thematic_content_budget_and_no_prerolled_chest(region,size,
             max_index=(2,2,3,3,4,4,5)[cell["danger_tier"]-1]
             assert RARITIES.index(box["rarity"])<=max_index
             if box["rarity"]!="mundane":
-                assert d.loot._magic_candidates(box["rarity"],region,strict_region=True)
+                assert region in d.world._read("rules/workshops.json")
             loot=LootGenerator(RNGService(d.seed)).roll_container_loot(box["type"],region,"dungeon-v2:map",bid,strict_region=True,planned_rarity=box["rarity"])
             assert [i["rarity"] for i in loot.magic_items]==([] if box["rarity"]=="mundane" else [box["rarity"]])
             theme=d.loot._get_region_theme(region)
-            assert all(i["item_id"] in theme["trade_goods"] for i in loot.items)
-            assert all(i["item_id"] in theme["magic_item_ids"] for i in loot.magic_items)
+            assert all(i["item_id"] in set(theme["trade_goods"]) | {f"work_{region}_{suffix}" for suffix in ("guard","knife","ranged")} | {"arrow_bundle_unit","sling_stone_unit"} for i in loot.items)
+            assert all(i["item_id"] in theme["magic_item_ids"] or i["item_id"].startswith(f"gift1__{region}__") for i in loot.magic_items)
     assert len(set(all_ids))==len(all_ids)==len(d.actors)
     assert EncounterDirector(json.loads(json.dumps(c)),DATA).dungeon().sheet("map")["cells"]==row["cells"]
 

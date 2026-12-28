@@ -1,0 +1,59 @@
+{
+  "cache_forms": {
+    "amulet": 24,
+    "axe": 26,
+    "belt": 25,
+    "boots": 27,
+    "bow": 49,
+    "bracer": 27,
+    "charm": 17,
+    "cloak": 24,
+    "club": 27,
+    "cuirass": 26,
+    "dagger": 88,
+    "gloves": 20,
+    "hammer": 20,
+    "helm": 18,
+    "javelin": 17,
+    "mace": 21,
+    "mask": 17,
+    "orb": 18,
+    "polearm": 23,
+    "ring": 17,
+    "shield": 20,
+    "sickle": 26,
+    "sling": 54,
+    "spear": 94,
+    "staff": 13,
+    "sword": 29
+  },
+  "cache_grades": {
+    "common": 538,
+    "legendary": 31,
+    "mundane": 1135,
+    "rare": 116,
+    "uncommon": 280,
+    "very_rare": 57
+  },
+  "cache_rolls": 2157,
+  "counts": {
+    "creature": 2856,
+    "dungeons": 672,
+    "legacy_treasures": 255,
+    "named": 3691,
+    "ordinary_weapons": 1435,
+    "species_gear": 15,
+    "trophy_candidates": 29,
+    "workshop_bosses": 506
+  },
+  "generated_cache_regions": 32,
+  "generated_gear": 767,
+  "named_sidearms": {
+    "common": 38,
+    "legendary": 34,
+    "rare": 216,
+    "uncommon": 149,
+    "very_rare": 161
+  },
+  "ordinary_weapon_ids": 98
+}

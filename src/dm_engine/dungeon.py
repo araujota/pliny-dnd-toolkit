@@ -313,7 +313,7 @@ class DungeonDirector:
         level=danger_rules.LEADER[pressure-1]
         max_rank=2 if level<5 else 3 if level<11 else 4 if level<17 else 5
         # The grade is fixed now, not the item, amount, gems or currency.
-        available=["mundane"]+[r for r in RARITIES[1:max_rank+1] if self.d.loot._magic_candidates(r,self.region,strict_region=True)]
+        available=list(RARITIES[:max_rank+1])
         weights={"mundane":65 if not boss else 25,"common":24,"uncommon":13,"rare":7,"very_rare":3,"legendary":1}
         rarity=available[-1] if legendary else rng.choices(available,weights=[weights[r] for r in available])[0]
         richness=1 if level<5 else 2 if level<11 else 3 if level<17 else 4

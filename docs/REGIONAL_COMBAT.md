@@ -51,8 +51,7 @@ have 1–12 rooms, a tier, deterministic cache types, encounter associations,
 and per-cache receipts. A room's encounter must be completed or explicitly
 disengaged before claiming. Loot uses the region where the dungeon/encounter
 was created, won't reroll after travel or reload, and awards exactly once.
-Strict regional magic draws never import inappropriate global artifacts: if
-a rarity is unavailable locally, select only an available local lower rarity.
+See [regional rewards](REGIONAL_REWARDS.md) for named trophies, worn items, weapon effects and source restrictions. A local design can fill a cache grade absent from the fixed catalog. Legacy purse draws can still fall back to a lower local rarity.
 The old standalone generic loot API retains its compatibility behavior unless
 strict regional selection is requested. Campaign-managed rewards use strict
 regional mode; unauthored legacy enemies can use the generic API.

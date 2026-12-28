@@ -77,11 +77,16 @@ def test_every_creature_has_valid_rank_strength_and_exclusive_loot(cid):
         gen=LootGenerator(RNGService(seed))
         loot=gen.roll_creature_loot(actors[1],"battle",accessible_remains=True)
         assert loot.to_dict()==LootGenerator(RNGService(seed)).roll_creature_loot(actors[1],"battle",accessible_remains=True).to_dict()
-        assert all(i["item_id"] in exclusive|allowed_mundane for i in loot.items)
+        allowed_ammo={"arrow_bundle_unit"} if any(i.get("form")=="bow" for i in loot.magic_items) else set()
+        assert all(i["item_id"] in exclusive|allowed_mundane|allowed_ammo for i in loot.items)
         found.update(i["item_id"] for i in loot.items if i["item_id"] in exclusive)
         if profile["loot"]["policy"]!="carried":
-            assert not loot.coins and not loot.magic_items and not loot.gems
-            assert all(i["item_id"] in exclusive for i in loot.items)
+            assert not loot.coins and not loot.gems
+            from dm_engine.world_danger import individual_tier
+            expected=individual_tier(cid,actors[1].profile["xp"])>=6
+            assert len(loot.magic_items)==int(expected)
+            assert all(i["item_id"].split("__")[3]==cid for i in loot.magic_items)
+            assert all(i["item_id"] in exclusive|allowed_ammo for i in loot.items)
         assert not gen.roll_creature_loot(actors[1],"battle",accessible_remains=False).items
     assert found==exclusive
 
@@ -106,8 +111,8 @@ def test_regional_generation_probability_budget_and_loot_isolation(region):
         # Seeded container rolls both common and high tiers over all regions.
         for container in ("small_chest","large_chest","ruin_cache","hoard_dragon_lair"):
             l=LootGenerator(RNGService(seed)).roll_container_loot(container,region,"test",f"box-{container}",strict_region=True)
-            assert all(i["item_id"] in table["trade_goods"] for i in l.items)
-            assert all(i["item_id"] in table["magic_item_ids"] for i in l.magic_items)
+            assert all(i["item_id"] in set(table["trade_goods"]) | {f"work_{region}_{suffix}" for suffix in ("guard","knife","ranged")} | {"arrow_bundle_unit","sling_stone_unit"} for i in l.items)
+            assert all(i["item_id"] in table["magic_item_ids"] or i["item_id"].startswith(f"gift1__{region}__") for i in l.magic_items)
         l=LootGenerator(RNGService(seed)).roll_enemy_loot(9,region,"test","carried",strict_region=True)
         assert all(i["item_id"] in table["trade_goods"] for i in l.items)
         assert all(i["item_id"] in table["magic_item_ids"] for i in l.magic_items)
@@ -117,8 +122,8 @@ def test_regional_generation_probability_budget_and_loot_isolation(region):
     dungeon=d.create_dungeon("site",site,tier=3,rooms=4)
     for id in dungeon["containers"]:
         result=d.dungeon_loot("site",id,"hero",accessible=True)
-        assert all(i["item_id"] in table["trade_goods"] for i in result["loot"]["items"])
-        assert all(i["item_id"] in table["magic_item_ids"] for i in result["loot"]["magic_items"])
+        assert all(i["item_id"] in set(table["trade_goods"]) | {f"work_{region}_{suffix}" for suffix in ("guard","knife","ranged")} | {"arrow_bundle_unit","sling_stone_unit"} for i in result["loot"]["items"])
+        assert all(i["item_id"] in table["magic_item_ids"] or i["item_id"].startswith(f"gift1__{region}__") for i in result["loot"]["magic_items"])
         assert d.dungeon_loot("site",id,"hero",accessible=True)["already_claimed"]
 
 

@@ -153,6 +153,8 @@ def maneuver(d,e,state,actor,action,target_id,destination,receipt):
             foe=d.actor(target_id)
             if action=="disarm_relic":
                 relic=foe.profile.get("relic_id")
+                if not relic or relic not in foe.equipment or d.world.lookup("magic_item",relic).get("slot")!="hand":
+                    relic=foe.profile.get("arm_id")
                 if (actor.character_type!="pc" or not relic or relic not in foe.equipment
                         or d.world.lookup("magic_item",relic).get("slot")!="hand"):
                     raise ValueError("Choose a boss wielding a hand relic")

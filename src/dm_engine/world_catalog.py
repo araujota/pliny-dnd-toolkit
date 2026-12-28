@@ -83,6 +83,9 @@ class WorldCatalog:
 
     def lookup(self, kind: str, entry_id: str) -> dict[str, Any]:
         """Return an independent copy of the exact authored entry."""
+        if kind == "magic_item" and isinstance(entry_id,str) and entry_id.startswith("gift1__"):
+            from dm_engine.rewards import rule
+            return rule(self,entry_id)
         if kind == "naming":
             if entry_id == "metadata":
                 raise KeyError(entry_id)

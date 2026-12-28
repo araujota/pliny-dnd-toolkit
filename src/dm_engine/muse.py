@@ -23,7 +23,7 @@ def label(world, kind, key):
 
 def inventory(world, entry):
     key = entry.get("item_id")
-    kind = "magic_item" if key in world.ids("magic_item") else "item"
+    kind = "magic_item" if key in world.ids("magic_item") or str(key).startswith("gift1__") else "item"
     item = label(world, kind, key)
     if entry.get("quantity", 1) != 1:
         item += f" ×{entry['quantity']}"

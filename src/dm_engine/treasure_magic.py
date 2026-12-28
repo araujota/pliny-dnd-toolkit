@@ -129,5 +129,5 @@ def defend(attacker, target, spec):
 
 def refresh(inventory):
     for item in inventory:
-        if item.get("item_id") in ATTACKS and not item.get("owner_id"):
+        if (item.get("item_id") in ATTACKS or item.get("item_id")=="galli_eunuch_dagger") and not item.get("owner_id"):
             item.pop("combat_spent", None)

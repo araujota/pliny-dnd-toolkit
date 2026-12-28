@@ -1,6 +1,14 @@
 # Local kits, workshops and heirlooms
 
-A charged relic offers an attack under its item ID and an allied action under `aid_` followed by that ID. Inspect `actor` for range, recovery, purification or temporary HP. Choose one with `resolve_combat_action`. Both draw on the same attuned instance and cease at zero. Apply this to bosses as well as PCs. Check `rolls.relic` before describing the remaining charges. For pre-workshop treasures use only the automatic effects named in the guide. Check the actor for a bonded attack and its long-rest availability.
+Use regional_workshop for local stock and bonded gear. Read the individual instance before describing a recovered weapon. Use the rewards procedure for newly found equipment.
+
+## Recovering rewards
+
+Use claim_enemy_loot or claim_dungeon_loot at the actual site. The engine chooses the region, danger, grade and creature table. Never roll again, add a second trophy, or claim_container_loot for a body. An inaccessible body, truce or retreat is no award. A protected guardian's token lies apart from its body. Keep sacred and peaceful encounters opt-in. Read the receipt, then use regional_workshop with the recipient to see individual powers and slots. Describe the object and any known risks in the world's language. Never expose identifiers or hidden contents.
+
+For rolled gear and named prizes, copy the exact item_id from the owned instance. Bond outside with attune_item and a fresh short rest, then equip_item. A mask shares the helm slot. Check hand space and ammunition. Read actor after equipping. The charged action uses the item ID. A weapon also has a strike_ action which still works at zero charges. Use the returned action keys, never reconstruct them from a name. Check rolls.edge, rolls.impact and rolls.relic before describing effects. An existing bond must be released before sale or transfer. The charged attack and the strike belong to the same physical item.
+
+A traditional seven-form workshop relic offers an attack under its item ID and an allied action under `aid_` followed by that ID. Inspect `actor` for range, recovery, purification or temporary HP. Choose one with `resolve_combat_action`. Both draw on the same attuned instance and cease at zero. Apply this to bosses as well as PCs. Check `rolls.relic` before describing the remaining charges. For pre-workshop treasures use only the automatic effects named in the guide. Check the actor for a bonded attack and its long-rest availability.
 
 ## Choosing or buying gear
 

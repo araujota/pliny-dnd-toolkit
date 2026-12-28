@@ -14,4 +14,4 @@ jobs:
       - run: uv sync --locked
       - run: uv run python scripts/audit_bestiary.py
       - run: uv run python scripts/validate_rules_data.py
-      - run: uv run python -m pytest -q tests/test_living_bestiary.py tests/test_regional_combat.py tests/test_legend_reports.py tests/test_action_profiles.py tests/test_player_damage.py
+      - run: uv run python -m pytest -q tests/test_living_bestiary.py tests/test_regional_combat.py tests/test_legend_reports.py tests/test_action_profiles.py tests/test_player_damage.py tests/test_regional_rewards.py tests/test_workshops.py

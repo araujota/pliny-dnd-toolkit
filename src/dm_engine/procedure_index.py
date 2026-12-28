@@ -61,6 +61,7 @@ merchant|merchants|Check a merchant|merchant seller provenance claim authenticit
 levels|rewards|Rewards|xp reward level advancement subclass loot treasure chest drops victory milestone experience growth rank resolve encounter award|apply_level_up advancement claim_enemy_loot award_xp||custody
 custody|rewards|Custody|custody possession access stolen surrender confiscate who holds carrying key retrieve stash shared loot remains owns confiscated give take holding possessions recover defeated|inspect_custody custody claim_named_possessions||money
 money|rewards|Money|coins pay debt fare bounty currency bonds toll payment buy sell convert bribe attune attuned attunement bond amulet transfer exchange buyer|pay_coins convert_coins payment_history transfer_item attune_item||merchant
+rewards|workshops|Recovering rewards|prize loot recovery recovered trophy cache spoils generated equipment mask javelin charge strike gear wearable slots attunement|claim_enemy_loot claim_dungeon_loot|kits|relic
 kits|workshops|Local kits|local starting kits heirloom gear workshop regional loadout|regional_workshop||gear
 gear|workshops|Choosing|buying equipment gear armor weapon equip wield afford armorer locally local stall affordable stock prices selection weapons region blades shield smith|equip_item buy_item||merchant
 craft|workshops|Making|craft forge make brew repair ingredients alchemy artificer workshop recipe lining line armor reforge distill materials improve upgrade made crafting labor|craft_item||kits

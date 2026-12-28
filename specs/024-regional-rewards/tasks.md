@@ -1,0 +1,4 @@
+- [x] Build regional forms, magical effects and static prizes
+- [x] Wire encounter, custody, equipment and recovery
+- [x] Exercise combat, deterministic sampling, live bridge and persistence
+- [x] Publish rules, verify suite and enable CI

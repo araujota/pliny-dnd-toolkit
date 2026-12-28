@@ -2008,7 +2008,8 @@ class CampaignModeManager(ContinuityAPI):
     def equip_item(self,item_id:str,*,character_id=None,equipped=True):
         self._quiet();row=self._pc_record(character_id)
         world=self.get_world_catalog()
-        if item_id in world.ids("magic_item"):
+        from dm_engine.rewards import generated
+        if item_id in world.ids("magic_item") or generated(item_id):
             if equipped:
                 from dm_engine.workshops import equip_rule
                 equip_rule(world,row,item_id)
@@ -2021,7 +2022,7 @@ class CampaignModeManager(ContinuityAPI):
             if item_id not in current:current.append(item_id)
         else:
             if item_id in current:current.remove(item_id)
-        if equipped and any(isinstance(i,str) and i in world.ids("magic_item") for i in current):
+        if equipped and any(isinstance(i,str) and (i in world.ids("magic_item") or generated(i)) for i in current):
             from dm_engine.workshops import check_hands
             check_hands(world,current)
         # Equipment is an ownership reference; AC is a derived value unless a

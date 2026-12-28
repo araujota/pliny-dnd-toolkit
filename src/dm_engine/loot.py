@@ -68,6 +68,8 @@ class LootGenerator:
             magic_items_path = Path(__file__).parent.parent.parent / "data" / "rules" / "magic_items_pliny.json"
 
         self._loot_tables = json.loads(Path(loot_tables_path).read_text(encoding="utf-8"))
+        from dm_engine.world_catalog import WorldCatalog
+        self.world = WorldCatalog(Path(magic_items_path).parent.parent)
         self._magic_items_data = json.loads(Path(magic_items_path).read_text(encoding="utf-8"))
         self._magic_items = self._magic_items_data["items"]
         self._special_ids = set()
@@ -407,6 +409,19 @@ class LootGenerator:
             item_id = item_rng.choice(trade_goods)
             items.append({"item_id": item_id, "quantity": 1})
 
+        # Trade goods and local arms use independent streams. No armory on a corpse.
+        regional = (strict_region and container_type != "corpse"
+                    and (self.world.data_dir/"rules/workshops.json").exists()
+                    and region_id in self.world._read("rules/workshops.json"))
+        if regional and items:
+            arms=self._rng.get_stream(f"cache-arms:{region_id}:{stream}")
+            if arms.random()<.30:
+                key=f"work_{region_id}_{arms.choice(('knife','guard','ranged'))}"
+                items[0]={"item_id":key,"quantity":1}
+                weapon=self.world.lookup("item",key)
+                if "ammunition" in weapon.get("properties",[]):
+                    ammo="sling_stone_unit" if weapon["base_id"]=="sling" else "arrow_bundle_unit"
+                    items.append({"item_id":ammo,"quantity":10})
         # Magic item chance
         chance_magic = items_data["chance_magic"]
         magic_rarity_dist = items_data["magic_rarity_distribution"]
@@ -419,12 +434,19 @@ class LootGenerator:
             if planned_rarity is not None:
                 rarity = planned_rarity
                 candidates = self._magic_candidates(rarity,region_id,strict_region=True)
-                if not candidates: raise ValueError("No local item matches the dungeon's stored rarity")
+                # A local workshop can supply grades missing from the legacy pool.
             else:
                 rarity = self._weighted_choice(magic_rng, magic_rarity_dist)
-                rarity, candidates = self._regional_rarity_candidates(rarity, region_id, strict_region)
+                if regional:
+                    candidates = self._magic_candidates(rarity,region_id,strict_region=True)
+                else:
+                    rarity, candidates = self._regional_rarity_candidates(rarity, region_id, strict_region)
 
-            if candidates:
+            from dm_engine import rewards
+            forge = self._rng.get_stream(f"cache-gear:{region_id}:{stream}")
+            if regional and (not candidates or forge.random()<.65):
+                magic_items.append(rewards.roll(self.world,forge,region_id,rarity,"cache",stream))
+            elif candidates:
                 item_id = self._pick_magic(magic_rng, candidates, region_id)
                 item_data = self._magic_items[item_id]
                 magic_items.append({
@@ -438,6 +460,10 @@ class LootGenerator:
                     "cursed": item_data.get("cursed", False),
                 })
 
+        for prize in magic_items:
+            if prize.get("form") in ("bow","sling"):
+                ammo="sling_stone_unit" if prize["form"]=="sling" else "arrow_bundle_unit"
+                items.append({"item_id":ammo,"quantity":10})
         # Gems
         gems = []
         gems_data = container_data["gems"]
@@ -563,9 +589,21 @@ class LootGenerator:
         policy = profile["loot"]["policy"]
         if policy == "carried":
             result = self.roll_enemy_loot(cr, region_id, encounter_id, actor.id, strict_region=True)
+            # Keep the carried purse, but never bypass species gear lists with a generic artifact.
+            from dm_engine.rewards import CARRIED
+            if profile.get("creature_id") in CARRIED:
+                result.magic_items=[]
+                result.items=[x for x in result.items if x["item_id"] not in ("dagger","sling")]
         else:
             # An animal's body is not a chest of generic coins and equipment.
             result = LootResult()
+        from dm_engine.rewards import creature_drop
+        if profile.get("creature_id") and "xp" in profile and (self.world.data_dir/"rules/named_rewards.json").exists():
+            key=f"{encounter_id}:{actor.id}"
+            prize=creature_drop(self.world,self._rng.get_stream("prize:"+key),actor,key)
+            if prize:
+                result.magic_items.append(prize)
+                if prize["form"]=="bow":result.items.append({"item_id":"arrow_bundle_unit","quantity":10})
         if policy not in {"sacred", "peaceful"}:
             for drop in profile["loot"]["exclusive_drops"]:
                 rng = self._rng.get_stream(f"exclusive:{encounter_id}:{actor.id}:{drop['item_id']}")

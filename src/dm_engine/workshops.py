@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from dm_engine.actor_factory import stable_id
+from dm_engine import rewards
 from dm_engine.campaign_repository import same_json
 from dm_engine.rng import RNGService
 
@@ -109,6 +110,21 @@ def market(m, character_id=None, region_id=None):
                 attuned=i.get("attuned", False),
                 equipped=i["item_id"] in actor.equipment,
                 temper=i["temper"],
+                **(
+                    {
+                        k: i[k]
+                        for k in (
+                            "display_name",
+                            "form",
+                            "slot",
+                            "effect",
+                            "rarity",
+                            "source_refs",
+                        )
+                    }
+                    if rewards.generated(i["item_id"])
+                    else {}
+                ),
             )
             for i in actor.inventory
             if i.get("is_magic") and i.get("maximum_charges")
@@ -187,6 +203,8 @@ def issue(d, actor):
         registry[uid] = instance
     if rule["slot"] == "hand":
         for key in actor.equipment.copy():
+            if rewards.generated(key):
+                continue
             gear = d.world.lookup("item", key)
             if gear.get("base_id") == "shield":
                 actor.ac -= gear["ac_bonus"]
@@ -217,6 +235,7 @@ def issue(d, actor):
     actor.profile["relic_id"] = uid
     actor.actions[uid] = power(rule, item)
     actor.actions["aid_" + uid] = alternative(rule, uid)
+    rewards.workshop_strike(actor, uid, rule)
     d._save_actor(actor)
 
 
@@ -235,8 +254,14 @@ AID = {
 
 def alternative(rule, uid):
     name, reach, dice, kind = AID[rule["form"]]
-    action = dict(name=name + " · " + rule["display_name"], source="relic",
-                  requires_equipped=uid, target_count=1, range_ft=reach, damage_dice=dice)
+    action = dict(
+        name=name + " · " + rule["display_name"],
+        source="relic",
+        requires_equipped=uid,
+        target_count=1,
+        range_ft=reach,
+        damage_dice=dice,
+    )
     text = f"Alternatively, {name} spends one shared charge on an ally within {reach} feet. "
     if kind == "ward":
         action.update(resolution="temporary_hp", duration_rounds=3)
@@ -266,6 +291,10 @@ def power(rule, item):
 
 def equip_rule(world, row, key):
     rule = world.lookup("magic_item", key)
+    if key in rewards.LEGACY:
+        if not any(i["item_id"] == key and i.get("attuned") for i in row["inventory"]):
+            raise ValueError("Attune the weapon first")
+        return
     if not rule.get("power"):
         raise ValueError("No wearable power")
     matches = [i for i in row["inventory"] if i["item_id"] == key]
@@ -275,7 +304,7 @@ def equip_rule(world, row, key):
         other = other if isinstance(other, str) else other["item_id"]
         if (
             other != key
-            and other in world.ids("magic_item")
+            and (other in world.ids("magic_item") or rewards.generated(other))
             and world.lookup("magic_item", other).get("slot") == rule["slot"]
         ):
             raise ValueError("Relic slot occupied")
@@ -283,13 +312,39 @@ def equip_rule(world, row, key):
 
 def check_hands(world, gear):
     hands = 0
+    slots = set()
+    shields = 0
     for key in set(x if isinstance(x, str) else x["item_id"] for x in gear):
-        if key in world.ids("magic_item"):
-            hands += world.lookup("magic_item", key).get("slot") == "hand"
+        if rewards.generated(key):
+            r = world.lookup("magic_item", key)
+            shields += int(r["form"] == "shield")
+            if r["slot"] != "hand":
+                if r["slot"] in slots:
+                    raise ValueError("Occupied equipment slot")
+                slots.add(r["slot"])
+            hands += (
+                rewards.ARMS[r["form"]][3]
+                if r["form"] in rewards.ARMS
+                else int(r["slot"] == "hand")
+            )
+        elif key in world.ids("magic_item"):
+            slot = world.lookup("magic_item", key).get("slot")
+            hands += int(slot == "hand" or key in rewards.LEGACY)
+            if slot and slot != "hand":
+                if slot in slots:
+                    raise ValueError("Occupied equipment slot")
+                slots.add(slot)
         elif key in world.ids("item"):
             item = world.lookup("item", key)
+            shields += int(item.get("base_id") == "shield")
+            if item.get("category", "").endswith("_armor"):
+                if "body" in slots:
+                    raise ValueError("Occupied body slot")
+                slots.add("body")
             if "damage_dice" in item or item.get("base_id") == "shield":
                 hands += 2 if "two-handed" in item.get("properties", []) else 1
+    if shields > 1:
+        raise ValueError("Only one shield can be equipped")
     if hands > 2:
         raise ValueError("Free a hand before equipping a relic")
 
@@ -312,13 +367,21 @@ def project(world, actor):
                 actor.actions[uid] = rule["action"]
         if uid not in actor.equipment:
             continue
-        if (
-            item.get("attuned")
-            and item.get("instance_id")
-            and item.get("charges", 0) > 0
-        ):
+        if uid in rewards.LEGACY and item.get("attuned") and not item.get("owner_id"):
+            rewards.legacy_weapon(actor, uid)
+            continue
+        if rewards.generated(uid):
+            if (
+                item.get("attuned")
+                and not item.get("owner_id")
+                and item.get("quantity") == 1
+            ):
+                rewards.project(actor, item, world.lookup("magic_item", uid))
+            continue
+        if item.get("attuned") and item.get("instance_id") and not item.get("owner_id"):
             rule = world.lookup("magic_item", uid)
-            if rule.get("power"):
+            rewards.workshop_strike(actor, uid, rule)
+            if rule.get("power") and item.get("charges", 0) > 0:
                 actor.actions[uid] = power(rule, item)
                 actor.actions["aid_" + uid] = alternative(rule, uid)
         if item.get("maker") and sum(x["item_id"] == uid for x in actor.inventory) != 1:
@@ -422,12 +485,14 @@ def recipes(world, region, a):
                 - int(mineral(world, region))
                 - 2 * int(a.subclass_id == name),
             )
-    if a.class_id in ("artifex","alchemist"):
-        data=world._read("rules/mastery.json")
-        stages=data["classes"][a.class_id]["features"]+data["paths"].get(a.subclass_id,[])
-        reduction=sum(x["rule"]=="craft" and x["level"]<=a.level for x in stages)
+    if a.class_id in ("artifex", "alchemist"):
+        data = world._read("rules/mastery.json")
+        stages = data["classes"][a.class_id]["features"] + data["paths"].get(
+            a.subclass_id, []
+        )
+        reduction = sum(x["rule"] == "craft" and x["level"] <= a.level for x in stages)
         for entry in result.values():
-            entry["hours"]=max(1,entry["hours"]-reduction)
+            entry["hours"] = max(1, entry["hours"] - reduction)
     return result
 
 
@@ -503,8 +568,9 @@ def craft(m, event_key, character_id, recipe, target_id=None, skill="arcana"):
         ):
             raise ValueError("Identify one item")
         if rule.get("restore"):
-            if not item.get("instance_id") or target_id not in d.world.ids(
-                "magic_item"
+            if not item.get("instance_id") or (
+                not rewards.generated(target_id)
+                and target_id not in d.world.ids("magic_item")
             ):
                 raise ValueError("Require a relic")
             cap = item["maximum_charges"]
@@ -582,8 +648,12 @@ def craft(m, event_key, character_id, recipe, target_id=None, skill="arcana"):
             item["preparation"] = rule["preparation"]
         if receipt.get("perfected"):
             item["perfected"] = True
-        if actor.class_id=="artifex" and actor.subclass_id=="alchemist" and recipe=="elixir":
-            item["quantity"]=2
+        if (
+            actor.class_id == "artifex"
+            and actor.subclass_id == "alchemist"
+            and recipe == "elixir"
+        ):
+            item["quantity"] = 2
         row["inventory"].append(item)
         receipt["created"] = deepcopy(item)
     tick(d.campaign, rule["hours"] * 600)
@@ -595,6 +665,16 @@ def craft(m, event_key, character_id, recipe, target_id=None, skill="arcana"):
 def register_import(gs, world, row):
     for item in row["inventory"]:
         uid = item["item_id"]
+        if rewards.generated(uid):
+            rewards.validate(world, item)
+            source = uid.split("__")[3]
+            if world.lookup("magic_item", uid)["unique"]:
+                reg = gs.setdefault("issued_relics", {})
+                key = "prize:" + source
+                if key in reg:
+                    raise ValueError("Prize already issued")
+                reg[key] = item["instance_id"]
+            continue
         if uid not in world.ids("magic_item"):
             continue
         rule = world.lookup("magic_item", uid)
@@ -678,6 +758,11 @@ def disarm(d, actor, foe, uid):
     foe.inventory.remove(item)
     foe.equipment.remove(uid)
     foe.actions.pop(uid, None)
+    strike = foe.actions.pop("strike_" + uid, {})
+    if strike.get("arm_form") == "staff":
+        foe.ac -= 1
+    if rewards.generated(uid):
+        foe.ac += int(bool(item.get("cursed")))
     foe.actions.pop("aid_" + uid, None)
     item["attuned"] = False
     item["history"].append(actor.id)

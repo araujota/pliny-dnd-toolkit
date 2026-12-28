@@ -43,6 +43,10 @@ def roll(rng, site, override=None, inhabitants=()):
     return rng.choices(range(1, 8), weights=weights)[0]
 
 
+def individual_tier(creature_id, xp):
+    return max(min(7, bisect_left(BUDGET, xp)+1), FLOORS.get(creature_id, 1))
+
+
 def strength(actor):
     return actor.profile.get("xp", actor.profile.get("estimated_xp", 0))
 

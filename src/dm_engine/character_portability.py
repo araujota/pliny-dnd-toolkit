@@ -125,6 +125,12 @@ def validate_sheet(row, factory, campaign, *, allow_custom_culture=False):
     if row.get("patron_id") is not None:
         world.lookup("patron", row["patron_id"])
     item_ids, magic_ids = set(world.ids("item")), set(world.ids("magic_item"))
+    from dm_engine.rewards import generated,validate
+    for item in row.get("inventory",[]) if isinstance(row.get("inventory"),list) else []:
+        if isinstance(item,dict) and generated(item.get("item_id")):
+            validate(world,item)
+            if item["item_id"] in magic_ids: raise ValueError("Duplicate prize")
+            magic_ids.add(item["item_id"])
     for key in ("equipment", "spells", "languages"):
         if not isinstance(row.setdefault(key, []), list):
             raise ValueError(f"Invalid {key} list")
@@ -143,6 +149,12 @@ def validate_sheet(row, factory, campaign, *, allow_custom_culture=False):
             raise ValueError("Unknown or invalid inventory item; reconcile the legacy sheet first")
         integer(item.get("quantity"), 1, 2**53-1, "item quantity")
         owned.add(item["item_id"])
+    if any(generated(k) for k in equipment):
+        from dm_engine.workshops import check_hands
+        check_hands(world,equipment)
+        bonded={x["item_id"] for x in row["inventory"] if x.get("attuned") and not x.get("owner_id")}
+        if len(bonded)>3 or any(generated(k) and k not in bonded for k in equipment):
+            raise ValueError("Invalid transported bonds")
     if set(equipment) - owned:
         raise ValueError("Equipped item missing from inventory; reconcile before export")
     for language in row["languages"]:

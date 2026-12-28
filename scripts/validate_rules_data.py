@@ -554,6 +554,12 @@ def main() -> int:
         else:
             from audit_bestiary import audit
         errors.extend(audit(load_json(WORLD_DIR/"natural_history.json")["creatures"])["errors"])
+    if not errors:
+        if __package__:
+            from .audit_rewards import audit as reward_audit
+        else:
+            from audit_rewards import audit as reward_audit
+        errors.extend(reward_audit()["errors"])
     validate_dungeon_types(errors)
     validate_regional_evidence(errors)
 
