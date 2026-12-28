@@ -156,6 +156,18 @@
     "token_relay_bird": "small",
     "bronze_spiral_moth": "small",
     "golden_fin_herald": "small",
-    "resin_bark_lurker": "medium"
+    "resin_bark_lurker": "medium",
+    "labyrinth_bull": "huge",
+    "cliff_of_six": "gargantuan",
+    "pergamon_giant": "huge",
+    "aventine_smoke": "huge",
+    "brine_thief": "huge",
+    "western_token_storm": "huge",
+    "heart_scale_devourer": "gargantuan",
+    "lion_of_two_gates": "huge",
+    "cobra_canopy": "huge",
+    "army_of_the_tablet": "gargantuan",
+    "storm_of_the_stele": "gargantuan",
+    "atlas_wrestler": "gargantuan"
   }
 }

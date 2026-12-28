@@ -246,7 +246,7 @@ class DungeonDirector:
                 choices.append(("creature",item["creature_id"],rank,variant["xp"]))
         return choices
 
-    def _populate(self,key,cell,typ,pressure,budget,boss):
+    def _populate(self,key,cell,typ,pressure,budget,boss,apex=None):
         rng=self.rng(key,"enemies:"+cell)
         creatures=[o for o in self._options(typ) if danger_rules.FLOORS.get(o[1],1)<=pressure]
         cap=danger_rules.LEADER[pressure-1]
@@ -266,6 +266,9 @@ class DungeonDirector:
             target_count=min(target_count,1+(budget-55)//minimum)
         left=budget
         picks=[]
+        if apex:
+            picks.append(("creature", *apex))
+            target_count=0
         for index in range(target_count):
             remain=target_count-index-1
             feasible=[o for o in possible if o[3]<=left-minimum*remain]
@@ -406,7 +409,13 @@ class DungeonDirector:
                 # the same budget); use encounter fractions appropriate to a
                 # sustained multi-room expedition rather than road fights.
                 budget=max(55,int(base*(1.0 if kind=="boss" or legendary else (.25+.25*depth[c]/max(depth.values())))))
-                ids,planned,xp=self._populate(key,c,typ,pressure,budget,kind=="boss")
+                apex=None
+                if kind=="boss" and pressure==7 and typ["population"]=="mixed" and "all" not in typ["region_ids"]:
+                    apex=danger_rules.apex(self.rng(key,"apex"),self.world.region_creatures(self.region),
+                                            danger,typ["creature_ids"])
+                    if apex:
+                        budget=apex[2]
+                ids,planned,xp=self._populate(key,c,typ,pressure,budget,kind=="boss",apex)
             else: budget=0;ids=[];planned=[];xp=0
             container_ids=[]
             if c in caches:

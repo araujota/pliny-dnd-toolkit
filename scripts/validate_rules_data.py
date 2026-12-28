@@ -548,6 +548,12 @@ def main() -> int:
     validate_languages(errors)
     validate_loot(errors)
     validate_encounter_data(errors)
+    if not errors:
+        if __package__:
+            from .audit_bestiary import audit
+        else:
+            from audit_bestiary import audit
+        errors.extend(audit(load_json(WORLD_DIR/"natural_history.json")["creatures"])["errors"])
     validate_dungeon_types(errors)
     validate_regional_evidence(errors)
 

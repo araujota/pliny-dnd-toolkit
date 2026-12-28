@@ -179,7 +179,7 @@ POLICIES = {
     "resolve_combat_action": "Current actor, legal action, target, distance and resources. For a volley pass additional_targets mapping up to two other enemy IDs to distances. For a declared reaction pass defense on the incoming hit attempt.",
     "advance_combat_turn": "Active encounter. Match current actor and round.",
     "start_dungeon_encounter": "Current dungeon room with an unresolved encounter.",
-    "use_profile_option": "Spend a legendary, lair or untyped recharge option by zero-based index. DM adjudicates text effects.",
+    "use_profile_option": "Spend a legendary, lair or untyped recharge option by zero-based index. Use applied once. Adjudicate text only when requires_dm_adjudication.",
     "start_regional_encounter": "Outside dungeon. Use current regional roster and actual party IDs.",
     "start_named_boss_encounter": "Outside dungeon. Supply eligible party and boss build.",
     "depart_character": "Quiet checkpoint. Preview destination and explicitly confirm retirement first.",
@@ -361,6 +361,14 @@ def compact(manager, *, actor_id=None, encounter_key=None, since_revision=None, 
             temp_hp=a.temp_hp, ac=a.ac, form=a.profile.get("wild_shape"), actions=sorted(a.actions), spell_slots=a.spell_slots,
             conditions=sorted(a.conditions), is_dead=a.is_dead, is_stable=a.is_stable,
             death_saves=[a.death_save_successes,a.death_save_failures],captured_by=a.profile.get("captured_by"))
+        if encounter_key and a.profile.get("combat_traits"):
+            from dm_engine.creature_combat import attacks, broken, enabled
+            rules = a.profile["combat_traits"]
+            out["actors"][aid]["creature"] = dict(
+                instinct=rules["instinct"], attacks=attacks(encounter,a),
+                part=rules.get("part"), broken=broken(encounter,a), survives=rules.get("survives"),
+                phase=rules.get("phase") if a.hp_current*2<=a.hp_max and enabled(encounter,a,"phase") else None,
+                signature=rules.get("signature"), counter=rules.get("counter") or a.profile.get("narrator_only_abilities",{}).get("counterplay"))
         defenses = [k for k,v in a.actions.items() if v.get("resolution")=="reaction"]
         if defenses:
             out["actors"][aid]["reactions"] = sorted(defenses)

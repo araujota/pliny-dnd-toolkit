@@ -50,6 +50,7 @@ effect|combat|Adjudicated|adjudicate effect ruling improvised power fire damage 
 shape|combat|Wild Shape|wild shape animal form transform turn into revert shapeshift beast druid morph badger wolf bear hawk|wild_shape wild_shape_forms revert_shape||class
 survival|combat|Survival|survival hunger water food thirst exhaustion forage camp rest aid poison revive stabilize drowning downed death fallen ally wound healing|survival rest_party||travel
 pursuit|combat|Tactical|chase pursue pursuit flee escape retreat intercept cut off running distance break away fleeing enemy reinforcement positions move dash|encounter_tactic||combat
+monster|combat|Monster turns|monster turns weaknesses breakable body part anatomy counter creature signature telegraph multiattack monster attacks counterplay|creature_profile assess_danger encounter_tactic||boss
 boss|combat|Legendary|legendary lair boss between turns cavern options dragon initiative|use_profile_option start_named_boss_encounter||combat
 battle-magic|magic|Encounter magic|combat magic spell cantrip area blast friendly fire radius targets concentration save missile line target defensive reaction allies fighter damage|resolve_combat_action spell_rule||casting
 ritual|magic|Regional scene|ritual outside combat fog weather regional spell scene harbor invocation village noncombat outdoors concentration magic|cast_regional_spell regional_magic||casting

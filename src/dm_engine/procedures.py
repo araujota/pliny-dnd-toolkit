@@ -82,6 +82,7 @@ OWNERS = Counter(name for row in ROWS.values() for name in row["operations"])
 PHRASES = {
     "shape": ("turns into", "change into", "turn into", "wild shape", "change form"),
     "survival": ("first aid", "death save"),
+    "monster": ("natural attack", "breakable part", "monster weakness", "counter marvel", "monster turn"),
     "boss": ("lair action", "legendary action"),
     "resume": ("sealed multiplayer", "resume a sealed"),
     "preview": (

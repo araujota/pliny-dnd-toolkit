@@ -592,6 +592,8 @@ def assemble_region_context(region_id: str, *, include_description: bool = True)
         if climate:
             env_parts.append(f"Climate: {climate}")
         if terrain:
+            if isinstance(terrain, str):
+                terrain = [terrain]
             env_parts.append(f"Terrain: {', '.join(terrain)}")
         if env_parts:
             sections.append((8, "## Environment\n" + "\n".join(env_parts)))

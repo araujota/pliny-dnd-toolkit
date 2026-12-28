@@ -1056,7 +1056,7 @@ Search terms include drink, potion, elixir, healing.
 
 `use_profile_option(encounter_key: str, event_key: str, actor_id: str, kind: str, index: int)`
 
-Spend a legendary, lair or untyped recharge option by zero-based index. DM adjudicates text effects.
+Spend a legendary, lair or untyped recharge option by zero-based index. Use applied once. Adjudicate text only when requires_dm_adjudication.
 
 ## turn · use_regional_effect
 

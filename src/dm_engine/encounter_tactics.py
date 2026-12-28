@@ -76,8 +76,8 @@ def tactic(d, key, event_key, actor_id, action, *, reason, adjacent_to=None, acc
     receipt = dict(request=request, already_applied=False)
     from dm_engine.battlefield import deploy, maneuver, react
     field=e.get("battlefield")
-    if event_key.startswith("venom:"):
-        raise ValueError("Reserved venom effect key")
+    if event_key.startswith(("venom:", "impact:")):
+        raise ValueError("Reserved venom or impact effect key")
     if action == "counter_marvel":
         from dm_engine.campaign_checks import participant
         participant(d, actor_id)
@@ -90,13 +90,28 @@ def tactic(d, key, event_key, actor_id, action, *, reason, adjacent_to=None, acc
             raise ValueError("Establish the counter, a live opponent and a free turn action")
         opponent = d.actor(target_id)
         counter = opponent.profile.get("narrator_only_abilities", {}).get("counterplay")
+        traits = opponent.profile.get("combat_traits", {})
+        counter = traits.get("counter") or counter
         if not counter:
             raise ValueError("No authored counter for this opponent")
         signatures = [k for k, v in opponent.actions.items() if v.get("uses_per_encounter")==1]
+        if traits.get("signature"):
+            signatures = [traits["signature"]]
         if len(signatures) != 1:
             raise ValueError("No unique signature")
         use_key = f"{target_id}:{signatures[0]}"
-        if e["action_uses"].get(use_key):
+        if traits.get("part"):
+            if target_id in e.get("broken_parts",{}):
+                raise ValueError("Part already broken")
+            if field and abs(field["positions"][actor_id]-field["positions"][target_id])>5:
+                raise ValueError("Reach the part first")
+            e.setdefault("broken_parts",{})[target_id]=receipt["broken_part"]=traits["part"]
+            e.setdefault("part_hp",{})[target_id]=0
+            receipt["survives"]=traits.get("survives",[])
+            for k,v in list(e.get("ongoing",{}).items()):
+                if v.get("owner")==target_id:
+                    del e["ongoing"][k]
+        elif e["action_uses"].get(use_key):
             raise ValueError("Signature already spent or prevented")
         e["action_uses"][use_key] = 1
         e["turn_usage"][key_for_turn] = dict(count=1, mode="single")

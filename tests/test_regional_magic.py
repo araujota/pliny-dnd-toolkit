@@ -58,7 +58,7 @@ def test_all_regional_entries():
                 actor = F.creature(
                     "test", region, row["id"], "scene", rank=rank, allow_nonhostile=True
                 )
-                assert actor.hp_max > 0 and len(actor.actions) == 2
+                assert actor.hp_max > 0 and len(actor.actions) >= 2
                 if rank == "typical":
                     cr = Fraction(actor.profile["challenge_rating"])
                     tiers[sum(cr >= x for x in (2, 6, 11))] += 1

@@ -165,9 +165,12 @@ def test_all_authored_actions_enter_shared_combat_and_replay_receipts():
             snapshot=json.loads(json.dumps(c));restored=EncounterDirector(snapshot,DATA)
             assert restored.action("exercise","action1",id,"hero",action_id,distance_ft=spec["range_ft"])["already_applied"]
             assert restored.actor("hero").hp_current==receipt["hp_after"]
-            with pytest.raises(ValueError): restored.action("exercise","action2",id,"hero",action_id,distance_ft=spec["range_ft"])
+            limit=restored.actor(id).attacks_per_turn if spec["resolution"]=="single_attack_roll" else 1
+            for n in range(1,limit):
+                restored.action("exercise",f"again-{n}",id,"hero",action_id,distance_ft=spec["range_ft"])
+            with pytest.raises(ValueError): restored.action("exercise","overflow",id,"hero",action_id,distance_ft=spec["range_ft"])
             executed+=1
-    assert executed==263
+    assert executed==sum(len(WORLD.lookup("creature",k)["actions"]) for k in CREATURES)>=365
 
 
 @pytest.fixture

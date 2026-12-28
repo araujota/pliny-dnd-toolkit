@@ -6,7 +6,7 @@ Counts measure reachable entries per region. Voices are fictional factions and t
 Patrons — 21 with historical or literary links, 7 fictional figures with contextual links, 4 with later or undated comparisons only, 0 unreviewed.
 Enchanted listings — 136 total, 130 with scoped evidence, 6 with only undated or later comparisons, 0 unreviewed. No linkage authenticates an enchantment.
 Stock listings — 143 total, 78 ordinary game supplies, 34 reviewed associations, 31 provenance cautions and 0 unverified associations. Shared goods count once per region.
-Creature listings — 270 total, 255 with scoped reports, 15 with fauna evidence only, 0 without dated evidence. A report may establish only a setting or a limit on the story. No lookup proves a party sighting.
+Creature listings — 282 total, 267 with scoped reports, 15 with fauna evidence only, 0 without dated evidence. A report may establish only a setting or a limit on the story. No lookup proves a party sighting.
 Reviewed passages and objects — 474 across 32 of 32 regions. Each supports only its stated claim.
 Dossier paragraphs linked to reviewed evidence — 96 of 96. Untagged paragraphs remain research leads.
 
@@ -15,13 +15,13 @@ The sources flag identifies catalog records needing review. Comparison-only patr
 
 | Region | Places | Peoples | Voices | Beliefs | Goods | Magic | Encounters | Ordinary | Departures | Exceptions |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| achaea | 2 | 2 | 1 | 1 | 6 | 11 | 9 | 2 | victors_walk |  |
-| aegyptus | 2 | 2 | 1 | 1 | 8 | 8 | 14 | 4 | reed_passage, coastal_passage |  |
-| aethiopia_kush | 2 | 3 | 1 | 1 | 5 | 3 | 17 | 2 | keeper_path |  |
+| achaea | 2 | 2 | 1 | 1 | 6 | 11 | 10 | 2 | victors_walk |  |
+| aegyptus | 2 | 2 | 1 | 1 | 8 | 8 | 15 | 4 | reed_passage, coastal_passage |  |
+| aethiopia_kush | 2 | 3 | 1 | 1 | 5 | 3 | 18 | 2 | keeper_path |  |
 | africa_byzacium | 2 | 2 | 1 | 1 | 3 | 3 | 5 | 2 | mill_road |  |
 | africa_proconsularis | 2 | 1 | 1 | 1 | 5 | 3 | 10 | 4 | grain_tally |  |
 | armenia_minor | 2 | 2 | 1 | 1 | 3 | 3 | 6 | 2 | cairn_traverse | late |
-| asia_minor | 2 | 2 | 1 | 1 | 8 | 6 | 10 | 2 | seal_makers_walk |  |
+| asia_minor | 2 | 2 | 1 | 1 | 8 | 6 | 11 | 2 | seal_makers_walk |  |
 | bithynia | 2 | 1 | 1 | 1 | 3 | 3 | 7 | 2 | pilot_launch |  |
 | britannia | 2 | 1 | 1 | 1 | 8 | 5 | 6 | 3 | spring_walk | late |
 | cappadocia | 2 | 1 | 1 | 1 | 3 | 3 | 7 | 2 | valley_shelter |  |
@@ -34,19 +34,19 @@ The sources flag identifies catalog records needing review. Comparison-only patr
 | germania_inferior | 2 | 1 | 1 | 1 | 3 | 3 | 5 | 2 | waal_landing | late |
 | germania_magna | 2 | 1 | 1 | 1 | 4 | 3 | 9 | 3 | east_bank_path | late |
 | hispania_lusitania | 2 | 1 | 1 | 1 | 3 | 3 | 8 | 2 | spring_petition |  |
-| hispania_tarraconensis | 2 | 1 | 1 | 1 | 8 | 6 | 9 | 2 | sluice_inspection |  |
-| india_trade | 2 | 5 | 1 | 1 | 5 | 3 | 12 | 3 | warehouse_pool |  |
+| hispania_tarraconensis | 2 | 1 | 1 | 1 | 8 | 6 | 10 | 2 | sluice_inspection |  |
+| india_trade | 2 | 5 | 1 | 1 | 5 | 3 | 13 | 3 | warehouse_pool |  |
 | insularum_graeciae | 2 | 2 | 1 | 1 | 5 | 4 | 12 | 2 | islet_crossing |  |
-| italia | 2 | 4 | 1 | 1 | 7 | 9 | 9 | 3 | vineyard_track |  |
+| italia | 2 | 4 | 1 | 1 | 7 | 9 | 10 | 3 | vineyard_track |  |
 | iudaea | 2 | 1 | 1 | 1 | 3 | 3 | 5 | 2 | coastal_passage, wadi_path |  |
-| magna_graecia | 2 | 2 | 1 | 1 | 5 | 4 | 8 | 2 | strand_path |  |
-| mauretania_tingitana | 2 | 2 | 1 | 1 | 3 | 3 | 7 | 3 | press_track |  |
-| mesopotamia_rome | 2 | 2 | 1 | 1 | 3 | 3 | 8 | 2 | archive_caravan |  |
+| magna_graecia | 2 | 2 | 1 | 1 | 5 | 4 | 9 | 2 | strand_path |  |
+| mauretania_tingitana | 2 | 2 | 1 | 1 | 3 | 3 | 8 | 3 | press_track |  |
+| mesopotamia_rome | 2 | 2 | 1 | 1 | 3 | 3 | 9 | 2 | archive_caravan |  |
 | numidia | 2 | 2 | 1 | 1 | 3 | 3 | 9 | 3 | well_track |  |
 | parthia_core | 2 | 3 | 1 | 1 | 3 | 3 | 7 | 2 | pledge_court |  |
 | sarmatia | 2 | 1 | 1 | 1 | 3 | 3 | 8 | 2 | mound_approach |  |
-| serica_trade | 2 | 2 | 1 | 1 | 5 | 3 | 6 | 2 | relay_inn |  |
-| syria | 2 | 3 | 1 | 1 | 7 | 6 | 13 | 3 | cistern_track |  |
+| serica_trade | 2 | 2 | 1 | 1 | 5 | 3 | 7 | 2 | relay_inn |  |
+| syria | 2 | 3 | 1 | 1 | 7 | 6 | 14 | 3 | cistern_track |  |
 
 ## Local stakes and source leads
 
@@ -80,6 +80,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/stymphalian_bird` · achaea-stymphalian-bird-basis. Bronze describes the rattle here. The metallic feathers and their combat effects are game inventions. The birds are distinct from the Harpies.
 - Reviewed `creature/fifty_throated_sentinel` · achaea-hound. Fictional adaptation. Reported tradition. Hesiod describes the hound of Hades, Cerberus, as having fifty heads. Preserve Hesiod’s head count as one variant. Use a fictional echo, not the unique underworld guardian as a common spawn.
 - Reviewed `creature/tripod_echo` · achaea-oracle. Fictional adaptation. Reported tradition. Strabo recounts reports about the tripod, the priestess and oracular responses in verse and prose. Preserve Hesiod’s head count as one variant. Use a fictional echo, not the unique underworld guardian as a common spawn.
+- Reviewed `creature/labyrinth_bull` · achaea-cretan-stage. A Cretan narrative supplies no local labyrinth, hidden door detector or key in Corinth. All powers and the individual encounter are fictional.
 - Reviewed `spell/fennel_ember` · achaea-stolen-fire. Fictional adaptation. Reported tradition. Prometheus hides stolen fire in a hollow fennel stalk. Preserve Hesiod’s head count as one variant. Use a fictional echo, not the unique underworld guardian as a common spawn.
 - Reviewed `spell/second_meter` · achaea-oracle. Fictional adaptation. Reported tradition. Strabo recounts reports about the tripod, the priestess and oracular responses in verse and prose. Preserve Hesiod’s head count as one variant. Use a fictional echo, not the unique underworld guardian as a common spawn.
 - Reviewed `spell/gate_of_many_throats` · achaea-hound. Fictional adaptation. Reported tradition. Hesiod describes the hound of Hades, Cerberus, as having fifty heads. Preserve Hesiod’s head count as one variant. Use a fictional echo, not the unique underworld guardian as a common spawn.
@@ -144,6 +145,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/sphinx_of_giza` · aegyptus-sphinx-monument. The Egyptian monument supplies no Greek riddle tradition. Speech, riddles and combat are game inventions.
 - Reviewed `creature/balance_examiner` · aegyptus-nauny. Fictional adaptation. Material evidence. A painted papyrus from Nauny’s burial depicts the weighing of the heart in its presentation of Spell 125. Keep grave goods, funerary text and later local practices separate. Never infer the wielder’s moral standing from a die roll.
 - Reviewed `creature/faience_watcher` · aegyptus-wedjat. Fictional adaptation. Material evidence. The museum records a faience wedjat eye from excavations at the Theban tomb of Ahmose. Keep grave goods, funerary text and later local practices separate. Never infer the wielder’s moral standing from a die roll.
+- Reviewed `creature/heart_scale_devourer` · aegyptus-nauny. One funerary manuscript cannot establish a uniform spell list or grant visions to readers. All powers and the individual encounter are fictional.
 - Reviewed `spell/knot_of_red_glass` · aegyptus-isis-knot. Fictional adaptation. Material evidence. The museum example is red glass. The catalogue contrasts it with the red jasper prescribed for a knot in Book of the Dead 156. Keep grave goods, funerary text and later local practices separate. Never infer the wielder’s moral standing from a die roll.
 - Reviewed `spell/heart_on_the_scale` · aegyptus-nauny. Fictional adaptation. Material evidence. A painted papyrus from Nauny’s burial depicts the weighing of the heart in its presentation of Spell 125. Keep grave goods, funerary text and later local practices separate. Never infer the wielder’s moral standing from a die roll.
 - Reviewed `spell/eye_in_the_bezel` · aegyptus-wedjat. Fictional adaptation. Material evidence. The museum records a faience wedjat eye from excavations at the Theban tomb of Ahmose. Keep grave goods, funerary text and later local practices separate. Never infer the wielder’s moral standing from a die roll.
@@ -217,6 +219,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/apedemak_lion_guard` · aethiopia_kush-naqa, aethiopia_kush-king-plaque. Distinguish the Naqa temple from the Meroe plaque. Neither object establishes a living sentinel or its powers.
 - Reviewed `creature/runner_of_the_red_plain` · aethiopia_kush-naqa. Fictional adaptation. Africa and Aethiopia in Roman geographical language. The runner is flightless. Confirm the precise habitat before placement. Local evidence supplies setting only. The motif travels as a story. Do not transfer temple details between Amun and Apedemak. The plaque is evidence for iconography.
 - Reviewed `creature/two_faced_tablet_lion` · aethiopia_kush-king-plaque. Fictional adaptation. Material evidence. The Walters fragment is dark red siltstone. It shows Tanyidamani on one face and lion-headed Apedemak on the other. Do not transfer temple details between Amun and Apedemak. The plaque is evidence for iconography.
+- Reviewed `creature/lion_of_two_gates` · aethiopia_kush-naqa. A mid-first-century CE date is proposed, not certain. Do not identify either building with a sanctuary in the city of Meroe or infer a current ruler. All powers and the individual encounter are fictional.
 - Reviewed `spell/twin_courts_of_naqa` · aethiopia_kush-naqa. Fictional adaptation. Material evidence. The archaeological assessment distinguishes a temple dedicated to the lion god Apedemak from the temple of Amun at Naqa. It associates the Lion Temple with Natakamani and Amanitore. Do not transfer temple details between Amun and Apedemak. The plaque is evidence for iconography.
 - Reviewed `spell/earthbound_wings` · aethiopia_kush-naqa. Fictional adaptation. Africa and Aethiopia in Roman geographical language. The runner is flightless. Confirm the precise habitat before placement. Local evidence supplies setting only. The motif travels as a story. Do not transfer temple details between Amun and Apedemak. The plaque is evidence for iconography.
 - Reviewed `spell/reverse_the_plaque` · aethiopia_kush-king-plaque. Fictional adaptation. Material evidence. The Walters fragment is dark red siltstone. It shows Tanyidamani on one face and lion-headed Apedemak on the other. Do not transfer temple details between Amun and Apedemak. The plaque is evidence for iconography.
@@ -390,6 +393,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/gorgon_of_the_anatolia` · asia_minor-gorgon-of-the-anatolia-basis. The episode does not locate a Gorgon in these provinces. Petrification and any protection from a mirror require game adjudication.
 - Reviewed `creature/silver_hive_mint` · asia_minor-bee-coin. Fictional adaptation. Material evidence. A silver tetradrachm from Ephesus bears a bee. The bronze and the bee belong to different places. No hypothetical bee rite follows from a coin.
 - Reviewed `creature/didyma_bronze_archer` · asia_minor-didyma-bronze. Fictional adaptation. Attributed report. Pliny describes an Apollo by Canachus at Didyma and associates its bronze with Aegina. The bronze and the bee belong to different places. No hypothetical bee rite follows from a coin.
+- Reviewed `creature/pergamon_giant` · asia_minor-giants. Modern reconstruction does not authenticate a portable fragment or document damage in 79 CE. All powers and the individual encounter are fictional.
 - Provenance caution `item/fine_linen` · asia_minor-dark-wool. Praise of wool cannot authenticate linen made at Laodiceia.
 - Provenance caution `item/purple_dye_lot` · asia_minor-tyrian-purple. An author’s preference for Tyre cannot identify the origin of dyed wool here.
 - Provenance caution `item/bronze_votive_blank` · asia_minor-didyma-bronze. Regional use of bronze in sacred sculpture leaves the blank’s workshop and dedication unresolved.
@@ -962,6 +966,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/lusitanian_warrior_spirit` · hispania_tarraconensis-lusitanian-warrior-spirit-basis. The description cannot assign conduct to individuals or establish a warrior cult. The returning spirit and its powers are invented.
 - Reviewed `creature/full_moon_ring_dancer` · hispania_tarraconensis-moon. Fictional adaptation. Reported tradition. Strabo relays a claim of household dancing and sacrifice to an unnamed god on full-moon nights. Leave the moon deity unnamed. The personification of Earth is Pliny’s language, not a documented miners’ rite.
 - Reviewed `creature/tremor_mole` · hispania_tarraconensis-sacred-parent. Fictional adaptation. Attributed report. Pliny personifies the earth as a sacred parent and describes tremors as signs of indignation at the search for metals. Leave the moon deity unnamed. The personification of Earth is Pliny’s language, not a documented miners’ rite.
+- Reviewed `creature/brine_thief` · hispania_tarraconensis-giant-polypus-coast. The game regions do not relocate Carteia. Missing fish alone prove no theft by an octopus. Grapples use game rules. All powers and the individual encounter are fictional.
 - Reviewed `spell/round_of_the_unnamed` · hispania_tarraconensis-moon. Fictional adaptation. Reported tradition. Strabo relays a claim of household dancing and sacrifice to an unnamed god on full-moon nights. Leave the moon deity unnamed. The personification of Earth is Pliny’s language, not a documented miners’ rite.
 - Reviewed `spell/indignant_earth` · hispania_tarraconensis-sacred-parent. Fictional adaptation. Attributed report. Pliny personifies the earth as a sacred parent and describes tremors as signs of indignation at the search for metals. Leave the moon deity unnamed. The personification of Earth is Pliny’s language, not a documented miners’ rite.
 - Reviewed `spell/gradient_of_gold` · hispania_tarraconensis-channels. Fictional adaptation. Attributed report. Pliny describes gradients, masonry channels and cuts across rock to supply water for gold extraction. Leave the moon deity unnamed. The personification of Earth is Pliny’s language, not a documented miners’ rite.
@@ -1021,6 +1026,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/naga_pool_guardian` · india_trade-naga-pool-guardian-basis. The relief establishes neither a specific local pool nor a duty to fight. The guardian’s speech and powers are fictional.
 - Reviewed `creature/lotus_rail_yaksha` · india_trade-bharhut. Fictional adaptation. Material evidence. Two sandstone lotuses belong to the upper railing of the sacred precinct of the Bharhut stupa. The museum describes yakshas and yakshis among the local deities represented elsewhere on the railing. Bharhut is inland. A merchant may tell its story. The port pilot and the railing require distinct site scopes.
 - Reviewed `creature/gold_guarding_ant` · india_trade-bharhut. Fictional adaptation. A distant marvel about ants and gold. Tell it at a port. No coastal colony, real-world species identification or renewable gold reward follows. Local evidence supplies setting only. The motif travels as a story. Bharhut is inland. A merchant may tell its story. The port pilot and the railing require distinct site scopes.
+- Reviewed `creature/cobra_canopy` · india_trade-naga-pool-guardian-basis. The relief establishes neither a specific local pool nor a duty to fight. The guardian’s speech and powers are fictional. All powers and the individual encounter are fictional.
 - Reviewed `spell/petals_of_the_railing` · india_trade-bharhut. Fictional adaptation. Material evidence. Two sandstone lotuses belong to the upper railing of the sacred precinct of the Bharhut stupa. The museum describes yakshas and yakshis among the local deities represented elsewhere on the railing. Bharhut is inland. A merchant may tell its story. The port pilot and the railing require distinct site scopes.
 - Reviewed `spell/pilots_wake` · india_trade-pilots. Fictional adaptation. Attributed report. The itinerary describes difficult approaches and local fishing crews in royal service guiding ships toward Barygaza. Bharhut is inland. A merchant may tell its story. The port pilot and the railing require distinct site scopes.
 - Reviewed `spell/pepper_veil` · india_trade-pepper. Fictional adaptation. Attributed report. Pliny describes pepper carried in hollowed-out boats from Cottonara toward Becare. Bharhut is inland. A merchant may tell its story. The port pilot and the railing require distinct site scopes.
@@ -1146,6 +1152,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/lar_familiaris` · italia-guardian-lares. Ovid describes guardian Lares. The household manifestation and its powers are inventions, distinct from the public guardians in the passage.
 - Reviewed `creature/avernian_answer_shade` · italia-avernus. Fictional adaptation. Reported tradition. Strabo describes earlier writers placing a consultation of the dead and the journey of Odysseus here. Keep vestal flame, Etruscan bolt lore and the Avernian consultation geographically separate.
 - Reviewed `creature/unfigured_hearth` · italia-living-flame. Fictional adaptation. Reported tradition. Ovid associates Vesta with living flame and corrects his former belief that an image of the goddess stood beneath the temple dome. Keep vestal flame, Etruscan bolt lore and the Avernian consultation geographically separate.
+- Reviewed `creature/aventine_smoke` · italia-cacus. The episode establishes no surviving heated branding iron. All powers and the individual encounter are fictional.
 - Reviewed `spell/consultation_at_avernus` · italia-avernus. Fictional adaptation. Reported tradition. Strabo describes earlier writers placing a consultation of the dead and the journey of Odysseus here. Keep vestal flame, Etruscan bolt lore and the Avernian consultation geographically separate.
 - Reviewed `spell/hearth_without_image` · italia-living-flame. Fictional adaptation. Reported tradition. Ovid associates Vesta with living flame and corrects his former belief that an image of the goddess stood beneath the temple dome. Keep vestal flame, Etruscan bolt lore and the Avernian consultation geographically separate.
 - Reviewed `spell/bolt_from_below` · italia-avernus. Fictional adaptation. Pliny reports an Etruscan distinction for bolts rising from below. Use as an attributed warning with directional counterplay. Local evidence supplies setting only. The motif travels as a story. Keep vestal flame, Etruscan bolt lore and the Avernian consultation geographically separate.
@@ -1243,6 +1250,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/centaur_of_thessaly` · magna_graecia-centaur-of-thessaly-basis. This poetic episode does not establish a local herd, innate aggression or a required fight. The regional encounters are invented.
 - Reviewed `creature/terracotta_bridal_attendant` · magna_graecia-votive. Fictional adaptation. Material evidence. A terracotta plaque showing Persephone making her bridal bed belongs to a Locrian votive series. Separate the Locrian object from the Messene strait. Preserve the religious significance of the offering.
 - Reviewed `creature/strait_maw` · magna_graecia-strait. Fictional adaptation. Attributed report. Strabo identifies Charybdis in the shipping channel near Messene. Separate the Locrian object from the Messene strait. Preserve the religious significance of the offering.
+- Reviewed `creature/cliff_of_six` · magna_graecia-scylla-reef-spawn-coast. The epic gives no precise game map. The reef offspring and its combat actions are invented. All powers and the individual encounter are fictional.
 - Reviewed `spell/memory_of_the_plaque` · magna_graecia-votive. Fictional adaptation. Material evidence. A terracotta plaque showing Persephone making her bridal bed belongs to a Locrian votive series. Separate the Locrian object from the Messene strait. Preserve the religious significance of the offering.
 - Reviewed `spell/throat_of_the_strait` · magna_graecia-strait. Fictional adaptation. Attributed report. Strabo identifies Charybdis in the shipping channel near Messene. Separate the Locrian object from the Messene strait. Preserve the religious significance of the offering.
 - Reviewed `spell/numbing_contact` · magna_graecia-torpedo-shock. Fictional adaptation. Attributed report. Pliny describes a torpedo concealed in mud that shocks passing fish before seizing them. Separate the Locrian object from the Messene strait. Preserve the religious significance of the offering.
@@ -1287,6 +1295,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/antaeus_echo` · mauretania_tingitana-garden. Pliny locates a combat story at Lixus. The clay echo and its growth are inventions.
 - Reviewed `creature/lixus_coil` · mauretania_tingitana-garden. Fictional adaptation. Reported tradition. Pliny relates the combat of Hercules and Antaeus and the garden of the Hesperides at Lixus, comparing a winding waterway to the guardian serpent. Contrast Pliny’s waterway reading with the serpent story. Keep interpretations of grave goods tentative.
 - Reviewed `creature/sky_shoulder_ibex` · mauretania_tingitana-atlas-mountain. Fictional adaptation. Reported tradition. Pliny recounts stories of a mountain reaching the heavens, with a rough ocean face and an inland side rich in trees and running water. He discusses competing geographical accounts. Contrast Pliny’s waterway reading with the serpent story. Keep interpretations of grave goods tentative.
+- Reviewed `creature/atlas_wrestler` · mauretania_tingitana-garden. The author is explaining a legend. It does not attest a universal local belief or a living dragon. All powers and the individual encounter are fictional.
 - Reviewed `spell/strength_from_contact` · mauretania_tingitana-garden. Fictional adaptation. Reported tradition. Pliny relates the combat of Hercules and Antaeus and the garden of the Hesperides at Lixus, comparing a winding waterway to the guardian serpent. Contrast Pliny’s waterway reading with the serpent story. Keep interpretations of grave goods tentative.
 - Reviewed `spell/shoulders_of_atlas` · mauretania_tingitana-atlas-mountain. Fictional adaptation. Reported tradition. Pliny recounts stories of a mountain reaching the heavens, with a rough ocean face and an inland side rich in trees and running water. He discusses competing geographical accounts. Contrast Pliny’s waterway reading with the serpent story. Keep interpretations of grave goods tentative.
 - Reviewed `spell/stones_of_the_fruit` · mauretania_tingitana-tangier-pits. Fictional adaptation. Material evidence. Ponsich reports olive stones placed in a grave near Tangier and interprets them as an offering. Contrast Pliny’s waterway reading with the serpent story. Keep interpretations of grave goods tentative.
@@ -1329,6 +1338,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/serpent_of_tiamat` · mesopotamia_rome-serpent-of-tiamat-basis. This is not evidence of a surviving serpent cult in Syria or Mesopotamia in 79 CE. The game serpent, its followers and its powers are invented.
 - Reviewed `creature/moon_brick_mason` · mesopotamia_rome-harran-brick. Fictional adaptation. Material evidence. Nabonidus credits himself with building Ehulhul, the temple of Sîn in Harran. The brick inscription also names Ningal, Nusku and Sadarnunna. The brick predates 79 CE. Retain it as an inscription. Babylon, Harran and Chabura must not collapse into one shrine.
 - Reviewed `creature/hand_fed_river_shoal` · mesopotamia_rome-chabura-feeding. Fictional adaptation. Reported tradition. Pliny includes Chabura in a series of reports about hand-fed fish. The brick predates 79 CE. Retain it as an inscription. Babylon, Harran and Chabura must not collapse into one shrine.
+- Reviewed `creature/army_of_the_tablet` · mesopotamia_rome-serpent-of-tiamat-basis. This is not evidence of a surviving serpent cult in Syria or Mesopotamia in 79 CE. The game serpent, its followers and its powers are invented. All powers and the individual encounter are fictional.
 - Reviewed `spell/brick_of_the_moon_house` · mesopotamia_rome-harran-brick. Fictional adaptation. Material evidence. Nabonidus credits himself with building Ehulhul, the temple of Sîn in Harran. The brick inscription also names Ningal, Nusku and Sadarnunna. The brick predates 79 CE. Retain it as an inscription. Babylon, Harran and Chabura must not collapse into one shrine.
 - Reviewed `spell/disputing_tables` · mesopotamia_rome-scholars. Fictional adaptation. Attributed report. Strabo describes scholars interested in astronomy at Babylon and disagreement about casting nativities. The brick predates 79 CE. Retain it as an inscription. Babylon, Harran and Chabura must not collapse into one shrine.
 - Reviewed `spell/ripple_call` · mesopotamia_rome-chabura-feeding. Fictional adaptation. Reported tradition. Pliny includes Chabura in a series of reports about hand-fed fish. The brick predates 79 CE. Retain it as an inscription. Babylon, Harran and Chabura must not collapse into one shrine.
@@ -1504,6 +1514,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/han_cloud_dragon` · serica_trade-han-cloud-dragon-basis. The pendant predates the Han. It does not establish a cloud reading of a particular mirror, a trade route or a living dragon. The encounter is invented.
 - Reviewed `creature/token_relay_bird` · serica_trade-queen-mother. Fictional adaptation. Attributed report. The Han histories record a movement associated with the Queen Mother of the West in 3 BCE and the circulation of tokens conveying her message. The token movement is a particular event. Treat the mirror design as form alone. No later star interpretation or universal Han cult.
 - Reviewed `creature/bronze_spiral_moth` · serica_trade-knobs-swirls. Fictional adaptation. Material evidence. The Met describes a bronze mirror with knobs and swirls. Later collectors interpreted the design as stars and clouds. The token movement is a particular event. Treat the mirror design as form alone. No later star interpretation or universal Han cult.
+- Reviewed `creature/western_token_storm` · serica_trade-queen-mother. Reports of an earlier movement do not establish a particular ritual in 79 CE or make the deity a patron of every merchant. All powers and the individual encounter are fictional.
 - Reviewed `spell/chain_of_the_western_queen` · serica_trade-queen-mother. Fictional adaptation. Attributed report. The Han histories record a movement associated with the Queen Mother of the West in 3 BCE and the circulation of tokens conveying her message. The token movement is a particular event. Treat the mirror design as form alone. No later star interpretation or universal Han cult.
 - Reviewed `spell/unbroken_filament` · serica_trade-textiles. Fictional adaptation. Attributed report. Pliny associates the Seres with a luxury textile and gives a distant account of its production. The token movement is a particular event. Treat the mirror design as form alone. No later star interpretation or universal Han cult.
 - Reviewed `spell/knob_and_swirl` · serica_trade-knobs-swirls. Fictional adaptation. Material evidence. The Met describes a bronze mirror with knobs and swirls. Later collectors interpreted the design as stars and clouds. The token movement is a particular event. Treat the mirror design as form alone. No later star interpretation or universal Han cult.
@@ -1544,6 +1555,7 @@ Reviewer — Codex. Route IDs identify adaptations for 79 CE. Read each source a
 - Reviewed `creature/serpent_of_tiamat` · syria-serpent-of-tiamat-basis. This is not evidence of a surviving serpent cult in Syria or Mesopotamia in 79 CE. The game serpent, its followers and its powers are invented.
 - Reviewed `creature/golden_fin_herald` · syria-fish. Fictional adaptation. Attributed report. Pliny describes gold-adorned fish in a lake he associates with Venus. Temple attendants call them close and touch them. Pliny’s Venus attribution does not prove the same fish belonged to Atargatis. Resin is imported. No native Arabian trees by default.
 - Reviewed `creature/resin_bark_lurker` · syria-myrrh-trees. Fictional adaptation. Attributed report. Pliny places myrrh in several parts of Arabia and notes disagreement over whether myrrh and frankincense trees share forests. Pliny’s Venus attribution does not prove the same fish belonged to Atargatis. Resin is imported. No native Arabian trees by default.
+- Reviewed `creature/storm_of_the_stele` · syria-hadad-storm-spirit-basis. Older storm imagery does not establish a particular Hadad rite in 79 CE. The messenger, name applied to this encounter and supernatural powers are game adaptations. All powers and the individual encounter are fictional.
 - Reviewed `patron/atargatis` · syria-mabog. Cult name and locality only. The water-rights bargain and spells are invented.
 - Reviewed `magic_item/hierapolis_silver_fish` · syria-mabog, syria-fish. Pliny describes ornamented living fish. The silver votive and hidden message are inventions.
 - Reviewed `magic_item/sacred_fish_scale` · syria-mabog, syria-fish. The lake supplies a motif. The detachable charm and underwater breathing are invented.

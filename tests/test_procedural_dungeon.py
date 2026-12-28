@@ -69,7 +69,11 @@ def test_each_region_thematic_content_budget_and_no_prerolled_chest(region,size,
         boss=row["cells"][row["boss_cell"]]
         assert boss["depth"]==max(c["depth"] for c in row["cells"].values())
         assert len(boss["links"])==1 and boss["kind"]=="boss"
-        assert boss["planned_enemies"][0]["boss"] and boss["planned_enemies"][0]["kind"]=="named"
+        leader=boss["planned_enemies"][0]
+        assert leader["boss"]
+        if leader["kind"]!="named":
+            assert boss["danger_tier"]==7 and len(boss["planned_enemies"])==1
+            assert d.actor(leader["id"]).profile["combat_traits"]["part"]
     all_ids=[]
     for cid,cell in row["cells"].items():
         assert cell["label"]==TYPES[typ]["room_labels"][cell["kind"]]

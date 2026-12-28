@@ -34,21 +34,44 @@ def sample_campaign(region,level,seed,party_size=3):
         "game_state":{"master_seed":seed,"current_region":region},
         "characters":{"roster":heroes,"active_character_id":heroes[0]["character_id"]}},[p["character_id"] for p in heroes]
 
-def fight(d,key):
+def fight(d,key,*,counter=False):
+    from dm_engine.creature_combat import attacks, broken, traits, enabled
     for step in range(600):
         row=d.encounters[key];state=row["state"]
         if state["status"]=="completed":
             return "win" if all(d.actor(id).hp_current==0 for id in row["enemy_ids"]) else "loss"
+        for owner,profile in state["profiles"].items():
+            monster=d.actor(owner)
+            if not traits(monster).get("interrupts"):
+                continue
+            for kind in ("legendary","lair"):
+                window=profile.get(kind+"_window")
+                if not window or not enabled(row,monster,kind):continue
+                if kind=="legendary" and window["after"] not in row["party_ids"]:continue
+                try:
+                    d.profile_option(key,f"{kind}-{owner}-{step}",owner,kind,0)
+                except ValueError as exc:
+                    if not any(x in str(exc) for x in ("Insufficient","Incapacitated","living departing")): raise
         cur=state["combatants"][state["current_turn_index"]]["character_id"]
         actor=d.actor(cur)
         opposing=row["enemy_ids"] if cur in row["party_ids"] else row["party_ids"]
-        for j in range(actor.attacks_per_turn):
+        if counter and cur in row["party_ids"]:
+            for enemy in row["enemy_ids"]:
+                foe=d.actor(enemy)
+                if traits(foe).get("part") and not broken(row,foe) and foe.hp_current:
+                    try:
+                        d.tactic(key,f"break-{step}",cur,"counter_marvel",target_id=enemy,
+                                 accessible=True,reason=traits(foe)["counter"])
+                    except ValueError:
+                        pass
+                    break
+        for j in range(attacks(row,actor)):
             alive=[d.actor(id) for id in opposing if d.actor(id).hp_current>0]
             if not alive:break
             target=min(alive,key=lambda a:a.hp_current)
             options=[]
             for aid,spec in actor.actions.items():
-                if spec.get("source")!="weapon" and j:continue
+                if j and spec.get("source")!="weapon" and not (spec.get("source")=="creature" and spec["resolution"]=="single_attack_roll"):continue
                 if spec["resolution"] in ("healing","temporary_hp"):
                     if j or spec.get("target_filter"):continue
                     allies=[d.actor(i) for i in (row["party_ids"] if cur in row["party_ids"] else row["enemy_ids"])]
@@ -60,10 +83,15 @@ def fight(d,key):
                 else:target_id=target.id
                 if spec.get("slot_level") and actor.spell_slots.get(spec["slot_level"],(0,0))[0]<=0:continue
                 weight=3 if spec["resolution"] in ("healing","temporary_hp") else 2 if spec.get("source")=="spell" else 1
+                if aid==traits(actor).get("signature"):weight=4
                 options.append((weight,aid,spec,target_id))
             for _,aid,spec,target_id in sorted(options,key=lambda x:(-x[0],x[1])):
                 try:
-                    d.action(key,f"{step}:{j}",cur,target_id,aid,distance_ft=0 if target_id==actor.id else min(5,spec["range_ft"]))
+                    kwargs={}
+                    if spec.get("source")=="creature" and spec.get("target_count",1)>1:
+                        others=[a.id for a in alive if a.id!=target_id]
+                        kwargs["additional_targets"]={uid:5 for uid in others[:spec["target_count"]-1]}
+                    d.action(key,f"{step}:{j}",cur,target_id,aid,distance_ft=0 if target_id==actor.id else min(5,spec["range_ft"]),**kwargs)
                     break
                 except ValueError:continue
             actor=d.actor(cur)

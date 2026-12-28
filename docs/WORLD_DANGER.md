@@ -20,7 +20,7 @@ These are game design estimates. A divine danger can consist of several formidab
 
 The existing dungeon stream adds a danger draw keyed by region and site. Shape, size, loop, boss presence, rarity, architecture, enemy and treasure streams remain distinct. AUTO size still responds to average level. A legendary chamber raises local pressure one tier up to VII. Easy, standard and hard use the existing depth and difficulty multipliers. Ordinary raiders in a bandit hideout cap at level 3 and their captain at 4. In other places the usual inhabitants and native variants compete for the budget. Strongholds can contain much stronger named combatants.
 
-The road roll uses a named region and encounter stream. Normal selection, bodyguard selection, boss equipment, initiative and rewards use their usual paths. A budget shortfall is allowed. Do not replace a region's wildlife to fill a target. Treasure remains regional, sealed and claimable once. Preserve old saves, including sites without tier metadata.
+A [tier VII apex draw](BESTIARY.md) can replace the usual group with one regional manifestation and its own XP budget. The road roll uses a named region and encounter stream. Normal selection, bodyguard selection, boss equipment, initiative and rewards use their usual paths. A budget shortfall is allowed. Do not replace a region's wildlife to fill a target. Treasure remains regional, sealed and claimable once. Preserve old saves, including sites without tier metadata.
 
 ## Before committing
 

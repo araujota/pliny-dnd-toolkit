@@ -112,7 +112,7 @@ def additional_targets(
             )
             if separation > spec["radius_ft"]:
                 raise ValueError("Outside the spell radius")
-        if spec.get("source") == "treasure" and e.get("battlefield"):
+        if (spec.get("source") == "treasure" or spec.get("cone")) and e.get("battlefield"):
             positions = e["battlefield"]["positions"]
             if (positions[primary] - positions[actor.id]) * (
                 positions[uid] - positions[actor.id]
@@ -176,8 +176,12 @@ def volley(
         die = d._roll_dice(rng, prefix + ":damage", spec["damage_dice"])
         info["damage"] = asdict(die)
         raw = world_damage(die.total)
-        if save.outcome != Outcome.FAILURE:
-            raw //= 2
+        from dm_engine import creature_combat
+        failed = creature_combat.resist(e,victim,save.outcome == Outcome.FAILURE,info)
+        if not failed:
+            raw = raw//2 if spec.get("half_on_save",True) else 0
+        else:
+            raw += creature_combat.offensive_bonus(e,state,actor,victim,feet,info)
         raw = adjust(
             d.gs,
             e["key"],
@@ -191,7 +195,13 @@ def volley(
             spec["damage_type"],
             raw,
         )
+        raw = creature_combat.intercept(e,victim,raw,info)
         info["applied"] = damage(victim, raw, spec["damage_type"])
+        if failed and victim.hp_current and spec.get("source")=="creature":
+            if info["applied"]:
+                creature_combat.apply(e,state,actor,victim,spec,info,min(info["hp_before"],info["applied"]))
+            if spec.get("condition_on_failure"):
+                creature_combat.afflict(victim,spec["condition_on_failure"],state,action_id,spec.get("condition_rounds",1))
         info["concentration"] = check(
             d, e, victim, info["applied"], prefix + action_key
         )

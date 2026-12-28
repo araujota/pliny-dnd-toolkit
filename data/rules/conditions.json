@@ -73,5 +73,10 @@
     "duration_hours": 1,
     "description": "Incapacitated, can't move, automatic fail on Str/Dex saves; attacks against have advantage",
     "removal": "spell, damage, end of duration"
+  },
+  "silenced": {
+    "duration_hours": null,
+    "description": "Blocks spell actions in the encounter until the recorded round expires.",
+    "removal": "encounter expiry"
   }
 }

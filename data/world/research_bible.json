@@ -24,7 +24,8 @@
         "salamandra",
         "giant_polypus",
         "avernian_answer_shade",
-        "unfigured_hearth"
+        "unfigured_hearth",
+        "aventine_smoke"
       ],
       "magic_item_ids": [
         "lararium_bronze",
@@ -265,6 +266,12 @@
               "italia-living-flame"
             ],
             "evidence_limit": "Fictional adaptation. Reported tradition. Ovid associates Vesta with living flame and corrects his former belief that an image of the goddess stood beneath the temple dome. Keep vestal flame, Etruscan bolt lore and the Avernian consultation geographically separate."
+          },
+          "aventine_smoke": {
+            "evidence_ids": [
+              "italia-cacus"
+            ],
+            "evidence_limit": "The episode establishes no surviving heated branding iron. All powers and the individual encounter are fictional."
           }
         },
         "spell": {
@@ -1050,7 +1057,8 @@
         "giant_polypus",
         "working_horse",
         "full_moon_ring_dancer",
-        "tremor_mole"
+        "tremor_mole",
+        "brine_thief"
       ],
       "magic_item_ids": [
         "asturian_gold_nugget",
@@ -1225,6 +1233,12 @@
               "hispania_tarraconensis-sacred-parent"
             ],
             "evidence_limit": "Fictional adaptation. Attributed report. Pliny personifies the earth as a sacred parent and describes tremors as signs of indignation at the search for metals. Leave the moon deity unnamed. The personification of Earth is Pliny’s language, not a documented miners’ rite."
+          },
+          "brine_thief": {
+            "evidence_ids": [
+              "hispania_tarraconensis-giant-polypus-coast"
+            ],
+            "evidence_limit": "The game regions do not relocate Carteia. Missing fish alone prove no theft by an octopus. Grapples use game rules. All powers and the individual encounter are fictional."
           }
         },
         "spell": {
@@ -1644,7 +1658,8 @@
         "sea_hare_marvel",
         "phoenix_ash_hatchling",
         "balance_examiner",
-        "faience_watcher"
+        "faience_watcher",
+        "heart_scale_devourer"
       ],
       "magic_item_ids": [
         "faience_ankh",
@@ -1875,6 +1890,12 @@
               "aegyptus-wedjat"
             ],
             "evidence_limit": "Fictional adaptation. Material evidence. The museum records a faience wedjat eye from excavations at the Theban tomb of Ahmose. Keep grave goods, funerary text and later local practices separate. Never infer the wielder’s moral standing from a die roll."
+          },
+          "heart_scale_devourer": {
+            "evidence_ids": [
+              "aegyptus-nauny"
+            ],
+            "evidence_limit": "One funerary manuscript cannot establish a uniform spell list or grant visions to readers. All powers and the individual encounter are fictional."
           }
         },
         "spell": {
@@ -1919,7 +1940,8 @@
         "oracular_fish",
         "phoenix_ash_hatchling",
         "golden_fin_herald",
-        "resin_bark_lurker"
+        "resin_bark_lurker",
+        "storm_of_the_stele"
       ],
       "magic_item_ids": [
         "hierapolis_silver_fish",
@@ -2043,6 +2065,12 @@
               "syria-myrrh-trees"
             ],
             "evidence_limit": "Fictional adaptation. Attributed report. Pliny places myrrh in several parts of Arabia and notes disagreement over whether myrrh and frankincense trees share forests. Pliny’s Venus attribution does not prove the same fish belonged to Atargatis. Resin is imported. No native Arabian trees by default."
+          },
+          "storm_of_the_stele": {
+            "evidence_ids": [
+              "syria-hadad-storm-spirit-basis"
+            ],
+            "evidence_limit": "Older storm imagery does not establish a particular Hadad rite in 79 CE. The messenger, name applied to this encounter and supernatural powers are game adaptations. All powers and the individual encounter are fictional."
           }
         },
         "patron": {
@@ -2326,7 +2354,8 @@
         "oracular_fish",
         "domestic_sheep",
         "silver_hive_mint",
-        "didyma_bronze_archer"
+        "didyma_bronze_archer",
+        "pergamon_giant"
       ],
       "magic_item_ids": [
         "ephesian_bee_seal",
@@ -2428,6 +2457,12 @@
               "asia_minor-didyma-bronze"
             ],
             "evidence_limit": "Fictional adaptation. Attributed report. Pliny describes an Apollo by Canachus at Didyma and associates its bronze with Aegina. The bronze and the bee belong to different places. No hypothetical bee rite follows from a coin."
+          },
+          "pergamon_giant": {
+            "evidence_ids": [
+              "asia_minor-giants"
+            ],
+            "evidence_limit": "Modern reconstruction does not authenticate a portable fragment or document damage in 79 CE. All powers and the individual encounter are fictional."
           }
         },
         "item": {
@@ -2566,7 +2601,8 @@
         "boar",
         "bonasus",
         "fifty_throated_sentinel",
-        "tripod_echo"
+        "tripod_echo",
+        "labyrinth_bull"
       ],
       "magic_item_ids": [
         "asclepian_staff",
@@ -2771,6 +2807,12 @@
               "achaea-oracle"
             ],
             "evidence_limit": "Fictional adaptation. Reported tradition. Strabo recounts reports about the tripod, the priestess and oracular responses in verse and prose. Preserve Hesiod’s head count as one variant. Use a fictional echo, not the unique underworld guardian as a common spawn."
+          },
+          "labyrinth_bull": {
+            "evidence_ids": [
+              "achaea-cretan-stage"
+            ],
+            "evidence_limit": "A Cretan narrative supplies no local labyrinth, hidden door detector or key in Corinth. All powers and the individual encounter are fictional."
           }
         },
         "spell": {
@@ -3348,7 +3390,8 @@
         "antaeus_echo",
         "crocotta",
         "lixus_coil",
-        "sky_shoulder_ibex"
+        "sky_shoulder_ibex",
+        "atlas_wrestler"
       ],
       "magic_item_ids": [
         "pillars_stone",
@@ -3479,6 +3522,12 @@
               "mauretania_tingitana-atlas-mountain"
             ],
             "evidence_limit": "Fictional adaptation. Reported tradition. Pliny recounts stories of a mountain reaching the heavens, with a rough ocean face and an inland side rich in trees and running water. He discusses competing geographical accounts. Contrast Pliny’s waterway reading with the serpent story. Keep interpretations of grave goods tentative."
+          },
+          "atlas_wrestler": {
+            "evidence_ids": [
+              "mauretania_tingitana-garden"
+            ],
+            "evidence_limit": "The author is explaining a legend. It does not attest a universal local belief or a living dragon. All powers and the individual encounter are fictional."
           }
         },
         "spell": {
@@ -4704,7 +4753,8 @@
       "creature_ids": [
         "euphrates_lamassu",
         "moon_brick_mason",
-        "hand_fed_river_shoal"
+        "hand_fed_river_shoal",
+        "army_of_the_tablet"
       ],
       "magic_item_ids": [
         "star_calendar_tablet",
@@ -4840,6 +4890,12 @@
               "mesopotamia_rome-chabura-feeding"
             ],
             "evidence_limit": "Fictional adaptation. Reported tradition. Pliny includes Chabura in a series of reports about hand-fed fish. The brick predates 79 CE. Retain it as an inscription. Babylon, Harran and Chabura must not collapse into one shrine."
+          },
+          "army_of_the_tablet": {
+            "evidence_ids": [
+              "mesopotamia_rome-serpent-of-tiamat-basis"
+            ],
+            "evidence_limit": "This is not evidence of a surviving serpent cult in Syria or Mesopotamia in 79 CE. The game serpent, its followers and its powers are invented. All powers and the individual encounter are fictional."
           }
         },
         "spell": {
@@ -5237,7 +5293,8 @@
         "axis_deer",
         "dragon_elephant_rival",
         "lotus_rail_yaksha",
-        "gold_guarding_ant"
+        "gold_guarding_ant",
+        "cobra_canopy"
       ],
       "magic_item_ids": [
         "yaksha_votive",
@@ -5441,6 +5498,12 @@
               "india_trade-bharhut"
             ],
             "evidence_limit": "Fictional adaptation. A distant marvel about ants and gold. Tell it at a port. No coastal colony, real-world species identification or renewable gold reward follows. Local evidence supplies setting only. The motif travels as a story. Bharhut is inland. A merchant may tell its story. The port pilot and the railing require distinct site scopes."
+          },
+          "cobra_canopy": {
+            "evidence_ids": [
+              "india_trade-naga-pool-guardian-basis"
+            ],
+            "evidence_limit": "The relief establishes neither a specific local pool nor a duty to fight. The guardian’s speech and powers are fictional. All powers and the individual encounter are fictional."
           }
         },
         "spell": {
@@ -5483,7 +5546,8 @@
         "han_cloud_dragon",
         "grypus",
         "token_relay_bird",
-        "bronze_spiral_moth"
+        "bronze_spiral_moth",
+        "western_token_storm"
       ],
       "magic_item_ids": [
         "han_bronze_mirror",
@@ -5620,6 +5684,12 @@
               "serica_trade-knobs-swirls"
             ],
             "evidence_limit": "Fictional adaptation. Material evidence. The Met describes a bronze mirror with knobs and swirls. Later collectors interpreted the design as stars and clouds. The token movement is a particular event. Treat the mirror design as form alone. No later star interpretation or universal Han cult."
+          },
+          "western_token_storm": {
+            "evidence_ids": [
+              "serica_trade-queen-mother"
+            ],
+            "evidence_limit": "Reports of an earlier movement do not establish a particular ritual in 79 CE or make the deity a patron of every merchant. All powers and the individual encounter are fictional."
           }
         },
         "spell": {
@@ -5674,7 +5744,8 @@
         "dragon_elephant_rival",
         "phoenix_ash_hatchling",
         "runner_of_the_red_plain",
-        "two_faced_tablet_lion"
+        "two_faced_tablet_lion",
+        "lion_of_two_gates"
       ],
       "magic_item_ids": [
         "meroitic_lion_plaque",
@@ -5898,6 +5969,12 @@
               "aethiopia_kush-king-plaque"
             ],
             "evidence_limit": "Fictional adaptation. Material evidence. The Walters fragment is dark red siltstone. It shows Tanyidamani on one face and lion-headed Apedemak on the other. Do not transfer temple details between Amun and Apedemak. The plaque is evidence for iconography."
+          },
+          "lion_of_two_gates": {
+            "evidence_ids": [
+              "aethiopia_kush-naqa"
+            ],
+            "evidence_limit": "A mid-first-century CE date is proposed, not certain. Do not identify either building with a sanctuary in the city of Meroe or infer a current ruler. All powers and the individual encounter are fictional."
           }
         },
         "spell": {
@@ -6174,7 +6251,8 @@
         "sea_nereid",
         "dactylus_marvel",
         "terracotta_bridal_attendant",
-        "strait_maw"
+        "strait_maw",
+        "cliff_of_six"
       ],
       "magic_item_ids": [
         "locrian_votive_tablet",
@@ -6333,6 +6411,12 @@
               "magna_graecia-strait"
             ],
             "evidence_limit": "Fictional adaptation. Attributed report. Strabo identifies Charybdis in the shipping channel near Messene. Separate the Locrian object from the Messene strait. Preserve the religious significance of the offering."
+          },
+          "cliff_of_six": {
+            "evidence_ids": [
+              "magna_graecia-scylla-reef-spawn-coast"
+            ],
+            "evidence_limit": "The epic gives no precise game map. The reef offspring and its combat actions are invented. All powers and the individual encounter are fictional."
           }
         },
         "spell": {

@@ -18,7 +18,7 @@ from dm_engine.actor_factory import ActorFactory, modifier, stable_id
 from dm_engine.combat import CombatEngine, EncounterState
 from dm_engine.loot import LootGenerator, LootResult
 from dm_engine.loot_integration import add_loot_to_character
-from dm_engine import world_danger
+from dm_engine import world_danger, creature_combat
 from dm_engine.rng import RNGService, damage_terms
 from dm_engine.rules import Outcome, resolve_attack, resolve_saving_throw
 from dm_engine.state import CharacterState
@@ -279,7 +279,16 @@ class EncounterDirector:
             specs=[]
         elif creature_specs is None:
             # A pure named encounter should not unexpectedly add random beasts.
-            specs=[] if named_ids else [{"creature_id":cid,"rank":rank} for cid,rank in self._regional_group(key,count,budget,location_id,tier)]
+            apex = None
+            if not named_ids and tier == 7 and count in (None, 1):
+                stream = RNGService(self.seed).get_stream(f"encounter-apex:{self.region}:{key}")
+                allowed = self.world.lookup("location",location_id).get("creature_ids") if location_id else None
+                apex = world_danger.apex(stream,self.world.region_creatures(self.region),difficulty,allowed)
+            if apex:
+                cid,rank,budget = apex
+                specs = [{"creature_id":cid,"rank":rank}]
+            else:
+                specs=[] if named_ids else [{"creature_id":cid,"rank":rank} for cid,rank in self._regional_group(key,count,budget,location_id,tier)]
         else:
             if len(creature_specs)>12: raise ValueError("Too many creatures")
             specs=creature_specs
@@ -305,12 +314,14 @@ class EncounterDirector:
         else:
             entry["difficulty_warning"]=None
         profiles = {}
-        if action_profiles:
+        if action_profiles or any(creature_combat.traits(a).get("interrupts") for a in enemies):
             for a in enemies:
+                if not action_profiles and not creature_combat.traits(a).get("interrupts"):
+                    continue
                 cid = a.profile.get("creature_id")
                 rules = self.world.lookup("creature",cid).get("action_profile") if cid else None
                 if rules:
-                    profiles[a.id] = dict(action_profile=rules,profile_id=cid,lair_miles=(lair_miles or {}).get(cid))
+                    profiles[a.id] = dict(action_profile=rules,profile_id=cid,lair_miles=0 if a.profile.get("dungeon_boss") else (lair_miles or {}).get(cid))
             for cid,miles in (lair_miles or {}).items():
                 if (type(miles) not in (float,int) or not math.isfinite(miles) or miles < 0
                     or not any(a.id in profiles and a.profile["creature_id"] == cid for a in enemies)):
@@ -483,6 +494,10 @@ class EncounterDirector:
             raise ValueError("Actor cannot take combat actions")
         spec=_companion or actor.actions.get(action_id)
         if spec is None: raise ValueError("Action is not implemented or available to actor")
+        if "silenced" in actor.conditions and spec.get("source")=="spell":
+            raise ValueError("Silenced until condition expires")
+        if creature_combat.broken(e,actor) and creature_combat.traits(actor).get("signature")==action_id:
+            raise ValueError("Signature exhausted by broken part")
         if spec["resolution"]=="reaction":
             raise ValueError("Declare a reaction on the incoming action")
         if defense is not None and spec["resolution"] not in ("single_attack_roll","automatic_damage"):
@@ -491,7 +506,7 @@ class EncounterDirector:
             raise ValueError("Target outside action range")
         volley_targets=[]
         if additional_targets is not None:
-            if spec.get("source") not in ("spell","treasure") or spec.get("target_count")!=3:
+            if spec.get("source") not in ("spell","treasure","creature") or spec.get("target_count",1)<2 or spec["resolution"]!="saving_throw":
                 raise ValueError("This action does not allow additional targets")
             volley_targets=combat_magic.additional_targets(self,e,state,participants,actor,target_id,distance_ft,spec,additional_targets)
         if nonlethal and (spec["resolution"]!="single_attack_roll" or spec["range_ft"]!=5
@@ -516,8 +531,10 @@ class EncounterDirector:
         turn_key=f"{state.current_round}:{actor_id}"
         usage={"count":0,"mode":None} if _reaction or _companion else e["turn_usage"].get(turn_key,{"count":0,"mode":None})
         weapon=spec.get("source")=="weapon"
-        allowance=actor.attacks_per_turn if weapon else 1
-        if usage["count"]>=allowance or usage["count"] and (usage["mode"]!="weapon" or not weapon):
+        natural=spec.get("source")=="creature" and spec["resolution"]=="single_attack_roll"
+        mode="weapon" if weapon else "natural" if natural else "single"
+        allowance=creature_combat.attacks(e,actor) if natural else actor.attacks_per_turn if weapon else 1
+        if usage["count"]>=allowance or usage["count"] and usage["mode"]!=mode:
             raise ValueError("Action economy exhausted")
         use_key=f"{actor_id}:{action_id}"
         from dm_engine.action_profiles import expend, close_windows
@@ -599,7 +616,7 @@ class EncounterDirector:
             extra=adjust(self.gs,key,target_id,actor_id,action_id,spec,"save",roll_info,distance_ft)
             if spec["save_ability"]=="constitution" and target.profile.get("training",{}).get("specialty")=="endurance":extra+=2
             save=resolve_saving_throw(rolls,extra+modifier(tscores[spec["save_ability"]])+(cover if dex else 0),dc,advantage=(dex and dodging) or ward or charm)
-            effect=save.outcome==Outcome.FAILURE
+            effect=creature_combat.resist(e,target,save.outcome==Outcome.FAILURE,roll_info)
             dice_locks.resolution(target_id,save,count=len(rolls),advantage=len(rolls)>1)
             roll_info["save"]=asdict(save)
             if effect or spec.get("half_on_save"):
@@ -640,6 +657,7 @@ class EncounterDirector:
             from dm_engine.ongoing import check
             if effect:
                 raw+=spec.get("aspect_damage",0)
+                raw+=creature_combat.offensive_bonus(e,state,actor,target,distance_ft,roll_info)
                 raw+=adjust(self.gs,key,actor_id,target_id,action_id,spec,"hit",roll_info,distance_ft)
             palm=roll_info.get("techniques",{}).get("quivering_palm")
             if palm:
@@ -650,7 +668,10 @@ class EncounterDirector:
                 raw+=palm if save.outcome==Outcome.FAILURE else palm//2
             raw=adjust(self.gs,key,target_id,actor_id,action_id,spec,"defend",roll_info,distance_ft,spec.get("damage_type"),raw)
             raw=max(0,raw-roll_info.get("reduction",0))
+            raw=creature_combat.intercept(e,target,raw,roll_info)
             adjusted=damage(target,raw,spec.get("damage_type"))
+            if effect and adjusted:
+                creature_combat.apply(e,state,actor,target,spec,roll_info,min(before,adjusted))
             save=check(self,e,target,adjusted,"action:"+action_key)
             if save:
                 roll_info["concentration"]=save
@@ -697,7 +718,7 @@ class EncounterDirector:
                 if spec.get("consumes_weapon") and consumes in actor.equipment:
                     actor.equipment.remove(consumes)
         if not _reaction and not _companion:
-            e["turn_usage"][turn_key]={"count":usage["count"]+1,"mode":"weapon" if weapon else "single"}
+            e["turn_usage"][turn_key]={"count":usage["count"]+1,"mode":mode}
         e["action_uses"][use_key]=e["action_uses"].get(use_key,0)+1
         reborn=self.resolve_defeat(target,engine,state)
         wound_ref = None
@@ -755,7 +776,14 @@ class EncounterDirector:
             if option["ability"] in actor.actions or e["turn_usage"].get(turn,{}).get("count"):
                 raise ValueError("Use resolve_combat_action for typed abilities or wait for an unused action")
             e["turn_usage"][turn]={"count":1,"mode":"single"}
-        receipt=dict(request=request,**option,requires_dm_adjudication=True,already_applied=False)
+        if not creature_combat.enabled(e,actor,kind):
+            raise ValueError("Broken part prevents this option")
+        applied=creature_combat.interrupt(self,e,state,actor,option,kind,index)
+        receipt=dict(request=request,**option,requires_dm_adjudication=applied is None,already_applied=False)
+        if applied is not None:
+            receipt["applied"]=applied
+            from dm_engine.battlefield import cleanup
+            cleanup(e,state,self,STOP_CONDITIONS)
         e["state"]=state.to_dict()
         e.setdefault("profile_receipts",{})[event_key]=receipt
         e["events"].append(dict(event_type="profile_option",payload=deepcopy(receipt)))

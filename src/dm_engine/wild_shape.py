@@ -95,6 +95,7 @@ def project(factory, actor, row):
                          base_max=actor.hp_max, movement_modes=beast.profile["movement_modes"])
     for field in ("strength","dexterity","constitution"):
         setattr(actor.ability_scores,field,getattr(beast.ability_scores,field))
+    actor.profile["combat_traits"] = beast.profile["combat_traits"]
     actor.equipment = []
     actor.hp_current = form["hp"]
     actor.hp_max = beast.hp_max

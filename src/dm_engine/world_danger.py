@@ -56,7 +56,8 @@ def opening_damage(actor):
         n, sides, flat = damage_terms(action["damage_dice"])
         if action.get("damage_ability"):
             flat += modifier(getattr(actor.ability_scores, action["damage_ability"]))
-        hits = actor.attacks_per_turn if action.get("source") == "weapon" else action.get("missiles", 1)
+        repeats = action.get("source") in {"weapon","creature"} and action["resolution"]=="single_attack_roll"
+        hits = actor.attacks_per_turn if repeats else action.get("missiles", 1)
         best = max(best, (n*(sides+1)/2 + flat)*hits)
     return best
 
@@ -80,3 +81,20 @@ def appraisal(players, enemies, capacity):
     return {"opening_knockout_possible": exposed, "opposition_tier": tier, "opposition": NAMES[tier-1],
             "risk": ("trivial", "favorable", "matched", "dangerous", "overwhelming", "catastrophic")[band],
             "warn_before_commitment": band >= 3 or exposed}
+
+
+def apex(rng, regional, difficulty, allowed=None):
+    """A rare solo manifestation may exceed the normal group budget at tier VII."""
+    options = []
+    for row in regional:
+        cid = row["creature_id"]
+        profile = row["definition"]["encounter_profile"]
+        if allowed is not None and cid not in allowed:
+            continue
+        if profile["default_hostile_candidate"] and profile.get("combat_traits", {}).get("part"):
+            options.append((cid, profile))
+    if not options or rng.randrange(4):
+        return None
+    cid, profile = rng.choice(options)
+    rank = {"easy":"lesser", "standard":"typical", "hard":"greater", "boss":"greater"}[difficulty]
+    return cid, rank, profile["variants"][rank]["xp"]

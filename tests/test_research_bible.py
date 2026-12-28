@@ -110,7 +110,7 @@ def test_playable_ancestry_and_cultural_languages_and_patron_persist(tmp_path):
 def test_all_expansion_creature_attacks_and_critical_dice():
     authored = [(cid, CAT.lookup("creature", cid)) for cid in CAT.ids("creature")]
     authored = [(cid, row) for cid, row in authored if row.get("actions")]
-    assert len(authored) == 156
+    assert len(authored) == len(CAT.ids("creature")) >= 168
     for cid, row in authored:
         region = next((r for r in row["region_ids"] if r != "all"), "italia")
         for action_id, action in row["actions"].items():

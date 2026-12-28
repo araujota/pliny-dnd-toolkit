@@ -189,7 +189,8 @@
       ],
       "creature_ids": [
         "stymphalian_bird",
-        "bonasus"
+        "bonasus",
+        "labyrinth_bull"
       ],
       "npc_classes": [
         "augur",
@@ -241,7 +242,8 @@
         "ichneumon_guardian",
         "amphisbaena",
         "cerastes",
-        "sphinx_of_giza"
+        "sphinx_of_giza",
+        "heart_scale_devourer"
       ],
       "npc_classes": [
         "pontifex",
@@ -294,7 +296,8 @@
       "creature_ids": [
         "apedemak_lion_guard",
         "crocotta",
-        "iaculus"
+        "iaculus",
+        "lion_of_two_gates"
       ],
       "npc_classes": [
         "pontifex",
@@ -495,7 +498,8 @@
       ],
       "creature_ids": [
         "salamandra",
-        "gorgon_of_the_anatolia"
+        "gorgon_of_the_anatolia",
+        "pergamon_giant"
       ],
       "npc_classes": [
         "pontifex",
@@ -1141,7 +1145,8 @@
       ],
       "creature_ids": [
         "mine_genius",
-        "caculus_fire_breather"
+        "caculus_fire_breather",
+        "brine_thief"
       ],
       "npc_classes": [
         "artifex",
@@ -1192,7 +1197,8 @@
       "creature_ids": [
         "naga_pool_guardian",
         "iaculus",
-        "leucrocotta"
+        "leucrocotta",
+        "cobra_canopy"
       ],
       "npc_classes": [
         "pontifex",
@@ -1296,7 +1302,8 @@
       ],
       "creature_ids": [
         "lar_familiaris",
-        "salamandra"
+        "salamandra",
+        "aventine_smoke"
       ],
       "npc_classes": [
         "miles",
@@ -1398,7 +1405,9 @@
         "scylla_reef_spawn",
         "torpedo_ray",
         "sea_nereid",
-        "dactylus_marvel"
+        "dactylus_marvel",
+        "strait_maw",
+        "cliff_of_six"
       ],
       "npc_classes": [
         "miles",
@@ -1448,7 +1457,8 @@
       ],
       "creature_ids": [
         "antaeus_echo",
-        "crocotta"
+        "crocotta",
+        "atlas_wrestler"
       ],
       "npc_classes": [
         "mercator",
@@ -1498,7 +1508,9 @@
       ],
       "creature_ids": [
         "euphrates_lamassu",
-        "desert_djinn_of_syria"
+        "desert_djinn_of_syria",
+        "serpent_of_tiamat",
+        "army_of_the_tablet"
       ],
       "npc_classes": [
         "pontifex",
@@ -1699,7 +1711,8 @@
       ],
       "creature_ids": [
         "han_cloud_dragon",
-        "grypus"
+        "grypus",
+        "western_token_storm"
       ],
       "npc_classes": [
         "mercator",
@@ -1750,7 +1763,9 @@
       "creature_ids": [
         "hadad_storm_spirit",
         "cerastes",
-        "desert_djinn_of_syria"
+        "desert_djinn_of_syria",
+        "serpent_of_tiamat",
+        "storm_of_the_stele"
       ],
       "npc_classes": [
         "mercator",
