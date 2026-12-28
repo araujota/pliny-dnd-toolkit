@@ -1,0 +1,19 @@
+weapon IDs, bases, dice/type 112 9 7
+bases Counter({'dagger': 36, 'spear': 29, 'sling': 20, 'shortbow': 14, 'longsword': 6, 'shortsword': 4, 'longbow': 1, 'javelin': 1, 'dart': 1})
+weapon and magic overlap set()
+trade weapons ['dagger', 'sling']
+exclusive weapons set()
+policies Counter({'manifest': 80, 'peaceful': 35, 'animal': 23, 'monster': 21, 'sacred': 6, 'carried': 3})
+all 224 Counter({'force': 49, 'cold': 42, 'thunder': 35, 'radiant': 35, 'psychic': 21, 'fire': 14, 'necrotic': 14, 'lightning': 7, 'poison': 7}) 63 252
+Blade 32 Counter({'force': 7, 'cold': 6, 'thunder': 5, 'radiant': 5, 'psychic': 3, 'fire': 2, 'necrotic': 2, 'lightning': 1, 'poison': 1}) 9 36
+Staff 32 Counter({'force': 7, 'cold': 6, 'thunder': 5, 'radiant': 5, 'psychic': 3, 'fire': 2, 'necrotic': 2, 'lightning': 1, 'poison': 1}) 9 36
+achaea legendary pool ['cerberus_tooth_talisman']
+italia legendary pool ['caculus_brand']
+regions with each tier Counter({'uncommon': 30, 'common': 22, 'rare': 21, 'very_rare': 5, 'legendary': 2}) cache catalog 78 automated combat 9
+cache weapons ['dagger', 'sling'] boss relics Counter({'Mantle': 205, 'Diadem': 120, 'Pin': 99, 'Staff': 86, 'Bracer': 66, 'Blade': 32, 'Aegis': 32})
+named base IDs 87 5 [('work_aegyptus_knife', 16), ('work_serica_trade_ranged', 16), ('work_gallia_narbonensis_ranged', 15), ('work_achaea_knife', 14), ('work_asia_minor_knife', 14), ('work_cappadocia_knife', 13), ('work_cyrenaica_ranged', 13), ('work_sarmatia_ranged', 13)]
+normal Counter({'rolls': 4480, 'weapons': 1319, 'common': 693, 'uncommon': 540, 'rare': 135, 'treasure combat': 37, 'very_rare': 6, 'legendary': 1})
+boss Counter({'rolls': 4480, 'weapons': 2379, 'common': 1144, 'uncommon': 987, 'rare': 274, 'treasure combat': 77, 'very_rare': 16})
+legendary room Counter({'rolls': 4480, 'weapons': 3006, 'uncommon': 2300, 'rare': 1780, 'very_rare': 280, 'treasure combat': 207, 'common': 80, 'legendary': 40})
+named bosses Counter({'rolls': 640, 'relics': 640, 'weapons': 631, 'rare': 395, 'uncommon': 271, 'very_rare': 132, 'legendary': 65, 'treasure combat': 16, 'common': 2})
+creatures Counter({'rolls': 10080, 'weapons': 35, 'uncommon': 8, 'treasure combat': 7, 'common': 6})
