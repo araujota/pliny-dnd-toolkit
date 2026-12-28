@@ -17,6 +17,7 @@ creature_profile|Wolf stat block|Inspect a monster profile
 delivery_history|What narration did we actually publish?|Which messages were delivered?
 dungeon_map|Show a map of the tomb|Draw the dungeon layout
 dungeon_room|Describe this room|Which exits are here?
+assess_danger|How dangerous is this fight?|Scout enemies before combat
 dungeon_types|What dungeon templates exist?|List kinds of ruins
 encounter|Whose turn is it?|Inspect the ongoing battle
 fauna_evidence|Find ancient sources for this beast|Show evidence for local fauna

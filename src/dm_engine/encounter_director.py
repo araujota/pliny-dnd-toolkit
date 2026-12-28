@@ -12,14 +12,14 @@ from fractions import Fraction
 from hashlib import blake2b
 from pathlib import Path
 import json
-import re
 import math
 
 from dm_engine.actor_factory import ActorFactory, modifier, stable_id
 from dm_engine.combat import CombatEngine, EncounterState
 from dm_engine.loot import LootGenerator, LootResult
 from dm_engine.loot_integration import add_loot_to_character
-from dm_engine.rng import RNGService
+from dm_engine import world_danger
+from dm_engine.rng import RNGService, damage_terms
 from dm_engine.rules import Outcome, resolve_attack, resolve_saving_throw
 from dm_engine.state import CharacterState
 
@@ -169,18 +169,25 @@ class EncounterDirector:
         if difficulty not in DIFFICULTY: raise ValueError("Unknown difficulty")
         return max(25,int(sum(BUDGETS[p.level-1] for p in players)*DIFFICULTY[difficulty]))
 
-    def _regional_group(self,key:str,count:int,budget:int,location_id:str|None=None)->list[tuple[str,str]]:
+    def _road_tier(self,key,location_id,override):
+        rng=RNGService(self.seed).get_stream(f"encounter-danger:{self.region}:{key}")
+        local=self.world.lookup("location",location_id).get("creature_ids",[]) if location_id else ()
+        return world_danger.roll(rng,"road",override,local)
+
+    def _regional_group(self,key:str,count:int|None,budget:int,location_id:str|None=None,tier:int=7)->list[tuple[str,str]]:
         options=[]
         site_ids=set(self.world.lookup("location",location_id).get("creature_ids",[])) if location_id else set()
         for e in self.world.region_creatures(self.region):
             c=e["definition"];profile=c["encounter_profile"]
-            if not profile["default_hostile_candidate"]: continue
+            if not profile["default_hostile_candidate"] or world_danger.FLOORS.get(e["creature_id"],1)>tier: continue
             for rank,v in profile["variants"].items():
                 if v["xp"]<=budget:
                     options.append((e["creature_id"],rank,v["xp"],"all" not in c["region_ids"],e["creature_id"] in site_ids))
         if not options: raise ValueError("No regional threats within the encounter budget")
         minimum=min(x[2] for x in options)
-        if minimum*count>budget: raise ValueError("No group of that size within the encounter budget")
+        if count is not None and minimum*count>budget: raise ValueError("No group of that size within the encounter budget")
+        if count is None:
+            count=min(6,budget//minimum,math.ceil(budget/max(o[2] for o in options)))
         rem=budget;group=[]
         rng=RNGService(self.seed).get_stream(f"encounter-selection:{self.region}:{key}")
         for idx in range(count):
@@ -213,6 +220,7 @@ class EncounterDirector:
               creature_specs:list[dict]|None=None,named_ids:list[str]|None=None,
               location_id:str|None=None,allow_nonhostile:bool=False,
               action_profiles:bool=False,lair_miles:dict|None=None,
+              danger_tier:int|None=None,
               _prepared_ids:list[str]|None=None,_dungeon_key:str|None=None,_dungeon_cell:str|None=None,
               _budget_override:int|None=None)->dict:
         if not isinstance(key,str) or not key.strip(): raise ValueError("Stable encounter key required")
@@ -224,7 +232,7 @@ class EncounterDirector:
             if (_dungeon_key!=cursor["key"] or _dungeon_cell!=cursor["cell_id"] or
                 not _prepared_ids or _prepared_ids!=cell["enemy_ids"] or key!=cell["encounter_key"] or
                 player_ids!=dungeon["party_ids"] or _budget_override!=cell["budget"] or
-                named_ids or creature_specs is not None or count is not None or allow_nonhostile or location_id or
+                danger_tier is not None or named_ids or creature_specs is not None or count is not None or allow_nonhostile or location_id or
                 difficulty!=("boss" if cell["kind"]=="boss" else "standard")):
                 raise ValueError("Use the active dungeon cell's fixed encounter")
         elif _prepared_ids is not None or _dungeon_key is not None or _dungeon_cell is not None or _budget_override is not None:
@@ -237,6 +245,7 @@ class EncounterDirector:
             location=self.world.lookup("location",location_id)
             if self.region not in location["region_ids"]: raise ValueError("Location not in current region")
         request={"region":self.region,"player_ids":player_ids,"count":count,"difficulty":difficulty,"creature_specs":creature_specs,"named_ids":named_ids,"location_id":location_id,"allow_nonhostile":allow_nonhostile}
+        if danger_tier is not None: request["danger_tier"]=world_danger.validate_tier(danger_tier)
         if type(action_profiles) is not bool or (lair_miles is not None and (not action_profiles or not isinstance(lair_miles,dict))):
             raise ValueError("Enable action_profiles for lair distances")
         if action_profiles:
@@ -252,16 +261,13 @@ class EncounterDirector:
             raise ValueError("No eligible party for new combat")
         if any(p.profile.get("captured_by") for p in players):
             raise ValueError("Rescue captive party members before combat")
-        budget=self._budget(players,difficulty) if _budget_override is None else _budget_override
-        selected_count=count
-        if selected_count is None and _prepared_ids is None:
-            values=[v["xp"] for x in self.world.region_creatures(self.region)
-                    if x["definition"]["encounter_profile"]["default_hostile_candidate"]
-                    for v in x["definition"]["encounter_profile"]["variants"].values() if v["xp"]<=budget]
-            if not values: raise ValueError("No regional threat fits the party budget")
-            # Use several plausible individuals if a single local monster
-            # cannot approach the budget. Hard cap avoids tedious mob fights.
-            selected_count=max(1,min(6,budget//min(values),math.ceil(budget/max(values))))
+        if difficulty not in DIFFICULTY: raise ValueError("Unknown difficulty")
+        if _prepared_ids is not None:
+            tier=cell.get("danger_tier")
+            budget=_budget_override
+        else:
+            tier=self._road_tier(key,location_id,danger_tier)
+            budget=int(world_danger.BUDGET[tier-1]*DIFFICULTY[difficulty])
         enemies=[]
         for id in named_ids:
             npc=self.actor(id)
@@ -273,7 +279,7 @@ class EncounterDirector:
             specs=[]
         elif creature_specs is None:
             # A pure named encounter should not unexpectedly add random beasts.
-            specs=[] if named_ids else [{"creature_id":cid,"rank":rank} for cid,rank in self._regional_group(key,selected_count,budget,location_id)]
+            specs=[] if named_ids else [{"creature_id":cid,"rank":rank} for cid,rank in self._regional_group(key,count,budget,location_id,tier)]
         else:
             if len(creature_specs)>12: raise ValueError("Too many creatures")
             specs=creature_specs
@@ -282,7 +288,8 @@ class EncounterDirector:
         if not enemies or len(enemies)>12 or len({x.id for x in enemies})!=len(enemies):
             raise ValueError("Encounter requires 1–12 unique opponents")
         all_actors=players+enemies
-        entry={"key":key,"request":request,"region_id":self.region,"location_id":location_id,
+        entry={"danger_tier":tier,"appraisal":world_danger.appraisal(players,enemies,self._budget),
+               "key":key,"request":request,"region_id":self.region,"location_id":location_id,
                "budget":budget,"creature_xp":sum(a.profile.get("xp",0) for a in enemies),
                "estimated_named_xp":sum(a.profile.get("estimated_xp",0) for a in enemies),
                "estimated_total_xp":sum(a.profile.get("xp",a.profile.get("estimated_xp",0)) for a in enemies),
@@ -292,7 +299,7 @@ class EncounterDirector:
         if _prepared_ids is not None:
             entry.update(dungeon_key=_dungeon_key,dungeon_cell=_dungeon_cell)
         if entry["estimated_total_xp"] < budget*0.65:
-            entry["difficulty_warning"]="Available local threats are substantially below the requested budget; consider a named boss, more combatants, or a different setting."
+            entry["difficulty_warning"]="Local opposition falls below site pressure. Keep the established inhabitants."
         elif entry["estimated_total_xp"] > budget:
             entry["difficulty_warning"]="Explicit composition exceeds estimated budget; named-character XP is heuristic; adjudicate difficulty."
         else:
@@ -324,26 +331,26 @@ class EncounterDirector:
 
     def boss(self,key:str,*,level:int|None=None,player_ids:list[str]|None=None,
              race_id:str|None=None,class_id:str|None=None,subclass_id:str|None=None,
-             name:str|None=None,bodyguards:int=0,location_id:str|None=None)->dict:
+             name:str|None=None,bodyguards:int=0,location_id:str|None=None,danger_tier:int|None=None)->dict:
         if type(bodyguards) is not int or not 0<=bodyguards<=4:
             raise ValueError("Boss bodyguard count must be 0–4")
         if player_ids is None:
             id=self.campaign["characters"].get("active_character_id")
             player_ids=[id] if id else []
         if not player_ids: raise ValueError("A party is required")
-        players=[self.factory.player(self.cid,self._pc(id),self.region) for id in player_ids]
+        tier=self._road_tier(key,location_id,danger_tier)
         if level is None:
-            level=min(20,max(3,round(sum(p.level for p in players)/len(players))+2))
+            level=world_danger.LEADER[tier-1]
         npc=self.named(f"{key}:boss",level=level,race_id=race_id,class_id=class_id,subclass_id=subclass_id,name=name)
         from dm_engine.workshops import issue
         issue(self,self.actor(npc["id"]))
         specs=[]
         if bodyguards:
-            # Authored boss may exceed party budget; avoid pretending additional
+            # Authored boss may exceed site budget; avoid pretending additional
             # free bodyguards are balanced. Minimum 25 XP per requested guard.
-            rem=max(25*bodyguards,self._budget(players,"boss")-npc["profile"]["estimated_xp"])
-            specs=[{"creature_id":cid,"rank":rank} for cid,rank in self._regional_group(key,bodyguards,rem,location_id)]
-        return self.start(key,player_ids=player_ids,difficulty="boss",named_ids=[npc["id"]],creature_specs=specs,location_id=location_id)
+            rem=max(25*bodyguards,2*world_danger.BUDGET[tier-1]-npc["profile"]["estimated_xp"])
+            specs=[{"creature_id":cid,"rank":rank} for cid,rank in self._regional_group(key,bodyguards,rem,location_id,tier)]
+        return self.start(key,player_ids=player_ids,difficulty="boss",named_ids=[npc["id"]],creature_specs=specs,location_id=location_id,danger_tier=danger_tier)
 
     def dungeon_encounter(self,dungeon_key:str,room:int,*,player_ids:list[str]|None=None,count:int|None=None)->dict:
         dungeon=self.dungeons[dungeon_key]
@@ -374,11 +381,8 @@ class EncounterDirector:
 
     @staticmethod
     def _roll_dice(rng,stream,dice,bonus=0,critical=False):
-        match=re.fullmatch(r"(\d+)d(\d+)([+-]\d+)?",dice.replace(" ",""))
-        if not match: raise ValueError(f"Invalid action dice: {dice}")
-        n,sides=int(match[1]),int(match[2])
-        if n>40 or sides not in {4,6,8,10,12,20,100}: raise ValueError("Unsupported action dice")
-        return rng.roll(stream,f"{n*(2 if critical else 1)}d{sides}{int(match[3] or 0)+bonus:+d}")
+        n,sides,flat=damage_terms(dice)
+        return rng.roll(stream,f"{n*(2 if critical else 1)}d{sides}{flat+bonus:+d}")
 
     def _condition_cleanup(self,actor:CharacterState,round_no:int,encounter_id:str):
         actor.conditions={id:v for id,v in actor.conditions.items()

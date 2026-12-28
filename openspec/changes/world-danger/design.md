@@ -1,0 +1,3 @@
+# Plan
+Extend existing named RNG streams, site types and variant XP selection. Keep separate site pressure and actual risk. Retain depth, guard and cache rolls, boss odds and regional filters. Use current budget table exclusively for appraisal. Preview through the same director on an isolated snapshot. Teach the DM the read operation and threshold cues. Test paired seeds, then regress the campaign suite.
+GitHub main encounter_director uses party budgets for selection and escorts. Replace those inputs at the source. Use regional source_refs with the [evidence notes and trial results](../../../specs/020-world-danger/results.md).

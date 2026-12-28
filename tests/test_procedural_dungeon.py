@@ -95,7 +95,7 @@ def test_each_region_thematic_content_budget_and_no_prerolled_chest(region,size,
             assert box["cell_id"]==cid and box["receipt"] is None
             assert "loot" not in box and "item_id" not in box
             assert box["rarity"] in RARITIES
-            max_index=2 if level<5 else 3 if level<11 else 4 if level<17 else 5
+            max_index=(2,2,3,3,4,4,5)[cell["danger_tier"]-1]
             assert RARITIES.index(box["rarity"])<=max_index
             if box["rarity"]!="mundane":
                 assert d.loot._magic_candidates(box["rarity"],region,strict_region=True)
@@ -135,14 +135,13 @@ def test_legacy_miss_survives_direct_entry_and_replay():
             svc.generate("temple" if kw.get("place_type")=="house" else "other",player_ids=ids,**kw)
     assert len(d.dungeons)==1
 
-def test_seed_variation_and_strength_scaling():
+def test_seed_variation_and_party_independence():
     rows=[]
     for level,party in ((1,1),(5,1),(5,4),(20,4)):
         c,ids=campaign("italia",level,party,21);d=EncounterDirector(c,DATA)
         a=d.dungeon().generate("same",size="large",type_id="italia_dungeon",player_ids=ids)
         rows.append((sum(x["estimated_xp"] for x in a["cells"].values()),sum(len(x["enemy_ids"]) for x in a["cells"].values())))
-    assert [x[0] for x in rows]==sorted({x[0] for x in rows})
-    assert rows[2][1]>rows[1][1]
+    assert len(set(rows))==1
     c,ids=campaign("italia",5,3,24);d=EncounterDirector(c,DATA);svc=d.dungeon()
     a=svc.generate("same",player_ids=ids);b=svc.generate("other",player_ids=ids)
     assert a["name"]!=b["name"]
@@ -497,8 +496,8 @@ def test_every_architecture_in_each_region(region):
             if r["room_rarity"] == "legendary":
                 assert r["enemy_ids"] and r["detail"] == plan["legendary_scene"]
                 box = site["containers"][r["container_ids"][0]]
-                assert box["receipt"] is None and box["richness"] == 3
-                assert RARITIES.index(box["rarity"]) <= 2
+                assert box["receipt"] is None and box["richness"] == (3 if r["danger_tier"] <= 2 else 4)
+                assert RARITIES.index(box["rarity"]) <= (2,2,3,3,4,4,5)[r["danger_tier"]-1]
 
 
 def test_room_distribution_and_uniqueness():
@@ -517,7 +516,7 @@ def test_room_distribution_and_uniqueness():
 def test_legendary_combat_and_sealed_reward(mgr, tmp_path):
     m, ids = mgr
     cid = m.active_campaign_id
-    site = m.generate_dungeon("37", place_type="temple", size="small", difficulty="easy", player_ids=ids)
+    site = m.generate_dungeon("37", danger_tier=1, place_type="temple", size="small", difficulty="easy", player_ids=ids)
     m.enter_dungeon("37")
     m.move_dungeon("inner","2")
     room = m.get_dungeon_room()["current_cell"]
@@ -525,7 +524,7 @@ def test_legendary_combat_and_sealed_reward(mgr, tmp_path):
     assert room["variant"] == "Sanctuary of the Returning Voice"
     assert room["detail"] in m.get_turn_context()
     box = site["containers"][room["container_ids"][0]]
-    assert box["richness"] == 4 and box["rarity"] == "uncommon"
+    assert box["richness"] == 3 and box["rarity"] == "uncommon"
     with pytest.raises(ValueError, match="enemies"):
         m.claim_dungeon_loot("37", box["id"], accessible=True, recipient_id=ids[0])
     encounter = m.start_dungeon_encounter("37", 2)
@@ -572,10 +571,10 @@ def test_old_site_without_room_flavor_can_resume():
     svc = EncounterDirector(c, DATA).dungeon()
     svc.generate("old", type_id="italia_dungeon", player_ids=ids)
     site = svc.dungeons["old"]
-    for field in ("place_type", "layout", "source_refs"):
+    for field in ("place_type", "layout", "source_refs", "danger_tier"):
         del site[field]
     for room in site["cells"].values():
-        for field in ("variant", "room_rarity", "detail"):
+        for field in ("variant", "room_rarity", "detail", "danger_tier"):
             del room[field]
     restored = EncounterDirector(json.loads(json.dumps(c)), DATA).dungeon()
     assert restored.generate("old", type_id="italia_dungeon", player_ids=ids) == site

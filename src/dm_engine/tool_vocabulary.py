@@ -1,6 +1,7 @@
 """Reviewed short descriptions and additional player vocabulary, one row per operation."""
 
 ROWS = """
+assess_danger Preview roaming or boss risk|scout enemies,threat level,how dangerous,odds of survival
 actor Inspect combatant stats|opponent,enemy stats
 advancement Check XP and level progress|experience needed,next level,progression
 campaign_recall Recall earlier party clues|told us,old clue,remember when,heard testimony

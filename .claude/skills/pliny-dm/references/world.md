@@ -1,5 +1,7 @@
 # World, travel and social play
 
+Before committing to a roaming fight, including on a journey, read assess_danger as in [combat](combat.md). A threat can be bypassed. Give rumors and scouting clues appropriate to the evidence. Keep the same encounter key and options on return. Record what was established, including unentered hazards, in continuity.
+
 For encounter figures including named priestesses, oracles, spirits and guardians, choose creature. There is no regional npc kind. An archetype establishes no meeting or personal identity. For creature reports use one read like `{"method":"regional_content","args":["italia","creature"],"kwargs":{"creature_ids":["wolf"],"evidence_year":79}}`. Substitute the current region and up to eight exact names or IDs. Check evidence_limit, the passage in evidence and any separate fauna_evidence. An eligible encounter proves no sighting. When observations are missing, say “no recorded sighting” even in your opening sentence. A search cannot prove the party never saw something. Distinguish what the party heard from what it witnessed using the turn context. A belief adds no automatic effect. For actual combat rules check creature_profile.
 
 For `ids`, `lookup` and `search`, use `spell`, `class`, `people` for historical communities, or `hybrid` for fictional lineages.

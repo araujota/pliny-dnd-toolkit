@@ -32,9 +32,9 @@ def fight(region, level, difficulty, seed):
        "characters":{"roster":heroes,"active_character_id":heroes[0]["character_id"]}}
     d=EncounterDirector(c,ROOT/"data")
     if difficulty=="boss":
-        e=d.boss("fight",player_ids=[p["character_id"] for p in heroes],level=min(20,level+4))
+        e=d.boss("fight",player_ids=[p["character_id"] for p in heroes])
     else:
-        e=d.start("fight",player_ids=[p["character_id"] for p in heroes],count=2,difficulty=difficulty)
+        e=d.start("fight",player_ids=[p["character_id"] for p in heroes],difficulty=difficulty)
     for step in range(600):
         row=d.encounters["fight"];state=row["state"]
         if state["status"]=="completed":
@@ -78,11 +78,12 @@ def fight(region, level, difficulty, seed):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--seeds",type=int,default=2)
+    parser.add_argument("--all-levels",action="store_true")
     parser.add_argument("--boss-only",action="store_true")
     args=parser.parse_args()
     results=defaultdict(list)
     for region in FACTORY.world.ids("region"):
-        for level in ((5,10,15) if args.boss_only else (1,5,10,15)):
+        for level in range(1,21) if args.all_levels else ((5,10,15) if args.boss_only else (1,5,10,15)):
             for diff in (("boss",) if args.boss_only else ("easy","hard")):
                 for seed in range(args.seeds):
                     results[(level,diff)].append(fight(region,level,diff,seed+79))

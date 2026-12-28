@@ -141,9 +141,13 @@ def run(region,size,level,seed):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--seeds",type=int,default=1)
+    parser.add_argument("--world-danger", action="store_true", help="Rotate levels 1–20 through all sizes in every region")
     args=parser.parse_args();results=defaultdict(list)
-    for region in FACTORY.world.ids("region"):
-        for size,level in (("small",5),("large",10)):
+    for i,region in enumerate(FACTORY.world.ids("region")):
+        trials=(("small",5),("large",10))
+        if args.world_danger:
+            trials=[(size,1+(i+7*j)%20) for j,size in enumerate(("small","medium","large"))]
+        for size,level in trials:
             for seed in range(79,79+args.seeds):
                 result=run(region,size,level,seed)
                 results[(size,level)].append(result)

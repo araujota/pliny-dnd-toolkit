@@ -15,6 +15,7 @@ import math
 from pathlib import Path
 
 from dm_engine.actor_factory import stable_id, modifier
+from dm_engine import world_danger as danger_rules
 from dm_engine.rng import RNGService
 from dm_engine.loot_integration import add_loot_to_character
 
@@ -245,17 +246,15 @@ class DungeonDirector:
                 choices.append(("creature",item["creature_id"],rank,variant["xp"]))
         return choices
 
-    def _populate(self,key,cell,typ,party,budget,boss):
+    def _populate(self,key,cell,typ,pressure,budget,boss):
         rng=self.rng(key,"enemies:"+cell)
-        level=round(sum(p.level for p in party)/len(party))
-        creatures=self._options(typ)
-        # Named inhabitants are both authentic fallback at low budgets and a
-        # way to scale humanoid threats without inflating ordinary animals.
-        named=[("named",n,None,40*n+15*n*n) for n in range(1,min(20,level+(5 if boss else 2))+1)]
+        creatures=[o for o in self._options(typ) if danger_rules.FLOORS.get(o[1],1)<=pressure]
+        cap=danger_rules.LEADER[pressure-1]
+        if typ["id"]=="bandit_hideout":
+            cap=min(cap,4 if boss else 3)
+        named=[("named",n,None,40*n+15*n*n) for n in range(1,cap+1)]
         options=creatures+named
-        target_count=min(MAX_ENEMIES, max(1, len(party)+rng.choice((-1,0,0,1))))
-        if boss: target_count=min(MAX_ENEMIES,max(1,len(party)+rng.choice((0,1,1,2))))
-        # Large parties can need more bounded actors if local threats are weak.
+        target_count=rng.choice((2,3,4,5) if boss else (1,2,2,3))
         possible=[o for o in options if o[3]<=budget]
         if not possible:
             raise ValueError("No suitable dungeon threat in budget")
@@ -306,9 +305,9 @@ class DungeonDirector:
                 "boss":bool(boss and i==0)})
         return enemy_ids,planned,sum(p[3] for p in picks)
 
-    def _cache(self,key,cell,party,boss,legendary=False):
+    def _cache(self,key,cell,pressure,boss,legendary=False):
         rng=self.rng(key,"loot-tier:"+cell)
-        level=round(sum(p.level for p in party)/len(party))
+        level=danger_rules.LEADER[pressure-1]
         max_rank=2 if level<5 else 3 if level<11 else 4 if level<17 else 5
         # The grade is fixed now, not the item, amount, gems or currency.
         available=["mundane"]+[r for r in RARITIES[1:max_rank+1] if self.d.loot._magic_candidates(r,self.region,strict_region=True)]
@@ -323,11 +322,12 @@ class DungeonDirector:
         return {"id":id,"room":int(cell),"cell_id":cell,"type":container_type,"label":label,
                 "rarity":rarity,"richness":richness,"receipt":None}
 
-    def generate(self,key,*,place_type=None,type_id=None,size=None,player_ids=None,location_id=None,difficulty=None):
+    def generate(self,key,*,place_type=None,type_id=None,size=None,player_ids=None,location_id=None,difficulty=None,danger_tier=None):
         _key(key)
         if size is not None and size not in SIZE_BANDS: raise ValueError("Unknown size")
         request={"region_id":self.region,"type_id":type_id,"size":size,"location_id":location_id,
                  "party_ids":self._ids(player_ids),"difficulty":difficulty}
+        if danger_tier is not None: request["danger_tier"]=danger_rules.validate_tier(danger_tier)
         if place_type is not None:
             if type_id is not None:
                 raise ValueError("Choose place_type or type_id, never both")
@@ -393,21 +393,24 @@ class DungeonDirector:
         details={"1":decor.choice(plan["thresholds"]),
                  decor.choice(safe):local["local_detail"]}
         cells={};containers={}
-        base=round(self.d._budget(party,"standard")*{"easy":.75,"standard":1,"hard":1.3}[danger])
+        site_tier=danger_rules.roll(self.rng(key,"danger"),architecture,danger_tier,typ["creature_ids"])
+        scale={"easy":.75,"standard":1,"hard":1.3}[danger]
         for c in graph:
             kind="entry" if c=="1" else "boss" if c==boss else "guard" if c in guards else "cache" if c in caches else rng.choice(("passage","feature"))
             tier=tiers[c]
             legendary=tier=="legendary"
+            pressure=min(7,site_tier+int(legendary))
+            base=round(danger_rules.BUDGET[pressure-1]*scale)
             if kind in {"guard","boss"}:
                 # Raw XP is a heuristic (named NPCs can be dangerous at
                 # the same budget); use encounter fractions appropriate to a
                 # sustained multi-room expedition rather than road fights.
                 budget=max(55,int(base*(1.0 if kind=="boss" or legendary else (.25+.25*depth[c]/max(depth.values())))))
-                ids,planned,xp=self._populate(key,c,typ,party,budget,kind=="boss")
+                ids,planned,xp=self._populate(key,c,typ,pressure,budget,kind=="boss")
             else: budget=0;ids=[];planned=[];xp=0
             container_ids=[]
             if c in caches:
-                box=self._cache(key,c,party,kind=="boss",legendary)
+                box=self._cache(key,c,pressure,kind=="boss",legendary)
                 containers[box["id"]]=box
                 container_ids.append(box["id"])
             descriptors={"entry":"A defensible threshold; the only outside access.",
@@ -422,7 +425,7 @@ class DungeonDirector:
                       "room_rarity":tier,"variant":variant,"detail":detail,
                       "description":" ".join(filter(None,[variant,detail,descriptors[kind]])),
                       "links":graph[c],"depth":depth[c],"encounter_key":f"dungeon-v2:{key}:room:{c}" if ids else None,
-                      "enemy_ids":ids,"planned_enemies":planned,"budget":budget,"estimated_xp":xp,
+                      "danger_tier":pressure,"enemy_ids":ids,"planned_enemies":planned,"budget":budget,"estimated_xp":xp,
                       "budget_warning":bool(ids and xp<.60*budget),
                       "container_ids":container_ids,"visited":False,"visits":0,
                       "status":"unresolved" if ids else "quiet","notes":[]}
@@ -430,7 +433,7 @@ class DungeonDirector:
         # Make even a repeated base name independently identifiable.
         if any(d.get("name")==title for d in self.dungeons.values()):
             title+=f" ({stable_id('site',self.d.cid,key)[-6:]})"
-        dungeon={"layout":layout,"place_type":architecture,"source_refs":list(dict.fromkeys(typ["source_refs"]+local["source_refs"])),
+        dungeon={"danger_tier":site_tier,"layout":layout,"place_type":architecture,"source_refs":list(dict.fromkeys(typ["source_refs"]+local["source_refs"])),
                  "schema_version":2,"key":key,"name":title,"request":request,"region_id":self.region,"anchor":anchor,
                  "type_id":type_id,"type_title":typ["title"],"setting":typ["setting"],"evidence_note":typ["evidence_note"],
                  "size":actual_size,"size_roll":size_roll,"difficulty":danger,"cell_count":count,"entry_cell":"1","boss_cell":boss,
@@ -689,7 +692,14 @@ class DungeonDirector:
         d,cursor,cell=self._current()
         self.sync(cell)
         actors=[self.d.actor(i) for i in cell["enemy_ids"]]
-        return {"key":d["key"],"name":d["name"],"type":d["type_title"],"region_id":d["region_id"],
+        party=[self.d.actor(i) for i in d["party_ids"]]
+        def assess(room):
+            if room["status"]=="cleared": return None
+            exits=self.d.encounters.get(room.get("encounter_key"),{}).get("exits",{})
+            return danger_rules.appraisal(party,[self.d.actor(i) for i in room["enemy_ids"] if i not in exits],self.d._budget)
+        return {"danger_tier":d.get("danger_tier"),"appraisal":assess(cell),
+                "approaches":{n:assess(d["cells"][n]) for n in cell["links"]},
+                "key":d["key"],"name":d["name"],"type":d["type_title"],"region_id":d["region_id"],
                 "current_cell":deepcopy(cell),"retreat_to":cursor["from_cell"],
                 "visible_exits":[{"cell_id":c,"visited":d["cells"][c]["visited"]} for c in cell["links"]],
                 "containers":[{k:v for k,v in d["containers"][i].items() if k!="receipt"} |
@@ -710,13 +720,15 @@ class DungeonDirector:
         look=self.look()
         # Fixed prompt block: compact full ground-truth graph (DM-only), plus
         # precise local state; do not narrate unseen cell contents.
+        warnings=", ".join(n for n,a in look["approaches"].items() if a and a["warn_before_commitment"])
         graph="; ".join(f"{n}:{'/'.join(c['links'])}({c['kind']},{c['status']}{',seen' if c['visited'] else ''})" for n,c in d["cells"].items())
         enemies=", ".join(f"{a['name']} {a['id']} HP {a['hp']}/{a['hp_max']} AC {a['ac']}" for a in look["enemy_state"]) or "none"
         boxes=", ".join(f"{x['id']} ({x['label']}, {x['rarity']}, {'opened' if x['opened'] else 'unopened'})" for x in look["containers"]) or "none"
         notes=" | ".join(cell["notes"][-3:]) or "none"
         return (f"## Active dungeon: {d['name']} [{d['key']}] (authoritative DM-only map)\n"
                 f"Type: {d['type_title']}; {d['setting']}; {d['size']}; fictional. Anchor: {d['anchor']['name'] if d.get('anchor') else d['region_id']}. Current cell {cell['id']} {cell['label']}; "
-                f"status {cell['status']}; exits {', '.join(cell['links'])}; retreat to {cur['from_cell']}.\n"
+                f"status {cell['status']}; exits {', '.join(cell['links'])}; retreat to {cur['from_cell']}.\n" +
+                (f"Signal danger before advancing toward {warnings}. Offer retreat.\n" if warnings else "") +
                 f"Room: {cell.get('description','')}\n"
                 f"Enemies: {enemies}. Containers: {boxes}. Notes: {notes}. Rest hours {d.get('rest_hours',0)}.\n"
                 f"Ground-truth links (cell:neighbors): {graph}.\n"

@@ -1515,6 +1515,19 @@ class CampaignModeManager(ContinuityAPI):
         if not self.active_campaign: raise ValueError("No active campaign")
         return EncounterDirector(deepcopy(self.active_campaign), self.dm_engine_dir / "data").dungeon()
 
+    def assess_danger(self, encounter_key: str, *, options: dict | None = None, boss: bool = False):
+        """Private preview. Supply the same options and key as the intended regional or named boss start."""
+        if type(boss) is not bool or (options is not None and not isinstance(options, dict)):
+            raise ValueError("Expected a boolean boss flag and an options object")
+        options = options or {}
+        if any(k.startswith("_") for k in options):
+            raise ValueError("Only public encounter options are allowed")
+        director = self._read_dungeon().d
+        if encounter_key in director.encounters:
+            raise ValueError("Already started. Read encounter instead.")
+        entry = (director.boss if boss else director.start)(encounter_key, **options)
+        return {k: entry[k] for k in ("danger_tier", "appraisal")}
+
     def get_dungeon_types(self):
         return self._read_dungeon().available_types()
 

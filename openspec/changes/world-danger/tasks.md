@@ -1,0 +1,4 @@
+- [x] Record lore decisions and tier table.
+- [x] Integrate intrinsic budgets in native selectors, boss and treasure rolls.
+- [x] Expose private assessment and teach DM guidance.
+- [x] Exercise level, size, template and region matrix and regressions.

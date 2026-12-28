@@ -1,0 +1,5 @@
+# World danger
+As DM I want discoveries to retain their power when heroes grow. At a fixed campaign seed, key, region and size, changing level or headcount must preserve opponents, equipment and treasure in roaming, named boss and dungeon generation. AUTO size remains level weighted. Stable requests and preexisting saves remain authoritative.
+As scout I need a private, repeatable reading of actual opposition before initiative or crossing a threshold. Reappraise surviving opposition against present party condition. Signal severe peril in fiction with an actionable alternative. Preserve easy victories, meaningful retreats and finite rewards.
+As curator I need seven explicit intrinsic tiers, site weights, regional affinity, story overrides, protected spirits and an enforceable gulf between common raiders and Yakshas. No automatic hostility for sacred beings.
+Acceptance covers levels 1–20 in all regions, every legal template and size, replay, hostile eligibility, warnings, invalid inputs, and existing combat and loot workflows.

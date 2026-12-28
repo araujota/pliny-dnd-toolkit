@@ -104,6 +104,7 @@ def read_handlers(manager):
         "actor": manager.get_mechanical_actor,
         "visible_npc": manager.visible_npc,
         "encounter": manager.get_mechanical_encounter,
+        "assess_danger": manager.assess_danger,
         "dungeon_types": manager.get_dungeon_types,
         "dungeon_map": manager.get_dungeon_map,
         "dungeon_room": manager.get_dungeon_room,

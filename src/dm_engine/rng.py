@@ -90,3 +90,10 @@ class RNGService:
         """Roll initiative for a list of combatants. Returns list of d20 results."""
         stream = self.get_stream(stream_name)
         return [stream.randint(1, 20) for _ in range(combatant_count)]
+
+def damage_terms(dice):
+    match=re.fullmatch(r"(\d+)d(\d+)([+-]\d+)?",dice.replace(" ",""))
+    if not match: raise ValueError(f"Invalid action dice: {dice}")
+    n,sides=int(match[1]),int(match[2])
+    if n>40 or sides not in {4,6,8,10,12,20,100}: raise ValueError("Unsupported action dice")
+    return n, sides, int(match[3] or 0)

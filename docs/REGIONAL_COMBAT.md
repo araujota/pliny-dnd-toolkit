@@ -33,12 +33,7 @@ and terrain; the engine does not simulate a battle grid or flying trajectories.
 Non-combatant cult officials have reduced martial CR; protected sacred creatures,
 peaceful creatures and later speculative folklore are not default hostile
 candidates. They remain available for explicit selection and social scenes.
-Ordinary animals remain dangerous for low-level parties without being inflated
-to match a high-level party. The automated director prioritizes a reasonable
-local threat band, then regional/site affinity, and keeps group XP within the
-requested budget. If the region cannot supply a sufficiently challenging
-group, the result carries a difficulty warning; use a named boss or change
-the challenge rather than make a common wolf arbitrarily godlike.
+[World danger](WORLD_DANGER.md) determines automatic road opposition and boss escorts. Preview the actual options with assess_danger. Preserve easy local encounters when regional opponents fall short of budget.
 
 Each of 71 exclusive creature component IDs is linked to only one creature.
 The profile includes probability, quantity, and rank-conditioned probability
@@ -166,7 +161,7 @@ actual headless combats over all regions and several party levels to detect
 nonterminating fights and surface weak difficulty distributions. Its simple
 policy and fixed distance do not establish definitive difficulty ratings.
 
-### Verified December 24, 2026
+### Historical verification before world danger, December 24, 2026
 
 - **708 passing repository tests** (previous pass: 499); all rules/data
   validation passes. Tests include 90×3 creature rank validations, 133 live

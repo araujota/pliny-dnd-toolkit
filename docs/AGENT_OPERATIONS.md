@@ -32,6 +32,12 @@ Only for a PC or generated mechanical actor ID. Narrative IDs from recall may ha
 
 Read remaining XP, next level, subclass options, ability points, spells and feature changes.
 
+## read · assess_danger
+
+`assess_danger(encounter_key: str, *, options: dict | None = None, boss: bool = False)`
+
+Before roaming combat, preview the same key and options including player_ids. For named boss set boss=true. In a dungeon use dungeon_room approaches.
+
 ## read · campaign_recall
 
 `campaign_recall(query='', *, limit=4, cursor=None)`
@@ -612,7 +618,7 @@ Confirm culture, class, choices and ability_scores allocation with the player.
 
 ## turn · create_regional_dungeon
 
-`create_regional_dungeon(dungeon_key: str, location_id: str | None = None, *, tier: int | None = None, rooms: int | None = None, place_type=None, type_id=None, size=None, player_ids=None, difficulty=None)`
+`create_regional_dungeon(dungeon_key: str, location_id: str | None = None, *, tier: int | None = None, rooms: int | None = None, place_type=None, type_id=None, size=None, player_ids=None, difficulty=None, danger_tier=None)`
 
 Selected campaign and valid referenced IDs.
 
@@ -680,7 +686,7 @@ End friendly sparring or mutual disengagement without victory XP or surrender. D
 
 ## turn · generate_dungeon
 
-`generate_dungeon(dungeon_key: str, *, place_type=None, type_id=None, size=None, player_ids=None, location_id=None, difficulty=None)`
+`generate_dungeon(dungeon_key: str, *, place_type=None, type_id=None, size=None, player_ids=None, location_id=None, difficulty=None, danger_tier=None)`
 
 Reuse existing keys. For new hostile interiors pass all player_ids and place_type from dungeon_types, then enter_dungeon. Omit type_id when using place_type.
 
@@ -990,13 +996,13 @@ Current dungeon room with an unresolved encounter.
 
 ## turn · start_named_boss_encounter
 
-`start_named_boss_encounter(encounter_key: str, *, level: 'int | None' = None, player_ids: 'list[str] | None' = None, race_id: 'str | None' = None, class_id: 'str | None' = None, subclass_id: 'str | None' = None, name: 'str | None' = None, bodyguards: 'int' = 0, location_id: 'str | None' = None)`
+`start_named_boss_encounter(encounter_key: str, *, level: 'int | None' = None, player_ids: 'list[str] | None' = None, race_id: 'str | None' = None, class_id: 'str | None' = None, subclass_id: 'str | None' = None, name: 'str | None' = None, bodyguards: 'int' = 0, location_id: 'str | None' = None, danger_tier: 'int | None' = None)`
 
 Outside dungeon. Supply eligible party and boss build.
 
 ## turn · start_regional_encounter
 
-`start_regional_encounter(encounter_key: str, *, player_ids: 'list[str] | None' = None, count: 'int | None' = None, difficulty: 'str' = 'standard', creature_specs: 'list[dict] | None' = None, named_ids: 'list[str] | None' = None, location_id: 'str | None' = None, allow_nonhostile: 'bool' = False, action_profiles: 'bool' = False, lair_miles: 'dict | None' = None)`
+`start_regional_encounter(encounter_key: str, *, player_ids: 'list[str] | None' = None, count: 'int | None' = None, difficulty: 'str' = 'standard', creature_specs: 'list[dict] | None' = None, named_ids: 'list[str] | None' = None, location_id: 'str | None' = None, allow_nonhostile: 'bool' = False, action_profiles: 'bool' = False, lair_miles: 'dict | None' = None, danger_tier: 'int | None' = None)`
 
 Outside dungeon. Use current regional roster and actual party IDs.
 

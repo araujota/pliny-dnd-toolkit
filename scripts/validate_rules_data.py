@@ -329,6 +329,15 @@ def validate_dungeon_types(errors: list[str]) -> None:
     classes=load_json(RULES_DIR/"npc_generation.json").get("classes",{})
     regional=set()
     places=[t.get("place_type") for t in types.values() if t.get("region_ids")==["all"]]
+    from dm_engine import world_danger as danger
+    if set(places) | {"road"} != set(danger.SITES):
+        errors.append("World danger weights must cover all site architectures and roaming")
+    for name, weights in danger.SITES.items():
+        if len(weights)!=7 or min(weights)<0 or sum(weights)!=100:
+            errors.append(f"Invalid world danger weights for {name}")
+    for key, tier in danger.FLOORS.items():
+        if key not in creatures or not creatures[key].get("source_refs") or tier not in range(1,8):
+            errors.append(f"Unverified creature or invalid world danger floor for {key}")
     if len(places)!=len(set(places)) or not all(places):
         errors.append("Dungeon architecture keys must be present and unique")
     for key,row in types.items():
