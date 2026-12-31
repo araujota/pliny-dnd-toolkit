@@ -1,0 +1,1038 @@
+[
+  {
+    "case": "area-magic-base",
+    "cmd": "context",
+    "ok": true,
+    "revision": 6,
+    "seconds": 0.538618,
+    "bytes": 8395
+  },
+  {
+    "case": "area-magic-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 6,
+    "seconds": 0.330248,
+    "bytes": 3136,
+    "rolls": [],
+    "method": "compact"
+  },
+  {
+    "case": "area-magic-candidate",
+    "cmd": "read",
+    "ok": true,
+    "revision": 6,
+    "seconds": 0.241956,
+    "bytes": 13103,
+    "rolls": [],
+    "method": "combat_context"
+  },
+  {
+    "case": "area-magic-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 6,
+    "seconds": 0.277394,
+    "bytes": 19499,
+    "rolls": [],
+    "method": "encounter"
+  },
+  {
+    "case": "area-magic-base",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 7,
+    "seconds": 0.320718,
+    "bytes": 4931,
+    "rolls": [
+      {
+        "faces": [
+          3
+        ],
+        "dice_expression": "1d20",
+        "result": 8
+      },
+      {
+        "faces": [
+          5,
+          1
+        ],
+        "dice_expression": "2d6+0",
+        "result": 6
+      },
+      {
+        "faces": [
+          2
+        ],
+        "dice_expression": "1d20",
+        "result": 7
+      },
+      {
+        "faces": [
+          5,
+          4
+        ],
+        "dice_expression": "2d6+0",
+        "result": 9
+      },
+      {
+        "faces": [
+          5
+        ],
+        "dice_expression": "1d20",
+        "result": 10
+      },
+      {
+        "faces": [
+          4,
+          5
+        ],
+        "dice_expression": "2d6+0",
+        "result": 9
+      }
+    ],
+    "methods": [
+      "resolve_combat_action",
+      "advance_combat_turn"
+    ]
+  },
+  {
+    "case": "area-magic-candidate",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 7,
+    "seconds": 0.382815,
+    "bytes": 15342,
+    "rolls": [
+      {
+        "faces": [
+          3
+        ],
+        "dice_expression": "1d20",
+        "result": 8
+      },
+      {
+        "faces": [
+          5,
+          1
+        ],
+        "dice_expression": "2d6+0",
+        "result": 6
+      },
+      {
+        "faces": [
+          2
+        ],
+        "dice_expression": "1d20",
+        "result": 7
+      },
+      {
+        "faces": [
+          5,
+          4
+        ],
+        "dice_expression": "2d6+0",
+        "result": 9
+      },
+      {
+        "faces": [
+          5
+        ],
+        "dice_expression": "1d20",
+        "result": 10
+      },
+      {
+        "faces": [
+          4,
+          5
+        ],
+        "dice_expression": "2d6+0",
+        "result": 9
+      },
+      {
+        "faces": [
+          9
+        ],
+        "dice_expression": "1d20",
+        "result": 16
+      },
+      {
+        "faces": [
+          3,
+          2
+        ],
+        "dice_expression": "2d4+5",
+        "result": 10
+      },
+      {
+        "faces": [
+          13
+        ],
+        "dice_expression": "1d20",
+        "result": 15
+      },
+      {
+        "faces": [
+          1,
+          6
+        ],
+        "dice_expression": "1d20",
+        "result": 13
+      },
+      {
+        "faces": [
+          2,
+          4
+        ],
+        "dice_expression": "2d4+5",
+        "result": 11
+      },
+      {
+        "faces": [
+          15
+        ],
+        "dice_expression": "1d20",
+        "result": 17
+      }
+    ],
+    "methods": [
+      "resolve_combat_turn"
+    ]
+  },
+  {
+    "case": "area-magic-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 7,
+    "seconds": 0.344498,
+    "bytes": 3137,
+    "rolls": [],
+    "method": "compact"
+  },
+  {
+    "case": "area-magic-base",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 8,
+    "seconds": 0.291692,
+    "bytes": 3802,
+    "rolls": [
+      {
+        "faces": [
+          9
+        ],
+        "dice_expression": "1d20",
+        "result": 16
+      },
+      {
+        "faces": [
+          3,
+          2
+        ],
+        "dice_expression": "2d4+5",
+        "result": 10
+      },
+      {
+        "faces": [
+          13
+        ],
+        "dice_expression": "1d20",
+        "result": 15
+      }
+    ],
+    "methods": [
+      "resolve_combat_action",
+      "advance_combat_turn"
+    ]
+  },
+  {
+    "case": "area-magic-base",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 9,
+    "seconds": 0.262291,
+    "bytes": 3685,
+    "rolls": [
+      {
+        "faces": [
+          1,
+          6
+        ],
+        "dice_expression": "1d20",
+        "result": 13
+      },
+      {
+        "faces": [
+          2,
+          4
+        ],
+        "dice_expression": "2d4+5",
+        "result": 11
+      },
+      {
+        "faces": [
+          15
+        ],
+        "dice_expression": "1d20",
+        "result": 17
+      }
+    ],
+    "methods": [
+      "resolve_combat_action",
+      "advance_combat_turn"
+    ]
+  },
+  {
+    "case": "area-magic-base",
+    "cmd": "reply",
+    "ok": true,
+    "revision": null,
+    "seconds": 0.281049,
+    "bytes": 340
+  },
+  {
+    "case": "area-magic-candidate",
+    "cmd": "reply",
+    "ok": true,
+    "revision": null,
+    "seconds": 0.383634,
+    "bytes": 340
+  },
+  {
+    "case": "shape-attack-base",
+    "cmd": "context",
+    "ok": true,
+    "revision": 3,
+    "seconds": 0.43051,
+    "bytes": 8128
+  },
+  {
+    "case": "shape-attack-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 3,
+    "seconds": 0.161747,
+    "bytes": 1408,
+    "rolls": [],
+    "method": "compact"
+  },
+  {
+    "case": "shape-attack-candidate",
+    "cmd": "read",
+    "ok": true,
+    "revision": 3,
+    "seconds": 0.276354,
+    "bytes": 6025,
+    "rolls": [],
+    "method": "combat_context"
+  },
+  {
+    "case": "shape-attack-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 3,
+    "seconds": 0.278987,
+    "bytes": 967,
+    "rolls": [],
+    "method": "wild_shape_forms"
+  },
+  {
+    "case": "shape-attack-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 3,
+    "seconds": 0.287422,
+    "bytes": 4076,
+    "rolls": [],
+    "method": "creature_profile"
+  },
+  {
+    "case": "shape-attack-base",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 4,
+    "seconds": 0.298419,
+    "bytes": 753,
+    "rolls": [],
+    "methods": [
+      "wild_shape"
+    ]
+  },
+  {
+    "case": "shape-attack-candidate",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 4,
+    "seconds": 0.548155,
+    "bytes": 4372,
+    "rolls": [
+      {
+        "faces": [
+          7
+        ],
+        "dice_expression": "1d20",
+        "result": 10
+      }
+    ],
+    "methods": [
+      "resolve_combat_turn"
+    ]
+  },
+  {
+    "case": "shape-attack-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 4,
+    "seconds": 0.342137,
+    "bytes": 2369,
+    "rolls": [],
+    "method": "actor"
+  },
+  {
+    "case": "shape-attack-base",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 5,
+    "seconds": 0.369401,
+    "bytes": 1246,
+    "rolls": [
+      {
+        "faces": [
+          7
+        ],
+        "dice_expression": "1d20",
+        "result": 10
+      }
+    ],
+    "methods": [
+      "resolve_combat_action"
+    ]
+  },
+  {
+    "case": "shape-attack-base",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 6,
+    "seconds": 0.18341,
+    "bytes": 1003,
+    "rolls": [],
+    "methods": [
+      "advance_combat_turn"
+    ]
+  },
+  {
+    "case": "shape-attack-base",
+    "cmd": "reply",
+    "ok": true,
+    "revision": null,
+    "seconds": 0.217955,
+    "bytes": 819
+  },
+  {
+    "case": "shape-attack-candidate",
+    "cmd": "reply",
+    "ok": true,
+    "revision": null,
+    "seconds": 0.2893,
+    "bytes": 819
+  },
+  {
+    "case": "concentration-base",
+    "cmd": "context",
+    "ok": true,
+    "revision": 3,
+    "seconds": 0.685053,
+    "bytes": 8547
+  },
+  {
+    "case": "concentration-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 3,
+    "seconds": 0.420686,
+    "bytes": 1799,
+    "rolls": [],
+    "method": "compact"
+  },
+  {
+    "case": "concentration-candidate",
+    "cmd": "read",
+    "ok": true,
+    "revision": 3,
+    "seconds": 0.38178,
+    "bytes": 5854,
+    "rolls": [],
+    "method": "combat_context"
+  },
+  {
+    "case": "concentration-base",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 4,
+    "seconds": 0.267229,
+    "bytes": 1791,
+    "rolls": [
+      {
+        "faces": [
+          11
+        ],
+        "dice_expression": "1d20",
+        "result": 13
+      }
+    ],
+    "methods": [
+      "advance_combat_turn"
+    ]
+  },
+  {
+    "case": "concentration-candidate",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 4,
+    "seconds": 0.423945,
+    "bytes": 3503,
+    "rolls": [
+      {
+        "faces": [
+          11
+        ],
+        "dice_expression": "1d20",
+        "result": 13
+      }
+    ],
+    "methods": [
+      "resolve_combat_turn"
+    ]
+  },
+  {
+    "case": "concentration-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 4,
+    "seconds": 0.248203,
+    "bytes": 1601,
+    "rolls": [],
+    "method": "compact"
+  },
+  {
+    "case": "concentration-base",
+    "cmd": "reply",
+    "ok": true,
+    "revision": null,
+    "seconds": 0.176376,
+    "bytes": 816
+  },
+  {
+    "case": "concentration-candidate",
+    "cmd": "reply",
+    "ok": true,
+    "revision": null,
+    "seconds": 0.169754,
+    "bytes": 816
+  },
+  {
+    "case": "hosted-base",
+    "cmd": "host-status",
+    "ok": true,
+    "revision": 13,
+    "seconds": 0.147759,
+    "bytes": 964,
+    "rolls": []
+  },
+  {
+    "case": "hosted-candidate",
+    "cmd": "host-status",
+    "ok": true,
+    "revision": 13,
+    "seconds": 0.249679,
+    "bytes": 14026,
+    "rolls": []
+  },
+  {
+    "case": "hosted-base",
+    "cmd": "context",
+    "ok": true,
+    "revision": 13,
+    "seconds": 0.274898,
+    "bytes": 8589
+  },
+  {
+    "case": "hosted-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 13,
+    "seconds": 0.227651,
+    "bytes": 3187,
+    "rolls": [],
+    "method": "compact"
+  },
+  {
+    "case": "hosted-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 13,
+    "seconds": 0.215758,
+    "bytes": 19495,
+    "rolls": [],
+    "method": "encounter"
+  },
+  {
+    "case": "hosted-candidate",
+    "cmd": "host-step",
+    "ok": true,
+    "revision": 14,
+    "seconds": 0.488342,
+    "bytes": 14620,
+    "rolls": [
+      {
+        "faces": [
+          17
+        ],
+        "dice_expression": "1d20",
+        "result": 22
+      },
+      {
+        "faces": [
+          6,
+          6
+        ],
+        "dice_expression": "2d6+0",
+        "result": 12
+      },
+      {
+        "faces": [
+          19
+        ],
+        "dice_expression": "1d20",
+        "result": 24
+      },
+      {
+        "faces": [
+          5,
+          2
+        ],
+        "dice_expression": "2d6+0",
+        "result": 7
+      },
+      {
+        "faces": [
+          11
+        ],
+        "dice_expression": "1d20",
+        "result": 16
+      },
+      {
+        "faces": [
+          6,
+          1
+        ],
+        "dice_expression": "2d6+0",
+        "result": 7
+      },
+      {
+        "faces": [
+          1
+        ],
+        "dice_expression": "1d20",
+        "result": 8
+      },
+      {
+        "faces": [
+          16
+        ],
+        "dice_expression": "1d20",
+        "result": 23
+      },
+      {
+        "faces": [
+          2,
+          4
+        ],
+        "dice_expression": "2d4+5",
+        "result": 11
+      },
+      {
+        "faces": [
+          8
+        ],
+        "dice_expression": "1d20",
+        "result": 10
+      }
+    ],
+    "methods": [
+      "resolve_combat_turn"
+    ]
+  },
+  {
+    "case": "hosted-base",
+    "cmd": "host-step",
+    "ok": true,
+    "revision": 14,
+    "seconds": 0.440707,
+    "bytes": 7351,
+    "rolls": [
+      {
+        "faces": [
+          17
+        ],
+        "dice_expression": "1d20",
+        "result": 22
+      },
+      {
+        "faces": [
+          6,
+          6
+        ],
+        "dice_expression": "2d6+0",
+        "result": 12
+      },
+      {
+        "faces": [
+          19
+        ],
+        "dice_expression": "1d20",
+        "result": 24
+      },
+      {
+        "faces": [
+          5,
+          2
+        ],
+        "dice_expression": "2d6+0",
+        "result": 7
+      },
+      {
+        "faces": [
+          11
+        ],
+        "dice_expression": "1d20",
+        "result": 16
+      },
+      {
+        "faces": [
+          6,
+          1
+        ],
+        "dice_expression": "2d6+0",
+        "result": 7
+      },
+      {
+        "faces": [
+          1
+        ],
+        "dice_expression": "1d20",
+        "result": 8
+      }
+    ],
+    "methods": [
+      "resolve_combat_action",
+      "advance_combat_turn",
+      "resolve_combat_action",
+      "advance_combat_turn"
+    ]
+  },
+  {
+    "case": "hosted-base",
+    "cmd": "host-step",
+    "ok": true,
+    "revision": 15,
+    "seconds": 0.383402,
+    "bytes": 3846,
+    "rolls": [
+      {
+        "faces": [
+          16
+        ],
+        "dice_expression": "1d20",
+        "result": 23
+      },
+      {
+        "faces": [
+          2,
+          4
+        ],
+        "dice_expression": "2d4+5",
+        "result": 11
+      },
+      {
+        "faces": [
+          8
+        ],
+        "dice_expression": "1d20",
+        "result": 10
+      }
+    ],
+    "methods": [
+      "resolve_combat_action",
+      "advance_combat_turn"
+    ]
+  },
+  {
+    "case": "hosted-base",
+    "cmd": "reply",
+    "ok": true,
+    "revision": null,
+    "seconds": 0.309031,
+    "bytes": 351
+  },
+  {
+    "case": "hosted-base",
+    "cmd": "host-publish",
+    "ok": true,
+    "revision": 17,
+    "seconds": 0.349157,
+    "bytes": 1230,
+    "rolls": []
+  },
+  {
+    "case": "hosted-candidate",
+    "cmd": "host-publish",
+    "ok": true,
+    "revision": 16,
+    "seconds": 0.329302,
+    "bytes": 1230,
+    "rolls": []
+  },
+  {
+    "case": "hosted-base",
+    "cmd": "host-open",
+    "ok": true,
+    "revision": 18,
+    "seconds": 0.293563,
+    "bytes": 814,
+    "rolls": []
+  },
+  {
+    "case": "hosted-candidate",
+    "cmd": "host-open",
+    "ok": true,
+    "revision": 17,
+    "seconds": 0.262878,
+    "bytes": 814,
+    "rolls": []
+  },
+  {
+    "case": "mixed-hazards-base",
+    "cmd": "context",
+    "ok": true,
+    "revision": 3,
+    "seconds": 0.781444,
+    "bytes": 6127
+  },
+  {
+    "case": "mixed-hazards-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 3,
+    "seconds": 0.415973,
+    "bytes": 1829,
+    "rolls": [],
+    "method": "compact"
+  },
+  {
+    "case": "mixed-hazards-candidate",
+    "cmd": "read",
+    "ok": true,
+    "revision": 3,
+    "seconds": 0.448917,
+    "bytes": 4258,
+    "rolls": [],
+    "method": "combat_context"
+  },
+  {
+    "case": "mixed-hazards-base",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 4,
+    "seconds": 0.216018,
+    "bytes": 1206,
+    "rolls": [],
+    "methods": [
+      "advance_combat_turn"
+    ]
+  },
+  {
+    "case": "mixed-hazards-base",
+    "cmd": "read",
+    "ok": true,
+    "revision": 4,
+    "seconds": 0.355234,
+    "bytes": 1645,
+    "rolls": [],
+    "method": "compact"
+  },
+  {
+    "case": "mixed-hazards-candidate",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 4,
+    "seconds": 0.525073,
+    "bytes": 2960,
+    "rolls": [],
+    "methods": [
+      "resolve_combat_turn"
+    ]
+  },
+  {
+    "case": "mixed-hazards-base",
+    "cmd": "reply",
+    "ok": true,
+    "revision": null,
+    "seconds": 0.295179,
+    "bytes": 878
+  },
+  {
+    "case": "mixed-hazards-candidate",
+    "cmd": "reply",
+    "ok": true,
+    "revision": null,
+    "seconds": 0.591963,
+    "bytes": 878
+  },
+  {
+    "case": "hazard-six-candidate",
+    "cmd": "read",
+    "ok": true,
+    "revision": 6,
+    "seconds": 0.405156,
+    "bytes": 13103,
+    "rolls": [],
+    "method": "combat_context"
+  },
+  {
+    "case": "hazard-six-candidate",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 7,
+    "seconds": 0.63986,
+    "bytes": 6425,
+    "rolls": [
+      {
+        "faces": [
+          20
+        ],
+        "dice_expression": "1d20",
+        "result": 22
+      },
+      {
+        "faces": [
+          5
+        ],
+        "dice_expression": "1d20",
+        "result": 6
+      },
+      {
+        "faces": [
+          19
+        ],
+        "dice_expression": "1d20",
+        "result": 20
+      },
+      {
+        "faces": [
+          20
+        ],
+        "dice_expression": "1d20",
+        "result": 25
+      },
+      {
+        "faces": [
+          11
+        ],
+        "dice_expression": "1d20",
+        "result": 16
+      },
+      {
+        "faces": [
+          4
+        ],
+        "dice_expression": "1d20",
+        "result": 9
+      }
+    ],
+    "methods": [
+      "resolve_hazard"
+    ]
+  },
+  {
+    "case": "hazard-six-candidate",
+    "cmd": "reply",
+    "ok": true,
+    "revision": null,
+    "seconds": 0.580295,
+    "bytes": 458
+  },
+  {
+    "case": "hazard-six-final",
+    "cmd": "read",
+    "ok": true,
+    "revision": 6,
+    "seconds": 0.629068,
+    "bytes": 13103,
+    "rolls": [],
+    "method": "combat_context"
+  },
+  {
+    "case": "hazard-six-final",
+    "cmd": "turn",
+    "ok": true,
+    "revision": 7,
+    "seconds": 1.275182,
+    "bytes": 6425,
+    "rolls": [
+      {
+        "faces": [
+          20
+        ],
+        "dice_expression": "1d20",
+        "result": 22
+      },
+      {
+        "faces": [
+          5
+        ],
+        "dice_expression": "1d20",
+        "result": 6
+      },
+      {
+        "faces": [
+          19
+        ],
+        "dice_expression": "1d20",
+        "result": 20
+      },
+      {
+        "faces": [
+          20
+        ],
+        "dice_expression": "1d20",
+        "result": 25
+      },
+      {
+        "faces": [
+          11
+        ],
+        "dice_expression": "1d20",
+        "result": 16
+      },
+      {
+        "faces": [
+          4
+        ],
+        "dice_expression": "1d20",
+        "result": 9
+      }
+    ],
+    "methods": [
+      "resolve_hazard"
+    ]
+  },
+  {
+    "case": "hazard-six-final",
+    "cmd": "reply",
+    "ok": true,
+    "revision": null,
+    "seconds": 0.448957,
+    "bytes": 458
+  }
+]

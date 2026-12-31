@@ -110,7 +110,7 @@ EXAMPLES = {
 POLICIES = {
     "combat_context":"Private coherent encounter context. Candidate targets are not a guarantee; use revision and actual positions.",
     "resolve_combat_turn":"Submit as sole operation. Explicit current actor, round and bounded normal primitive operations, optional following NPCs. End only if live; stop at player choice or unresolved interrupt. Defense policy may authorize only declaring PC.",
-    "resolve_pending_reaction":"Submit as sole operation, using exact pending key/defender and authorized defense ID or decline. Hosted requires defender seal.",
+    "resolve_pending_reaction":"Submit as sole operation, using exact pending key/defender and listed defense ID, take_opportunity, or decline. Hosted requires defender seal.",
     "resolve_hazard":"Established, reachable group hazard in active encounter; independent saves, conditional typed damage/condition, stable key. No fabricated dice.",
     "assess_danger": "Before roaming combat, preview the same key and options including player_ids. For named boss set boss=true. In a dungeon use dungeon_room approaches.",
     "generate_dungeon": "Reuse existing keys. For new hostile interiors pass all player_ids and place_type from dungeon_types, then enter_dungeon. Omit type_id when using place_type.",
@@ -179,7 +179,7 @@ POLICIES = {
     "record_npc": "Narrative witness or person. Supply stable ID and data.name. Does not create a combat actor.",
     "record_location": "Narrative temple or place. Supply stable ID and data.name. Does not move the party.",
     "set_extension": "Notes only. Cannot change HP, wealth or other mechanical fields.",
-    "encounter_tactic": "Deploy positions, difficult terrain, cover and surprise before acting. Disarm a boss hand relic with disarm_relic in melee. Use counter_marvel with target_id and accessible=true after establishing its printed counter. Then move, dash, dodge, disengage, help, grapple, escape, shove, join, retreat, morale, surrender, concentrate, recurring_hazard or treat_venom.",
+    "encounter_tactic": "Deploy positions, difficult terrain, cover and surprise before acting. Disarm a boss hand relic with disarm_relic in melee. Use counter_marvel with target_id and accessible=true after establishing its printed counter. Then move, dash, dodge, disengage, help, grapple, escape, shove, join, retreat, morale, surrender, concentrate, recurring_hazard or treat_venom. Opportunity policy is internal; use fast plans and resolve_pending_reaction for explicit player choice.",
     "finish_mechanical_encounter": "End friendly sparring or mutual disengagement without victory XP or surrender. Dungeon use retreats the party.",
     "claim_enemy_loot": "Defeated opponent, accessible remains and eligible recipient in the encounter.",
     "claim_dungeon_loot": "Accessible container and eligible recipient in the current dungeon.",

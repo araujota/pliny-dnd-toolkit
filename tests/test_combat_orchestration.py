@@ -263,3 +263,76 @@ def test_late_illegal_action_rolls_back_entire_plan(manager):
     with pytest.raises(ValueError):
         commit(m,'illegal',plan(key,p,[first,second]))
     assert m.get_campaign_snapshot()==before
+
+
+def test_agent_cannot_invent_opportunity_policy(manager):
+    m=manager;p,key,enemies=setup(m,creatures=1)
+    npc=enemies[0]
+    m.advance_combat_turn(key,'end-pc',actor_id=p,round_no=1)
+    before=m.get_campaign_snapshot()
+    movement=op('encounter_tactic',key,'move',npc,'move',reason='Backs away',destination=20,opportunity_policy={p:False})
+    with pytest.raises(StateConflict,match='Opportunity choices'):
+        commit(m,'bypass',movement)
+    assert m.get_campaign_snapshot()==before
+    with pytest.raises(ValueError,match='unauthorized reaction policy'):
+        commit(m,'bypass-plan',plan(key,npc,[movement]))
+    assert m.get_campaign_snapshot()==before
+
+
+def test_group_hazard_condition_duration_and_existing_condition(manager):
+    m=manager;p,key,enemies=setup(m,creatures=1)
+    enemy=enemies[0]
+    m.adjudicate_effect('previous',p,'condition',source='hazard',reason='Previous fear',encounter_key=key,condition='frightened',rounds=4)
+    r=commit(m,'new-fear',op('resolve_hazard',key,'fear',[p,enemy],'constitution',dc=40,damage_type='fire',reason='Sparks',condition='frightened',rounds=1))
+    r=r['results'][0]['targets']
+    assert not r[p]['condition_applied'] and r[enemy]['condition_applied']
+    assert m.get_mechanical_actor(p)['conditions']['frightened']['expiry_round']==5
+    assert m.get_mechanical_actor(enemy)['conditions']['frightened']['expiry_round']==2
+    for _ in range(2):
+        c=combat_context(m,encounter_key=key)
+        m.advance_combat_turn(key,'advance-'+c['current_actor'],actor_id=c['current_actor'],round_no=c['round'])
+    assert 'frightened' not in m.get_mechanical_actor(enemy)['conditions']
+    assert 'frightened' in m.get_mechanical_actor(p)['conditions']
+
+
+def test_group_hazard_simultaneous_defeat_and_reward(manager):
+    m=manager;p,key,enemies=setup(m,creatures=2)
+    r=commit(m,'terminal-hazard',op('resolve_hazard',key,'collapse',enemies,'dexterity',dc=40,damage_type='force',reason='All enemies caught in a collapse',amount=400))
+    receipt=r['results'][0]
+    assert receipt['encounter_status']=='completed' and receipt['xp_award']['total_xp']>0
+    assert all(v['hp_after']==0 for v in receipt['targets'].values())
+    e=m.get_mechanical_encounter(key)
+    assert set(e['defeated_loot'])==set(enemies)
+    before=m.get_campaign_snapshot()
+    assert commit(m,'terminal-hazard-retry',op('resolve_hazard',key,'collapse',enemies,'dexterity',dc=40,damage_type='force',reason='All enemies caught in a collapse',amount=400))['results'][0]['already_applied']
+    assert m.get_mechanical_encounter(key)['xp_award']==e['xp_award']
+
+
+def test_multiple_opportunities_require_each_distinct_defender(manager):
+    m=manager
+    p=build(m,'Meryt');other=build(m,'Hori');third=build(m,'Dedi')
+    opts=dict(player_ids=[p,other,third],creature_specs=[dict(creature_id='wolf',rank='greater')])
+    key=initiative(m,p,opts,second_npc=True)
+    e=m.start_regional_encounter(key,**opts);npc=e['enemy_ids'][0]
+    m.encounter_tactic(key,'deploy',p,'deploy',reason='Adjacent',positions={p:0,other:0,third:0,npc:5})
+    move=op('encounter_tactic',key,'withdraw',npc,'move',reason='Wolf withdraws',destination=20)
+    r=commit(m,'turn',plan(key,p,[],npc_turns=[dict(actor_id=npc,round_no=1,operations=[move])]))
+    pending=r['results'][0]['pending_reaction'];seen=[]
+    for i in range(3):
+        seen.append(pending['defender_id']);rev=m.get_campaign_snapshot()['revision']
+        request=op('resolve_pending_reaction',pending['key'],pending['defender_id'],'decline')
+        r=m.apply_turn(f'reaction-{i}',rev,[request]);assert m.apply_turn(f'reaction-{i}',rev,[request])['already_applied']
+        pending=r['results'][0].get('pending_reaction')
+        assert m.get_mechanical_encounter(key)['battlefield']['positions'][npc]==(5 if i<2 else 20)
+    assert set(seen)=={p,other,third} and pending is None
+    assert m.get_mechanical_encounter(key)['battlefield']['reactions']=={}
+
+
+def test_new_plan_cannot_reuse_old_action_key(manager):
+    m=manager;p,key,enemies=setup(m)
+    cast=op('resolve_combat_action',key,'old-action',p,enemies[0],'herd_of_axis',distance_ft=5)
+    commit(m,'cast',cast)
+    before=m.get_campaign_snapshot()
+    with pytest.raises(StateConflict,match='child operation key'):
+        commit(m,'stale-child',plan(key,p,[cast]))
+    assert m.get_campaign_snapshot()==before

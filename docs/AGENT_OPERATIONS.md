@@ -662,7 +662,7 @@ Search terms include regenerate, candidate, committed.
 
 `encounter_tactic(encounter_key: str, event_key: str, actor_id: str, action: str, *, reason: str, adjacent_to=None, accessible=False, target_id=None, destination=None, positions=None, difficult=None, cover=None, surprised=None, amount=None, damage_type=None, rounds=None, slot_level=None, opportunity_policy=None)`
 
-Deploy positions, difficult terrain, cover and surprise before acting. Disarm a boss hand relic with disarm_relic in melee. Use counter_marvel with target_id and accessible=true after establishing its printed counter. Then move, dash, dodge, disengage, help, grapple, escape, shove, join, retreat, morale, surrender, concentrate, recurring_hazard or treat_venom.
+Deploy positions, difficult terrain, cover and surprise before acting. Disarm a boss hand relic with disarm_relic in melee. Use counter_marvel with target_id and accessible=true after establishing its printed counter. Then move, dash, dodge, disengage, help, grapple, escape, shove, join, retreat, morale, surrender, concentrate, recurring_hazard or treat_venom. Opportunity policy is internal; use fast plans and resolve_pending_reaction for explicit player choice.
 
 Search terms include disarm_relic, counter_marvel, counterplay, tactic, morale, surrender.
 
@@ -890,7 +890,7 @@ Search terms include group hazard, environmental saving throws, area hazard.
 
 `resolve_pending_reaction(pending_key: str, defender_id: str, choice: str)`
 
-Submit as sole operation, using exact pending key/defender and authorized defense ID or decline. Hosted requires defender seal.
+Submit as sole operation, using exact pending key/defender and listed defense ID, take_opportunity, or decline. Hosted requires defender seal.
 
 Search terms include pending combat reaction, defender response.
 

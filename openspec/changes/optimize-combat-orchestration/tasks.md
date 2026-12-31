@@ -7,4 +7,4 @@
 ## 2. Agent guidance and evaluation
 - [x] 2.1 Update canonical skill and mirrors, catalog and docs; verify sync_agent_skills and document_operations checks.
 - [x] 2.2 Measure fresh baseline and candidate direct DM trials with equivalent outcomes; report calls, bytes and local elapsed time.
-- [ ] 2.3 Run relevant and full regression suite and rule validation; check OpenSpec validate --strict; report failures/blockers.
+- [x] 2.3 Run relevant and full regression suite and rule validation; check OpenSpec validate --strict; report failures/blockers.

@@ -37,11 +37,18 @@ verified on Linux.
    or retry exactly the same request. The existing receipt is returned, even
    if newer turns have since committed. Different intent under the same key,
    or a new turn based on an old revision, raises `StateConflict`.
-4. Use a fresh context before the next independent decision. If combat requires
-   the result of one attack to choose the next target or know whether to advance,
-   commit that action first and then make the next decision from its receipt.
-   An action plus known follow-up writes can be committed together; an illegal
-   advance after decisive combat rolls the entire batch back.
+4. Use a fresh context before the next independent decision. In active combat,
+   `combat_context` returns one committed revision with current actors, actions,
+   targets, resources, ongoing effects and interrupt windows. Submit an explicit
+   `resolve_combat_turn` plan as the sole operation in `apply_turn`. Its native
+   operations and conditional advancement commit together; it stops on defeat,
+   a changed turn, an unresolved interrupt, or a new player/reaction decision.
+   Read its `after` and `stop_reason` before narrating or continuing. If further
+   choices depend on unknown results, declare only the known prefix. A legacy
+   unconditional batch still rolls back if its planned advance is illegal.
+   `resolve_pending_reaction` resumes only the stored incoming attack or movement
+   after the defender responds. `resolve_hazard` commits explicit group saves and
+   damage in one transaction. Neither operation bypasses dice or state rules.
 
 ```python
 from campaign_mode_manager import CampaignModeManager

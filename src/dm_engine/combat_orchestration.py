@@ -294,7 +294,8 @@ def _preflight_movement(manager, params):
     p = dict(params)
     key = p.pop("encounter_key")
     p["opportunity_policy"] = {uid: False for uid in d.encounters[key]["party_ids"]}
-    tactic(d, key, **p)
+    if tactic(d, key, **p).get("already_applied"):
+        raise StateConflict("Movement key belongs to an earlier operation")
 
 
 def execute_plan(manager, journal, encounter_key, plan_key, actor_id, round_no, operations,
@@ -319,7 +320,9 @@ def execute_plan(manager, journal, encounter_key, plan_key, actor_id, round_no, 
     def live():
         return data["game_state"]["mechanical_encounters"][encounter_key]
     def execute(name, args, kwargs, dice):
-        result = journal.execute(manager, name, args, kwargs, dice)
+        result = journal.execute(manager, name, args, kwargs, dice, _combat_plan_internal=True)
+        if result.get("already_applied"):
+            raise StateConflict("A child operation key is already committed; recover the original plan or use new intent keys")
         receipts.append(dict(method=name, result=deepcopy(result)))
         return result
     director = EncounterDirector(data, manager.dm_engine_dir / "data")
@@ -390,7 +393,8 @@ def execute_plan(manager, journal, encounter_key, plan_key, actor_id, round_no, 
                         # deterministic result is never exposed or committed.
                         probe = dict(params)
                         probe_key = probe.pop("encounter_key")
-                        _director(manager).action(probe_key, **probe)
+                        if _director(manager).action(probe_key, **probe).get("already_applied"):
+                            raise StateConflict("Attack key belongs to an earlier operation")
                         pending_key = "reaction:" + sha256(f"{plan_key}:{index}:{len(receipts)}:{target}".encode()).hexdigest()[:32]
                         data["game_state"]["combat_pending_reaction"] = dict(
                             key=pending_key, encounter_key=encounter_key,
@@ -517,7 +521,9 @@ def resume_reaction(manager, journal, pending_key, defender_id, choice):
     elif choice != "decline":
         kwargs["defense"] = choice
     gs.pop("combat_pending_reaction")
-    result = journal.execute(manager, method, args, kwargs, p["operation"]["dice"])
+    result = journal.execute(manager, method, args, kwargs, p["operation"]["dice"], _combat_plan_internal=True)
+    if result.get("already_applied"):
+        raise StateConflict("Pending operation was previously committed; recover its exact receipt")
     journal.event("state_change", "Pending combat reaction resolved", actors=[defender_id])
     summary = compact(manager, encounter_key=p["encounter_key"])
     summary["revision"] = journal.rev
@@ -591,12 +597,13 @@ def group_hazard(d, key, event_key, target_ids, ability, *, dc, damage_type, rea
         concentration = check(d, e, actor, adjusted, f"hazard:{event_key}:{uid}")
         applied = False
         if condition and not save["success"] and actor.hp_current and condition not in actor.immunities:
-            if condition not in actor.conditions or actor.conditions[condition].get("encounter_id") == state.id:
-                actor.conditions[condition] = dict(encounter_id=state.id, expiry_round=initial_round+rounds+1,
+            if condition not in actor.conditions:
+                actor.conditions[condition] = dict(encounter_id=state.id, expiry_round=initial_round+rounds,
                                                     source=event_key)
                 applied = True
         results[uid] = dict(save=save, raw=raw, damage=adjusted, condition_applied=applied,
-                            hp_before=before, concentration=concentration, damage_roll=die)
+                            hp_before=before, concentration=concentration, damage_roll=die,
+                            **({"form_ended": deepcopy(actor.profile["form_ended"])} if actor.profile.get("form_ended") else {}))
     for uid, actor in targets.items():
         reborn = d.resolve_defeat(actor, engine, state)
         d._save_actor(actor)

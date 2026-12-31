@@ -996,7 +996,7 @@ class Continuity:
                 rows.append(value)
         return rows
 
-    def execute(self, manager, name, args, kwargs, dice):
+    def execute(self, manager, name, args, kwargs, dice, *, _combat_plan_internal=False):
         from dm_engine.dice_locks import capture, check_request, consume, policy
         from inspect import signature
 
@@ -1025,6 +1025,8 @@ class Continuity:
         bound = signature(method).bind(*args, **kwargs)
         bound.apply_defaults()
         params = bound.arguments
+        if name == "encounter_tactic" and params.get("opportunity_policy") is not None and not _combat_plan_internal:
+            raise StateConflict("Opportunity choices must come from resolve_pending_reaction")
         from dm_engine.combat_orchestration import (
             guard_host_combat, guard_pending_reaction, execute_plan, resume_reaction,
         )
