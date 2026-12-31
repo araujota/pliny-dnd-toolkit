@@ -1025,7 +1025,16 @@ class Continuity:
         bound = signature(method).bind(*args, **kwargs)
         bound.apply_defaults()
         params = bound.arguments
+        from dm_engine.combat_orchestration import (
+            guard_host_combat, guard_pending_reaction, execute_plan, resume_reaction,
+        )
+        guard_pending_reaction(self.data, name)
+        guard_host_combat(self.data, name, params)
         policy(dice)
+        if name in ("resolve_combat_turn", "resolve_pending_reaction"):
+            require(not dice, "Set dice visibility on individual planned operations")
+            fn = execute_plan if name == "resolve_combat_turn" else resume_reaction
+            return fn(manager, self, **params)
         if name == "resolve_check":
             check_request(self, params)
         with capture() as draws:

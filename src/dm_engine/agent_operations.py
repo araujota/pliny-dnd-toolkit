@@ -17,6 +17,10 @@ FORWARDED = {
 }
 # Intent terms are part of the public lookup contract and survive prose edits.
 INTENT_TERMS = {
+    "combat_context": ("combat turn context", "combat plan context", "reachable targets"),
+    "resolve_combat_turn": ("combat plan", "complete combat turn", "npc sequence"),
+    "resolve_pending_reaction": ("pending combat reaction", "defender response"),
+    "resolve_hazard": ("group hazard", "environmental saving throws", "area hazard"),
     "view_as": ("perspective","audience","belief","as of","spectator"),
     "scene_brief": ("witness","cover story","secret","alias","who knows","cast"),
     "changes_since": ("catch up","resume","delta","revision"),
@@ -104,6 +108,10 @@ EXAMPLES = {
 }
 # Each entry names a precondition to check before submitting a request.
 POLICIES = {
+    "combat_context":"Private coherent encounter context. Candidate targets are not a guarantee; use revision and actual positions.",
+    "resolve_combat_turn":"Submit as sole operation. Explicit current actor, round and bounded normal primitive operations, optional following NPCs. End only if live; stop at player choice or unresolved interrupt. Defense policy may authorize only declaring PC.",
+    "resolve_pending_reaction":"Submit as sole operation, using exact pending key/defender and authorized defense ID or decline. Hosted requires defender seal.",
+    "resolve_hazard":"Established, reachable group hazard in active encounter; independent saves, conditional typed damage/condition, stable key. No fabricated dice.",
     "assess_danger": "Before roaming combat, preview the same key and options including player_ids. For named boss set boss=true. In a dungeon use dungeon_room approaches.",
     "generate_dungeon": "Reuse existing keys. For new hostile interiors pass all player_ids and place_type from dungeon_types, then enter_dungeon. Omit type_id when using place_type.",
     "resolve_check":"Use one check key per attempt. For a distinct repeat supply attempt_id and new_attempt_reason. For an explicit correction supply reroll_of and new_attempt_reason. Optional operation-level dice policy controls visibility and hide_dc.",
@@ -298,6 +306,13 @@ def validate(manager, operations, *, expected_revision):
             raise ValueError("Expected an args list and kwargs object")
         sig = signature(name, getattr(manager,name))
         bound = sig.bind(*args, **kwargs)
+        if name == "resolve_combat_turn":
+            if len(operations) != 1:
+                raise ValueError("Combat plan must be the sole operation")
+            from dm_engine.combat_orchestration import validate_plan
+            validate_plan(manager, *args, **kwargs)
+        if name == "resolve_pending_reaction" and len(operations) != 1:
+            raise ValueError("Pending reaction must be the sole operation")
         if name == "rest_party":
             from dm_engine.survival import rest_participants
             rest_participants(manager.active_character_id, **bound.kwargs)

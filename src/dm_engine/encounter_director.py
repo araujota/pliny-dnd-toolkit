@@ -461,6 +461,10 @@ class EncounterDirector:
         if e.get("dungeon_key"):
             self.dungeon().sync(self.dungeons[e["dungeon_key"]]["cells"][e["dungeon_cell"]])
 
+    def group_hazard(self, key, event_key, target_ids, ability, **kwargs):
+        from dm_engine.combat_orchestration import group_hazard
+        return group_hazard(self, key, event_key, target_ids, ability, **kwargs)
+
     def action(self,key:str,action_key:str,actor_id:str,target_id:str,action_id:str,*,distance_ft:int,nonlethal=False,additional_targets=None,defense=None,_reaction=False,_companion=None)->dict:
         e=self.encounters[key]
         fingerprint={"actor_id":actor_id,"target_id":target_id,"action_id":action_id,"distance_ft":distance_ft}

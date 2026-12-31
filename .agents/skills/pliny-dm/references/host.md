@@ -2,7 +2,7 @@
 
 ### An already configured host
 
-Run `.venv/bin/python scripts/pliny_multiplayer.py status --campaign ID` first. If collecting, keep the waiting message verbatim above the safe final card and stop. If sealed, check local_progress before resolving. For a committed step read `{"method":"receipt","args":["RECEIPT_KEY"]}` on stdin to `.venv/bin/python scripts/pliny_agent.py read --campaign ID`. Do not repeat committed operations. If only publication remains, go straight to publish. Stop on conflicts. See “Resume a sealed decision” below for interrupted delivery.
+Run `.venv/bin/python scripts/pliny_multiplayer.py status --campaign ID` first. For an expected fight, send `{"include_combat":true,"include_forms":true}` on stdin (omit include_forms unless needed); a sealed active encounter returns a private revision-coherent combat context, so extra context/compact/actor reads are unnecessary when sufficient. If collecting, keep the waiting message verbatim above the safe final card and stop. If sealed, check local_progress before resolving. For a committed step read `{"method":"receipt","args":["RECEIPT_KEY"]}` on stdin to `.venv/bin/python scripts/pliny_agent.py read --campaign ID`. Do not repeat committed operations. If only publication remains, go straight to publish. Stop on conflicts. See “Resume a sealed decision” below for interrupted delivery.
 
 Use the same multiplayer command with `step` or `publish` replacing `status`. Supply one JSON body on stdin. Replace all placeholders, including the example revision, with verified values.
 
@@ -11,7 +11,7 @@ Compose public prompts and outcomes with the reply command first, including the 
 
 - Publish — `{"window_id":"WINDOW","outcome":"CONFIRMED PUBLIC NARRATION"}`
 
-For new effects, read focused campaign context once and follow the relevant gameplay procedure. Request a specific signature through `{"method":"operations","args":["METHOD"]}` only if needed. Keep large reads separate. A successful publish confirms relay acceptance only. Keep private details and raw receipts out of the outcome. Never claim a player has seen it.
+For combat, prefer the [fast turn plan](combat.md#fast-combat-turns-preferred) as the sole operation in step; all writes still use the sealed window and stable keys. On pending reaction, publish the committed prefix without claiming the incoming attack has occurred, then open a new decision; the host awaits the actual defender seat even during an NPC turn. Resume using resolve_pending_reaction with the sealed defender choice. Never silently resolve another PC turn. The publish/open commands can render the private-sheet footer on plain text in the same call; if approved shared cards are desired, compose them first. For new effects, read focused campaign context once and follow the relevant gameplay procedure. Request a specific signature through `{"method":"operations","args":["METHOD"]}` only if needed. Keep large reads separate. A successful publish confirms relay acceptance only. Keep private details and raw receipts out of the outcome. Never claim a player has seen it.
 
 All `docs/` and `scripts/` paths here start at the trusted checkout root. Skip setup when already configured.
 

@@ -141,7 +141,9 @@ class Host:
             return deepcopy(value)
         return self._tx(bind)
 
-    def status(self):
+    def status(self, *, include_combat=False, include_forms=False):
+        if type(include_combat) is not bool or type(include_forms) is not bool or include_forms and not include_combat:
+            raise ValueError("Use boolean include_combat and optional include_forms")
         self._mp(self.snapshot())
         status = self.relay.call("status")
         if not isinstance(status, dict) or status.get("roomId") != self.relay.room_id:
@@ -169,10 +171,18 @@ class Host:
                         or receipt.get("turn_key") != receipt_key):
                     raise StateConflict("Missing or mismatched committed step receipt")
                 steps.append(dict(step_key=key, receipt_key=receipt_key, revision=revision))
-        return {**status, "local_progress": dict(
+        result = {**status, "local_progress": dict(
             window_id=current["id"] if current else None,
             state=current["state"] if current else None,
             revision=data["revision"], steps=steps)}
+        if include_combat and isinstance(remote, dict) and remote.get("state") == "sealed":
+            from dm_engine.combat_orchestration import combat_context, live_encounter
+            if live_encounter(data)[0] is not None:
+                view = combat_context(self.m, include_forms=include_forms)
+                if view["revision"] != data["revision"]:
+                    raise StateConflict("Campaign changed during host context assembly")
+                result["combat_context"] = view
+        return result
 
     def _verify_publication(self, data, remote):
         current = self._mp(data)["current"]
@@ -236,17 +246,22 @@ class Host:
             active={s["id"]:s for s in remote["seats"] if s["state"]=="active"}
             if set(active)!=set(m["seats"]) or any(active[k]["characterId"]!=s["character_id"] for k,s in m["seats"].items()):raise StateConflict("Complete guest activation before opening a decision")
             required=list(m["seats"])
-            encounters=[e for e in data["game_state"].get("mechanical_encounters",{}).values() if e["state"]["status"]=="active"]
-            if encounters:
-                e=encounters[0];state=e["state"];actor=state["combatants"][state["current_turn_index"]]["character_id"]
-                # All NPC actions following a PC decision must be resolved as
-                # part of that sealed decision; don't ask players to take NPC turns.
-                required=[k for k,s in m["seats"].items() if s["character_id"]==actor]
+            from dm_engine.combat_orchestration import host_combat_scope
+            scope=host_combat_scope(data)
+            pending=data["game_state"].get("combat_pending_reaction")
+            if pending:
+                if not scope or scope["encounter_key"] != pending["encounter_key"] or scope["actor_id"] != pending["actor_id"] or scope["round_no"] != pending["round_no"]:
+                    raise StateConflict("Pending reaction no longer matches initiative")
+                scope=dict(scope, reaction_key=pending["key"], defender_id=pending["defender_id"])
+                required=[k for k,s in m["seats"].items() if s["character_id"]==pending["defender_id"]]
+                if not required:raise StateConflict("Pending reaction has no controlling seat")
+            elif scope:
+                required=[k for k,s in m["seats"].items() if s["character_id"]==scope["actor_id"]]
                 if not required:raise StateConflict("Resolve the NPC or unowned PC turn inside the prior sealed decision")
-            value={"id":window_id,"prompt":prompt,"required":required,"base_revision":data["revision"]+1,"state":"collecting","steps":{}}
+            value={"id":window_id,"prompt":prompt,"required":required,"base_revision":data["revision"]+1,"state":"collecting","steps":{},"combat_scope":scope}
             journal=Continuity(data,"mp:open:"+window_id)
             decision_id="relay:"+window_id
-            journal.open_decision(decision_id,"combat" if encounters else "exploration",prompt,eligible_seat_ids=required)
+            journal.open_decision(decision_id,"reaction" if pending else "combat" if scope else "exploration",prompt,eligible_seat_ids=required)
             journal.decisions[decision_id]["relay"]=True
             m["current"]=value
             return deepcopy(value)
@@ -311,6 +326,12 @@ class Host:
             if any(o.get("method") in {"create_character","confirm_character","import_character","depart_character"} for o in operations):
                 raise StateConflict("Roster changes require a separate checkpoint")
             if not w["steps"]:
+                if "combat_scope" not in w:
+                    from dm_engine.combat_orchestration import host_combat_scope
+                    scope = host_combat_scope(data)
+                    if scope is not None and not any(m["seats"][s]["character_id"] == scope["actor_id"] for s in w["required"]):
+                        raise StateConflict("Legacy window does not authorize the active PC")
+                    w["combat_scope"] = scope
                 journal=Continuity(data,key)
                 uid="relay:"+window_id
                 if uid not in journal.decisions:  # legacy open window

@@ -74,13 +74,15 @@ def cleanup(e,state,director,stop_conditions):
 
 
 
-def react(d,e,state,actor,dest,receipt):
+def opportunity_candidates(d,e,state,actor,dest):
+    """Read-only candidates in the same order as the original reaction resolver."""
     from dm_engine.encounter_director import STOP_CONDITIONS
     f=e["battlefield"]
     turn=f"{state.current_round}:{actor.id}"
     if e["turn_usage"].get(turn,{}).get("mode")=="disengage":
-        return
+        return []
     side=state.current_combatant.side
+    candidates=[]
     for member in state.combatants:
         i=member.character_id
         if member.is_defeated or member.side==side or i in f["surprised"] or f["reactions"].get(i)==state.current_round:
@@ -96,16 +98,27 @@ def react(d,e,state,actor,dest,receipt):
         choices=[k for k,v in guard.actions.items() if v["resolution"]=="single_attack_roll"
                  and v["range_ft"]==5 and v.get("source")!="spell" and not v.get("slot_level")
                  and not v.get("uses_per_encounter") and not v.get("ammo_item_id")]
-        if not choices:
-            continue
-        action=min(choices,key=lambda k:(k=="unarmed",k))
+        if choices:
+            candidates.append(dict(actor_id=i, side=member.side, distance_ft=feet,
+                                   action_id=min(choices,key=lambda k:(k=="unarmed",k))))
+    return candidates
+
+
+def react(d,e,state,actor,dest,receipt, opportunity_policy=None):
+    f=e["battlefield"]
+    for candidate in opportunity_candidates(d,e,state,actor,dest):
+        i=candidate["actor_id"]
+        if opportunity_policy is not None and candidate["side"]=="pc":
+            if i not in opportunity_policy:
+                raise ValueError("Player opportunity attack requires an explicit decision")
+            if not opportunity_policy[i]:
+                continue
         f["reactions"][i]=state.current_round
-        receipt["reaction"]=d.action(e["key"],f"opportunity:{state.current_round}:{i}",i,actor.id,action,
-                                     distance_ft=feet,_reaction=True)
+        receipt["reaction"]=d.action(e["key"],f"opportunity:{state.current_round}:{i}",i,actor.id,candidate["action_id"],
+                                     distance_ft=candidate["distance_ft"],_reaction=True)
         return
 
-
-def maneuver(d,e,state,actor,action,target_id,destination,receipt):
+def maneuver(d,e,state,actor,action,target_id,destination,receipt,opportunity_policy=None):
     from dm_engine.encounter_director import STOP_CONDITIONS
     f=e.get("battlefield")
     if not f:
@@ -128,7 +141,7 @@ def maneuver(d,e,state,actor,action,target_id,destination,receipt):
         spent=f["movement"].get(key,0)+cost
         if spent>limit:
             raise ValueError("Movement budget exhausted")
-        react(d,e,state,actor,destination,receipt)
+        react(d,e,state,actor,destination,receipt,opportunity_policy)
         if receipt.get("reaction",{}).get("defeated"):
             receipt["interrupted"]=True
             return
