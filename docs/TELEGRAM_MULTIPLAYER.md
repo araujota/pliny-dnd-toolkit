@@ -157,7 +157,7 @@ All use explicit `--campaign ID`.
 
 | Command | Request | Meaning |
 |---|---|---|
-| `status` | `{}` | Pending seats, frozen required responders, personalized owner status. Full intentions become available only once sealed. |
+| `status` | `{"include_combat":true}` (optional) | Pending seats, frozen required responders, personalized owner status. Full intentions and optional private combat context become available only once sealed. |
 | `open` | `{"window_id":"scene-1","prompt":"What do you do?"}` | Commit an exact local decision window, then open it in the relay. Exploration/group decisions require all active seats; combat requires the PC actually up in initiative. |
 | `owner-reply` | `{"window_id":"scene-1","text":"Examine the inscription."}` | Submit the owner's decision, use literal PASS to pass. Telegram guests send plain text or /pass. |
 | `step` | `{"window_id":"scene-1","step_key":"inspect","expected_revision":17,"operations":[...]}` | **Only after seal**, use the normal engine operation array. Same stable window/step and request recover the original receipt; a different request or stale revision rejects. |
@@ -187,7 +187,7 @@ messages or expose responses before the set seals.
 
 In combat, use existing initiative: the open window is for the actual
 controlling PC, and the previous sealed decision can include legitimate NPC
-turns before opening the next player window. Never skip initiative or pretend
+turns before opening the next player window. A `resolve_combat_turn` plan can combine the declared player turn and explicit NPC turns in one `step`. The local sealed window binds actor and round; it cannot authorize a later PC turn. If a plan stops at `reaction_choice`, publish the committed prefix and open a fresh exact window for the defender (including player opportunity attacks); submit `resolve_pending_reaction` only after that seat seals. Continue the remaining NPC turns from the new receipt, not the old plan. Never skip initiative or pretend
 an awaited PC responded. A local revision identifies the exact window; the
 relay stores no mechanical truth. Use additional stable steps if a subsequent
 mechanic depends on an earlier roll, then publish only committed outcomes.

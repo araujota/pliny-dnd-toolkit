@@ -1572,12 +1572,13 @@ class CampaignModeManager(ContinuityAPI):
     def encounter_tactic(self, encounter_key: str, event_key: str, actor_id: str, action: str, *,
                          reason: str, adjacent_to=None, accessible=False, target_id=None,
                          destination=None, positions=None, difficult=None, cover=None, surprised=None,
-                         amount=None, damage_type=None, rounds=None, slot_level=None):
+                         amount=None, damage_type=None, rounds=None, slot_level=None, opportunity_policy=None):
         return self._mechanical_transaction("tactic", encounter_key, event_key, actor_id, action,
                                             reason=reason, adjacent_to=adjacent_to, accessible=accessible,
                                             target_id=target_id,destination=destination,positions=positions,
                                             difficult=difficult,cover=cover,surprised=surprised,
-                                            amount=amount,damage_type=damage_type,rounds=rounds,slot_level=slot_level)
+                                            amount=amount,damage_type=damage_type,rounds=rounds,slot_level=slot_level,
+                                            opportunity_policy=opportunity_policy)
 
     def resolve_combat_action(self, encounter_key: str, action_key: str, actor_id: str,
                               target_id: str, action_id: str, *, distance_ft: int, nonlethal: bool=False,
@@ -1585,6 +1586,26 @@ class CampaignModeManager(ContinuityAPI):
         return self._mechanical_transaction("action", encounter_key, action_key, actor_id,
                                             target_id, action_id, distance_ft=distance_ft, nonlethal=nonlethal,
                                             additional_targets=additional_targets, defense=defense)
+
+    def resolve_combat_turn(self, encounter_key: str, plan_key: str, actor_id: str,
+                            round_no: int, operations: list, *, end_turn: bool = True,
+                            npc_turns: list | None = None, defense_policy: dict | None = None,
+                            skip_interrupts: bool = False):
+        """Use this operation through apply_turn; the continuity journal executes its primitive steps."""
+        raise ValueError("Submit resolve_combat_turn through apply_turn")
+
+    def resolve_pending_reaction(self, pending_key: str, defender_id: str, choice: str):
+        """Resume an exact stored incoming attack through the normal turn envelope."""
+        raise ValueError("Submit resolve_pending_reaction through apply_turn")
+
+    def resolve_hazard(self, encounter_key: str, event_key: str, target_ids: list, ability: str,
+                       *, dc: int, damage_type: str, reason: str, amount: int = 0,
+                       damage_dice: str | None = None, half_on_save: bool = False, condition: str | None = None,
+                       rounds: int = 1):
+        return self._mechanical_transaction("group_hazard", encounter_key, event_key, target_ids,
+                                            ability, dc=dc, damage_type=damage_type, reason=reason,
+                                            amount=amount, damage_dice=damage_dice, half_on_save=half_on_save,
+                                            condition=condition, rounds=rounds)
 
     def advance_combat_turn(self, encounter_key: str, turn_key: str, *, actor_id: str, round_no: int):
         return self._mechanical_transaction("advance", encounter_key, turn_key,
@@ -1844,7 +1865,7 @@ class CampaignModeManager(ContinuityAPI):
         "add_npc_relationship","add_faction_reputation","set_game_time","set_world_flag","set_current_region",
         "claim_container_loot","generate_dungeon","enter_dungeon","move_dungeon","leave_dungeon",
         "rest_dungeon","note_dungeon","generate_named_npc","start_regional_encounter","use_profile_option","encounter_tactic","resolve_combat_action",
-        "advance_combat_turn","finish_mechanical_encounter","claim_enemy_loot","create_regional_dungeon",
+        "advance_combat_turn","resolve_combat_turn","resolve_pending_reaction","resolve_hazard","finish_mechanical_encounter","claim_enemy_loot","create_regional_dungeon",
         "claim_dungeon_loot","start_named_boss_encounter","start_dungeon_encounter","award_xp","apply_level_up",
         "update_character_hp","buy_item","sell_item","equip_item","learn_language","rest_party","transfer_item",
         "record_npc","record_location","record_narrative_beat","set_relationship","set_extension"})
@@ -1861,6 +1882,8 @@ class CampaignModeManager(ContinuityAPI):
         if type(expected_revision)is not int or expected_revision<0:raise ValueError("Expected revision required")
         if not isinstance(operations,list) or not 1<=len(operations)<=64:raise ValueError("1–64 turn operations required")
         operations=json_copy(operations)
+        if len(operations) != 1 and any(isinstance(o, dict) and o.get("method") in {"resolve_combat_turn", "resolve_pending_reaction"} for o in operations):
+            raise ValueError("Submit a combat plan or pending reaction as the sole turn operation")
         receipts=self.active_campaign.setdefault("turn_receipts",{})
         if turn_key in receipts:
             saved=receipts[turn_key]

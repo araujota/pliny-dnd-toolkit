@@ -128,6 +128,8 @@ def read_handlers(manager):
 
     handlers["player_options"] = player_options
     handlers["compact"] = partial(compact, manager)
+    from dm_engine.combat_orchestration import combat_context
+    handlers["combat_context"] = partial(combat_context, manager)
     handlers["validate_operations"] = partial(validate, manager)
     from dm_engine.tool_delivery import search_tools, describe_tool, turn_guide
     for fn in (search_tools, describe_tool, turn_guide):
@@ -186,7 +188,9 @@ def run(cli):
         require_keys(request, allowed=())
         return {"ok": True, **manager.get_campaign_status()}
     if cli.command == "context":
-        require_keys(request, allowed=("budget_tokens","query","guide"))
+        require_keys(request, allowed=("budget_tokens","query","guide","combat_context","include_forms"))
+        if type(request.get("combat_context",False)) is not bool or type(request.get("include_forms",False)) is not bool or request.get("include_forms",False) and not request.get("combat_context",False):
+            raise ValueError("Use boolean combat_context and optional include_forms")
         budget = request.get("budget_tokens", 4000)
         if type(budget) is not int or not 50 <= budget <= 50000:
             raise ValueError("budget_tokens must be an integer in 50..50000")
@@ -222,6 +226,13 @@ def run(cli):
                 section=guide.get("section"))
             if response["guide"]["revision"] != response["revision"]:
                 raise ValueError("Campaign changed during context assembly. Refresh.")
+        if request.get("combat_context"):
+            from dm_engine.combat_orchestration import combat_context, live_encounter
+            if live_encounter(manager.active_campaign)[0] is not None:
+                view = combat_context(manager, include_forms=request.get("include_forms", False))
+                if view["revision"] != response["revision"]:
+                    raise ValueError("Campaign changed during context assembly. Refresh.")
+                response["combat_context"] = view
         # Host routing only. Keep secret payloads and player replies out of the hint.
         log = manager.active_campaign.get("continuity", {})
         pending = sum(d["resolved_revision"] is None for d in log.get("decisions", {}).values())

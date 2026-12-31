@@ -54,13 +54,18 @@ def reinforce(d, e, state, actor, adjacent_to, accessible):
 
 def tactic(d, key, event_key, actor_id, action, *, reason, adjacent_to=None, accessible=False,
            target_id=None, destination=None, positions=None, difficult=None, cover=None, surprised=None,
-           amount=None, damage_type=None, rounds=None, slot_level=None):
+           amount=None, damage_type=None, rounds=None, slot_level=None, opportunity_policy=None):
     e = d.encounters[key]
     if not all(isinstance(x,str) and x.strip() for x in (event_key, actor_id, reason)):
         raise ValueError("Stable event key, actor and reason required")
     request = dict(actor_id=actor_id, action=action, reason=reason, adjacent_to=adjacent_to, accessible=accessible,
                    target_id=target_id,destination=destination,positions=positions,difficult=difficult,cover=cover,surprised=surprised,
                    amount=amount,damage_type=damage_type,rounds=rounds,slot_level=slot_level)
+    if opportunity_policy is not None:
+        if (action not in ("move", "retreat") or not isinstance(opportunity_policy, dict)
+                or any(i not in e["party_ids"] or type(v) is not bool for i,v in opportunity_policy.items())):
+            raise ValueError("Opportunity policy must identify player decisions for the movement")
+        request["opportunity_policy"] = deepcopy(opportunity_policy)
     ledger = e.setdefault("tactic_receipts", {})
     if event_key in ledger:
         if ledger[event_key]["request"] != request:
@@ -163,7 +168,7 @@ def tactic(d, key, event_key, actor_id, action, *, reason, adjacent_to=None, acc
                     or (STOP_CONDITIONS | {"restrained"}).intersection(actor.conditions)
                     or field["positions"][actor_id] not in (0,120)):
                 raise ValueError("Reach a boundary free of restraints before retreating")
-            react(d,e,state,actor,-10 if field["positions"][actor_id]==0 else 130,receipt)
+            react(d,e,state,actor,-10 if field["positions"][actor_id]==0 else 130,receipt,opportunity_policy)
             if receipt.get("reaction",{}).get("defeated"):
                 receipt.update(interrupted=True,encounter_status=e["state"]["status"])
                 ledger[event_key]=deepcopy(receipt)
@@ -173,7 +178,7 @@ def tactic(d, key, event_key, actor_id, action, *, reason, adjacent_to=None, acc
         if state.status == "active":
             d.advance_after_exit(e, engine, state)
     else:
-        maneuver(d,e,state,actor,action,target_id,destination,receipt)
+        maneuver(d,e,state,actor,action,target_id,destination,receipt,opportunity_policy)
         if receipt.get("interrupted"):
             receipt["encounter_status"]=e["state"]["status"]
             ledger[event_key]=deepcopy(receipt)

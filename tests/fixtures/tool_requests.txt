@@ -136,3 +136,7 @@ use_draught|Drink a potion|Consume an elixir
 use_profile_option|Use a profile option|Activate a profile power
 use_regional_effect|Apply a regional effect|Use a local magical effect
 wild_shape|Transform into a wolf|Use wild shape
+combat_context|combat_context|Inspect combat plan context and reachable targets
+resolve_combat_turn|resolve_combat_turn|Commit a complete combat turn as a single plan
+resolve_pending_reaction|resolve_pending_reaction|Resolve the pending combat reaction with the defender response
+resolve_hazard|resolve_hazard|Resolve a group hazard with environmental saving throws

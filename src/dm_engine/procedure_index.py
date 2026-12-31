@@ -44,7 +44,8 @@ witness|world|Witnesses|witness inscription decipher translate reader letters ca
 travel|world|Travel|journey travel route road voyage pass departure arrival sail deadline distance pursuit interruption sunset sunrise noon nightfall dawn dusk arrive reach destination hours overland river|travel travel_status schedule_deadline resolve_travel_encounter||survival
 community|world|People and|community peoples historical culture settlement tribe customs|regional_content||sources
 dungeon|exploration|Dungeons|explore dungeon temple mine barricade vaults hideout tomb ruins entrance map hidden door room mortar altar exits gaps trap search chamber|generate_dungeon dungeon_map dungeon_room move_dungeon enter_dungeon||check
-combat|combat|Encounter decisions|attack fight hit strike combat initiative weapon opponent roll sparring duel draw swords cease truce disengage mutual surrender melee shoot armor|resolve_combat_action encounter actor finish_mechanical_encounter||end
+combat|combat|Encounter decisions|attack fight hit strike combat initiative weapon opponent roll sparring duel draw swords cease truce disengage mutual surrender melee shoot armor|resolve_combat_action encounter actor finish_mechanical_encounter||end fast
+fast|combat|Fast combat turns|combat plan complete turn bounded npc sequence conditional reaction group hazard|combat_context resolve_combat_turn resolve_pending_reaction resolve_hazard|combat|end host
 end|combat|End one|end turn pass next round done initiative finish action completed order ending player|advance_combat_turn||combat
 effect|combat|Adjudicated|adjudicate effect ruling improvised power fire damage hazard environmental falling trap poison wounds healing injury burn|adjudicate_effect||combat
 shape|combat|Wild Shape|wild shape animal form transform turn into revert shapeshift beast druid morph badger wolf bear hawk|wild_shape wild_shape_forms revert_shape||class

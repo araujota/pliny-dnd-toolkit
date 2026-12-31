@@ -1,6 +1,10 @@
 """Reviewed short descriptions and additional player vocabulary, one row per operation."""
 
 ROWS = """
+combat_context Inspect one revision of combat decision facts|combat plan context,legal candidate targets
+resolve_combat_turn Commit an explicit bounded actor turn and NPC follow-up|complete turn,combat plan
+resolve_pending_reaction Resolve a stored attack or movement after defender choice|pending reaction,defender decision
+resolve_hazard Resolve an established group hazard with saves|group hazard,environmental saves
 assess_danger Preview roaming or boss risk|scout enemies,threat level,how dangerous,odds of survival
 actor Inspect combatant stats|opponent,enemy stats
 advancement Check XP and level progress|experience needed,next level,progression
